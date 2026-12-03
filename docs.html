@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.42.1 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.43.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -435,6 +435,7 @@
     <a class="docs-sidebar__link" href="#date-strip">Date strip</a>
     <a class="docs-sidebar__link" href="#calendar">Calendar</a>
     <a class="docs-sidebar__link" href="#image-picker">Image picker</a>
+    <a class="docs-sidebar__link" href="#dropzone">Drop zone</a>
   </div>
 
   <div class="docs-sidebar__group">
@@ -478,7 +479,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.42.1</span>
+      <span class="docs-hero__badge">v1.43.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">38 Components</span>
@@ -525,7 +526,8 @@
         <tr><td><code>--gl-color-success</code></td><td>#34c759</td><td>Success status</td></tr>
         <tr><td><code>--gl-color-error</code></td><td>#ff3b30</td><td>Error status</td></tr>
         <tr><td><code>--gl-color-warning</code></td><td>#ffcc00</td><td>Warning status</td></tr>
-        <tr><td><code>--gl-color-{state}-surface</code>, <code>-border</code>, <code>-on-surface</code></td><td>color-mix(&hellip;)</td><td>Tinted fill, border and text of a state badge, derived from the state colour &mdash; for <code>success</code>, <code>error</code> and, since 1.18.0, <code>warning</code></td></tr>
+        <tr><td><code>--gl-color-info</code></td><td>#0a84ff</td><td>A hint that is no state, the info tone of a <a href="#status">status</a> (since 1.43.0); #007aff in light mode</td></tr>
+        <tr><td><code>--gl-color-{state}-surface</code>, <code>-border</code>, <code>-on-surface</code></td><td>color-mix(&hellip;)</td><td>Tinted fill, border and text of a state badge, derived from the state colour &mdash; for <code>success</code>, <code>error</code>, since 1.18.0 <code>warning</code> and since 1.43.0 <code>info</code></td></tr>
       </tbody>
     </table></div>
 
@@ -1376,7 +1378,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.42/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// every --droplet row in the page; attachDroplet(row) for one</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -1561,7 +1563,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td>Glass on glass: a card in a card, a modal or a sheet, a glowing card, a card with <code>.glass-card--nested</code>; since 1.42.1 any of the glass above on other glass, such as a list in a card or a card in an accordion&rsquo;s item</td><td>The deeper <code>--gl-nested-well</code> under the track, the tertiary button and the neutral badge, the chosen option on <code>--gl-nested-raised</code>, the tinted badges on <code>--gl-nested-scrim</code>, the labels in <code>--gl-nested-control-text</code>, the full text colour</td></tr>
       </tbody>
     </table></div>
-    <p>GlassKit sees glass on glass from the markup: each glass surface marks what lies in it with <code>--gl-in-glass-well</code>, <code>--gl-in-glass-raised</code>, <code>--gl-in-glass-scrim</code> and <code>--gl-in-glass-control-text</code>, and the surfaces within take them (since 1.42.1). The marks and the values are inherited, so they pass through slots and shadow roots and reach the controls of GlassKit Elements. A bare list and a list of tiles have no glass of their own and take what lies around them; a modal and a sheet lie in the top layer over a scrim and keep the dialog&rsquo;s values wherever they stand in the document. A card whose pane is glass of another kind says so with <code>.glass-card--nested</code>. A page sets its own through the hooks <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> and <code>--gl-ctx-control-backdrop</code>.</p>
+    <p>GlassKit sees glass on glass from the markup: each glass surface marks what lies in it with <code>--gl-in-glass-well</code>, <code>--gl-in-glass-raised</code>, <code>--gl-in-glass-scrim</code> and <code>--gl-in-glass-control-text</code>, and the surfaces within take them (since 1.42.1). The marks and the values are inherited, so they pass through slots and shadow roots and reach the controls of GlassKit Elements. A bare list, a list of tiles and, since 1.43.0, a list of cards have no glass of their own and take what lies around them &mdash; their tiles and cards do; a modal and a sheet lie in the top layer over a scrim and keep the dialog&rsquo;s values wherever they stand in the document. A card whose pane is glass of another kind says so with <code>.glass-card--nested</code>. A page sets its own through the hooks <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> and <code>--gl-ctx-control-backdrop</code>.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;section</span> <span class="attr">class=</span><span class="val">"pane"</span><span class="tag">&gt;</span>          <span class="cmt">&lt;!-- glass of the page's own --&gt;</span>
   <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-card glass-card--nested"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/div&gt;</span>
@@ -1743,7 +1745,33 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <span class="tag">&lt;p&gt;</span>No documents captured yet.<span class="tag">&lt;/p&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
-  </section>
+  
+    <h3 id="status-tones">Tones, small, an action</h3>
+    <p>Since 1.43.0 a status says what kind of hint it is. <code>--info</code>, <code>--success</code>, <code>--warning</code> and <code>--error</code> colour the icon, lay the tone&rsquo;s <code>-surface</code> tint over the state scrim, as the badges have it, take its <code>-border</code> for the edge, and its <code>-on-surface</code> colour with 15&nbsp;% of the text colour for the text: 5.0:1 or more on the page, on a card and on a card on a card, in both themes. <code>--gl-status-color</code> still wins for the text. Info is a colour of its own, <code>--gl-color-info</code>, blue in both themes.</p>
+    <p><code>--sm</code> is a one-line hint inside a card, a list row or under a field: no glass of its own and no shadow, 6&nbsp;&times;&nbsp;10&nbsp;px of padding, 13&nbsp;px text and a 16&nbsp;px icon. <code>.glass-status__action</code> at its end holds one small button; it stays on the text&rsquo;s line while there is room and wraps below the text, at the end, when the line is too narrow.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--sm">
+        <div class="glass-status glass-status--info glass-status--sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><p>You have no group yet.</p><span class="glass-status__action"><button class="glass-btn glass-btn--tertiary glass-btn--sm glass-btn--auto" type="button">Create group</button></span></div>
+        <div class="glass-status glass-status--warning glass-status--sm"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p>Push is not active, this person gets nothing.</p></div>
+        <div class="glass-status glass-status--error"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><p>Delivery failed after 3 tries.</p></div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-status glass-status--info glass-status--sm"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;svg</span> <span class="attr">viewBox=</span><span class="val">"0 0 24 24"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- icon --&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span><span class="tag">&gt;</span>You have no group yet.<span class="tag">&lt;/p</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-status__action"</span><span class="tag">&gt;</span><span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-btn glass-btn--tertiary glass-btn--sm glass-btn--auto"</span><span class="tag">&gt;</span>Create group<span class="tag">&lt;/button</span><span class="tag">&gt;</span><span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></div>
+    </div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>--info / --success / --warning / --error</code></td><td>The tone: icon, tinted ground over the state scrim, edge and text (since 1.43.0)</td></tr>
+        <tr><td><code>--sm</code></td><td>One line inside other parts: no glass, 13&nbsp;px text, 16&nbsp;px icon (since 1.43.0)</td></tr>
+        <tr><td><code>__action</code></td><td>One small button at the end; wraps below the text when the line is too narrow (since 1.43.0)</td></tr>
+      </tbody>
+    </table></div>
+</section>
 
   <!-- LIST -->
   <section class="docs-section" id="list">
@@ -1893,7 +1921,10 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>.glass-list__value</code></td><td>Muted text inside <code>.glass-list__trailing</code> (e.g. file size)</td></tr>
         <tr><td><code>.glass-list__item.is-flash</code></td><td>Flashes once, 1.2&nbsp;s in <code>--gl-flash-color</code>, for an item that changed elsewhere (since 1.32.0)</td></tr>
         <tr><td><code>.glass-list__item.is-selected</code></td><td>The chosen row of a list beside its detail: a pill of raised glass inside the row, <code>--gl-list-item-selected-bg</code> (unset <code>--gl-surface-4</code>), the title semibold, the icon in the accent; with <code>aria-current="true"</code> (since 1.34.0, <a href="#list-selected">below</a>)</td></tr>
-      </tbody>
+              <tr><td><code>.glass-list--cards</code></td><td>Every row a pane of glass of its own with a gap between, keeping the row&rsquo;s layout; the chosen one wears a ring (since 1.43.0, <a href="#list-cards">below</a>)</td></tr>
+        <tr><td><code>.glass-list__item--card</code></td><td>A card row where the list itself is not its parent &mdash; in a shadow root (since 1.43.0)</td></tr>
+        <tr><td><code>.glass-list__item--stacked</code></td><td>The trailing content under the text, for a narrow row (since 1.43.0, <a href="#list-cards">below</a>)</td></tr>
+</tbody>
     </table></div>
     <p style="margin-top:12px;"><strong>Dividers</strong> between rows are rendered automatically via <code>::after</code>. Items <em>with</em> a leading icon get an icon-aligned inset; items <em>without</em> &mdash; no <code>__leading</code>, or one carrying the <code>hidden</code> attribute (since 1.20.0) &mdash; get the standard padding inset. A hidden <code>__leading</code> or <code>__trailing</code> takes no room. The last item never has a divider. SVG icon convention: <code>24px</code> for leading, <code>18px</code> for trailing, <code>stroke: currentColor</code>, <code>stroke-width: 2</code>.</p>
     <p>Since 1.32.0 an item that changed elsewhere &mdash; on another device, by an undo &mdash; can flash once, so the eye finds it among the others: <code>.is-flash</code> tints it for 1.2&nbsp;s in <code>--gl-flash-color</code>, unset 30&nbsp;% of the primary, and under <code>prefers-reduced-motion</code> nothing flashes. Take the class away on <code>animationend</code>, so the next change flashes again.</p>
@@ -1920,6 +1951,15 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
     <p>The button&rsquo;s padding reaches into the header&rsquo;s, so the chevron stands where a plain header&rsquo;s text starts and the count ends where it would. In GlassKit Elements: <code>&lt;glk-list header="Payment" collapsible collapsed&gt;</code>, which counts its rows itself.</p>
 
+    <h3 id="list-cards">Cards, stacked rows</h3>
+    <p>Since 1.43.0 <code>--cards</code> makes every row a pane of glass of its own &mdash; the surface, edge light and shadow the list has as a whole, which itself has none &mdash; with <code>--gl-list-card-gap</code> between them and no dividers, but the row&rsquo;s own layout: leading, content, trailing. A column of choices that each need a sentence. The chosen card wears a 2&nbsp;px ring of <code>--gl-list-card-selected-ring</code> (the primary) instead of the raised pill. Tiles in one column kept the tile&rsquo;s layout, the icon above the title.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <ul class="glass-list glass-list--cards">
+        <li class="glass-list__item"><div class="glass-list__content"><div class="glass-list__title">Only me</div><div class="glass-list__subtitle">Nobody else sees the entries.</div></div></li>
+        <li class="glass-list__item is-selected" aria-current="true"><div class="glass-list__content"><div class="glass-list__title">My team</div><div class="glass-list__subtitle glass-list__subtitle--wrap">People in your groups can fill in and see all entries. Others see nothing.</div></div></li>
+      </ul>
+    </div>
+    <p><code>.glass-list__item--stacked</code> puts the trailing content of a narrow row under its text, as wide as the row less the leading box, where it kept its width and cut the title to nothing: two buttons at the end of a row on a phone. <code>&lt;glk-list stack-below="400px"&gt;</code> stacks its rows below that width of its own. <code>--gl-list-trailing-shrink</code> (0) set to 1 lets the trailing content give way before the title does.</p>
     <h3 id="list-flush">Flush</h3>
     <p><code>--flush</code> takes the list from edge to edge of its container, without side borders and radius. The list grows by the container&rsquo;s padding on both sides, <code>--gl-list-flush-inset</code>: <code>.glass-card</code> and <code>.glass-modal__body</code> set it to their own padding, elsewhere it is 20&nbsp;px (<code>--gl-space-lg</code>) unless the container sets it. Since 1.29.1 &mdash; before, the list kept its width and only moved to the start.</p>
     <div class="docs-preview docs-preview--constrained">
@@ -2220,7 +2260,9 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>.glass-sort__handle</code></td><td>The grip: only it starts a drag, and a finger on it drags at once</td></tr>
       </tbody>
     </table></div>
-  </section>
+  
+    <p>A list that takes a dragged item as a whole &mdash; a column of a board whose order the page keeps &mdash; lights up with <code>.is-sort-inside</code> on the list itself, with no line between rows. Since 1.43.0 it may say what the drop does: <code>data-drop-label</code> on the list shows in its middle while it is the target, &ldquo;Set to Done&rdquo;, in the text colour on the theme&rsquo;s middle background with an edge in the accent colour. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
+</section>
 
   <!-- MODAL -->
   <section class="docs-section" id="modal">
@@ -2321,7 +2363,25 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cls">:root</span> { <span class="attr">--gl-blur-overlay</span>: <span class="val">8px</span>; }</div>
     </div>
-  </section>
+  
+    <h3 id="modal-media">The whole window</h3>
+    <p>Since 1.43.0 <code>--media</code>, on the overlay and on the panel, shows a picture or a document large: the window less its safe areas, a dark scrim, <code>--gl-modal-media-scrim</code> (black at 88&nbsp;%, the same in both themes, as a picture wants a dark surround), no card. The head is a bar: <code>.glass-modal__heading</code> with the title and <code>.glass-modal__meta</code>, one muted line, then <code>.glass-modal__head-actions</code> &mdash; a download &mdash; and <code>.glass-modal__close</code>, a 40&nbsp;px round button. The body centres what it holds with auto margins, so a tall document scrolls from its top, and a picture fits whole (<code>object-fit: contain</code>). Inside it the text, surfaces, edges and icons take their dark values, so the controls a page puts there read on the scrim in the light theme too. <code>&lt;glk-modal variant="media"&gt;</code> in GlassKit Elements.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;dialog</span> <span class="attr">class=</span><span class="val">"glass-modal-overlay glass-modal-overlay--media"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-modal glass-modal--media"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-modal__header"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-modal__heading"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;h2</span> <span class="attr">class=</span><span class="val">"glass-modal__title"</span><span class="tag">&gt;</span>Photo 1 of 2<span class="tag">&lt;/h2</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-modal__meta"</span><span class="tag">&gt;</span>Taken by Alex · 2 Dec 2026<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-modal__head-actions"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- a download --&gt;</span><span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-modal__close"</span> <span class="attr">type=</span><span class="val">"button"</span> <span class="attr">aria-label=</span><span class="val">"Close"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-modal__body"</span><span class="tag">&gt;</span><span class="tag">&lt;img</span> <span class="attr">src=</span><span class="val">"…"</span> <span class="attr">alt=</span><span class="val">"…"</span><span class="tag">&gt;</span><span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/dialog</span><span class="tag">&gt;</span></div>
+    </div>
+</section>
 
   <!-- TOAST -->
   <section class="docs-section" id="toast">
@@ -2643,6 +2703,11 @@ toast.classList.add('is-visible');</div>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
     <p>A value or placeholder too long for the field ends in an ellipsis while the field is not being edited, and a <code>.glass-label</code> without text takes no room (both since 1.25.0). Date and time fields keep the browser&rsquo;s own picker button; <code>--gl-input-picker-icon: none</code> hides it in Chromium &mdash; when the field&rsquo;s prefix is the picker, for instance; call <code>showPicker()</code> from it then. It also hides the arrow of a field with a <code>&lt;datalist&gt;</code>.</p>
+    <h3 id="input-buttons">Buttons of the field</h3>
+    <p>Since 1.43.0 <code>.glass-input-wrap__button</code> in the suffix is a button of the field itself: a 32&nbsp;px square with a 44&nbsp;px target, the icon in the default icon colour &mdash; it shows and hides a password (<code>aria-pressed</code>) or copies a secret. <code>.glass-input-wrap__reason</code> takes their place in a field whose value someone may not see: a short sentence why, with a lock. <code>&lt;glk-input reveal copy mask="last4" locked&gt;</code> in GlassKit Elements brings the behaviour.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="glass-input-wrap"><input class="glass-input" type="text" value="•••• 3f9a" readonly aria-label="Signing key"><span class="glass-input-wrap__suffix"><button class="glass-input-wrap__button" type="button" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="glass-input-wrap__button" type="button" aria-label="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span></div>
+    </div>
     <h3 id="input-label-end">At the end of the label row</h3>
     <p>Since 1.33.0 a field&rsquo;s label row has a place at its end, for a link such as &ldquo;Forgot password?&rdquo; on the line of &ldquo;Password&rdquo;. Put <code>.glass-input-group__label-end</code> after the field in the markup and <code>--label-end</code> on the group: the group draws it on the label&rsquo;s line, at its end, in the label&rsquo;s small text, and the keyboard still reaches it after the field &mdash; e-mail, password, &ldquo;Forgot password?&rdquo;, sign in, the order that reads best in a sign-in form. It works the same around a <a href="#textarea">textarea</a> or a <a href="#select">select</a>; in GlassKit Elements, <code>&lt;glk-input&gt;</code>, <code>&lt;glk-textarea&gt;</code> and <code>&lt;glk-select&gt;</code> have a <code>label-end</code> slot for it.</p>
     <div class="docs-preview docs-preview--constrained">
@@ -2728,7 +2793,19 @@ toast.classList.add('is-visible');</div>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
     <p>The room lies below the text across the whole field, so a row of several actions needs no more of it; a taller action sets the token to its height. The field keeps the room while the wrap holds actions that are not <code>hidden</code>; <code>.glass-textarea-wrap--actions</code> keeps it always, for actions that come and go. GlassKit Elements&rsquo; <code>&lt;glk-textarea&gt;</code> has a slot for them, <code>actions</code>, and one for a line below the field, <code>hint</code>.</p>
-  </section>
+  
+    <h3 id="textarea-reference">A reference above the text</h3>
+    <p>Since 1.43.0 <code>.glass-textarea-wrap__reference</code> lies inside the field&rsquo;s box at its top: the message being replied to, a bar in the accent colour at its start, the text up to two lines with an ellipsis, in a well, and a small button at its end that removes it. The field keeps <code>--gl-textarea-reference-size</code> (40&nbsp;px; GlassKit Elements measures it) free at its top, as it keeps the actions&rsquo; height free at its bottom; text scrolled under it is blurred by its glass. Only what can be used takes the pointer: a click on the quote lands in the field.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="glass-textarea-wrap"><div class="glass-textarea-wrap__reference"><span>Replying to Alex: Should I bring the boxes to the back door?</span></div><textarea class="glass-textarea" rows="3" aria-label="Reply"></textarea></div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-textarea-wrap"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-textarea-wrap__reference"</span><span class="tag">&gt;</span><span class="tag">&lt;span</span><span class="tag">&gt;</span>Replying to Alex: …<span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;button</span> <span class="attr">…</span><span class="tag">&gt;</span>×<span class="tag">&lt;/button</span><span class="tag">&gt;</span><span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;textarea</span> <span class="attr">class=</span><span class="val">"glass-textarea"</span><span class="tag">&gt;</span><span class="tag">&lt;/textarea</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></div>
+    </div>
+</section>
 
   <!-- SELECT -->
   <section class="docs-section" id="select">
@@ -2824,7 +2901,29 @@ toast.classList.add('is-visible');</div>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cls">checkbox</span>.indeterminate = <span class="val">true</span>;   <span class="cmt">// some, not all</span></div>
     </div>
-  </section>
+  
+    <h3 id="checkbox-states">Inherited, denied, on a picture</h3>
+    <p>Since 1.43.0, for a matrix of rights where most cells take a general rule&rsquo;s answer: <code>--inherited</code> shows the value that applies from elsewhere, not one set here &mdash; a dashed edge in <code>--gl-checkbox-inherited-border</code>, no fill for &ldquo;no&rdquo;, a muted fill for &ldquo;yes&rdquo;, <code>--gl-checkbox-inherited-fill</code> (35&nbsp;% of the primary), with the mark in the text colour. <code>--denied</code> is forbidden here, over an allowance elsewhere: a cross on <code>--gl-checkbox-denied-color</code> (the error colour), the input unticked. Both differ from the plain box by their shape, not only by colour. Tell assistive technology what they mean, with <code>aria-describedby</code> on the input.</p>
+    <div class="docs-preview docs-preview--compact">
+      <div class="gl-stack gl-stack--sm">
+        <label class="glass-checkbox glass-checkbox--inherited"><input class="glass-checkbox__input" type="checkbox" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">See (inherited yes)</span></label>
+        <label class="glass-checkbox glass-checkbox--inherited"><input class="glass-checkbox__input" type="checkbox"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Change (inherited no)</span></label>
+        <label class="glass-checkbox glass-checkbox--denied"><input class="glass-checkbox__input" type="checkbox"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Delete (denied)</span></label>
+      </div>
+    </div>
+    <p><code>--on-media</code> lays the box on a picture, to pick tiles of photos: an opaque plate, <code>--gl-check-media-bg</code> (black at 55&nbsp;%), a 2&nbsp;px edge in <code>--gl-check-media-border</code> (white) and a small shadow, ticked or not, in both themes, and a target 6&nbsp;px larger on every side. On a light photo the plain box read 1.03:1; with <code>--on-media</code> the plate reads 4.6:1 there and the edge 13.4:1 on a dark one. <code>.glass-radio--on-media</code> does the same for the circle.</p>
+    <div class="docs-preview docs-preview--compact">
+      <div style="display:flex;gap:12px">
+        <div style="position:relative;width:120px;height:84px;border-radius:12px;background:linear-gradient(135deg,#f8f4e8,#e6d9b8)"><label class="glass-checkbox glass-checkbox--on-media" style="position:absolute;top:8px;left:8px"><input class="glass-checkbox__input" type="checkbox" aria-label="Pick photo 1"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></div>
+        <div style="position:relative;width:120px;height:84px;border-radius:12px;background:linear-gradient(135deg,#2b2f36,#11161c)"><label class="glass-checkbox glass-checkbox--on-media" style="position:absolute;top:8px;left:8px"><input class="glass-checkbox__input" type="checkbox" checked aria-label="Pick photo 2"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;label</span> <span class="attr">class=</span><span class="val">"glass-checkbox glass-checkbox--inherited"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/label</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- the general rule's value --&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">class=</span><span class="val">"glass-checkbox glass-checkbox--denied"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/label</span><span class="tag">&gt;</span>      <span class="cmt">&lt;!-- forbidden here --&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">class=</span><span class="val">"glass-checkbox glass-checkbox--on-media"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/label</span><span class="tag">&gt;</span>    <span class="cmt">&lt;!-- on a photo --&gt;</span></div>
+    </div>
+</section>
 
   <!-- RADIO -->
   <section class="docs-section" id="radio">
@@ -2847,7 +2946,9 @@ toast.classList.add('is-visible');</div>
   <span class="attr">--gl-radio-dot-color</span>: <span class="val">var(--gl-color-primary)</span>;
 }</div>
     </div>
-  </section>
+  
+    <p>On a picture (since 1.43.0): <code>.glass-radio--on-media</code> lays the circle on an opaque plate with a white edge, as <a href="#checkbox-states">the checkbox&rsquo;s</a> &mdash; tiles of photos to pick one of.</p>
+</section>
 
   <!-- RANGE -->
   <section class="docs-section" id="range">
@@ -2878,13 +2979,33 @@ toast.classList.add('is-visible');</div>
         </div>
       </div>
     </div>
+    <p>Since 1.43.0 <code>--warning</code> marks a deadline that comes close and <code>--neutral</code> a share that is neither good nor bad, in the text colour; <code>--primary</code> names the default. <code>--tinted</code> lays a light step of the fill&rsquo;s colour, 22&nbsp;%, over the track, and its edge takes 30&nbsp;% of it, so a short bar reads as a share of its whole in each tone; <code>--gl-progress-track</code> sets the track&rsquo;s ground. <code>--indeterminate</code> runs a third of the track from end to end while no figure is known yet, and holds still under <code>prefers-reduced-motion</code>.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--lg">
+        <div class="glass-progress glass-progress--warning glass-progress--tinted glass-progress--sm">
+          <div class="glass-progress__header"><span class="glass-progress__label">Kept for</span><span class="glass-progress__value">4 days left</span></div>
+          <div class="glass-progress__track"><div class="glass-progress__fill" style="width:5%"></div></div>
+        </div>
+        <div class="glass-progress glass-progress--neutral glass-progress--sm">
+          <div class="glass-progress__header"><span class="glass-progress__label">Yes</span><span class="glass-progress__value">92%</span></div>
+          <div class="glass-progress__track"><div class="glass-progress__fill" style="width:92%"></div></div>
+        </div>
+        <div class="glass-progress glass-progress--success glass-progress--tinted glass-progress--sm">
+          <div class="glass-progress__header"><span class="glass-progress__label">Answered</span><span class="glass-progress__value">80%</span></div>
+          <div class="glass-progress__track"><div class="glass-progress__fill" style="width:80%"></div></div>
+        </div>
+      </div>
+    </div>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
         <tr><td><code>.glass-progress</code></td><td>Base container</td></tr>
         <tr><td><code>--sm / --lg</code></td><td>Track height: 4px / 12px</td></tr>
         <tr><td><code>--success / --error</code></td><td>Color variants</td></tr>
-      </tbody>
+              <tr><td><code>--warning / --neutral</code></td><td>A deadline that comes close; a share in the text colour (since 1.43.0). <code>--primary</code> names the default</td></tr>
+        <tr><td><code>--tinted</code></td><td>The track in a light step of the fill&rsquo;s colour (since 1.43.0); <code>--gl-progress-track</code> sets its ground</td></tr>
+        <tr><td><code>--indeterminate</code></td><td>A third of the track runs from end to end while no figure is known (since 1.43.0)</td></tr>
+</tbody>
     </table></div>
   </section>
 
@@ -2925,12 +3046,22 @@ toast.classList.add('is-visible');</div>
   <!-- SKELETON -->
   <section class="docs-section" id="skeleton">
     <h2>Skeleton</h2>
-    <p>Loading placeholder: shimmer lines standing in for text that has not arrived. Set each line's width; the shimmer follows the theme and holds still under <code>prefers-reduced-motion</code>. Mark the region <code>aria-busy="true"</code> so assistive tech knows it is loading.</p>
+    <p>Loading placeholder: shimmer lines standing in for text that has not arrived. Set each line's width; the shimmer holds still under <code>prefers-reduced-motion</code>. Mark the region <code>aria-busy="true"</code> so assistive tech knows it is loading.</p>
+    <p>Since 1.43.0 the lines take their tone from the text colour, <code>--gl-skeleton-tone</code> (12&nbsp;% of <code>--gl-color-text</code>), and the shimmer runs to a stronger step of it. They ran over the surface tokens before, white on white on a light card: 1.02 to 1.05:1, a page that looked empty, not loading; now 1.24 to 1.42:1 there, and as before in dark mode. <code>__block</code> stands in for a picture: as wide as its place, <code>--gl-skeleton-block-ratio</code> high (16&nbsp;/&nbsp;9), with <code>--gl-skeleton-block-radius</code>. A card&rsquo;s placeholder is a block over two lines.</p>
     <div class="docs-preview">
       <div class="glass-skeleton" aria-busy="true" aria-label="Loading">
         <div class="glass-skeleton__line glass-skeleton__line--title" style="width:55%"></div>
         <div class="glass-skeleton__line"></div>
         <div class="glass-skeleton__line" style="width:80%"></div>
+      </div>
+    </div>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="glass-card" style="padding:16px;max-width:280px">
+        <div class="glass-skeleton" aria-busy="true" aria-label="Loading">
+          <div class="glass-skeleton__block"></div>
+          <div class="glass-skeleton__line glass-skeleton__line--title" style="width:60%"></div>
+          <div class="glass-skeleton__line" style="width:85%"></div>
+        </div>
       </div>
     </div>
     <div class="docs-code-wrapper">
@@ -2946,7 +3077,9 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>.glass-skeleton</code></td><td>Stack of lines, 10px apart</td></tr>
         <tr><td><code>.glass-skeleton__line</code></td><td>One shimmer line (12px); width via inline style</td></tr>
         <tr><td><code>.glass-skeleton__line--title</code></td><td>Taller line (18px) standing in for a heading</td></tr>
-      </tbody>
+              <tr><td><code>.glass-skeleton__block</code></td><td>A picture&rsquo;s place: full width, <code>--gl-skeleton-block-ratio</code> (16&nbsp;/&nbsp;9) high (since 1.43.0)</td></tr>
+        <tr><td><code>--gl-skeleton-tone</code></td><td>The tone of lines and blocks, 12&nbsp;% of the text colour unless set (since 1.43.0)</td></tr>
+</tbody>
     </table></div>
   </section>
 
@@ -3075,6 +3208,20 @@ toast.classList.add('is-visible');</div>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
 
+    <h3 id="table-multi">Several sort keys, an action in a header, a foot</h3>
+    <p>Sorted by more than one column (since 1.43.0), each sorted header shows its rank after the arrow, <code>.glass-table__sort-rank</code>, a small figure on a tint of the text colour. ARIA allows <code>aria-sort</code> on one header only, the first key&rsquo;s: the sort button of every sorted header carries <code>data-direction</code> (ascending or descending), which turns its arrow, and a description of its rank. <code>.glass-table__head</code> lays out a header with an action of its own &mdash; a menu for the column &mdash; beside the sort button, not in it: a button in a button is no HTML, and assistive technology read the two as one control.</p>
+    <p>A foot (since 1.43.0): <code>&lt;tfoot&gt;</code> cells sum up the columns in the semibold weight, their figures in tabular numbers as in the body, with a line on their top edge. <code>--sticky-foot</code> keeps them at the bottom of a wrap that scrolls while the body scrolls, on <code>--gl-table-foot-bg</code>, else the header&rsquo;s ground; the first cell stays with <code>--sticky-first</code>, the corner above both. With <code>--sticky</code> a second header row sticks below the first: <code>--gl-table-head-offset</code> on each row, the height of the rows above it, which GlassKit Elements measures; both stuck at the top before.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;th</span> <span class="attr">aria-sort=</span><span class="val">"ascending"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-table__sort"</span> <span class="attr">data-direction=</span><span class="val">"ascending"</span><span class="tag">&gt;</span>Status <span class="tag">&lt;svg</span> <span class="attr">class=</span><span class="val">"glass-table__sort-icon"</span> <span class="attr">…</span><span class="tag">&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-table__sort-rank"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>1<span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/th</span><span class="tag">&gt;</span>
+<span class="tag">&lt;th</span> <span class="attr">aria-sort=</span><span class="val">"none"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-table__head"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-table__sort"</span> <span class="attr">data-direction=</span><span class="val">"descending"</span> <span class="attr">aria-description=</span><span class="val">"sort key 2, descending"</span><span class="tag">&gt;</span>Due <span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-table__sort-rank"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>2<span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">aria-label=</span><span class="val">"Column actions"</span><span class="tag">&gt;</span>⋯<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/th</span><span class="tag">&gt;</span></div>
+    </div>
     <h3 id="table-list">As cards</h3>
     <p><code>--list</code> turns each row into a card for narrow places, with the column&rsquo;s name before each value from <code>data-label</code> on the cells. The actions move to the card&rsquo;s top end, numbers keep their tabular figures. The header stays for assistive technology, hidden from view, and the labels are generated content without a text of their own, so a screen reader does not hear the column twice. A table that no longer lays out as a table can lose its semantics, so set its roles explicitly. <code>&lt;glk-table list-below="640px"&gt;</code> switches by its own width, not the viewport&rsquo;s, and writes labels and roles itself.</p>
     <div class="docs-preview docs-preview--constrained" style="--gl-btn-padding-x-sm:8px;--gl-btn-height-sm:32px;">
@@ -3245,8 +3392,16 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>__icon--color</code></td><td>A coloured logo keeps its own fills and strokes; without it an SVG strokes as a line icon (since 1.35.0)</td></tr>
         <tr><td><code>--droplet</code></td><td>The chosen option sits on a drop of glass that glides to the next one (since 1.27.0)</td></tr>
         <tr><td><code>--sm</code></td><td>Small, as in the <a href="#density">compact density</a>: a row of about 32&nbsp;px beside small buttons, icon-only options 26&nbsp;px square (since 1.42.0)</td></tr>
-      </tbody>
+              <tr><td><code>data-more-start / data-more-end</code></td><td>On a <code>--scroll</code> row while it can scroll that way: the row fades out over <code>--gl-segmented-fade</code> (24&nbsp;px) at that edge, right to left too (since 1.43.0)</td></tr>
+        <tr><td><code>__more</code>, <code>__chevron</code></td><td>The last option of a row that folds what does not fit into a menu, with a chevron after its label (since 1.43.0)</td></tr>
+        <tr><td><code>--inherited</code></td><td>The value applies from a general rule: a dashed frame, the option outlined instead of filled (since 1.43.0)</td></tr>
+</tbody>
     </table></div>
+    <p>Since 1.43.0 a row that scrolls shows where more options wait: GlassKit Elements marks it with <code>data-more-start</code> and <code>data-more-end</code> while it can scroll that way, as it marks the table&rsquo;s frame, and the row fades out over <code>--gl-segmented-fade</code> there. A focused option scrolls clear of the fade (<code>scroll-padding</code>). A row can also keep what fits and fold the rest into a last option, <code>.glass-segmented__more</code>, that opens a <a href="#menu">menu</a> of them: <code>&lt;glk-segmented overflow="menu"&gt;</code> measures and folds.</p>
+    <p><code>--inherited</code> (since 1.43.0) shows a value that is not set here, a general rule&rsquo;s: a dashed frame and the applying option outlined instead of filled, in <code>--gl-segmented-inherited-color</code> &mdash; by shape, not only by colour.</p>
+    <div class="docs-preview docs-preview--compact">
+      <div class="glass-segmented glass-segmented--inherited" role="group" aria-label="See"><button class="glass-segmented__item" type="button" aria-pressed="false">No</button><button class="glass-segmented__item" type="button" aria-pressed="true">Short</button><button class="glass-segmented__item" type="button" aria-pressed="false">All</button></div>
+    </div>
     <h3 id="segmented-icons">Icons</h3>
     <p>Since 1.28.0 an option can show an icon in <code>.glass-segmented__icon</code>, before its label: an SVG strokes in the option&rsquo;s colour, any other element &mdash; a font icon, an <code>&lt;img&gt;</code> mask &mdash; takes that colour, and a font icon the box&rsquo;s 18&nbsp;px. Under the <a href="#droplet">drop</a> the icon grows like the tone dot. <code>--icons</code> makes a row of icons alone, a light / dark / auto switch for instance: the options become square, and each takes its name as <code>aria-label</code>, and as <code>title</code> for a tooltip. Mark the icon box <code>aria-hidden="true"</code>, so a font icon&rsquo;s text does not join the name.</p>
     <p>A coloured logo as an icon &mdash; the mark of an image source &mdash; takes <code>.glass-segmented__icon--color</code> (since 1.35.0) and keeps its own fills and strokes; before, its shapes inherited the line icon&rsquo;s stroke and came out outlined in the text colour. <code>--gl-segmented-bg</code> sets the track (since 1.35.0). In dark mode it is a well, <code>--gl-dialog-well</code>: on the glass of a modal or a sheet since 1.35.0, with the chosen option on <code>--gl-dialog-raised</code>, on a card and on the page since 1.42.0. On the brightest part of the background the chosen option&rsquo;s white read 4.0:1 on a light track. The labels of the options that are not chosen take <code>--gl-color-control-text</code>, the text at 85&nbsp;% (since 1.42.0); see <a href="#glass-on-glass">Controls on glass</a>.</p>
@@ -3536,7 +3691,7 @@ toast.classList.add('is-visible');</div>
 
     <h3 id="sheet-side">At a side, modeless</h3>
     <p><code>.glass-sheet-overlay--end</code> or <code>--start</code> (since 1.35.0) puts the panel at that side of the window: as high as the window less <code>--gl-sheet-side-inset</code> (16&nbsp;px) at both ends and that far from its edge, <code>--gl-sheet-side-width</code> (440&nbsp;px) wide, with a card&rsquo;s corners. It slides in from that side, mirrored right to left, has no grip, and its actions stand side by side at its foot &mdash; a side panel on a desktop. <code>--modeless</code> leaves the page usable: no scrim and no blur, only the panel takes the pointer. Open that dialog with <code>show()</code> instead of <code>showModal()</code>: the page is not inert, its chosen row stays in view, and a modal opened later lies above the sheet. <code>--gl-sheet-z-index</code> (1000) stacks it. Since 1.36.0 <code>--gl-sheet-side-inset-block-start</code> and <code>--gl-sheet-side-inset-block-end</code> set the top and the bottom on their own &mdash; below a fixed top bar, say &mdash; and fall back to <code>--gl-sheet-side-inset</code>, which stays the side&rsquo;s and the way in.</p>
-    <p>Since 1.42.0 the head and the actions of a side sheet stay at its two ends, and the body scrolls between them. Before, the whole panel scrolled: with long content the actions were out of sight until its end, and there the head was gone. 4&nbsp;px of room inside the body, which its margin takes back, keep the focus rings of its fields.</p>
+    <p>Since 1.42.0 the head and the actions of a side sheet stay at its two ends, and the body scrolls between them, and since 1.43.0 those of a sheet from below, inside a pane as well; the grip stays at the top. Before, the whole panel scrolled: with long content the actions were out of sight until its end, and there the head was gone. 4&nbsp;px of room inside the body, which its margin takes back, keep the focus rings of its fields. Content outside a <code>__body</code> still scrolls with the panel.</p>
     <p>A sheet that belongs to one pane of a layout takes <code>.glass-sheet-overlay--contained</code> (since 1.42.0): the overlay is placed against the nearest positioned ancestor instead of the window, so give the pane <code>position: relative</code>. The side inset measures from that box, and a sheet from below rises no higher than 88&nbsp;% of it. This is for <code>show()</code>: a dialog opened with <code>showModal()</code> lies in the top layer, where no ancestor holds it, and keeps its place in the window.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;dialog</span> <span class="attr">class</span>=<span class="val">"glass-sheet-overlay glass-sheet-overlay--end"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- showModal(), then .is-active --&gt;</span>
@@ -3756,7 +3911,16 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>__marks</code>, <code>__mark</code></td><td>5 px dots beneath the number, up to three; <code>__mark--primary</code> / <code>--success</code> / <code>--warning</code> / <code>--error</code> via <code>--gl-calendar-tone</code>, the ink on the chosen day via <code>--gl-calendar-ink</code></td></tr>
       </tbody>
     </table></div>
-  </section>
+  
+    <h3 id="calendar-range">A span of days</h3>
+    <p>Since 1.43.0 a calendar can show a span: <code>--range-start</code> and <code>--range-end</code> are its ends, filled as a chosen day and pressed; <code>--in-range</code> the days between, on a band of <code>--gl-calendar-range-bg</code> that runs through the gaps of the grid from the start&rsquo;s middle to the end&rsquo;s &mdash; 18&nbsp;% of the primary in the well the glass around it gives its controls, so the numbers read 4.5:1 or more on the page and on a card in dark mode. <code>--in-preview</code> is the span the pointer would choose, lighter, while the first end waits for the second. <code>.glass-calendar__presets</code> is a row of chips above the month &mdash; interactive <a href="#badge">badges</a>, the chosen one <code>--selected</code>. <code>&lt;glk-calendar range presets="&hellip;"&gt;</code> in GlassKit Elements picks the span.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-calendar__day glass-calendar__day--range-start"</span> <span class="attr">aria-pressed=</span><span class="val">"true"</span><span class="tag">&gt;</span>8<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-calendar__day glass-calendar__day--in-range"</span><span class="tag">&gt;</span>9<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+…
+<span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-calendar__day glass-calendar__day--range-end"</span> <span class="attr">aria-pressed=</span><span class="val">"true"</span><span class="tag">&gt;</span>20<span class="tag">&lt;/button</span><span class="tag">&gt;</span></div>
+    </div>
+</section>
 
   <!-- IMAGE PICKER -->
   <section class="docs-section" id="image-picker">
@@ -3794,6 +3958,7 @@ toast.classList.add('is-visible');</div>
   <span class="tag">&lt;/div&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
+    <p>A file dragged over the picker (since 1.43.0): <code>.is-drop-target</code> draws a dashed frame in the accent colour around it, where the drop lands.</p>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
@@ -3803,6 +3968,37 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>__meta</code></td><td>Column that yields (<code>min-width: 0</code>)</td></tr>
         <tr><td><code>__label</code>, <code>__hint</code></td><td>Label in the look of <code>.glass-label</code>, wraps anywhere; small muted hint</td></tr>
         <tr><td><code>__actions</code></td><td>Wrapping row of <code>.glass-btn</code> buttons</td></tr>
+              <tr><td><code>.is-drop-target</code></td><td>A file is dragged over it (since 1.43.0)</td></tr>
+</tbody>
+    </table></div>
+  </section>
+
+  <!-- DROP ZONE -->
+  <section class="docs-section" id="dropzone">
+    <h2>Drop zone</h2>
+    <p>A large place to drop a file or to choose one (since 1.43.0) &mdash; the first step of an import: an icon, a line in the text colour (<code>__title</code>), one of help (<code>__hint</code>) and a button (<code>__actions</code>), behind a dashed edge, in a well. While a file is dragged over it, <code>.is-drop-target</code> lights the edge and the ground in the accent colour. <code>--wrong</code> is a file of the wrong kind: the edge, the ground and the icon in the error tone, a sentence why in <code>__title</code> and a way to choose another. <code>--busy</code> is the file being read: its name in <code>__file</code> and a <a href="#progress">progress bar</a> below; <code>--ready</code> the file taken, its name and size. <code>&lt;glk-file-picker&gt;</code> in GlassKit Elements brings the drop, the file dialog and the check of the file&rsquo;s kind.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--sm">
+        <div class="glass-dropzone"><span class="glass-dropzone__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><polyline points="7 9 12 4 17 9"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span><div class="glass-dropzone__title">Drop a CSV or JSON file here</div><div class="glass-dropzone__hint">Up to 10 MB</div><div class="glass-dropzone__actions"><button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button">Choose a file</button></div></div>
+        <div class="glass-dropzone glass-dropzone--wrong"><span class="glass-dropzone__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9.5" y1="12.5" x2="14.5" y2="17.5"/><line x1="14.5" y1="12.5" x2="9.5" y2="17.5"/></svg></span><div class="glass-dropzone__title">This is an Excel file. Save it as CSV first.</div><div class="glass-dropzone__actions"><button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button">Choose another file</button></div></div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-dropzone glass-dropzone--busy"</span> <span class="attr">aria-busy=</span><span class="val">"true"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-dropzone__icon"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span><span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-dropzone__title"</span><span class="tag">&gt;</span>Reading the file<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-dropzone__file"</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-dropzone__name"</span><span class="tag">&gt;</span>records.csv<span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-dropzone__size"</span><span class="tag">&gt;</span>20 KB<span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-dropzone__progress"</span><span class="tag">&gt;</span><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-progress glass-progress--sm glass-progress--indeterminate"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div</span><span class="tag">&gt;</span><span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></div>
+    </div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-dropzone</code></td><td>The zone: a column in a well behind a dashed edge, at least <code>--gl-dropzone-min-height</code> (180&nbsp;px) high</td></tr>
+        <tr><td><code>__icon</code>, <code>__title</code>, <code>__hint</code>, <code>__actions</code></td><td>A 44&nbsp;px round icon, the line, the help, the buttons</td></tr>
+        <tr><td><code>__file</code>, <code>__name</code>, <code>__size</code>, <code>__progress</code></td><td>The file taken or being read, cut with an ellipsis; a progress bar up to 320&nbsp;px wide</td></tr>
+        <tr><td><code>.is-drop-target</code></td><td>A file is dragged over it: the accent colour</td></tr>
+        <tr><td><code>--wrong / --busy / --ready</code></td><td>A file of the wrong kind; one being read; one taken</td></tr>
       </tbody>
     </table></div>
   </section>

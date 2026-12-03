@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.42.1
+   Jungherz GmbH – v1.43.0
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -76,6 +76,8 @@
   --gl-color-success:        #34c759;
   --gl-color-error:          #ff3b30;
   --gl-color-warning:        #ffcc00;
+  /* Info (since 1.43.0): a hint that is no state, blue in both themes. */
+  --gl-color-info:           #0a84ff;
   --gl-color-success-dark:   #2da44e;
   --gl-color-error-dark:     #d63027;
 
@@ -95,6 +97,7 @@
   /* Yellow is light already: it takes less white here, and more black in the
      light theme, to read like the others (measured, see CHANGELOG 1.18.0). */
   --gl-color-warning-on-surface:    color-mix(in srgb, var(--gl-color-warning) 80%, #ffffff);
+  --gl-color-info-on-surface:       color-mix(in srgb, var(--gl-color-info)    45%, #ffffff);
 
   /* ---- Primary as text ----
      Text and line icons in the primary colour, straight on the page or the
@@ -117,6 +120,8 @@
   --gl-color-error-border:     color-mix(in srgb, var(--gl-color-error)   30%, transparent);
   --gl-color-warning-surface:  color-mix(in srgb, var(--gl-color-warning) 15%, transparent);
   --gl-color-warning-border:   color-mix(in srgb, var(--gl-color-warning) 30%, transparent);
+  --gl-color-info-surface:     color-mix(in srgb, var(--gl-color-info)    15%, transparent);
+  --gl-color-info-border:      color-mix(in srgb, var(--gl-color-info)    30%, transparent);
 
   /* ---- Glass Surfaces ---- */
   --gl-surface-1:            rgba(255, 255, 255, 0.08);
@@ -378,6 +383,7 @@
   --gl-color-success:        #28a745;
   --gl-color-error:          #dc3545;
   --gl-color-warning:        #e6a800;
+  --gl-color-info:           #007aff;
   --gl-color-success-dark:   #1e7e34;
   --gl-color-error-dark:     #b02a37;
 
@@ -388,6 +394,7 @@
   --gl-color-success-on-surface:    color-mix(in srgb, var(--gl-color-success) 68%, #000000);
   --gl-color-error-on-surface:      color-mix(in srgb, var(--gl-color-error)   82%, #000000);
   --gl-color-warning-on-surface:    color-mix(in srgb, var(--gl-color-warning) 56%, #000000);
+  --gl-color-info-on-surface:       color-mix(in srgb, var(--gl-color-info)    72%, #000000);
   --gl-color-primary-text:          var(--gl-color-primary);
 
   --gl-state-scrim:            rgba(255, 255, 255, 0.30);
@@ -399,6 +406,8 @@
   --gl-color-error-border:     color-mix(in srgb, var(--gl-color-error)   30%, transparent);
   --gl-color-warning-surface:  color-mix(in srgb, var(--gl-color-warning) 15%, transparent);
   --gl-color-warning-border:   color-mix(in srgb, var(--gl-color-warning) 30%, transparent);
+  --gl-color-info-surface:     color-mix(in srgb, var(--gl-color-info)    15%, transparent);
+  --gl-color-info-border:      color-mix(in srgb, var(--gl-color-info)    30%, transparent);
 
   --gl-surface-1:            rgba(255, 255, 255, 0.50);
   --gl-surface-2:            rgba(255, 255, 255, 0.60);
@@ -1001,11 +1010,74 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
    the p — GlassKit's own showcase, the shadow root of <glk-status>. */
 .glass-status p {
   margin: 0;
-  color: var(--gl-status-color, var(--gl-color-text-muted));
+  color: var(--gl-status-color, var(--gl-status-ink, var(--gl-color-text-muted)));
   font-size: var(--gl-font-size-sm);
   font-weight: var(--gl-font-weight-normal);
   line-height: 1.45;
 }
+
+/* Small (since 1.43.0): a one-line hint inside a card, a list row or under
+   a field. No glass of its own, no shadow; 6px × 10px of padding, 13px
+   text, a 16px icon and a small button's corners. Plain, it lies on a
+   light step of the surface, the well on glass; a tone tints it as below. */
+.glass-status--sm {
+  padding: 6px 10px; gap: var(--gl-space-xs);
+  border-radius: var(--gl-radius-sm);
+  background: var(--gl-ctx-badge-bg, var(--gl-surface-1));
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.glass-status--sm svg,
+.glass-status--sm ::slotted(svg) { width: 16px; height: 16px; }
+.glass-status--sm p { font-size: var(--gl-font-size-xs); line-height: 1.4; }
+
+/* Tones (since 1.43.0): --info, --success, --warning and --error colour the
+   icon, lay the tone's -surface tint over the state scrim, as the badges
+   have it, and take its -border for the edge. The text is the tone's
+   -on-surface colour with 15 % of the text colour in it: the error tone
+   alone read 4.50:1 on the light page. --gl-status-color still wins for
+   the text. */
+.glass-status--info {
+  --gl-status-surface: var(--gl-color-info-surface);
+  --gl-status-border: var(--gl-color-info-border);
+  --gl-status-ink: var(--gl-color-info-on-surface);
+}
+.glass-status--success {
+  --gl-status-surface: var(--gl-color-success-surface);
+  --gl-status-border: var(--gl-color-success-border);
+  --gl-status-ink: var(--gl-color-success-on-surface);
+}
+.glass-status--warning {
+  --gl-status-surface: var(--gl-color-warning-surface);
+  --gl-status-border: var(--gl-color-warning-border);
+  --gl-status-ink: var(--gl-color-warning-on-surface);
+}
+.glass-status--error {
+  --gl-status-surface: var(--gl-color-error-surface);
+  --gl-status-border: var(--gl-color-error-border);
+  --gl-status-ink: var(--gl-color-error-on-surface);
+}
+:is(.glass-status--info, .glass-status--success, .glass-status--warning, .glass-status--error) p {
+  color: var(--gl-status-color, color-mix(in srgb, var(--gl-status-ink) 85%, var(--gl-color-text)));
+}
+:is(.glass-status--info, .glass-status--success, .glass-status--warning, .glass-status--error) {
+  background:
+    linear-gradient(var(--gl-status-surface) 0 0),
+    var(--gl-ctx-state-scrim, var(--gl-state-scrim, transparent));
+  border-color: var(--gl-status-border);
+}
+:is(.glass-status--info, .glass-status--success, .glass-status--warning, .glass-status--error) svg,
+:is(.glass-status--info, .glass-status--success, .glass-status--warning, .glass-status--error) ::slotted(svg) {
+  stroke: var(--gl-status-ink);
+}
+
+/* One action at the end (since 1.43.0): __action holds a small button. It
+   stays on the text's line while there is room and wraps below it, at the
+   end, when the line is too narrow. */
+.glass-status:has(> .glass-status__action:not([hidden])) { flex-wrap: wrap; }
+.glass-status:has(> .glass-status__action:not([hidden])) > p { flex: 1 1 0; min-width: min(100%, 12em); }
+.glass-status__action { flex: none; display: flex; align-items: center; gap: var(--gl-space-xs); margin-inline-start: auto; }
+.glass-status__action[hidden] { display: none; }
 
 
 /* ============================================================
@@ -1179,6 +1251,38 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-input-wrap:has(> .glass-input-wrap__suffix:not([hidden])) > .glass-input {
   padding-inline-end: calc(var(--gl-control-padding-x, var(--gl-space-md)) + var(--gl-input-suffix-size, 18px) + var(--gl-space-xs));
 }
+/* Buttons of the field itself (since 1.43.0), in its suffix: __button shows
+   and hides a password (aria-pressed), copies a secret. A 32px square with
+   a 44px target, the icon in the default icon colour; the last one stands
+   where an icon of the suffix would. __reason takes their place in a
+   locked field: a short sentence why the value stays hidden. */
+.glass-input-wrap__button {
+  -webkit-appearance: none; appearance: none;
+  position: relative; flex: none;
+  width: 32px; height: 32px; padding: 0; margin-block: -4px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--gl-radius-xs);
+  background: transparent; color: var(--gl-icon-default);
+  font: inherit; cursor: pointer; pointer-events: auto;
+  transition: var(--gl-transition-fast);
+  outline: none; -webkit-tap-highlight-color: transparent;
+}
+.glass-input-wrap__button::after { content: ""; position: absolute; inset: -6px; }
+.glass-input-wrap__button:last-child { margin-inline-end: -7px; }
+.glass-input-wrap__button:hover { background: var(--gl-surface-3); color: var(--gl-color-text); }
+.glass-input-wrap__button:focus-visible { box-shadow: var(--gl-shadow-focus); }
+.glass-input-wrap__button[aria-pressed="true"] { color: var(--gl-color-text); }
+.glass-input-wrap__button[hidden] { display: none; }
+.glass-input-wrap__button svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.glass-input-wrap__reason {
+  display: inline-flex; align-items: center; gap: var(--gl-space-2xs);
+  font-size: var(--gl-font-size-xs); color: var(--gl-color-text);
+}
+.glass-input-wrap__reason[hidden] { display: none; }
 
 .glass-hint {
   font-size: var(--gl-font-size-xs);
@@ -1236,6 +1340,41 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-textarea-wrap:has(> .glass-textarea-wrap__actions:not([hidden])) > .glass-textarea,
 .glass-textarea-wrap--actions > .glass-textarea {
   padding-block-end: calc(var(--gl-textarea-actions-size, var(--gl-btn-height-sm, 44px)) + 2 * var(--gl-space-xs));
+}
+/* A reference above the text (since 1.43.0): the message being replied to,
+   inside the field's box at its top — a bar in the accent colour at its
+   start, muted text up to two lines with an ellipsis, a small button at
+   its end that removes it. The field keeps --gl-textarea-reference-size
+   (40px; GlassKit Elements measures it) free at its top, as it keeps the
+   actions' height free at its bottom; text scrolled under it is blurred
+   by its glass. As in the actions, only what can be used takes the
+   pointer: a click on the quote lands in the field. */
+.glass-textarea-wrap__reference {
+  position: relative; z-index: 1;
+  align-self: start; justify-self: stretch;
+  display: flex; align-items: flex-start; gap: var(--gl-space-xs);
+  margin: var(--gl-space-xs) var(--gl-space-xs) 0;
+  padding: 6px 6px 6px 10px;
+  border-inline-start: 3px solid var(--gl-textarea-reference-bar, var(--gl-color-primary));
+  border-radius: var(--gl-radius-xs);
+  /* A well, and the control text: muted text read 3.1:1 on the field. */
+  background: var(--gl-ctx-badge-bg, var(--gl-dialog-well, var(--gl-surface-3)));
+  backdrop-filter: blur(var(--gl-blur-soft));
+  -webkit-backdrop-filter: blur(var(--gl-blur-soft));
+  color: var(--gl-ctx-control-text, var(--gl-color-control-text, var(--gl-color-text-muted)));
+  font-size: var(--gl-font-size-sm); line-height: 1.4;
+  pointer-events: none;
+}
+.glass-textarea-wrap__reference[hidden] { display: none; }
+.glass-textarea-wrap__reference :is(:enabled, a[href], [tabindex]):not(:disabled) { pointer-events: auto; }
+.glass-textarea-wrap__reference > :not(button, .glass-btn) {
+  flex: 1 1 auto; min-width: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.glass-textarea-wrap__reference > :is(button, .glass-btn) { flex: none; }
+.glass-textarea-wrap:has(> .glass-textarea-wrap__reference:not([hidden])) > .glass-textarea,
+.glass-textarea-wrap--reference > .glass-textarea {
+  padding-block-start: calc(var(--gl-textarea-reference-size, 40px) + var(--gl-space-xs) + var(--gl-space-sm));
 }
 
 
@@ -1475,6 +1614,57 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   content: ""; width: 50%; height: 2.5px; border-radius: 2px;
   background: var(--gl-color-on-primary, #ffffff);
 }
+/* Inherited (since 1.43.0): the value is not set here, a general rule's
+   applies — a matrix of rights, where most cells take the general row's
+   answer. The box shows that value quietly and by its shape: a dashed
+   edge, --gl-checkbox-inherited-border (the strong border), no fill for
+   "no", and for "yes" a muted fill, --gl-checkbox-inherited-fill (35 % of
+   the primary), with the mark in the text colour. */
+.glass-checkbox--inherited .glass-checkbox__input + .glass-checkbox__box {
+  background: transparent;
+  border: 1.5px dashed var(--gl-checkbox-inherited-border, var(--gl-color-text-muted));
+  box-shadow: none;
+}
+.glass-checkbox--inherited .glass-checkbox__input:is(:checked, :indeterminate) + .glass-checkbox__box {
+  background: var(--gl-checkbox-inherited-fill, color-mix(in srgb, var(--gl-color-primary) 35%, transparent));
+}
+.glass-checkbox--inherited .glass-checkbox__box svg { stroke: var(--gl-color-text); }
+.glass-checkbox--inherited .glass-checkbox__input:indeterminate + .glass-checkbox__box::after { background: var(--gl-color-text); }
+/* Denied (since 1.43.0): forbidden here, over an allowance elsewhere. A
+   cross on a fill of --gl-checkbox-denied-color (the error colour), in
+   place of whatever the box would show. The input stays unticked. */
+.glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box {
+  background: var(--gl-checkbox-denied-color, var(--gl-color-error));
+  border: 1.5px solid color-mix(in srgb, var(--gl-checkbox-denied-color, var(--gl-color-error)) 70%, #000000);
+}
+.glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box svg { opacity: 0; }
+.glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box::after {
+  content: ""; width: 12px; height: 12px; border-radius: 0;
+  background: var(--gl-color-on-error, #ffffff);
+  -webkit-mask: var(--gl-check-cross) center / contain no-repeat;
+  mask: var(--gl-check-cross) center / contain no-repeat;
+}
+.glass-checkbox--denied { --gl-check-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+/* On a picture (since 1.43.0): a box at the corner of a photo took the
+   photo's colours, and its edge read 1.03:1 on a light one. --on-media
+   lays it on an opaque plate, --gl-check-media-bg (black at 55 %), with a
+   2px edge in --gl-check-media-border (white) and a small shadow, ticked
+   or not, in both themes; the target grows to the box plus 4px around. */
+.glass-checkbox--on-media .glass-checkbox__box,
+.glass-radio--on-media .glass-radio__circle {
+  position: relative;
+  background: var(--gl-check-media-bg, rgba(0, 0, 0, 0.55));
+  border: 2px solid var(--gl-check-media-border, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.glass-checkbox--on-media .glass-checkbox__input:is(:checked, :indeterminate) + .glass-checkbox__box,
+.glass-radio--on-media .glass-radio__input:checked + .glass-radio__circle {
+  border: 2px solid var(--gl-check-media-border, #ffffff);
+}
+.glass-checkbox--on-media .glass-checkbox__box::before,
+.glass-radio--on-media .glass-radio__circle::before { content: ""; position: absolute; inset: -6px; border-radius: inherit; }
+.glass-checkbox--on-media .glass-checkbox__input:focus-visible + .glass-checkbox__box,
+.glass-radio--on-media .glass-radio__input:focus-visible + .glass-radio__circle { box-shadow: var(--gl-shadow-focus), 0 1px 3px rgba(0, 0, 0, 0.45); }
 .glass-checkbox__input:focus-visible + .glass-checkbox__box { box-shadow: var(--gl-shadow-focus); }
 /* Disabled — see .glass-toggle__input:disabled. */
 .glass-checkbox__input:disabled { cursor: not-allowed; }
@@ -1634,10 +1824,11 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 
+/* --gl-progress-track (since 1.43.0) sets the track's ground. */
 .glass-progress__track {
   width: 100%; height: 8px;
   border-radius: var(--gl-radius-full);
-  background: var(--gl-surface-2);
+  background: var(--gl-progress-track, var(--gl-surface-2));
   border: 1px solid var(--gl-border-subtle);
   overflow: hidden;
   box-shadow: var(--gl-inset-subtle);
@@ -1674,6 +1865,51 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
     var(--gl-color-error) 0%, var(--gl-color-error-dark, #d63027) 100%
   );
   box-shadow: 0 0 8px color-mix(in srgb, var(--gl-color-error) 30%, transparent), var(--gl-inset-strong);
+}
+/* Warning and neutral (since 1.43.0): a deadline that comes close, a share
+   that is neither good nor bad. The warning fill runs to
+   --gl-color-warning-dark where a page sets one, else to a darker step of
+   the warning colour; the neutral fill is the text colour, so it reads in
+   both themes. --primary is the default, named. */
+.glass-progress--warning .glass-progress__fill {
+  background: linear-gradient(90deg,
+    var(--gl-color-warning) 0%, var(--gl-color-warning-dark, color-mix(in srgb, var(--gl-color-warning) 78%, #000000)) 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gl-color-warning) 30%, transparent), var(--gl-inset-strong);
+}
+.glass-progress--neutral .glass-progress__fill {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--gl-color-text) 78%, transparent) 0%, color-mix(in srgb, var(--gl-color-text) 58%, transparent) 100%
+  );
+  box-shadow: var(--gl-inset-strong);
+}
+/* A track in the fill's hue (since 1.43.0): --tinted lays a light step of
+   the fill's colour, 22 %, over the track's ground, and its edge takes
+   30 % of it, so a short bar reads as a share of its whole in each tone. */
+.glass-progress--tinted { --gl-progress-tone: var(--gl-color-primary); }
+.glass-progress--tinted.glass-progress--success { --gl-progress-tone: var(--gl-color-success); }
+.glass-progress--tinted.glass-progress--error { --gl-progress-tone: var(--gl-color-error); }
+.glass-progress--tinted.glass-progress--warning { --gl-progress-tone: var(--gl-color-warning); }
+.glass-progress--tinted.glass-progress--neutral { --gl-progress-tone: var(--gl-color-text); }
+.glass-progress--tinted .glass-progress__track {
+  background:
+    linear-gradient(color-mix(in srgb, var(--gl-progress-tone) 22%, transparent) 0 0),
+    var(--gl-progress-track, var(--gl-surface-2));
+  border-color: color-mix(in srgb, var(--gl-progress-tone) 30%, transparent);
+}
+/* No figure yet (since 1.43.0): --indeterminate runs a third of the track
+   from end to end, as long as the work goes on; it holds still in the
+   middle under prefers-reduced-motion. */
+.glass-progress--indeterminate .glass-progress__fill {
+  width: 35% !important;
+  animation: glass-progress-run 1.3s ease-in-out infinite;
+}
+@keyframes glass-progress-run {
+  from { translate: -100% 0; }
+  to   { translate: 290% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-progress--indeterminate .glass-progress__fill { animation: none; translate: 95% 0; }
 }
 /* The fill grows from the inline start; right to left its gradient turns
    round so the darker end still leads. */
@@ -1766,6 +2002,103 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 .glass-modal__action + .glass-modal__action { border-inline-start: 1px solid var(--gl-border-subtle); }
 .glass-modal__action--primary { color: var(--gl-ctx-primary-text, var(--gl-color-primary-text)); font-weight: var(--gl-font-weight-semibold); }
 .glass-modal__action--danger { color: var(--gl-color-error); font-weight: var(--gl-font-weight-semibold); }
+
+/* A head of its own (since 1.43.0): __heading holds the title and __meta,
+   one muted line below it; __head-actions and __close stand at the end.
+   The card keeps its centred title; the head shows as a bar in --media. */
+.glass-modal__meta { margin-top: 2px; font-size: var(--gl-font-size-sm); color: var(--gl-color-text-muted); }
+.glass-modal__meta[hidden],
+.glass-modal__head-actions[hidden],
+.glass-modal__close[hidden] { display: none; }
+.glass-modal__head-actions { flex: none; display: flex; align-items: center; gap: var(--gl-space-xs); }
+/* A round button, 40px, with a 44px target. */
+.glass-modal__close {
+  -webkit-appearance: none; appearance: none;
+  flex: none; position: relative;
+  width: 40px; height: 40px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%;
+  background: var(--gl-surface-3); color: var(--gl-color-text);
+  font: inherit; cursor: pointer;
+  transition: var(--gl-transition-fast);
+  outline: none; -webkit-tap-highlight-color: transparent;
+}
+.glass-modal__close::after { content: ""; position: absolute; inset: -2px; }
+.glass-modal__close:hover { background: var(--gl-surface-5); }
+.glass-modal__close:focus-visible { box-shadow: var(--gl-shadow-focus); }
+.glass-modal__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* The whole window (since 1.43.0): --media on the overlay and on the panel
+   shows a picture or a document large — the window less its safe areas, a
+   dark scrim, --gl-modal-media-scrim (black at 88 %, the same in both
+   themes, as a picture wants a dark surround), no card. The head is a bar
+   with the title, __meta and __head-actions — a download, say — and
+   __close, always there; the body centres its content, and a picture in
+   it fits whole (object-fit: contain). Inside it the theme's text,
+   surfaces, edges and icons take their dark values, so the controls a
+   page puts there read on the scrim in the light theme too. */
+.glass-modal-overlay--media {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: var(--gl-modal-media-scrim, rgba(0, 0, 0, 0.88));
+}
+.glass-modal.glass-modal--media {
+  --gl-color-text: #ffffff;
+  --gl-color-text-muted: rgba(255, 255, 255, 0.72);
+  --gl-color-text-heading: #ffffff;
+  --gl-color-control-text: rgba(255, 255, 255, 0.85);
+  --gl-ctx-control-text: rgba(255, 255, 255, 0.85);
+  --gl-ctx-btn-tertiary-bg: rgba(255, 255, 255, 0.14);
+  --gl-ctx-primary-text: var(--gl-color-primary-on-glass, var(--gl-color-primary));
+  --gl-surface-1: rgba(255, 255, 255, 0.08);
+  --gl-surface-2: rgba(255, 255, 255, 0.10);
+  --gl-surface-3: rgba(255, 255, 255, 0.14);
+  --gl-surface-4: rgba(255, 255, 255, 0.16);
+  --gl-surface-5: rgba(255, 255, 255, 0.22);
+  --gl-border-subtle: rgba(255, 255, 255, 0.18);
+  --gl-border-medium: rgba(255, 255, 255, 0.30);
+  --gl-border-strong: rgba(255, 255, 255, 0.40);
+  --gl-icon-default: rgba(255, 255, 255, 0.75);
+  --gl-icon-muted: rgba(255, 255, 255, 0.6);
+  --gl-icon-strong: #ffffff;
+  --gl-icon-on-tertiary: rgba(255, 255, 255, 0.85);
+  --gl-inset-subtle: inset 0 1px 1px rgba(255, 255, 255, 0.10);
+  --gl-focus-ring: #ffffff;
+  --gl-border-focus: #ffffff;
+  --gl-shadow-focus: 0 0 0 2px #ffffff;
+  color-scheme: dark;
+  display: flex; flex-direction: column;
+  width: 100%; max-width: none; height: 100%;
+  background: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: 0; border-radius: 0; box-shadow: none;
+  color: var(--gl-color-text);
+  transform: scale(0.98);
+}
+.glass-modal--media::before { content: none; }
+.glass-modal--media .glass-modal__header {
+  flex: none;
+  display: flex; align-items: center; gap: var(--gl-space-sm);
+  padding: var(--gl-space-sm) var(--gl-space-md);
+  text-align: start;
+}
+.glass-modal--media .glass-modal__heading { flex: 1 1 auto; min-width: 0; }
+.glass-modal--media .glass-modal__title {
+  font-size: var(--gl-font-size-lg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.glass-modal--media .glass-modal__meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Centred by auto margins, not by the flex box: content taller than the
+   window then scrolls from its top instead of losing it. */
+.glass-modal--media .glass-modal__body {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; overflow: auto;
+  padding: 0 var(--gl-space-md) var(--gl-space-md);
+}
+.glass-modal--media .glass-modal__body > * { margin: auto; }
+.glass-modal--media .glass-modal__body > :is(img, video, picture, canvas, svg, iframe) {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+}
+.glass-modal--media .glass-modal__footer:empty { display: none; }
 
 
 /* ============================================================
@@ -3608,7 +3941,9 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-list__extra[hidden] { display: none; }
 
 .glass-list__trailing {
-  flex-shrink: 0;
+  /* --gl-list-trailing-shrink (since 1.43.0): 1 lets the trailing content
+     give way before the title does. */
+  flex-shrink: var(--gl-list-trailing-shrink, 0);
   display: flex;
   align-items: center;
   gap: var(--gl-space-xs);
@@ -3687,6 +4022,58 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-list__item--tile.is-sort-inline.is-sort-before::before { inset-inline-start: calc(var(--gl-list-tile-gap, var(--gl-space-sm)) / -2 - 1px); }
 .glass-list--grid > .glass-list__item.is-sort-inline.is-sort-after::before,
 .glass-list__item--tile.is-sort-inline.is-sort-after::before { inset-inline-end: calc(var(--gl-list-tile-gap, var(--gl-space-sm)) / -2 - 1px); }
+
+
+/* Cards (since 1.43.0): every row a pane of glass of its own, with the
+   surface, edge light and shadow the list has as a whole, which itself
+   has none, --gl-list-card-gap (--gl-space-sm) between them and no
+   dividers — but the row's own layout: leading, content, trailing, as in
+   the plain list. A column of choices that each need a sentence. The
+   chosen card wears a 2px ring of --gl-list-card-selected-ring (the
+   primary) instead of the raised pill inside the row. In plain markup the
+   items of a .glass-list--cards are cards; GlassKit Elements puts
+   .glass-list__item--card on the rows of <glk-list cards>. */
+.glass-list--cards {
+  gap: var(--gl-list-card-gap, var(--gl-space-sm));
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+:where(.glass-list--cards) > .glass-list__item,
+.glass-list__item--card {
+  border-radius: var(--gl-radius-btn);
+  background: var(--gl-surface-1);
+  backdrop-filter: blur(var(--gl-blur-light));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  border: 1px solid var(--gl-border-subtle);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08), var(--gl-inset-subtle);
+}
+.glass-list--cards > .glass-list__item::after,
+.glass-list__item.glass-list__item--card::after { content: none; }
+.glass-list--cards > .glass-list__item.is-selected:not(.is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before,
+.glass-list__item--card.is-selected:not(.is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before {
+  inset: -1px; border-radius: inherit;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--gl-list-card-selected-ring, var(--gl-color-primary));
+}
+
+/* Stacked (since 1.43.0): in a narrow row the trailing content moves under
+   the text, as wide as the row less the leading box, where it held its
+   width and cut the title to nothing. GlassKit Elements stacks the rows of
+   <glk-list stack-below="400px"> below that width of the list. */
+.glass-list__item--stacked { flex-wrap: wrap; row-gap: var(--gl-space-xs); }
+.glass-list__item--stacked > .glass-list__trailing {
+  flex: 1 0 100%;
+  margin-inline-start: calc(var(--gl-list-leading-width, 28px) + var(--gl-space-sm));
+}
+.glass-list__item--stacked:not(:has(> .glass-list__leading:not([hidden]))) > .glass-list__trailing { margin-inline-start: 0; }
+.glass-list__item--stacked:has(> .glass-list__leading--lg:not([hidden])) > .glass-list__trailing {
+  margin-inline-start: calc(var(--gl-list-leading-width, 40px) + var(--gl-space-sm));
+}
 
 
 /* ============================================================
@@ -3914,6 +4301,26 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   box-shadow: inset 0 0 0 1.5px var(--gl-color-error-border);
 }
 .is-sort-refused::before { background: var(--gl-color-error); box-shadow: none; }
+/* A list that takes a dragged item as a whole — a column of a board whose
+   order the page keeps — may say what the drop does (since 1.43.0):
+   data-drop-label on the list shows in its middle while it is the
+   target, "Set to Done". */
+.glass-list.is-sort-inside[data-drop-label] { position: relative; }
+.glass-list.is-sort-inside[data-drop-label]::after {
+  content: attr(data-drop-label);
+  position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  max-width: calc(100% - 2 * var(--gl-space-md));
+  padding: 6px 14px;
+  border: 1.5px solid var(--gl-color-primary);
+  border-radius: var(--gl-radius-full);
+  background: var(--gl-color-bg-mid);
+  color: var(--gl-color-text);
+  font-size: var(--gl-font-size-sm); font-weight: var(--gl-font-weight-semibold);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: var(--gl-shadow-btn);
+  pointer-events: none;
+}
+.glass-list.is-sort-refused[data-drop-label]::after { content: none; }
 .glass-sort__ghost {
   display: flex; align-items: center; gap: var(--gl-space-xs);
   max-width: min(360px, calc(100vw - 16px));
@@ -3952,24 +4359,41 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
    26. SKELETON
    ============================================================ */
 /* Loading placeholder: shimmer lines standing in for text that has not
-   arrived. The caller sets each line's width; the shimmer runs over the
-   surface tokens, so it follows the theme. Holds still when the user asked
-   for reduced motion. */
+   arrived. The caller sets each line's width. Holds still when the user
+   asked for reduced motion.
+
+   The tone (since 1.43.0) is a share of the text colour,
+   --gl-skeleton-tone (12 % of --gl-color-text), and the shimmer runs to a
+   stronger step of it, so the lines follow the text and read on any glass
+   in both themes. They ran over the surface tokens before, white on white
+   on a light card: 1.02 to 1.05:1, a page that looked empty, not loading.
+   __block (since 1.43.0) stands in for a picture: as wide as its place,
+   --gl-skeleton-block-ratio high (16 / 9), with --gl-skeleton-block-radius
+   (--gl-radius-sm). A card's placeholder is a block over two lines. */
 .glass-skeleton { display: flex; flex-direction: column; gap: 10px; }
-.glass-skeleton__line {
-  height: 12px; border-radius: 6px;
+.glass-skeleton__line,
+.glass-skeleton__block {
+  --gl-skeleton-ground: var(--gl-skeleton-tone, color-mix(in srgb, var(--gl-color-text) 12%, transparent));
   background: linear-gradient(90deg,
-    var(--gl-surface-1) 0%, var(--gl-surface-4) 50%, var(--gl-surface-1) 100%);
+    var(--gl-skeleton-ground) 0%,
+    color-mix(in srgb, var(--gl-skeleton-ground), var(--gl-color-text) 7%) 50%,
+    var(--gl-skeleton-ground) 100%);
   background-size: 200% 100%;
   animation: glass-skeleton 1.4s ease-in-out infinite;
 }
+.glass-skeleton__line { height: 12px; border-radius: 6px; }
 .glass-skeleton__line--title { height: 18px; }
+.glass-skeleton__block {
+  width: 100%;
+  aspect-ratio: var(--gl-skeleton-block-ratio, 16 / 9);
+  border-radius: var(--gl-skeleton-block-radius, var(--gl-radius-sm));
+}
 @keyframes glass-skeleton {
   from { background-position: 200% 0; }
   to   { background-position: -200% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .glass-skeleton__line { animation: none; }
+  .glass-skeleton__line, .glass-skeleton__block { animation: none; }
 }
 
 
@@ -4034,9 +4458,12 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   opacity: 0.35;
   transition: transform .15s ease, opacity .15s ease;
 }
-.glass-table th:is([aria-sort="ascending"], [aria-sort="descending"]) .glass-table__sort { color: var(--gl-color-text); }
-.glass-table th:is([aria-sort="ascending"], [aria-sort="descending"]) .glass-table__sort-icon { opacity: 1; }
-.glass-table th[aria-sort="descending"] .glass-table__sort-icon { transform: rotate(180deg); }
+.glass-table th:is([aria-sort="ascending"], [aria-sort="descending"]) .glass-table__sort,
+.glass-table .glass-table__sort[data-direction] { color: var(--gl-color-text); }
+.glass-table th:is([aria-sort="ascending"], [aria-sort="descending"]) .glass-table__sort-icon,
+.glass-table .glass-table__sort[data-direction] .glass-table__sort-icon { opacity: 1; }
+.glass-table th[aria-sort="descending"] .glass-table__sort-icon,
+.glass-table .glass-table__sort[data-direction="descending"] .glass-table__sort-icon { transform: rotate(180deg); }
 /* The header of a numeric column above its figures (since 1.42.0):
    .glass-table th outranked the class, and it stayed at the start. Its sort
    button puts the arrow before the label, which so stays flush with them.
@@ -4045,10 +4472,36 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-table th.glass-table__num { text-align: end; }
 .glass-table th.glass-table__num .glass-table__sort { flex-direction: row-reverse; align-items: baseline; }
 .glass-table th.glass-table__num .glass-table__sort-icon { align-self: center; }
+/* Sorted by more than one column (since 1.43.0): from the second key on,
+   each sorted header shows its rank after the arrow, __sort-rank — a small
+   figure on a tint of the text colour. */
+.glass-table__sort-rank {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: var(--gl-radius-full);
+  background: color-mix(in srgb, var(--gl-color-text) 14%, transparent);
+  color: var(--gl-color-text);
+  font-size: 11px; font-weight: var(--gl-font-weight-semibold); font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.glass-table__sort-rank[hidden] { display: none; }
+/* A header with an action of its own (since 1.43.0) — a menu for the
+   column: __head lays out its first child, the sort button or the label,
+   and after it the actions at the cell's end; a numeric column keeps them
+   all at its end. Beside the sort button, not in it: a button in a button
+   is no HTML, and assistive technology read the two as one control. */
+.glass-table__head { display: flex; align-items: center; gap: var(--gl-space-2xs); }
+.glass-table__head > :first-child { min-width: 0; margin-inline-end: auto; }
+.glass-table__head > :not(:first-child) { flex: none; display: inline-flex; align-items: center; }
+.glass-table th.glass-table__num .glass-table__head { justify-content: flex-end; }
+.glass-table th.glass-table__num .glass-table__head > :first-child { margin-inline-end: 0; }
 
 .glass-table-wrap--sticky { overflow: auto; max-height: var(--gl-table-max-height, 60vh); overscroll-behavior: contain; }
 .glass-table--sticky thead th {
-  position: sticky; top: 0; z-index: 2;
+  /* A second header row sticks below the first (since 1.43.0):
+     --gl-table-head-offset, the height of the rows above it, measured by
+     GlassKit Elements on each row; both stuck at 0 before. */
+  position: sticky; top: var(--gl-table-head-offset, 0px); z-index: 2;
   /* The line goes with the cell: a collapsed border stays with the table. */
   border-bottom: 0;
   box-shadow: inset 0 -1px 0 var(--gl-border-medium);
@@ -4086,6 +4539,36 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-table--sticky.glass-table--sticky-first.glass-table--scrolls thead th:is(:first-child:not(.glass-table__select), .glass-table__select + *) { box-shadow: inset 0 -1px 0 var(--gl-border-medium), 8px 0 8px -8px rgba(0,0,0,0.3); }
 .glass-table--sticky.glass-table--sticky-first.glass-table--scrolls thead th:is(:first-child:not(.glass-table__select), .glass-table__select + *):dir(rtl) { box-shadow: inset 0 -1px 0 var(--gl-border-medium), -8px 0 8px -8px rgba(0,0,0,0.3); }
 .glass-table--sticky-first.glass-table--scrolls tbody tr:hover > :is(:first-child, .glass-table__select + *) { background: linear-gradient(var(--gl-surface-1), var(--gl-surface-1)), var(--gl-table-sticky-bg, var(--gl-table-header-bg, var(--gl-color-bg-mid))); }
+
+/* The foot (since 1.43.0): a row that sums up the columns — a total, an
+   average, a share — in the columns of the body, its text in the semibold
+   weight, its figures in tabular numbers as in the body, with a line on
+   its top edge. --sticky-foot keeps it at the bottom of a wrap that scrolls
+   while the body scrolls, on --gl-table-foot-bg, else the header's ground;
+   its first cell stays with --sticky-first, and the corner lies above
+   both, as the header's does. */
+.glass-table tfoot :is(td, th) {
+  padding: var(--gl-table-cell-padding, 9px 10px);
+  border-top: 1px solid var(--gl-border-medium);
+  font-weight: var(--gl-font-weight-semibold);
+  text-align: start;
+}
+.glass-table tfoot :is(td, th).glass-table__num { text-align: end; }
+.glass-table--sticky-foot tfoot :is(td, th) {
+  position: sticky; bottom: 0; z-index: 2;
+  border-top: 0;
+  box-shadow: inset 0 1px 0 var(--gl-border-medium);
+  background: var(--gl-table-foot-bg, var(--gl-table-header-bg, color-mix(in srgb, var(--gl-color-bg-mid) 94%, transparent)));
+  backdrop-filter: blur(var(--gl-blur-light));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+}
+.glass-table--sticky-foot.glass-table--sticky-first tfoot :is(td, th):is(:first-child, .glass-table__select + *) { z-index: 3; }
+.glass-table--sticky-foot.glass-table--sticky-first.glass-table--scrolls tfoot :is(td, th):is(:first-child, .glass-table__select + *) {
+  background: var(--gl-table-foot-bg, var(--gl-table-sticky-bg, var(--gl-table-header-bg, var(--gl-color-bg-mid))));
+}
+.glass-table--sticky-foot.glass-table--sticky-first.glass-table--scrolls tfoot :is(td, th):is(:first-child:not(.glass-table__select), .glass-table__select + *) { box-shadow: inset 0 1px 0 var(--gl-border-medium), 8px 0 8px -8px rgba(0,0,0,0.3); }
+.glass-table--sticky-foot.glass-table--sticky-first.glass-table--scrolls tfoot :is(td, th):is(:first-child:not(.glass-table__select), .glass-table__select + *):dir(rtl) { box-shadow: inset 0 1px 0 var(--gl-border-medium), -8px 0 8px -8px rgba(0,0,0,0.3); }
+.glass-table--list tfoot :is(td, th) { border-top: 0; }
 
 /* Rows to choose (since 1.42.0): a first column of checkboxes,
    .glass-table__select — --gl-table-select-width (44px) wide, the box in
@@ -4269,6 +4752,54 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 }
 .glass-segmented--scroll::-webkit-scrollbar { display: none; }
 .glass-segmented--wrap { flex-wrap: wrap; }
+/* The edge where more options wait (since 1.43.0): the script marks the
+   row with data-more-start and data-more-end while it can scroll that way,
+   as the table's frame is marked, and the row fades out over
+   --gl-segmented-fade (24px) there, at the inline start and end, so right
+   to left too. A focused option scrolls clear of the fade. */
+.glass-segmented--scroll { scroll-padding-inline: var(--gl-segmented-fade, 24px); }
+.glass-segmented--scroll[data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+}
+.glass-segmented--scroll[data-more-start] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+}
+.glass-segmented--scroll[data-more-start][data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gl-segmented-fade, 24px), #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--gl-segmented-fade, 24px), #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+}
+.glass-segmented--scroll:dir(rtl)[data-more-end]:not([data-more-start]) {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+}
+.glass-segmented--scroll:dir(rtl)[data-more-start]:not([data-more-end]) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
+}
+/* Folded into a menu (since 1.43.0): the options that do not fit leave the
+   row for a last option, __more, that opens a menu of them — a chevron
+   after its label. GlassKit Elements' <glk-segmented overflow="menu">
+   measures the row and folds; the chosen option always stays in it. */
+.glass-segmented__more .glass-segmented__chevron {
+  flex: none; width: 14px; height: 14px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.glass-segmented__more[aria-expanded="true"] { color: var(--gl-color-text); background: var(--gl-ctx-segmented-active-bg, var(--gl-surface-3)); }
+/* Inherited (since 1.43.0): the value is not set here, a general rule's
+   applies. A dashed frame, and the applying option outlined instead of
+   filled — by shape, not only by colour, in both themes.
+   --gl-segmented-inherited-color (the muted text colour) draws both. */
+.glass-segmented--inherited { border: 1px dashed var(--gl-segmented-inherited-color, var(--gl-color-text-muted)); }
+.glass-segmented--inherited .glass-segmented__item[aria-pressed="true"] {
+  background: transparent;
+  color: var(--gl-color-text);
+  box-shadow: inset 0 0 0 1.5px var(--gl-segmented-inherited-color, var(--gl-color-text-muted));
+}
+.glass-segmented--inherited .glass-segmented__item[aria-pressed="true"]:focus-visible {
+  box-shadow: var(--gl-shadow-focus), inset 0 0 0 1.5px var(--gl-segmented-inherited-color, var(--gl-color-text-muted));
+}
 
 .glass-segmented__item {
   -webkit-appearance: none; appearance: none;
@@ -4299,6 +4830,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-segmented__item:focus-visible { box-shadow: var(--gl-shadow-focus); }
 .glass-segmented__item[aria-pressed="true"]:focus-visible { box-shadow: var(--gl-shadow-focus), var(--gl-segmented-active-shadow, var(--gl-shadow-btn)); }
 .glass-segmented__item:disabled { opacity: 0.45; cursor: not-allowed; }
+.glass-segmented__item[hidden] { display: none; }
 
 .glass-segmented__dot {
   width: 10px; height: 10px; border-radius: 50%;
@@ -4603,9 +5135,11 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 }
 .glass-card,
 .glass-accordion__item,
-.glass-list:not(.glass-list--bare, .glass-list--grid),
+.glass-list:not(.glass-list--bare, .glass-list--grid, .glass-list--cards),
 .glass-list__item--tile,
 :where(.glass-list--grid) > .glass-list__item,
+.glass-list__item--card,
+:where(.glass-list--cards) > .glass-list__item,
 .glass-table--list tr,
 .glass-popover,
 .glass-menu,
@@ -4620,8 +5154,9 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 }
 .glass-card { --gl-ctx-primary-text: var(--gl-color-primary-on-glass); }
 :is(.glass-card, .glass-modal, .glass-sheet, .glass-accordion__item,
-    .glass-list:not(.glass-list--bare, .glass-list--grid), .glass-list__item--tile,
-    :where(.glass-list--grid) > .glass-list__item, .glass-table--list tr,
+    .glass-list:not(.glass-list--bare, .glass-list--grid, .glass-list--cards), .glass-list__item--tile,
+    :where(.glass-list--grid) > .glass-list__item, .glass-list__item--card,
+    :where(.glass-list--cards) > .glass-list__item, .glass-table--list tr,
     .glass-popover, .glass-menu) > * {
   --gl-in-glass-well: var(--gl-nested-well);
   --gl-in-glass-raised: var(--gl-nested-raised);
@@ -4660,7 +5195,6 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   width: min(var(--gl-sheet-side-width, 440px), 100% - 2 * var(--gl-sheet-side-inset, 16px)); max-height: none;
   margin: var(--gl-sheet-side-inset, 16px);
   margin-block: var(--gl-sheet-side-inset-block-start, var(--gl-sheet-side-inset, 16px)) var(--gl-sheet-side-inset-block-end, var(--gl-sheet-side-inset, 16px));
-  display: flex; flex-direction: column;
   padding-top: var(--gl-space-lg);
   border-radius: var(--gl-radius-card);
 }
@@ -4671,10 +5205,14 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 :is(.glass-sheet-overlay--start, .glass-sheet-overlay--end).is-active .glass-sheet { transform: none; }
 :is(.glass-sheet-overlay--start, .glass-sheet-overlay--end) .glass-sheet__grip { display: none; }
 /* The head and the actions stay at the panel's two ends, and the body
-   scrolls between them (since 1.42.0): with long content the actions were
-   out of sight until its end, and there the head was gone. 4px of room,
-   which its margin takes back, keep the focus rings of the fields. */
-:is(.glass-sheet-overlay--start, .glass-sheet-overlay--end) .glass-sheet__body {
+   scrolls between them: at a side since 1.42.0, from below since 1.43.0,
+   also inside a pane. With long content the actions were out of sight
+   until its end, and there the head was gone. The grip stays at the top.
+   4px of room, which its margin takes back, keep the focus rings of the
+   fields. Content outside a __body still scrolls with the panel. */
+.glass-sheet-overlay .glass-sheet { display: flex; flex-direction: column; }
+.glass-sheet-overlay .glass-sheet > :is(.glass-sheet__grip, .glass-sheet__head, .glass-sheet__title, .glass-sheet__actions) { flex: none; }
+.glass-sheet-overlay .glass-sheet__body {
   flex: 1 1 auto; min-height: 0; overflow: auto;
   margin: calc(-1 * var(--gl-space-2xs)); padding: var(--gl-space-2xs);
 }
@@ -4962,6 +5500,58 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 .glass-calendar__day:disabled:hover,
 .glass-calendar__day[aria-disabled="true"]:hover { background: transparent; }
 
+/* A span of days (since 1.43.0): --range-start and --range-end are the
+   two ends, filled as a chosen day; --in-range the days between, on a band
+   of --gl-calendar-range-bg that runs through the gaps of the grid, from
+   the start's middle to the end's: 18 % of the primary in the well the
+   glass around it gives its controls, so the day numbers read 4.5:1 on
+   the page and on a card in dark mode (a plain tint read 4.6:1 on a card,
+   olive over the teal). --in-preview is the span the pointer would choose,
+   lighter, while the first end waits for the second. A span of one day is
+   a chosen day. */
+.glass-calendar__day { position: relative; isolation: isolate; }
+.glass-calendar__day--in-range,
+.glass-calendar__day--in-preview {
+  --gl-calendar-band: var(--gl-calendar-range-bg, color-mix(in srgb, var(--gl-color-primary) 18%, var(--gl-ctx-badge-bg, var(--gl-dialog-well, transparent))));
+  background: var(--gl-calendar-band);
+  border-radius: 0;
+  box-shadow: -2px 0 0 var(--gl-calendar-band), 2px 0 0 var(--gl-calendar-band);
+}
+.glass-calendar__day--in-preview { --gl-calendar-band: color-mix(in srgb, var(--gl-color-primary) 9%, var(--gl-ctx-badge-bg, var(--gl-dialog-well, transparent))); }
+.glass-calendar__day--in-range:hover { background: linear-gradient(var(--gl-surface-2), var(--gl-surface-2)), var(--gl-calendar-band); }
+.glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end) {
+  --gl-calendar-ink: var(--gl-color-on-primary);
+  --gl-calendar-band: var(--gl-calendar-range-bg, color-mix(in srgb, var(--gl-color-primary) 18%, var(--gl-ctx-badge-bg, var(--gl-dialog-well, transparent))));
+  color: var(--gl-color-on-primary);
+}
+.glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end)::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1;
+  border-radius: var(--gl-radius-sm);
+  background: var(--gl-color-primary-fill, var(--gl-color-primary));
+}
+.glass-calendar__day.glass-calendar__day--range-start:not(.glass-calendar__day--range-end) {
+  background: linear-gradient(to right, transparent 50%, var(--gl-calendar-band) 50%);
+  box-shadow: 2px 0 0 var(--gl-calendar-band);
+}
+.glass-calendar__day.glass-calendar__day--range-end:not(.glass-calendar__day--range-start) {
+  background: linear-gradient(to left, transparent 50%, var(--gl-calendar-band) 50%);
+  box-shadow: -2px 0 0 var(--gl-calendar-band);
+}
+.glass-calendar__day.glass-calendar__day--range-start:not(.glass-calendar__day--range-end):dir(rtl) {
+  background: linear-gradient(to left, transparent 50%, var(--gl-calendar-band) 50%);
+  box-shadow: -2px 0 0 var(--gl-calendar-band);
+}
+.glass-calendar__day.glass-calendar__day--range-end:not(.glass-calendar__day--range-start):dir(rtl) {
+  background: linear-gradient(to right, transparent 50%, var(--gl-calendar-band) 50%);
+  box-shadow: 2px 0 0 var(--gl-calendar-band);
+}
+.glass-calendar__day.glass-calendar__day--range-start.glass-calendar__day--range-end { background: transparent; box-shadow: none; }
+.glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end):focus-visible::before { box-shadow: var(--gl-shadow-focus); }
+/* Spans one click away (since 1.43.0): a row of chips above the month —
+   GlassKit's interactive badges, the chosen one --selected. */
+.glass-calendar__presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.glass-calendar__presets[hidden] { display: none; }
+
 .glass-calendar__marks { display: flex; gap: 2px; height: 5px; }
 .glass-calendar__mark {
   width: 5px; height: 5px; border-radius: 50%;
@@ -5012,6 +5602,92 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 }
 .glass-image-picker__hint { font-size: var(--gl-font-size-xs); color: var(--gl-color-text-muted); }
 .glass-image-picker__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* A file dragged over the picker (since 1.43.0): a dashed frame in the
+   accent colour around it, where the drop lands. */
+.glass-image-picker.is-drop-target {
+  outline: 1.5px dashed var(--gl-color-primary); outline-offset: 6px;
+  border-radius: var(--gl-radius-input);
+  background: color-mix(in srgb, var(--gl-color-primary) 10%, transparent);
+}
+
+
+/* ============================================================
+   35b. DROP ZONE
+   ============================================================ */
+/* A large place to drop a file or to choose one (since 1.43.0) — the first
+   step of an import: an icon, a line in the text colour (__title), one of
+   help (__hint) and a button (__actions), behind a dashed edge. While a
+   file is dragged over it, .is-drop-target lights the edge and the ground
+   in the accent colour. The states: --wrong, a file of the wrong kind — the
+   edge, the ground and the icon in the error tone, a sentence why in
+   __title and a way to choose another; --busy, the file being read — its
+   name in __file and a .glass-progress below; --ready, the file taken —
+   its name and size. --gl-dropzone-min-height (180px) sets its least
+   height. GlassKit Elements' <glk-file-picker> brings the drop, the dialog
+   and the check of the file's kind. */
+.glass-dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--gl-space-xs);
+  min-height: var(--gl-dropzone-min-height, 180px);
+  padding: var(--gl-space-xl) var(--gl-space-lg);
+  border: 1.5px dashed var(--gl-border-strong);
+  border-radius: var(--gl-radius-card);
+  /* A well, as a control's track: in dark mode muted text read 3.6:1 on a
+     lighter ground. Its lines take the control text (section 31). */
+  background: var(--gl-ctx-badge-bg, var(--gl-dialog-well, var(--gl-surface-1)));
+  color: var(--gl-ctx-control-text, var(--gl-color-control-text, var(--gl-color-text-muted)));
+  font-family: var(--gl-font-family);
+  font-size: var(--gl-font-size-sm); line-height: 1.45;
+  text-align: center;
+  transition: var(--gl-transition-fast);
+}
+.glass-dropzone__icon {
+  flex: none; width: 44px; height: 44px; margin-bottom: var(--gl-space-2xs);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--gl-surface-3);
+  color: var(--gl-icon-strong);
+}
+.glass-dropzone__icon svg,
+.glass-dropzone__icon ::slotted(svg) {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.glass-dropzone__title {
+  max-width: 100%;
+  font-size: var(--gl-font-size-base); font-weight: var(--gl-font-weight-semibold);
+  color: var(--gl-color-text);
+  overflow-wrap: anywhere;
+}
+.glass-dropzone__hint { max-width: 100%; overflow-wrap: anywhere; }
+.glass-dropzone__file {
+  display: flex; align-items: center; gap: var(--gl-space-xs);
+  max-width: 100%;
+  color: var(--gl-color-text); font-weight: var(--gl-font-weight-medium);
+}
+.glass-dropzone__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.glass-dropzone__size { flex: none; color: var(--gl-ctx-control-text, var(--gl-color-control-text, var(--gl-color-text-muted))); font-weight: var(--gl-font-weight-normal); font-variant-numeric: tabular-nums; }
+.glass-dropzone__progress { width: min(100%, 320px); }
+.glass-dropzone__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gl-space-xs); margin-top: var(--gl-space-xs); }
+.glass-dropzone [hidden] { display: none; }
+.glass-dropzone.is-drop-target {
+  border-color: var(--gl-color-primary);
+  background: color-mix(in srgb, var(--gl-color-primary) 12%, transparent);
+}
+.glass-dropzone.is-drop-target .glass-dropzone__icon { background: var(--gl-color-primary); color: var(--gl-color-on-primary, #ffffff); }
+.glass-dropzone--wrong {
+  border-color: var(--gl-color-error);
+  background:
+    linear-gradient(var(--gl-color-error-surface) 0 0),
+    var(--gl-ctx-state-scrim, var(--gl-state-scrim, transparent));
+}
+.glass-dropzone--wrong .glass-dropzone__icon { background: var(--gl-color-error-surface); color: var(--gl-color-error-on-surface); }
+.glass-dropzone--wrong .glass-dropzone__title { color: color-mix(in srgb, var(--gl-color-error-on-surface) 85%, var(--gl-color-text)); }
+.glass-dropzone--wrong .glass-dropzone__hint { color: var(--gl-color-text); }
+.glass-dropzone--ready .glass-dropzone__icon { background: var(--gl-color-success-surface); color: var(--gl-color-success-on-surface); }
+.glass-dropzone--disabled { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) { .glass-dropzone { transition: none; } }
 
 
 /* ============================================================
@@ -5123,4 +5799,24 @@ svg.glass-icon--fill { fill: currentColor; stroke: none; }
   .glass-tree__row:focus-visible,
   .glass-tree__row.is-focus-visible,
   .glass-tree [role="treeitem"]:focus-visible > .glass-tree__row { outline: 2px solid; outline-offset: -2px; }
+  /* What a fill alone would say (since 1.43.0): the cross of a denied box
+     and the ends of a span of days keep a system colour, the days between
+     take an edge in it. */
+  .glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box::after { forced-color-adjust: none; background: CanvasText; }
+  .glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end) { forced-color-adjust: none; color: HighlightText; }
+  .glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end)::before { forced-color-adjust: none; background: Highlight; }
+  .glass-calendar__day--in-range { border-color: Highlight; }
+  /* The ticked box, its dash, the radio's dot and the chosen segmented
+     option (since 1.43.0): drawn in the theme's colours, they went with
+     the forced ground — a ticked box looked as an empty one. */
+  .glass-checkbox__input:is(:checked, :indeterminate) + .glass-checkbox__box { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  .glass-checkbox__input:checked + .glass-checkbox__box svg { stroke: HighlightText; }
+  .glass-checkbox__input:indeterminate + .glass-checkbox__box::after { forced-color-adjust: none; background: HighlightText; }
+  .glass-checkbox--inherited .glass-checkbox__input:is(:checked, :indeterminate) + .glass-checkbox__box { background: Canvas; border-color: Highlight; }
+  .glass-checkbox--inherited .glass-checkbox__input:checked + .glass-checkbox__box svg { stroke: Highlight; }
+  .glass-checkbox--inherited .glass-checkbox__input:indeterminate + .glass-checkbox__box::after { background: Highlight; }
+  .glass-radio__input:checked + .glass-radio__circle { forced-color-adjust: none; background: Canvas; border-color: Highlight; }
+  .glass-radio__input:checked + .glass-radio__circle .glass-radio__dot { forced-color-adjust: none; background: Highlight; }
+  .glass-segmented__item[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .glass-segmented--inherited .glass-segmented__item[aria-pressed="true"] { background: Canvas; color: CanvasText; outline: 2px solid Highlight; outline-offset: -2px; }
 }

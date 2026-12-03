@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.42.1) with 38 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.43.0) with 39 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.42.1) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.43.0 — tones, states and the parts of records.** A status says what kind of hint it is (`.glass-status--info`, `--success`, `--warning`, `--error`, with the new `--gl-color-info`) and comes small with an action (`--sm`, `__action`). Progress bars take `--warning`, `--neutral`, a tinted track and an indeterminate run; skeleton lines follow the text colour and a `__block` stands in for a picture. A checkbox shows an inherited value, a denial and a place on a photo (`--inherited`, `--denied`, `--on-media`, the radio too); a segmented row fades where more options wait, folds the rest into `__more`, and shows an inherited value. A list of cards and stacked rows, a reference above a text area's text, buttons of an input field, a modal for the whole window (`--media`, with a head for every modal), a drop zone (3.41), several sort keys and an action in a table's header, a table foot that stays, a second header row that sticks below the first, a span of days in the calendar, and a sheet from below whose actions stay in view. **Where a project drew its own status tones, file zone, reply quote, password buttons, full-window viewer, summary row or date range, replace that** (3.11–3.41).
 
 > **New in 1.42.1 — the other glass gives its controls the card's values.** An accordion's item, a list and its tiles, the rows of a table as cards, a popover, a menu and the box of a text area with actions set the card's `--gl-ctx-*` values, and the deeper `--gl-nested-*` ones on other glass; each glass surface marks what lies in it with `--gl-in-glass-*`, through slots and shadow roots too (3.6). **Where a project lightened or darkened the controls in its lists, accordions or popovers by hand, check whether that is still needed.**
 
@@ -177,6 +179,7 @@ All visual values are controlled via CSS Custom Properties. For custom theming, 
 | `--gl-color-success` | `#34c759` | `#28a745` | Success |
 | `--gl-color-error` | `#ff3b30` | `#dc3545` | Error |
 | `--gl-color-warning` | `#ffcc00` | `#e6a800` | Warning |
+| `--gl-color-info` | `#0a84ff` | `#007aff` | A hint that is no state: the info tone of a status (since 1.43.0); `-surface`, `-border` and `-on-surface` as the other states |
 | `--gl-color-success-dark` | `#2da44e` | `#1e7e34` | Gradient end / stronger fill |
 | `--gl-color-error-dark` | `#d63027` | `#b02a37` | Gradient end / stronger fill |
 
@@ -1006,6 +1009,23 @@ Info/notice card with icon and text.
 |---|---|
 | `.glass-status` | Container with subtle glass surface; `--gl-status-color` sets the message's colour (since 1.35.0). The `p` has no margin of its own (since 1.36.0; the browser's 1em made the card 82px instead of 54px without a page reset) |
 
+
+**Tones, small, an action (since 1.43.0).** `--info`, `--success`, `--warning` and `--error` colour the icon, lay the tone's tint over the state scrim and take its border and text colour (with 15 % of the text colour), 5.0:1 or more on the page and on glass in both themes. `--sm` is a one-line hint inside a card, a list row or under a field: no glass, 13px text, a 16px icon. `.glass-status__action` at its end holds one small button and wraps below the text where the line is too narrow.
+
+```html
+<div class="glass-status glass-status--info glass-status--sm">
+  <svg viewBox="0 0 24 24"><!-- icon --></svg>
+  <p>You have no group yet.</p>
+  <span class="glass-status__action"><button class="glass-btn glass-btn--tertiary glass-btn--sm glass-btn--auto">Create group</button></span>
+</div>
+```
+
+| Class | Description |
+|---|---|
+| `--info / --success / --warning / --error` | Tone: icon, tinted ground over the state scrim, edge, text (since 1.43.0) |
+| `--sm` | One line inside other parts, without glass (since 1.43.0) |
+| `__action` | One small button at the end, wraps below the text (since 1.43.0) |
+
 ---
 
 ### 3.12 Modal
@@ -1094,6 +1114,22 @@ dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(); })
 While a modal dialog is open everything outside it is inert — a toast shown then is neither clickable nor announced; give feedback inside the dialog. Wider dialogs (forms, tables): `.my-dialog { --gl-modal-max-width: 560px; }`.
 
 **Blur behind the dialog (since 1.25.0).** The dimmer of `.glass-modal-overlay` and `.glass-sheet-overlay` blurs with `--gl-blur-overlay` where set, else with `--gl-blur-soft`. The surface presets set the blur tokens to 0 but not this one, so `:root { --gl-blur-overlay: 8px; }` keeps a blurred dimmer on a page without glass.
+
+
+**The whole window (since 1.43.0).** `.glass-modal-overlay--media` and `.glass-modal--media` show a picture or a document large: the window less its safe areas, `--gl-modal-media-scrim` (black at 88 % in both themes), no card; text, surfaces, edges and icons take their dark values inside, so a page's controls read there in the light theme too. Every modal's head may hold `.glass-modal__heading` (the title and `.glass-modal__meta`, one muted line), `.glass-modal__head-actions` and `.glass-modal__close` (40px, round); in `--media` the head is a bar. The body centres its content with auto margins and fits a picture whole.
+
+```html
+<dialog class="glass-modal-overlay glass-modal-overlay--media">
+  <div class="glass-modal glass-modal--media">
+    <div class="glass-modal__header">
+      <div class="glass-modal__heading"><h2 class="glass-modal__title">Photo 1 of 2</h2><div class="glass-modal__meta">Taken by Alex · 2 Dec 2026</div></div>
+      <div class="glass-modal__head-actions"><!-- a download --></div>
+      <button class="glass-modal__close" type="button" aria-label="Close">…</button>
+    </div>
+    <div class="glass-modal__body"><img src="…" alt="…"></div>
+  </div>
+</dialog>
+```
 
 ---
 
@@ -1236,6 +1272,9 @@ Date and time fields (`type="date"`, `time`, `datetime-local`, `month`) take the
 </div>
 ```
 
+
+**Buttons of the field (since 1.43.0).** `.glass-input-wrap__button` in the suffix: a 32px square with a 44px target, the icon in the default icon colour — show and hide a password (`aria-pressed`), copy a secret. `.glass-input-wrap__reason` takes their place in a field whose value someone may not see: a short sentence with a lock. GlassKit Elements: `<glk-input reveal copy mask="last4" locked>`.
+
 ---
 
 ### 3.15 Textarea
@@ -1260,6 +1299,16 @@ Multi-line text field.
   <div class="glass-textarea-wrap__actions">
     <button class="glass-btn glass-btn--primary glass-btn--sm glass-btn--icon" type="button" aria-label="Send"><svg viewBox="0 0 24 24"><!-- Icon --></svg></button>
   </div>
+</div>
+```
+
+
+**A reference above the text (since 1.43.0).** `.glass-textarea-wrap__reference` inside the wrap, before the textarea: the message being replied to, a bar in the accent colour (`--gl-textarea-reference-bar`), the text up to two lines with an ellipsis, in a well, a small button at its end. The field keeps `--gl-textarea-reference-size` (40px; GlassKit Elements measures it) free at its top; only what can be used takes the pointer.
+
+```html
+<div class="glass-textarea-wrap">
+  <div class="glass-textarea-wrap__reference"><span>Replying to Alex: …</span><button …>×</button></div>
+  <textarea class="glass-textarea"></textarea>
 </div>
 ```
 
@@ -1385,6 +1434,9 @@ Animated checkbox with checkmark SVG.
 
 **Mixed (since 1.42.0).** A box that stands for several — the box for all the rows of a table — shows a dash on the checked fill while only some are chosen. Set the input's own `indeterminate` by script (`box.indeterminate = true`); the browser announces it as mixed.
 
+
+**Inherited, denied, on a picture (since 1.43.0).** `.glass-checkbox--inherited` shows the value of a general rule, not one set here: a dashed edge (`--gl-checkbox-inherited-border`), no fill for "no", a muted fill for "yes" (`--gl-checkbox-inherited-fill`). `.glass-checkbox--denied`: a cross on `--gl-checkbox-denied-color`, the input unticked. Say what they mean with `aria-describedby` on the input. `.glass-checkbox--on-media` lays the box on a photo: an opaque plate (`--gl-check-media-bg`, black at 55 %), a 2px white edge (`--gl-check-media-border`), a small shadow and a larger target — the unticked box read 1.03:1 on a light photo, the plate now 4.6:1 there.
+
 ---
 
 ### 3.20 Radio Button
@@ -1420,6 +1472,9 @@ Animated radio button with dot.
 **Important:** Radio buttons in the same group need the same `name` attribute value.
 
 **Radio tokens (since 1.25.0).** `--gl-radio-bg` / `--gl-radio-bg-checked` (unset `--gl-surface-2` / the primary gradient), `--gl-radio-border` / `--gl-radio-border-checked` (whole border values; unset `1.5px solid` in `--gl-border-medium` / `--gl-border-warm` — give both the same width), `--gl-radio-dot-size` (`10px`; `50%` follows the circle) and `--gl-radio-dot-color` (unset: `--gl-color-on-primary`, white by default — since 1.32.0, so the dot turns dark with the checkbox tick where a project switches the ink; before, `white`). A ring that turns the accent colour: `--gl-radio-bg: transparent; --gl-radio-bg-checked: transparent; --gl-radio-border: 2px solid color-mix(in srgb, var(--gl-color-text) 60%, transparent); --gl-radio-border-checked: 2px solid var(--gl-color-primary); --gl-radio-dot-size: 50%; --gl-radio-dot-color: var(--gl-color-primary)`.
+
+
+**On a picture (since 1.43.0):** `.glass-radio--on-media`, as the checkbox's.
 
 ---
 
@@ -1477,6 +1532,9 @@ Progress bar with optional shimmer effect.
 | `.glass-progress__fill` | Filled area (width via `style="width: X%"`) |
 
 **Important:** Progress width is controlled via inline `style="width: X%"` on `.glass-progress__fill`.
+
+
+**More tones, a tinted track (since 1.43.0).** `--warning` (a deadline that comes close), `--neutral` (a share in the text colour), `--primary` (the default, named). `--tinted` lays 22 % of the fill's colour over the track and 30 % on its edge; `--gl-progress-track` sets the track's ground. `--indeterminate` runs a third of the track from end to end while no figure is known, still under `prefers-reduced-motion`.
 
 ---
 
@@ -1674,6 +1732,15 @@ iOS-style grouped settings list. Items can carry a leading icon, a title with op
 }
 ```
 
+
+**Cards and stacked rows (since 1.43.0).** `.glass-list--cards`: every row a pane of glass of its own (the list's surface, edge light and shadow), `--gl-list-card-gap` between them, no dividers, in the row's layout — not the tile's; the chosen card wears a 2px ring of `--gl-list-card-selected-ring`. In a shadow root put `.glass-list__item--card` on the row. `.glass-list__item--stacked` moves the trailing content under the text in a narrow row (GlassKit Elements: `<glk-list stack-below="400px">`); `--gl-list-trailing-shrink: 1` lets the trailing content give way first.
+
+```html
+<ul class="glass-list glass-list--cards">
+  <li class="glass-list__item is-selected" aria-current="true">…</li>
+</ul>
+```
+
 ---
 
 ### 3.25 Popover
@@ -1791,6 +1858,17 @@ Loading placeholder — shimmer lines standing in for text that has not arrived 
 | `.glass-skeleton__line` | One shimmer line (12px); width via inline style |
 | `.glass-skeleton__line--title` | Taller line (18px) standing in for a heading |
 
+
+**Tone and block (since 1.43.0).** The lines take `--gl-skeleton-tone`, 12 % of the text colour unless set, and shimmer to a stronger step of it, so they read on a light card (1.02–1.05:1 before, 1.24–1.42:1 now). `.glass-skeleton__block` stands in for a picture: full width, `--gl-skeleton-block-ratio` (16 / 9) high, `--gl-skeleton-block-radius`.
+
+```html
+<div class="glass-skeleton" aria-busy="true">
+  <div class="glass-skeleton__block"></div>
+  <div class="glass-skeleton__line glass-skeleton__line--title" style="width:60%"></div>
+  <div class="glass-skeleton__line" style="width:85%"></div>
+</div>
+```
+
 ---
 
 ### 3.27 Table
@@ -1876,6 +1954,18 @@ A plain `<table>` on glass (since 1.14.0): hairline rows, a muted header, number
 ```
 
 > **The table stays in the document.** From a shadow root, `::slotted()` matches only the slotted `<table>` itself, never its cells — so a wrapper element cannot style the rows. GlassKit Elements' `<glk-table>` (1.32.0) therefore keeps the native table in the page and only adds around it; the rows take their look from the page's `glasskit.css`. Put the classes on the table in the light DOM.
+
+
+**Several sort keys, an action in a header, a foot (since 1.43.0).** From two sort keys on, each sorted header shows `.glass-table__sort-rank` after the arrow; `aria-sort` stands on the first key's header only, and `data-direction` on every sorted `.glass-table__sort` turns its arrow. `.glass-table__head` inside a `th` lays out the sort button or the label and, at the cell's end, an action of its own — beside the button, never inside it. `tfoot` cells sum up the columns (semibold, a line on top); `.glass-table--sticky-foot` keeps them at the wrap's bottom (`--gl-table-foot-bg`, else the header's ground), the first cell with `--sticky-first`. Under `--sticky` each header row sticks at `--gl-table-head-offset`, the height of the rows above it.
+
+```html
+<th aria-sort="none">
+  <span class="glass-table__head">
+    <button class="glass-table__sort" data-direction="descending">Due <svg class="glass-table__sort-icon" …></svg><span class="glass-table__sort-rank" aria-hidden="true">2</span></button>
+    <button aria-label="Column actions">⋯</button>
+  </span>
+</th>
+```
 
 ---
 
@@ -1973,6 +2063,9 @@ More options than fit — seven areas on a phone: without a modifier the row sta
 </div>
 ```
 
+
+**Edges, a last option, an inherited value (since 1.43.0).** A `--scroll` row marked `data-more-start` / `data-more-end` (set by GlassKit Elements) fades out over `--gl-segmented-fade` (24px) at that edge, right to left too. `.glass-segmented__more` with `__chevron` is a last option that opens a menu of the options that did not fit; `.glass-segmented__item[hidden]` takes an option out of the row. `.glass-segmented--inherited`: a dashed frame, the applying option outlined (`--gl-segmented-inherited-color`).
+
 ---
 
 ### 3.30 Steps
@@ -2042,6 +2135,9 @@ Show: remove `hidden`, force a reflow (`void overlay.offsetHeight`), add `.is-ac
   </dialog>
 </section>
 ```
+
+
+**From below too (since 1.43.0):** the head and the actions of a sheet from below stay at the panel's ends and `.glass-sheet__body` scrolls between them, also with `--contained`; the grip stays at the top. Content outside a `__body` still scrolls with the panel.
 
 ---
 
@@ -2120,6 +2216,9 @@ One month (since 1.16.0): a title between two round nav buttons, a weekday row a
 | `.glass-calendar__day` | Square day button; `[aria-pressed="true"]` chosen, on `--gl-color-primary-fill` where set (since 1.32.0), else the primary; `--today` warm border; `--other` dimmed; `:disabled` / `[aria-disabled="true"]` dimmed and unpickable |
 | `.glass-calendar__marks`, `__mark` | 5 px dots beneath the number, up to three; `__mark--primary` / `--success` / `--warning` / `--error` via `--gl-calendar-tone`, the ink on the chosen day via `--gl-calendar-ink` |
 
+
+**A span of days (since 1.43.0).** `.glass-calendar__day--range-start` and `--range-end` (filled, `aria-pressed="true"`), `--in-range` (a band of `--gl-calendar-range-bg`, 18 % of the primary in the well of the glass around it, through the gaps of the grid), `--in-preview` (the span the pointer would choose). `.glass-calendar__presets` holds interactive badges above the month. GlassKit Elements: `<glk-calendar range presets="…">`.
+
 ---
 
 ### 3.35 Image picker
@@ -2148,6 +2247,9 @@ Choosing one image with a preview (since 1.16.0): a 72 px plate — the picture 
 | `.glass-image-picker__meta` | Column that yields (`min-width: 0`) |
 | `.glass-image-picker__label`, `__hint` | Label in the look of `.glass-label`, wraps anywhere; small muted hint |
 | `.glass-image-picker__actions` | Wrapping row of `.glass-btn` buttons |
+
+
+**A file dragged over it (since 1.43.0):** `.glass-image-picker.is-drop-target` draws a dashed accent frame around it. For files that are no pictures, use the drop zone (3.41).
 
 ---
 
@@ -2355,6 +2457,34 @@ The states of a drag that reorders a list or a tree (since 1.32.0). The dragged 
 | `.glass-list.is-sort-empty` | An empty list of a sort while a drag is on: `--gl-sort-empty-min-height` (56px) high, so it can take an item; `.is-sort-inside` on the list, or on a folded list's `.glass-list__fold`, marks the target (since 1.42.0) |
 
 `--gl-sort-duration` (180ms) and `--gl-sort-easing` (`ease-out`) time the rows that make room and the drop gliding into place; nothing moves under `prefers-reduced-motion`. Never make dragging the only way: a keyboard path (Space picks up, the arrows move, Space drops, Escape cancels) and announcements in a live region belong to it — `<glk-list sortable>` and `<glk-tree sortable>` have both.
+
+
+**A list that takes an item as a whole (since 1.43.0):** `.is-sort-inside` on the list itself, no line between rows; `data-drop-label` on the list shows what the drop does in its middle, "Set to Done".
+
+
+---
+
+### 3.41 Drop zone
+
+A large place to drop a file or to choose one (since 1.43.0) — the first step of an import. GlassKit Elements' `<glk-file-picker>` brings the drop, the dialog and the check of the file's kind.
+
+```html
+<div class="glass-dropzone">
+  <span class="glass-dropzone__icon"><svg viewBox="0 0 24 24">…</svg></span>
+  <div class="glass-dropzone__title">Drop a CSV or JSON file here</div>
+  <div class="glass-dropzone__hint">Up to 10 MB</div>
+  <div class="glass-dropzone__actions"><button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button">Choose a file</button></div>
+</div>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-dropzone` | A column in a well behind a dashed edge, at least `--gl-dropzone-min-height` (180px) high |
+| `__icon`, `__title`, `__hint`, `__actions` | 44px round icon, the line, the help, the buttons |
+| `__file`, `__name`, `__size`, `__progress` | The file taken or being read; a progress bar (`.glass-progress--indeterminate` while no figure is known) |
+| `.is-drop-target` | A file is dragged over it: the accent colour |
+| `--wrong` | A file of the wrong kind: the error tone, a sentence why in `__title` |
+| `--busy` / `--ready` | The file being read / taken |
 
 ---
 

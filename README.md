@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.42.1-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.43.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-38-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.42.1-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.43.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.42/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.42/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.42/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.43/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.42` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.43` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.42/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -197,16 +197,16 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Card (Glow)** | `.glass-card--glow` | Card with light-to-milky gradient |
 | **Badge** | `.glass-badge` | Tags, labels & filter chips; `--md` for 36px choice chips with a 44px tap target; `--tone` for a colour of the page's own |
 | **Avatar** | `.glass-avatar` | Glass circle (sm/md/lg) |
-| **Status** | `.glass-status` | Notice card with icon |
-| **List** | `.glass-list` | iOS-style grouped settings list with auto dividers; a section header that folds its list and counts its rows |
+| **Status** | `.glass-status` | Notice card with icon; tones info, success, warning and error, a small one-line hint with an action |
+| **List** | `.glass-list` | iOS-style grouped settings list with auto dividers; a section header that folds its list and counts its rows; rows as separate cards, rows that stack their trailing content |
 | **Tree** | `.glass-tree` | Levels that open and close: twisty, icon, label and a trailing slot per row; children loading or failed to load; a flash for a changed item |
 | **Sorting** | `.is-sort-*` + `.glass-sort__ghost` | The states of a drag that reorders a list, a tree or tiles: source, drop line (upright between tiles), inside, refused, a grip |
-| **Skeleton** | `.glass-skeleton` | Shimmer lines while content loads |
-| **Table** | `.glass-table` | Plain `<table>` on glass — hairline rows, tabular numbers; sort buttons, a sticky header, a fixed first column, a row action column, rows to choose, an empty row, cards for narrow places |
+| **Skeleton** | `.glass-skeleton` | Shimmer lines while content loads, in a share of the text colour; a block for a picture |
+| **Table** | `.glass-table` | Plain `<table>` on glass — hairline rows, tabular numbers; sort buttons with ranks for several keys, an action beside a header, a sticky header and foot, a fixed first column, a row action column, rows to choose, an empty row, cards for narrow places |
 | **Prose** | `.glass-prose` | Rendered Markdown / running text with one class |
-| **Segmented** | `.glass-segmented` | Small exclusive choice as one control, with tone dots, icons or counts, icons alone with `--icons`; scrolls or wraps when crowded; `--sm` for toolbars; `--droplet` for a gliding selection |
+| **Segmented** | `.glass-segmented` | Small exclusive choice as one control, with tone dots, icons or counts, icons alone with `--icons`; scrolls (fading where more wait), wraps or folds into a last option when crowded; an inherited value; `--sm` for toolbars; `--droplet` for a gliding selection |
 | **Steps** | `.glass-steps` | Progress through a short flow; container-query aware |
-| **Sheet** | `.glass-sheet` | Bottom sheet — the mobile sibling of the modal; at a side, modeless, inside a pane |
+| **Sheet** | `.glass-sheet` | Bottom sheet — the mobile sibling of the modal; at a side, modeless, inside a pane; head and actions stay in view |
 | **Empty state** | `.glass-empty` | Icon, title, text and one action for empty lists |
 
 ### Actions & Feedback
@@ -217,7 +217,7 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Button (Secondary)** | `.glass-btn--secondary` | Milky white – secondary action |
 | **Button (Tertiary)** | `.glass-btn--tertiary` | Subtle glass – tertiary action |
 | **Button (Icon)** | `.glass-btn--icon` | Square, for an icon alone, at each size and density |
-| **Modal** | `.glass-modal` | Centered dialog with blur overlay |
+| **Modal** | `.glass-modal` | Centered dialog with blur overlay; the whole window for a picture (`--media`) |
 | **Toast** | `.glass-toast` | Temporary notification, optionally with one action and a close button |
 | **Popover** | `.glass-popover` | Anchored dropdown / menu with fade & scale animation; in the top layer with the `popover` attribute |
 | **Tooltip** | `.glass-tooltip` | A short name or hint for a control, on hover and focus, in the top layer |
@@ -227,18 +227,19 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 
 | Component | Class | Description |
 |---|---|---|
-| **Input** | `.glass-input` | Text field with glass background; a link at the end of the label row with `.glass-input-group--label-end` |
-| **Textarea** | `.glass-textarea` | Multi-line input; actions inside, at its bottom end corner |
+| **Input** | `.glass-input` | Text field with glass background; a link at the end of the label row with `.glass-input-group--label-end`; buttons of the field to show a password and copy a secret |
+| **Textarea** | `.glass-textarea` | Multi-line input; actions inside, at its bottom end corner; a reference above the text |
 | **Select** | `.glass-select` | Dropdown with custom chevron |
 | **Search** | `.glass-search` | Input with search icon |
 | **Toggle** | `.glass-toggle` | iOS-style switch |
-| **Checkbox** | `.glass-checkbox` | Animated checkmark; a dash for mixed |
-| **Radio** | `.glass-radio` | Animated dot |
+| **Checkbox** | `.glass-checkbox` | Animated checkmark; a dash for mixed; inherited and denied for a matrix of rights; a plate on a picture |
+| **Radio** | `.glass-radio` | Animated dot; a plate on a picture |
 | **Range Slider** | `.glass-range` | Slider with gradient thumb |
-| **Progress Bar** | `.glass-progress` | Progress bar with shimmer |
+| **Progress Bar** | `.glass-progress` | Progress bar with shimmer; warning and neutral tones, a tinted track, a run without a figure |
 | **Date strip** | `.glass-date-strip` | Scrolling row of day chips with tone dots |
-| **Calendar** | `.glass-calendar` | One month of day buttons, up to three dots each |
-| **Image picker** | `.glass-image-picker` | Preview plate, label, hint and actions for choosing one image |
+| **Calendar** | `.glass-calendar` | One month of day buttons, up to three dots each; a span of days and preset chips |
+| **Image picker** | `.glass-image-picker` | Preview plate, label, hint and actions for choosing one image; a frame while a file is dragged over it |
+| **Drop zone** | `.glass-dropzone` | A large place to drop a file or choose one; lit while a file is over it, states for a wrong file, one being read and one taken |
 
 ---
 
@@ -538,6 +539,8 @@ All visual values are controlled via CSS Custom Properties:
 --gl-in-glass-well / -raised / -scrim / -control-text   /* set by GlassKit on what lies in glass: lists, accordions, popovers, menus in it take the deeper values (since 1.42.1) */
 --gl-color-control-text   /* labels of segmented options and tertiary buttons; dark: the text at 85 % (since 1.42.0) */
 --gl-tone-lift            /* the white a page's own tone takes for a glyph on dark glass, 50 % (since 1.42.0) */
+--gl-color-info / -surface / -border / -on-surface   /* the info tone of a status; blue in both themes (since 1.43.0) */
+--gl-skeleton-tone        /* skeleton lines and blocks; 12 % of the text colour unless set (since 1.43.0) */
 --gl-badge-selected-color /* a chosen badge's label; dark: the text colour */
 --gl-color-primary-fill   /* flat accent fills that carry text: chosen day, current step; defaults to the primary */
 --gl-color-text           /* Text color */
@@ -912,6 +915,15 @@ Interactive States:
   :disabled           → Input, Select, Textarea, Range, Toggle, Checkbox, Radio,
                         Button, Pill, Tab Bar Accessory, Modal action, list row
   [aria-disabled]     → a.glass-btn and the other buttons (link still navigates), menu items
+  .is-drop-target     → Drop zone, Image picker: a file is dragged over it (since 1.43.0)
+
+Status Modifiers (since 1.43.0):
+  .glass-status--info / --success / --warning / --error · --sm · __action
+  --gl-color-info                  (blue; -surface / -border / -on-surface as the other states)
+
+Checkbox & Radio Modifiers (since 1.43.0):
+  .glass-checkbox--inherited / --denied   (a general rule's value; forbidden here)
+  .glass-checkbox--on-media · .glass-radio--on-media   (a plate on a picture; --gl-check-media-bg / -border)
 
 Button Modifiers:
   .glass-btn--primary / --secondary / --tertiary
@@ -929,6 +941,7 @@ Card Modifiers:
 Progress Modifiers:
   .glass-progress--sm / --lg
   .glass-progress--success / --error
+  .glass-progress--warning / --neutral · --tinted · --indeterminate   (--gl-progress-track; since 1.43.0)
 
 Badge Modifiers:
   .glass-badge--primary / --success / --warning / --error
@@ -950,6 +963,8 @@ Modal:
   .glass-modal__action--primary / --danger
   dialog.glass-modal-overlay       (native <dialog>, opened with showModal())
   --gl-modal-max-width             (panel width, 340px unless set)
+  .glass-modal__heading > __title + __meta · __head-actions · __close   (a head of its own; since 1.43.0)
+  .glass-modal-overlay--media + .glass-modal--media   (the whole window for a picture; --gl-modal-media-scrim; since 1.43.0)
 
 Select:
   --gl-select-chevron              (the chevron, per theme)
@@ -958,6 +973,7 @@ Input affixes:
   .glass-input-wrap > __prefix / __suffix · --prefix / --suffix
   --gl-input-prefix-size / --gl-input-suffix-size   (room in the field, 18px unless set)
   .glass-input-group--label-end > __label-end   (a link at the end of the label row, written after the field)
+  .glass-input-wrap__button · __reason   (show a password, copy a secret; why a value stays hidden; since 1.43.0)
 
 List Modifiers:
   .glass-list--flush / --bare
@@ -993,9 +1009,10 @@ Sorting:
   .is-sort-source / -before / -after / -inline / -inside / -refused · .glass-sort__ghost · .glass-sort__handle
   --gl-sort-duration / --gl-sort-easing
   .glass-list.is-sort-empty        (an empty list takes an item; --gl-sort-empty-min-height; since 1.42.0)
+  .glass-list.is-sort-inside[data-drop-label]   (what a drop onto a whole list does; since 1.43.0)
 
 Skeleton:
-  .glass-skeleton__line / __line--title
+  .glass-skeleton__line / __line--title · __block   (--gl-skeleton-tone, --gl-skeleton-block-ratio; since 1.43.0)
 
 Table:
   .glass-table-wrap · .glass-table__num / __muted
@@ -1003,6 +1020,8 @@ Table:
   .glass-table-wrap--sticky + .glass-table--sticky · .glass-table--scrolls · .glass-table--list · .glass-table-frame[data-more-start / data-more-end]
   .glass-table--sticky-first + .glass-table-frame--sticky-first   (the first column stays; --gl-table-sticky-bg; since 1.42.0)
   .glass-table__select · tr.is-selected   (rows to choose; --gl-table-select-width / --gl-table-selected-bg; since 1.42.0)
+  .glass-table__sort-rank · __sort[data-direction] · .glass-table__head   (several sort keys, an action beside a header; since 1.43.0)
+  tfoot · .glass-table--sticky-foot · --gl-table-head-offset   (a foot that stays, header rows that stack; since 1.43.0)
 
 Prose:
   .glass-prose   (styles the rendered content beneath it)
@@ -1011,6 +1030,7 @@ Segmented:
   .glass-segmented--full / --scroll / --wrap / --icons · __item[aria-pressed] · __item--success / --warning / --error · __dot · __icon · __badge (--primary / --success / --warning / --error) · __icon--color (a logo keeps its colours)
   .glass-segmented--droplet        (gliding selection, with glasskit-droplet.js)
   .glass-segmented--sm             (about 32px, for toolbars; since 1.42.0)
+  .glass-segmented--scroll[data-more-start / data-more-end] · __more + __chevron · __item[hidden] · --inherited   (since 1.43.0)
 
 Steps:
   .glass-steps__item--done / --current · __num · __label · __line
@@ -1020,6 +1040,7 @@ Sheet:
   .glass-sheet__head > __leading / __heading (__eyebrow + __title + __subtitle) / __trailing / __close
   .glass-sheet-overlay--start / --end · --modeless   (a panel at a side; modeless with show())
   .glass-sheet-overlay--contained  (inside a positioned pane, with show(); since 1.42.0)
+  (head and actions stay in view, the body scrolls: at a side since 1.42.0, from below since 1.43.0)
   dialog.glass-sheet-overlay       (a native <dialog>, opened with showModal(), since 1.30.0)
 
 Empty state:
@@ -1031,12 +1052,18 @@ Date strip:
 Calendar:
   .glass-calendar__nav · __wd · __day[aria-pressed] / --today / --other / [aria-disabled] · __marks · __mark--primary / --success / --warning / --error
   --gl-color-primary-fill          (the chosen day's fill, also in the date strip and the current step's number)
+  __day--range-start / --range-end / --in-range / --in-preview · .glass-calendar__presets   (a span of days; --gl-calendar-range-bg; since 1.43.0)
 
 Image picker:
-  .glass-image-picker__preview / --round · __label / __hint / __actions
+  .glass-image-picker__preview / --round · __label / __hint / __actions · .is-drop-target (since 1.43.0)
+
+Drop zone (since 1.43.0):
+  .glass-dropzone · __icon / __title / __hint / __actions · __file > __name + __size · __progress
+  .is-drop-target · --wrong / --busy / --ready · --gl-dropzone-min-height
 
 Textarea:
   .glass-textarea-wrap > .glass-textarea + __actions · --actions   (actions inside; --gl-textarea-actions-size; since 1.42.0)
+  .glass-textarea-wrap__reference · --reference   (a reference above the text; --gl-textarea-reference-size; since 1.43.0)
 
 Background Modifiers:
   .glass-bg--has-tab-bar
