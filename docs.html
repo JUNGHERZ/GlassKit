@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.43.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -412,6 +412,7 @@
     <a class="docs-sidebar__link" href="#tab-bar">Tab-Bar</a>
     <a class="docs-sidebar__link" href="#tab-bar-floating">Tab-Bar – Floating</a>
     <a class="docs-sidebar__link" href="#breadcrumbs">Breadcrumbs</a>
+    <a class="docs-sidebar__link" href="#pager">Pager</a>
   </div>
 
   <div class="docs-sidebar__group">
@@ -434,8 +435,13 @@
     <a class="docs-sidebar__link" href="#empty">Empty state</a>
     <a class="docs-sidebar__link" href="#date-strip">Date strip</a>
     <a class="docs-sidebar__link" href="#calendar">Calendar</a>
+    <a class="docs-sidebar__link" href="#month">Month</a>
     <a class="docs-sidebar__link" href="#image-picker">Image picker</a>
     <a class="docs-sidebar__link" href="#dropzone">Drop zone</a>
+    <a class="docs-sidebar__link" href="#code">Code block</a>
+    <a class="docs-sidebar__link" href="#figures">Figures</a>
+    <a class="docs-sidebar__link" href="#split">Split surface</a>
+    <a class="docs-sidebar__link" href="#chip-field">Chip field</a>
   </div>
 
   <div class="docs-sidebar__group">
@@ -479,10 +485,10 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.43.0</span>
+      <span class="docs-hero__badge">v1.44.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
-      <span class="docs-hero__badge">38 Components</span>
+      <span class="docs-hero__badge">45 Components</span>
     </div>
   </header>
 
@@ -528,6 +534,10 @@
         <tr><td><code>--gl-color-warning</code></td><td>#ffcc00</td><td>Warning status</td></tr>
         <tr><td><code>--gl-color-info</code></td><td>#0a84ff</td><td>A hint that is no state, the info tone of a <a href="#status">status</a> (since 1.43.0); #007aff in light mode</td></tr>
         <tr><td><code>--gl-color-{state}-surface</code>, <code>-border</code>, <code>-on-surface</code></td><td>color-mix(&hellip;)</td><td>Tinted fill, border and text of a state badge, derived from the state colour &mdash; for <code>success</code>, <code>error</code>, since 1.18.0 <code>warning</code> and since 1.43.0 <code>info</code></td></tr>
+        <tr><td><code>--gl-palette-1</code>, <code>-2</code>, <code>-3</code></td><td>#2d9df4, #e19000, #ff9ed2</td><td>The categorical palette of the <a href="#figures">figures</a>: the colours of the first three values of a list (since 1.44.0); in light mode #0076cb, #b87500, #a93163</td></tr>
+        <tr><td><code>--gl-figure-muted</code></td><td>#989898</td><td>The quiet grey of the figures: every further value (&ldquo;other&rdquo;) and the periods that are not the current one (since 1.44.0); #7b868e in light mode</td></tr>
+        <tr><td><code>--gl-meter-track</code></td><td>rgba(0,0,0,0.30)</td><td>The ground of a meter&rsquo;s track, under a tint of its tone (since 1.44.0); white at 30&nbsp;% in light mode</td></tr>
+        <tr><td><code>--gl-figure-label-color</code></td><td>var(--gl-color-text)</td><td>The word of a figure line, &ldquo;79&nbsp;% <em>Open</em>&rdquo; (since 1.44.0); the muted text in light mode</td></tr>
       </tbody>
     </table></div>
 
@@ -1378,7 +1388,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// every --droplet row in the page; attachDroplet(row) for one</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -1512,6 +1522,72 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>__overflow</code></td><td>With <code>__crumb</code>: the &ldquo;&hellip;&rdquo; button that stands for the folded levels</td></tr>
         <tr><td><code>__item--overflow</code></td><td>On the <code>&lt;li&gt;</code> of that button: keeps its width while the other crumbs give way</td></tr>
         <tr><td><code>.is-drop-target</code>, <code>.is-drop-refused</code></td><td>On a crumb while a dragged item is over it: it takes the item, or does not</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- PAGER -->
+  <section class="docs-section" id="pager">
+    <h2>Pager</h2>
+    <p>The foot of a long list or table (since 1.44.0): where the user is, and the way on. A <code>&lt;nav&gt;</code> named by <code>aria-label</code>, one row under a line. At its start the range, &ldquo;1&ndash;50 of 1,238&rdquo; (<code>__range</code>, <code>role="status"</code>, so a new page is said once), the rows shown in <code>__shown</code>. At its end the jump to a page (<code>__jump</code>, a label around a small field, <code>__field</code>), the page size (<code>__sizes</code>, a button that opens a <a href="#menu">menu</a>) and the buttons (<code>__nav</code>): previous and next around the page numbers, the current one filled and carrying <code>aria-current="page"</code>, and <code>__gap</code> for the pages left out. At the first and the last page previous and next carry <code>aria-disabled="true"</code>: dimmed, still in the tab order. A row that does not fit wraps, the buttons at its end; <code>--narrow</code> keeps the range, previous and next. The buttons are 32&nbsp;px square, 44&nbsp;px on a coarse pointer and with <code>--lg</code>. <code>&lt;glk-pager&gt;</code> in GlassKit Elements brings the numbers, the jump, the menu of sizes and the measuring.</p>
+    <div class="docs-preview">
+      <div class="gl-stack gl-stack--md">
+        <nav class="glass-pager" aria-label="Pages of records">
+          <span class="glass-pager__range" role="status"><span class="glass-pager__shown">551&ndash;600</span> of 1,238 records</span>
+          <label class="glass-pager__jump">Go to page<input class="glass-pager__field" inputmode="numeric" value="12" aria-label="Go to page, 1&ndash;25"></label>
+          <span class="glass-pager__sizes"><button class="glass-pager__size" type="button" aria-haspopup="menu" aria-expanded="false"><span>50 per page</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></span>
+          <div class="glass-pager__nav">
+            <button class="glass-pager__page glass-pager__page--prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="glass-pager__page" type="button" aria-label="Page 1">1</button>
+            <span class="glass-pager__gap" aria-hidden="true">&hellip;</span>
+            <button class="glass-pager__page" type="button" aria-label="Page 11">11</button>
+            <button class="glass-pager__page glass-pager__page--current" type="button" aria-current="page" aria-label="Page 12">12</button>
+            <button class="glass-pager__page" type="button" aria-label="Page 13">13</button>
+            <span class="glass-pager__gap" aria-hidden="true">&hellip;</span>
+            <button class="glass-pager__page" type="button" aria-label="Page 25">25</button>
+            <button class="glass-pager__page glass-pager__page--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </nav>
+        <nav class="glass-pager glass-pager--narrow" aria-label="Pages of records, narrow" style="max-width:360px">
+          <span class="glass-pager__range" role="status"><span class="glass-pager__shown">1&ndash;50</span> of 1,238</span>
+          <div class="glass-pager__nav">
+            <button class="glass-pager__page glass-pager__page--prev" type="button" aria-label="Previous page" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="glass-pager__page glass-pager__page--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;nav</span> <span class="attr">class=</span><span class="val">"glass-pager"</span> <span class="attr">aria-label=</span><span class="val">"Pages of records"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-pager__range"</span> <span class="attr">role=</span><span class="val">"status"</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-pager__shown"</span><span class="tag">&gt;</span>551&ndash;600<span class="tag">&lt;/span&gt;</span> of 1,238<span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;label</span> <span class="attr">class=</span><span class="val">"glass-pager__jump"</span><span class="tag">&gt;</span>Go to page
+    <span class="tag">&lt;input</span> <span class="attr">class=</span><span class="val">"glass-pager__field"</span> <span class="attr">inputmode=</span><span class="val">"numeric"</span> <span class="attr">value=</span><span class="val">"12"</span> <span class="attr">aria-label=</span><span class="val">"Go to page, 1&ndash;25"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-pager__sizes"</span><span class="tag">&gt;</span><span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-pager__size"</span> <span class="attr">aria-haspopup=</span><span class="val">"menu"</span><span class="tag">&gt;</span>50 per page <span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;&lt;/svg&gt;</span><span class="tag">&lt;/button&gt;</span><span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-pager__nav"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-pager__page glass-pager__page--prev"</span> <span class="attr">aria-label=</span><span class="val">"Previous page"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;&lt;/svg&gt;</span><span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-pager__page"</span> <span class="attr">aria-label=</span><span class="val">"Page 1"</span><span class="tag">&gt;</span>1<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-pager__gap"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-pager__page glass-pager__page--current"</span> <span class="attr">aria-current=</span><span class="val">"page"</span> <span class="attr">aria-label=</span><span class="val">"Page 12"</span><span class="tag">&gt;</span>12<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-pager__page glass-pager__page--next"</span> <span class="attr">aria-label=</span><span class="val">"Next page"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;&lt;/svg&gt;</span><span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/nav&gt;</span></div>
+    </div>
+    <p>White on GlassKit&rsquo;s primary reads 2.0:1 in dark mode and 2.7:1 in light mode, on its dark tone 3.6 and 3.8:1. The current page therefore lies on <code>--gl-color-primary-fill</code> where a project sets it, as the chosen day of the <a href="#calendar">calendar</a> does, and else on the primary&rsquo;s dark tone with a fifth of black, as today in the <a href="#month">month</a>, where white reads 5.2:1 in dark mode and 5.4:1 in light mode. A fill that dark hardly stands out from dark glass, so in dark mode <code>--gl-pager-current-rim</code>, a light edge, marks it. <code>--gl-pager-button-size</code> (32&nbsp;px) and <code>--gl-pager-radius</code> (<code>--gl-radius-xs</code>) size and round the buttons.</p>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-pager</code></td><td>The <code>&lt;nav&gt;</code>: one row under a line, which wraps where it does not fit, the buttons at its end</td></tr>
+        <tr><td><code>__range</code>, <code>__shown</code></td><td>&ldquo;1&ndash;50 of 1,238&rdquo;, <code>role="status"</code>; the rows shown in the text colour, semibold</td></tr>
+        <tr><td><code>__jump</code>, <code>__field</code></td><td>&ldquo;Go to page&rdquo; and its field, as wide as the last page&rsquo;s number (<code>--gl-pager-field-chars</code>, 2)</td></tr>
+        <tr><td><code>__sizes</code>, <code>__size</code></td><td>The page size: a middle dot after the jump, a button with a chevron that opens a menu</td></tr>
+        <tr><td><code>__nav</code></td><td>Previous, the pages and next, 4&nbsp;px apart</td></tr>
+        <tr><td><code>__page</code></td><td>A page button, 32&nbsp;px high and at least as wide, no ground until hovered; <code>[aria-disabled="true"]</code> dimmed</td></tr>
+        <tr><td><code>__page--current</code></td><td>The current page, filled, with <code>aria-current="page"</code></td></tr>
+        <tr><td><code>__page--prev</code>, <code>__page--next</code></td><td>Previous and next: a chevron, mirrored right to left, an edge and a tertiary button&rsquo;s ground</td></tr>
+        <tr><td><code>__gap</code></td><td>The ellipsis for the pages left out, <code>aria-hidden</code></td></tr>
+        <tr><td><code>--narrow</code></td><td>The range, previous and next only</td></tr>
+        <tr><td><code>--lg</code></td><td>44&nbsp;px buttons, as on a coarse pointer</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -1959,7 +2035,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <li class="glass-list__item is-selected" aria-current="true"><div class="glass-list__content"><div class="glass-list__title">My team</div><div class="glass-list__subtitle glass-list__subtitle--wrap">People in your groups can fill in and see all entries. Others see nothing.</div></div></li>
       </ul>
     </div>
-    <p><code>.glass-list__item--stacked</code> puts the trailing content of a narrow row under its text, as wide as the row less the leading box, where it kept its width and cut the title to nothing: two buttons at the end of a row on a phone. <code>&lt;glk-list stack-below="400px"&gt;</code> stacks its rows below that width of its own. <code>--gl-list-trailing-shrink</code> (0) set to 1 lets the trailing content give way before the title does.</p>
+    <p><code>.glass-list__item--stacked</code> puts the trailing content of a narrow row under its text, as wide as the row less the leading box, where it kept its width and cut the title to nothing: two buttons at the end of a row on a phone. <code>&lt;glk-list stack-below="400px"&gt;</code> stacks its rows below that width of its own. <code>--gl-list-trailing-shrink</code> (0) set to 1 lets the trailing content give way before the title does, as far as it can: text in it wraps, a badge or a button keeps its width. In 1.43.0 the token had no effect; it works since 1.44.0.</p>
     <h3 id="list-flush">Flush</h3>
     <p><code>--flush</code> takes the list from edge to edge of its container, without side borders and radius. The list grows by the container&rsquo;s padding on both sides, <code>--gl-list-flush-inset</code>: <code>.glass-card</code> and <code>.glass-modal__body</code> set it to their own padding, elsewhere it is 20&nbsp;px (<code>--gl-space-lg</code>) unless the container sets it. Since 1.29.1 &mdash; before, the list kept its width and only moved to the start.</p>
     <div class="docs-preview docs-preview--constrained">
@@ -3922,6 +3998,82 @@ toast.classList.add('is-visible');</div>
     </div>
 </section>
 
+  <!-- MONTH -->
+  <section class="docs-section" id="month">
+    <h2>Month</h2>
+    <p>A month of records (since 1.44.0) &mdash; a view, not a picker: tickets by due date, orders by the day they ship. A pane of glass with a head, a <code>role="grid"</code> of six weeks and a foot line. The head holds the arrows (<code>__nav</code>), side by side so that the next one stays under the pointer, the month&rsquo;s name (<code>__title</code>), a <code>__today</code> button, a muted line (<code>__meta</code>) and, at its end, controls such as a small <a href="#segmented">segmented control</a> (<code>__end</code>). A <code>__day</code> holds its number (<code>__num</code>), a few items &mdash; <code>__item</code>, a link or a button with a dot in its tone on a tint of it &mdash; and <code>__more</code>, &ldquo;+2&rdquo;, which opens the rest in a <a href="#popover">popover</a>. <code>--today</code> puts the number in a pill, white on <code>--gl-color-primary-fill</code>, or where that is unset on the primary&rsquo;s dark end darkened by a fifth: 5.25:1 or more, where the primary itself gave 2.0 to 2.7:1. <code>--other</code> is a day of the month before or after, on a faint ground with its number muted. In dark mode the month lies in a well, as the <a href="#dropzone">drop zone</a> does, so its text reads 4.5:1 or more on a card on a card too. <code>&lt;glk-month&gt;</code> in GlassKit Elements builds it, with the keyboard of a grid, a week view and a list below a width of its own.</p>
+    <div class="docs-preview">
+      <div class="glass-month" style="max-width:760px">
+        <div class="glass-month__head">
+          <button class="glass-month__nav" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="glass-month__nav" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="glass-month__title">November 2026</div>
+          <button class="glass-month__today" type="button">Today</button>
+          <div class="glass-month__meta">by due date</div>
+          <div class="glass-month__end"><div class="glass-segmented glass-segmented--sm" role="group" aria-label="View"><button class="glass-segmented__item" type="button" aria-pressed="true">Month</button><button class="glass-segmented__item" type="button" aria-pressed="false">Week</button></div></div>
+        </div>
+        <div class="glass-month__grid" role="grid" aria-label="November 2026">
+      <div class="glass-month__week glass-month__week--head" role="row"><div class="glass-month__weekday" role="columnheader" aria-label="Monday">Mon</div><div class="glass-month__weekday" role="columnheader" aria-label="Tuesday">Tue</div><div class="glass-month__weekday" role="columnheader" aria-label="Wednesday">Wed</div><div class="glass-month__weekday" role="columnheader" aria-label="Thursday">Thu</div><div class="glass-month__weekday" role="columnheader" aria-label="Friday">Fri</div><div class="glass-month__weekday" role="columnheader" aria-label="Saturday">Sat</div><div class="glass-month__weekday" role="columnheader" aria-label="Sunday">Sun</div></div>
+      <div class="glass-month__week" role="row"><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Monday 26 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">26</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Tuesday 27 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">27</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Wednesday 28 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">28</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Thursday 29 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">29</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Friday 30 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">30</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Saturday 31 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">31</span></div><div class="glass-month__day" role="gridcell" aria-label="Sunday 1 November, no items"><span class="glass-month__num" aria-hidden="true">1 Nov</span></div></div>
+      <div class="glass-month__week" role="row"><div class="glass-month__day" role="gridcell" aria-label="Monday 2 November, no items"><span class="glass-month__num" aria-hidden="true">2</span></div><div class="glass-month__day" role="gridcell" aria-label="Tuesday 3 November, no items"><span class="glass-month__num" aria-hidden="true">3</span></div><div class="glass-month__day" role="gridcell" aria-label="Wednesday 4 November, no items"><span class="glass-month__num" aria-hidden="true">4</span></div><div class="glass-month__day" role="gridcell" aria-label="Thursday 5 November, 4 items"><span class="glass-month__num" aria-hidden="true">5</span><a class="glass-month__item glass-month__item--success" href="#month">Printer jam, floor 2</a><button class="glass-month__item glass-month__item--warning" type="button">Window latch</button><button class="glass-month__more" type="button" aria-label="2 more on 5 November">+2</button></div><div class="glass-month__day" role="gridcell" aria-label="Friday 6 November, no items"><span class="glass-month__num" aria-hidden="true">6</span></div><div class="glass-month__day" role="gridcell" aria-label="Saturday 7 November, no items"><span class="glass-month__num" aria-hidden="true">7</span></div><div class="glass-month__day" role="gridcell" aria-label="Sunday 8 November, no items"><span class="glass-month__num" aria-hidden="true">8</span></div></div>
+      <div class="glass-month__week" role="row"><div class="glass-month__day" role="gridcell" aria-label="Monday 9 November, no items"><span class="glass-month__num" aria-hidden="true">9</span></div><div class="glass-month__day" role="gridcell" aria-label="Tuesday 10 November, no items"><span class="glass-month__num" aria-hidden="true">10</span></div><div class="glass-month__day" role="gridcell" aria-label="Wednesday 11 November, no items"><span class="glass-month__num" aria-hidden="true">11</span></div><div class="glass-month__day" role="gridcell" aria-label="Thursday 12 November, 1 item"><span class="glass-month__num" aria-hidden="true">12</span><a class="glass-month__item glass-month__item--success" href="#month">Door sensor</a></div><div class="glass-month__day" role="gridcell" aria-label="Friday 13 November, no items"><span class="glass-month__num" aria-hidden="true">13</span></div><div class="glass-month__day" role="gridcell" aria-label="Saturday 14 November, no items"><span class="glass-month__num" aria-hidden="true">14</span></div><div class="glass-month__day" role="gridcell" aria-label="Sunday 15 November, no items"><span class="glass-month__num" aria-hidden="true">15</span></div></div>
+      <div class="glass-month__week" role="row"><div class="glass-month__day" role="gridcell" aria-label="Monday 16 November, no items"><span class="glass-month__num" aria-hidden="true">16</span></div><div class="glass-month__day" role="gridcell" aria-label="Tuesday 17 November, no items"><span class="glass-month__num" aria-hidden="true">17</span></div><div class="glass-month__day" role="gridcell" aria-label="Wednesday 18 November, no items"><span class="glass-month__num" aria-hidden="true">18</span></div><div class="glass-month__day" role="gridcell" aria-label="Thursday 19 November, 1 item"><span class="glass-month__num" aria-hidden="true">19</span><button class="glass-month__item glass-month__item--info" type="button">Projector, room 4</button></div><div class="glass-month__day" role="gridcell" aria-label="Friday 20 November, no items"><span class="glass-month__num" aria-hidden="true">20</span></div><div class="glass-month__day" role="gridcell" aria-label="Saturday 21 November, 1 item"><span class="glass-month__num" aria-hidden="true">21</span><button class="glass-month__item" type="button">Heating, room 3</button></div><div class="glass-month__day" role="gridcell" aria-label="Sunday 22 November, no items"><span class="glass-month__num" aria-hidden="true">22</span></div></div>
+      <div class="glass-month__week" role="row"><div class="glass-month__day" role="gridcell" aria-label="Monday 23 November, no items"><span class="glass-month__num" aria-hidden="true">23</span></div><div class="glass-month__day" role="gridcell" aria-label="Tuesday 24 November, 1 item"><span class="glass-month__num" aria-hidden="true">24</span><button class="glass-month__item glass-month__item--info" type="button">Broken chair</button></div><div class="glass-month__day" role="gridcell" aria-label="Wednesday 25 November, no items"><span class="glass-month__num" aria-hidden="true">25</span></div><div class="glass-month__day glass-month__day--today" role="gridcell" aria-current="date" aria-label="Thursday 26 November, 1 item"><span class="glass-month__num" aria-hidden="true">26</span><button class="glass-month__item glass-month__item--warning" type="button">Lift button</button></div><div class="glass-month__day" role="gridcell" aria-label="Friday 27 November, no items"><span class="glass-month__num" aria-hidden="true">27</span></div><div class="glass-month__day" role="gridcell" aria-label="Saturday 28 November, no items"><span class="glass-month__num" aria-hidden="true">28</span></div><div class="glass-month__day" role="gridcell" aria-label="Sunday 29 November, no items"><span class="glass-month__num" aria-hidden="true">29</span></div></div>
+      <div class="glass-month__week" role="row"><div class="glass-month__day" role="gridcell" aria-label="Monday 30 November, 2 items"><span class="glass-month__num" aria-hidden="true">30</span><a class="glass-month__item glass-month__item--primary" href="#month">Coffee machine</a><button class="glass-month__item glass-month__item--error" type="button">Fridge door</button></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Tuesday 1 December, next month, no items"><span class="glass-month__num" aria-hidden="true">1 Dec</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Wednesday 2 December, next month, no items"><span class="glass-month__num" aria-hidden="true">2</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Thursday 3 December, next month, no items"><span class="glass-month__num" aria-hidden="true">3</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Friday 4 December, next month, no items"><span class="glass-month__num" aria-hidden="true">4</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Saturday 5 December, next month, no items"><span class="glass-month__num" aria-hidden="true">5</span></div><div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Sunday 6 December, next month, no items"><span class="glass-month__num" aria-hidden="true">6</span></div></div>
+        </div>
+        <div class="glass-month__foot">11 items in November · a click opens the item</div>
+      </div>
+
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__head"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-month__nav"</span> <span class="attr">aria-label=</span><span class="val">"Previous month"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- SVG chevron --&gt;</span><span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-month__nav"</span> <span class="attr">aria-label=</span><span class="val">"Next month"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__title"</span><span class="tag">&gt;</span>November 2026<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-month__today"</span><span class="tag">&gt;</span>Today<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__meta"</span><span class="tag">&gt;</span>by due date<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__end"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- .glass-segmented--sm: Month | Week --&gt;</span><span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__grid"</span> <span class="attr">role=</span><span class="val">"grid"</span> <span class="attr">aria-label=</span><span class="val">"November 2026"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__week glass-month__week--head"</span> <span class="attr">role=</span><span class="val">"row"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__weekday"</span> <span class="attr">role=</span><span class="val">"columnheader"</span> <span class="attr">aria-label=</span><span class="val">"Monday"</span><span class="tag">&gt;</span>Mon<span class="tag">&lt;/div&gt;</span> <span class="cmt">&lt;!-- &times; 7 --&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__week"</span> <span class="attr">role=</span><span class="val">"row"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__day glass-month__day--other"</span> <span class="attr">role=</span><span class="val">"gridcell"</span> <span class="attr">aria-label=</span><span class="val">"Monday 26 October, previous month, no items"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-month__num"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>26<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__day"</span> <span class="attr">role=</span><span class="val">"gridcell"</span> <span class="attr">aria-label=</span><span class="val">"Thursday 5 November, 4 items"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-month__num"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>5<span class="tag">&lt;/span&gt;</span>
+        <span class="tag">&lt;a</span> <span class="attr">class=</span><span class="val">"glass-month__item glass-month__item--success"</span> <span class="attr">href=</span><span class="val">"/tickets/r1"</span><span class="tag">&gt;</span>Printer jam, floor 2<span class="tag">&lt;/a&gt;</span>
+        <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-month__item"</span> <span class="attr">style=</span><span class="val">"--gl-month-item-tone: #7c3aed"</span><span class="tag">&gt;</span>Window latch<span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-month__more"</span> <span class="attr">aria-label=</span><span class="val">"2 more on 5 November"</span><span class="tag">&gt;</span>+2<span class="tag">&lt;/button&gt;</span>
+      <span class="tag">&lt;/div&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__day glass-month__day--today"</span> <span class="attr">role=</span><span class="val">"gridcell"</span> <span class="attr">aria-current=</span><span class="val">"date"</span> <span class="attr">aria-label=</span><span class="val">"&hellip;"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span> <span class="cmt">&lt;!-- six weeks --&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-month__foot"</span><span class="tag">&gt;</span>11 items in November<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-month</code></td><td>A pane of glass; in dark mode in a well, <code>--gl-dialog-well</code> on the page and <code>--gl-nested-well</code> on other glass (<code>--gl-month-bg</code> sets another ground); <code>--bare</code> without glass, inside a card</td></tr>
+        <tr><td><code>__head</code>, <code>__nav</code>, <code>__title</code>, <code>__today</code>, <code>__meta</code>, <code>__end</code></td><td>The head: two 32&nbsp;px round arrows side by side, the month&rsquo;s name, a 32&nbsp;px &ldquo;Today&rdquo;, a muted line, the controls at its end (<code>__head-actions</code> for a group of them)</td></tr>
+        <tr><td><code>__grid</code>, <code>__week</code>, <code>__week--head</code>, <code>__weekday</code></td><td>Seven columns; the weekday row 34&nbsp;px high; six rows of at least <code>--gl-month-row-min</code> (104&nbsp;px), each as high as the tallest day</td></tr>
+        <tr><td><code>__day</code>, <code>--today</code>, <code>--other</code></td><td>A day with lines to its end and below; today&rsquo;s number in a pill on the accent; a day of another month on <code>--gl-month-zebra</code> (the text colour at 3&nbsp;%), its number muted</td></tr>
+        <tr><td><code>__num</code></td><td>The number in the text colour, tabular figures</td></tr>
+        <tr><td><code>__item</code></td><td>A link or a button, <code>--gl-month-item-height</code> (24&nbsp;px) high, cut with an ellipsis; a dot in <code>--gl-month-item-tone</code>, a tint of 13&nbsp;% over the state scrim, 20&nbsp;% under the pointer, an edge of 26&nbsp;%; the muted text without a tone</td></tr>
+        <tr><td><code>__item--primary / --success / --warning / --error / --info</code></td><td>A GlassKit tone; any colour through <code>--gl-month-item-tone</code>. The dot is lifted by <code>--gl-tone-lift</code> in dark mode and darkened by <code>--gl-month-dot-shade</code> in light mode</td></tr>
+        <tr><td><code>__more</code></td><td>&ldquo;+2&rdquo;: the rest of the day</td></tr>
+        <tr><td><code>.glass-month__popover</code>, <code>__list</code>, <code>__list-title</code></td><td>The day&rsquo;s full list in a <code>.glass-popover</code>, over the well in dark mode; its items wrap</td></tr>
+        <tr><td><code>--week</code></td><td>One week: no weekday row, the weekday beside each number, all items</td></tr>
+        <tr><td><code>--list</code></td><td>The days one below the other, the date at the start (<code>--gl-month-list-date</code>, 7.5em) and the items after it; a day left out carries <code>[hidden]</code></td></tr>
+        <tr><td><code>__foot</code>, <code>__empty</code></td><td>A muted line under the grid; a place for an <a href="#empty">empty state</a> instead of the grid</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <!-- IMAGE PICKER -->
   <section class="docs-section" id="image-picker">
     <h2>Image picker</h2>
@@ -4003,6 +4155,301 @@ toast.classList.add('is-visible');</div>
     </table></div>
   </section>
 
+  <!-- CODE BLOCK -->
+  <section class="docs-section" id="code">
+    <h2>Code block</h2>
+    <p>Text to read and to copy, not to edit (since 1.44.0): the body a webhook sends, the names of the headers it signs with, a command, an embed snippet. A <code>&lt;figure&gt;</code> whose <code>&lt;figcaption&gt;</code> (<code>__caption</code>) names it, a copy button at the caption&rsquo;s end (<code>__copy</code>), and the text below them in a <code>&lt;pre&gt;</code> (<code>__pre</code>) in the fixed-width font, <code>--gl-font-family-mono</code>, in a well: in dark mode the one the glass around it gives its controls, as under the <a href="#dropzone">drop zone</a>; in light mode 4&nbsp;% of the text colour, so the block reads as text to copy, not as a field to type in. A long line scrolls sideways inside the block, never the page; <code>--wrap</code> breaks it at any character and keeps its indent. <code>--gl-code-max-height</code> caps the height: the block scrolls down then, and its last 16&nbsp;px fade while more waits below (<code>data-more-below</code>). A block that scrolls takes the keyboard&rsquo;s focus &mdash; <code>tabindex="0"</code>, named by the caption &mdash; and the arrow keys move it. <code>--inline</code> is one value on a row. The text runs left to right on a right-to-left page too. <code>&lt;glk-code&gt;</code> in GlassKit Elements brings the copy, its confirmation and the measuring.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--md">
+        <figure class="glass-code">
+          <figcaption class="glass-code__caption" id="code-cap-en">Example payload (shortened)</figcaption>
+          <button class="glass-code__copy" type="button" aria-label="Copy: Example payload (shortened)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <pre class="glass-code__pre" tabindex="0" role="group" aria-labelledby="code-cap-en">{
+  "id": "a91f3c07e25b4d6f8c13e7a2",
+  "type": "item.created",
+  "item": {"no": 3105, "title": "Kick-off", "budget": 1200}
+}</pre>
+        </figure>
+        <figure class="glass-code glass-code--inline">
+          <figcaption class="glass-code__caption">Signature headers</figcaption>
+          <button class="glass-code__copy" type="button" aria-label="Copy: Signature headers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          <pre class="glass-code__pre">signature-id · signature-timestamp · signature</pre>
+        </figure>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;figure</span> <span class="attr">class=</span><span class="val">"glass-code"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;figcaption</span> <span class="attr">class=</span><span class="val">"glass-code__caption"</span> <span class="attr">id=</span><span class="val">"payload-caption"</span><span class="tag">&gt;</span>Example payload<span class="tag">&lt;/figcaption&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-code__copy"</span> <span class="attr">type=</span><span class="val">"button"</span> <span class="attr">aria-label=</span><span class="val">"Copy: Example payload"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;&lt;/svg&gt;</span><span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;pre</span> <span class="attr">class=</span><span class="val">"glass-code__pre"</span> <span class="attr">tabindex=</span><span class="val">"0"</span> <span class="attr">role=</span><span class="val">"group"</span> <span class="attr">aria-labelledby=</span><span class="val">"payload-caption"</span>
+       <span class="attr">style=</span><span class="val">"--gl-code-max-height: 240px"</span><span class="tag">&gt;</span>{ "event": "item.created" }<span class="tag">&lt;/pre&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></div>
+    </div>
+    <p>The caption has the size of a field&rsquo;s label: the block stands among fields. Give a block that scrolls <code>tabindex="0"</code>, <code>role="group"</code> and <code>aria-labelledby</code> on its caption, and leave them off a block that does not &mdash; <code>&lt;glk-code&gt;</code> measures it. The ground, the colour and the size of the text are hooks, unset by default: <code>--gl-code-bg</code>, <code>--gl-code-color</code> (the text colour) and <code>--gl-code-font-size</code> (13&nbsp;px).</p>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-code</code></td><td>The <code>&lt;figure&gt;</code>: the caption and the button on one row, the text below them</td></tr>
+        <tr><td><code>__caption</code></td><td>The <code>&lt;figcaption&gt;</code>, the block&rsquo;s name, in a field label&rsquo;s size; hidden while empty</td></tr>
+        <tr><td><code>__copy</code></td><td>The copy button: a 32&nbsp;px square with a 44&nbsp;px target at the caption&rsquo;s end; <code>aria-label</code> names it</td></tr>
+        <tr><td><code>__pre</code></td><td>The text in the fixed-width font, 13&nbsp;px, in a well; scrolls sideways, and down above <code>--gl-code-max-height</code>; <code>data-more-below</code> fades its last 16&nbsp;px; a muted dash while empty</td></tr>
+        <tr><td><code>--wrap</code></td><td>Long lines break at any character and keep their indent</td></tr>
+        <tr><td><code>--inline</code></td><td>One value on a row: the caption above it, the value in a small well cut with an ellipsis, the button at the row&rsquo;s end</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- FIGURES -->
+  <section class="docs-section" id="figures">
+    <h2>Figures</h2>
+    <p>Small marks that say what a column of records or a group adds up to (since 1.44.0) &mdash; in a table&rsquo;s summary row, a list of groups, a tile &mdash; without a chart library. <code>.glass-distribution</code> is one bar split into parts in proportion to their counts, <code>.glass-meter</code> one share against its whole, <code>.glass-columns</code> one small column per period with the current one in colour. A mark never carries text: the figure beside it, <code>.glass-figure-line</code>, is the information, and the mark repeats it. Name the mark from its data &mdash; <code>role="img"</code> with <code>aria-label="Status of 1,238 records: Open 980, Pending 221, Done 37"</code>, a meter with <code>role="meter"</code> and its values. GlassKit Elements&rsquo; <code>&lt;glk-distribution&gt;</code>, <code>&lt;glk-meter&gt;</code> and <code>&lt;glk-columns&gt;</code> work out the parts, the names and the buttons.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end;">
+        <div class="gl-stack" style="gap:5px">
+          <div class="glass-distribution" role="img" aria-label="Status of 1,238 records: Open 980, Pending 221, Done 37"><span class="glass-distribution__part" style="flex-grow:980"></span><span class="glass-distribution__part glass-distribution__part--2" style="flex-grow:221"></span><span class="glass-distribution__part glass-distribution__part--3" style="flex-grow:37"></span></div>
+          <div class="glass-figure-line"><span class="glass-figure-line__value">79&nbsp;%</span><span class="glass-figure-line__label">Open</span></div>
+        </div>
+        <div class="gl-stack" style="gap:5px">
+          <div class="glass-meter" role="meter" aria-label="Share of yes" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="glass-meter__fill" style="width:92%"></div></div>
+          <div class="glass-figure-line"><span class="glass-figure-line__value">92&nbsp;%</span><span class="glass-figure-line__label">yes</span></div>
+        </div>
+        <div class="gl-stack" style="gap:5px">
+          <div><div class="glass-columns" role="img" aria-label="Records per week: W38 84, W39 86, W40 88, W41 85, W42 92, W43 88, W44 91, W45 93, W46 89, W47 92, W48 94, W49 41 (current)"><span class="glass-columns__col" style="height:89%"></span><span class="glass-columns__col" style="height:91%"></span><span class="glass-columns__col" style="height:94%"></span><span class="glass-columns__col" style="height:90%"></span><span class="glass-columns__col" style="height:98%"></span><span class="glass-columns__col" style="height:94%"></span><span class="glass-columns__col" style="height:97%"></span><span class="glass-columns__col" style="height:99%"></span><span class="glass-columns__col" style="height:95%"></span><span class="glass-columns__col" style="height:98%"></span><span class="glass-columns__col" style="height:100%"></span><span class="glass-columns__col glass-columns__col--current" style="height:44%"></span></div></div>
+          <div class="glass-figure-line"><span class="glass-figure-line__value">96</span><span class="glass-figure-line__label">per week</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-distribution"</span> <span class="attr">role=</span><span class="val">"img"</span> <span class="attr">aria-label=</span><span class="val">"Status of 1,238 records: Open 980, Pending 221, Done 37"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-distribution__part"</span> <span class="attr">style=</span><span class="val">"flex-grow: 980"</span><span class="tag">&gt;&lt;/span&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-distribution__part glass-distribution__part--2"</span> <span class="attr">style=</span><span class="val">"flex-grow: 221"</span><span class="tag">&gt;&lt;/span&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-distribution__part glass-distribution__part--3"</span> <span class="attr">style=</span><span class="val">"flex-grow: 37"</span><span class="tag">&gt;&lt;/span&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-figure-line"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-figure-line__value"</span><span class="tag">&gt;</span>79 %<span class="tag">&lt;/span&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-figure-line__label"</span><span class="tag">&gt;</span>Open<span class="tag">&lt;/span&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-meter"</span> <span class="attr">role=</span><span class="val">"meter"</span> <span class="attr">aria-label=</span><span class="val">"Share of yes"</span> <span class="attr">aria-valuenow=</span><span class="val">"92"</span> <span class="attr">aria-valuemin=</span><span class="val">"0"</span> <span class="attr">aria-valuemax=</span><span class="val">"100"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-meter__fill"</span> <span class="attr">style=</span><span class="val">"width: 92%"</span><span class="tag">&gt;&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-columns"</span> <span class="attr">role=</span><span class="val">"img"</span> <span class="attr">aria-label=</span><span class="val">"Records per week: W38 84, …, W49 41 (current)"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-columns__col"</span> <span class="attr">style=</span><span class="val">"height: 89%"</span><span class="tag">&gt;&lt;/span&gt;</span> …
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-columns__col glass-columns__col--current"</span> <span class="attr">style=</span><span class="val">"height: 44%"</span><span class="tag">&gt;&lt;/span&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+    <p>The colours are a categorical palette, new in the tokens: <code>--gl-palette-1</code> to <code>-3</code> for the first three values of a list, <code>--gl-figure-muted</code>, a quiet grey, for every further one and for the periods that are not the current one. The colour follows the value, never its rank: <code>__part--2</code>, <code>--3</code> and <code>--other</code> name the value&rsquo;s place in its own list &mdash; Open, Pending, Done, not the largest first &mdash;, so a value keeps its colour when the page sorts or filters: a filtered value&rsquo;s part goes (or takes <code>hidden</code>), the others keep their modifiers. Any other colour goes in <code>--gl-figure-tone</code>. Under protanopia and deuteranopia the three and the grey stay at least 10 apart (OKLab &Delta;E&nbsp;&times;100); the third is the lightest in the dark theme and the darkest in the light one, since a pink at the grey&rsquo;s lightness reads as that grey to a deuteranope.</p>
+    <p>Each mark lies in a well of its own, 2&nbsp;px wider than its parts on every side: the scrim the tinted badges lie on, deeper on glass on glass. In the dark theme a card on a card comes out at a luminance of 0.26 where the aurora shines through; only a near-white reaches 3:1 against that. In the well every part reads 3:1 or more, on the page, on a card, on a card on a card and in an opaque summary row, in both themes; neighbouring parts are kept apart by the 2&nbsp;px gaps, not by their colours. The meter&rsquo;s track is the well with 22&nbsp;% of the fill&rsquo;s tone over <code>--gl-meter-track</code>, as on the <a href="#progress">tinted progress bar</a>; <code>--success</code>, <code>--warning</code>, <code>--error</code>, <code>--info</code> and <code>--neutral</code> colour it, <code>--gl-meter-tone</code> takes a page&rsquo;s own. <code>--sm</code> draws 4&nbsp;px parts for dense rows. The marks are flat, without gloss, and change their length in 0.2&nbsp;s, not under <code>prefers-reduced-motion</code>.</p>
+    <p>The detail behind a bar, in a <a href="#popover">popover</a> at a summary cell: <code>.glass-distribution--list</code>, one row per value with its name in a <a href="#badge">tinted badge</a> of its colour, a bar as long as its share of the largest, the count and the share in tabular figures. The list lies in a well, as the drop zone does. <code>.glass-columns--axis</code> is the same for periods: a taller plot, lines and figures at 0, the half and the top, the first and the last period below.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--md" style="max-width:380px">
+        <div class="glass-distribution glass-distribution--list" role="list" aria-label="Status">
+          <div class="glass-distribution__row" role="listitem"><span class="glass-badge glass-badge--tone glass-distribution__name"><span>Open</span></span><span class="glass-distribution__bar" style="width:100%" aria-hidden="true"></span><span class="glass-distribution__count">980</span><span class="glass-distribution__share">79&nbsp;%</span></div>
+          <div class="glass-distribution__row glass-distribution__row--2" role="listitem"><span class="glass-badge glass-badge--tone glass-distribution__name"><span>Pending</span></span><span class="glass-distribution__bar" style="width:23%" aria-hidden="true"></span><span class="glass-distribution__count">221</span><span class="glass-distribution__share">18&nbsp;%</span></div>
+          <div class="glass-distribution__row glass-distribution__row--3" role="listitem"><span class="glass-badge glass-badge--tone glass-distribution__name"><span>Done</span></span><span class="glass-distribution__bar" style="width:4%" aria-hidden="true"></span><span class="glass-distribution__count">37</span><span class="glass-distribution__share">3&nbsp;%</span></div>
+        </div>
+        <div class="glass-columns glass-columns--axis" role="img" aria-label="Records per week: W38 84, W39 86, W40 88, W41 85, W42 92, W43 88, W44 91, W45 93, W46 89, W47 92, W48 94, W49 41 (current)">
+          <div class="glass-columns__plot"><span class="glass-columns__col" style="height:84%"></span><span class="glass-columns__col" style="height:86%"></span><span class="glass-columns__col" style="height:88%"></span><span class="glass-columns__col" style="height:85%"></span><span class="glass-columns__col" style="height:92%"></span><span class="glass-columns__col" style="height:88%"></span><span class="glass-columns__col" style="height:91%"></span><span class="glass-columns__col" style="height:93%"></span><span class="glass-columns__col" style="height:89%"></span><span class="glass-columns__col" style="height:92%"></span><span class="glass-columns__col" style="height:94%"></span><span class="glass-columns__col glass-columns__col--current" style="height:41%"></span></div>
+          <div class="glass-columns__axis" aria-hidden="true"><span>100</span><span>50</span><span>0</span></div>
+          <div class="glass-columns__periods" aria-hidden="true"><span>W38</span><span>W49 (current)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-distribution glass-distribution--list"</span> <span class="attr">role=</span><span class="val">"list"</span> <span class="attr">aria-label=</span><span class="val">"Status"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-distribution__row glass-distribution__row--2"</span> <span class="attr">role=</span><span class="val">"listitem"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-badge glass-badge--tone glass-distribution__name"</span><span class="tag">&gt;&lt;span&gt;</span>Pending<span class="tag">&lt;/span&gt;&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-distribution__bar"</span> <span class="attr">style=</span><span class="val">"width: 23%"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-distribution__count"</span><span class="tag">&gt;</span>221<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-distribution__share"</span><span class="tag">&gt;</span>18 %<span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-columns glass-columns--axis"</span> <span class="attr">role=</span><span class="val">"img"</span> <span class="attr">aria-label=</span><span class="val">"…"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-columns__plot"</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-columns__col"</span> <span class="attr">style=</span><span class="val">"height: 84%"</span><span class="tag">&gt;&lt;/span&gt;</span> …<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-columns__axis"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span><span class="tag">&lt;span&gt;</span>100<span class="tag">&lt;/span&gt;&lt;span&gt;</span>50<span class="tag">&lt;/span&gt;&lt;span&gt;</span>0<span class="tag">&lt;/span&gt;&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-columns__periods"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span><span class="tag">&lt;span&gt;</span>W38<span class="tag">&lt;/span&gt;&lt;span&gt;</span>W49 (current)<span class="tag">&lt;/span&gt;&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+    <p>A page that filters by a value makes its parts, rows or columns <code>&lt;button&gt;</code>s, named by what a press does (&ldquo;Open, 980 records, filter&rdquo;): a part&rsquo;s target reaches 8&nbsp;px above and below it, the others step back while one is hovered or has the keyboard, and the keyboard&rsquo;s mark is an outline in <code>--gl-focus-ring</code>; a row takes the hover and the ring of an interactive list row. A part 3&nbsp;px wide is no target for a finger: offer the same choice in the list. In forced colors the marks keep the text colour, &ldquo;other&rdquo; <code>GrayText</code>, the current column <code>Highlight</code>, the meter&rsquo;s whole an edge.</p>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-distribution</code></td><td>The bar: a well, at least <code>--gl-figure-min-width</code> (86&nbsp;px) wide; <code>__part</code>s <code>--gl-figure-height</code> (8&nbsp;px) high, at least 3&nbsp;px wide, 2&nbsp;px apart (<code>--gl-figure-gap</code>), each as wide as its <code>flex-grow</code></td></tr>
+        <tr><td><code>__part--2 / --3 / --other</code></td><td>The value&rsquo;s place: <code>--gl-palette-2</code>, <code>-3</code>, <code>--gl-figure-muted</code>; without one <code>--gl-palette-1</code>; <code>--gl-figure-tone</code> a colour of its own</td></tr>
+        <tr><td><code>.glass-meter</code>, <code>__fill</code></td><td>A share: the fill as wide as it, in a track tinted in its tone over <code>--gl-meter-track</code></td></tr>
+        <tr><td><code>.glass-meter--success / --warning / --error / --info / --neutral</code></td><td>The fill in a state colour, or in the text colour at 75&nbsp;%; <code>--gl-meter-tone</code> one of the page&rsquo;s own</td></tr>
+        <tr><td><code>.glass-distribution--sm</code>, <code>.glass-meter--sm</code></td><td>4&nbsp;px parts and fill, for dense rows</td></tr>
+        <tr><td><code>.glass-columns</code>, <code>__col</code>, <code>__col--current</code></td><td>Columns <code>--gl-columns-width</code> (6&nbsp;px) wide, up to <code>--gl-columns-height</code> (16&nbsp;px) high, as high as their <code>height</code>; the grey, the current one <code>--gl-palette-1</code></td></tr>
+        <tr><td><code>.glass-columns--axis</code>, <code>__plot</code>, <code>__axis</code>, <code>__periods</code></td><td>With a scale, in a well: a plot <code>--gl-columns-axis-height</code> (80&nbsp;px) high, lines at the half and the top, their figures at the end, the first and the last period below</td></tr>
+        <tr><td><code>.glass-distribution--list</code></td><td>The detail list, in a well, on one grid: <code>__row</code> (<code>--gl-figure-row-height</code>, 36&nbsp;px) with <code>__name</code> (a <code>.glass-badge--tone</code>), <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__row--2 / --3 / --other</code></td></tr>
+        <tr><td><code>.glass-figure-line</code>, <code>__value</code>, <code>__label</code></td><td>The figure: the value semibold, the word after it on the baseline in <code>--gl-figure-label-color</code>, tabular figures</td></tr>
+        <tr><td><code>.glass-figure-line--split</code></td><td>The word at the start, the value at the end (&ldquo;Sum &hellip; 12,480&rdquo;)</td></tr>
+        <tr><td><code>button.glass-distribution__part</code>, <code>__row</code>, <code>button.glass-columns__col</code></td><td>Parts, rows and columns to press: a larger target, the others step back, the focus ring</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="docs-section" id="split">
+    <h2>Split surface</h2>
+    <p>A surface for wide tools (since 1.44.0): three panes of glass side by side &mdash; a rail of navigation at the start (<code>__rail</code>), the work area (<code>__main</code>) and a column of details at the end (<code>__aside</code>), <code>--gl-split-gap</code> apart and as high as their container. Sections, a form, the chosen field; saved views, a table, the chosen record. A pane&rsquo;s head (<code>__head</code>) and foot (<code>__foot</code>) stay at its two ends, each with a line towards its body (<code>__body</code>), which scrolls. As the surface narrows, its parts give way in a fixed order: <code>--rail-folded</code> takes the rail&rsquo;s column away, and its navigation goes into a <a href="#popover">popover</a> behind <code>__railbutton</code>, first in the work area&rsquo;s head; <code>--aside-sheet</code> takes the detail column away, and its content goes into a modeless <a href="#sheet">sheet</a> inside the surface (<code>__sheet</code>), at its end or from below. <code>--narrow</code> and <code>--wide</code> pick the narrow and the wide widths of the columns. The panes are glass for the controls in them, and in dark mode they lie on <code>--gl-split-scrim</code>, so muted text reads 4.5:1 on them. <code>&lt;glk-split&gt;</code> in GlassKit Elements measures its own width, sets the modifiers and moves the content.</p>
+    <div class="docs-preview">
+      <div class="gl-stack gl-stack--md">
+        <div class="glass-split" style="height:300px; --gl-split-rail-width:180px; --gl-split-aside-width:230px">
+          <div class="glass-split__pane glass-split__rail">
+            <nav class="glass-split__nav" aria-label="Sections">
+              <div class="glass-split__list"><ul class="glass-list glass-list--bare">
+                <li class="glass-list__item glass-list__item--interactive is-selected" aria-current="page"><div class="glass-list__content"><div class="glass-list__title">Projects</div></div><div class="glass-list__trailing">1,238</div></li>
+                <li class="glass-list__item glass-list__item--interactive"><div class="glass-list__content"><div class="glass-list__title">Contacts</div></div><div class="glass-list__trailing">148</div></li>
+                <li class="glass-list__item glass-list__item--interactive"><div class="glass-list__content"><div class="glass-list__title">Invoices</div></div><div class="glass-list__trailing">26</div></li>
+              </ul></div>
+              <div class="glass-split__foot"><ul class="glass-list glass-list--bare"><li class="glass-list__item glass-list__item--interactive"><div class="glass-list__content"><div class="glass-list__title">Settings</div></div></li></ul></div>
+            </nav>
+          </div>
+          <div class="glass-split__pane glass-split__main">
+            <div class="glass-split__head"><div class="glass-segmented" role="group" aria-label="View"><button class="glass-segmented__item" aria-pressed="false">Overview</button><button class="glass-segmented__item" aria-pressed="true">Fields</button><button class="glass-segmented__item" aria-pressed="false">Rules</button></div></div>
+            <div class="glass-split__body"><p class="gl-text-muted gl-text-sm">The work area: the chosen section&rsquo;s form, a table of records.</p></div>
+          </div>
+          <aside class="glass-split__pane glass-split__aside" aria-label="Field">
+            <div class="glass-split__head"><strong>Email</strong><span class="gl-text-muted gl-text-sm">Text field</span></div>
+            <div class="glass-split__body"><div class="glass-input-group"><label class="glass-label" for="docs-split-label">Label</label><input class="glass-input" id="docs-split-label" value="Email"></div></div>
+            <div class="glass-split__foot"><span class="gl-text-muted gl-text-sm">Saved 2 min ago</span></div>
+          </aside>
+        </div>
+        <div class="glass-split glass-split--rail-folded glass-split--aside-sheet" style="height:300px">
+          <div class="glass-split__pane glass-split__main">
+            <div class="glass-split__head">
+              <div class="glass-popover-anchor"><button class="glass-split__railbutton" type="button" aria-expanded="false" aria-controls="docs-split-nav"><svg class="glass-split__railbutton-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/></svg><span class="glass-split__railbutton-label">Projects</span><svg class="glass-split__railbutton-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+              <div class="glass-segmented" role="group" aria-label="View"><button class="glass-segmented__item" aria-pressed="true">Fields</button><button class="glass-segmented__item" aria-pressed="false">Rules</button></div>
+            </div>
+            <div class="glass-split__body"><p class="gl-text-muted gl-text-sm">Narrow: the rail behind its button, the details in a sheet over the end of the work area.</p></div>
+          </div>
+          <div class="glass-sheet-overlay glass-sheet-overlay--end glass-sheet-overlay--modeless glass-sheet-overlay--contained glass-split__sheet is-active">
+            <div class="glass-sheet" role="dialog" aria-label="Field"><div class="glass-sheet__head"><div class="glass-sheet__heading"><h2 class="glass-sheet__title">Email</h2></div></div><div class="glass-sheet__body"><div class="glass-input-group"><label class="glass-label" for="docs-split-label-2">Label</label><input class="glass-input" id="docs-split-label-2" value="Email"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__pane glass-split__rail"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;nav</span> <span class="attr">class=</span><span class="val">"glass-split__nav"</span> <span class="attr">aria-label=</span><span class="val">"Sections"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__list"</span><span class="tag">&gt;</span>…rows…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__foot"</span><span class="tag">&gt;</span>…Settings, Archive…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/nav</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__pane glass-split__main"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__head"</span><span class="tag">&gt;</span>…tabs, actions…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__body"</span><span class="tag">&gt;</span>…the work area…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;aside</span> <span class="attr">class=</span><span class="val">"glass-split__pane glass-split__aside"</span> <span class="attr">aria-label=</span><span class="val">"Field"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__head"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div</span><span class="tag">&gt;</span> <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__body"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div</span><span class="tag">&gt;</span> <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__foot"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/aside</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- Narrow: the navigation in a popover behind the button, the details in a sheet --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split glass-split--rail-folded glass-split--aside-sheet"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__pane glass-split__main"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__head"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-popover-anchor"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-split__railbutton"</span> <span class="attr">aria-expanded=</span><span class="val">"false"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">class=</span><span class="val">"glass-split__railbutton-icon"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/svg&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-split__railbutton-label"</span><span class="tag">&gt;</span>Projects<span class="tag">&lt;/span&gt;</span><span class="tag">&lt;svg</span> <span class="attr">class=</span><span class="val">"glass-split__railbutton-chevron"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/svg&gt;&lt;/button&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-popover glass-popover--start"</span><span class="tag">&gt;</span>…the same glass-split__nav…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+      …tabs…
+    <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-split__body"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;dialog</span> <span class="attr">class=</span><span class="val">"glass-sheet-overlay glass-sheet-overlay--end glass-sheet-overlay--modeless glass-sheet-overlay--contained glass-split__sheet"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/dialog</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></div>
+    </div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-split</code></td><td>The surface: the panes in a row, <code>--gl-split-gap</code> (20&nbsp;px) apart, as high as its container, at most <code>--gl-split-cap</code> (2240&nbsp;px) wide and centred</td></tr>
+        <tr><td><code>__pane</code></td><td>A pane of glass: a gradient from <code>--gl-surface-2</code> to <code>--gl-surface-1</code> on <code>--gl-split-scrim</code>, the card&rsquo;s corners and shadow, a fine edge; glass for the controls in it</td></tr>
+        <tr><td><code>__rail</code>, <code>__main</code>, <code>__aside</code></td><td>The rail (<code>--gl-split-rail-width</code>, 264&nbsp;px), the work area (the rest), the detail column (<code>--gl-split-aside-width</code>, 400&nbsp;px)</td></tr>
+        <tr><td><code>__head</code>, <code>__body</code>, <code>__foot</code></td><td>A pane&rsquo;s head and foot, at its ends with a line towards the body; the body scrolls</td></tr>
+        <tr><td><code>__nav</code>, <code>__list</code></td><td>The rail&rsquo;s navigation, in the rail or folded in the popover; its rows, which scroll above the foot</td></tr>
+        <tr><td><code>__railbutton</code> (<code>-icon</code>, <code>-label</code>, <code>-chevron</code>)</td><td>The folded rail&rsquo;s button: where the user is, cut with an ellipsis; <code>aria-expanded="true"</code> turns the chevron</td></tr>
+        <tr><td><code>__sheet</code></td><td>On the details&rsquo; <code>.glass-sheet-overlay</code>: as wide as the column, <code>--gl-split-sheet-inset</code> (12&nbsp;px) from the edges; from below as wide as the surface</td></tr>
+        <tr><td><code>--rail-folded</code> / <code>--aside-sheet</code></td><td>The rail&rsquo;s column taken away / the detail column taken away</td></tr>
+        <tr><td><code>--narrow</code> / <code>--wide</code></td><td>The columns at <code>--gl-split-aside-width-narrow</code> (372&nbsp;px) / at <code>--gl-split-rail-width-wide</code> (280&nbsp;px) and <code>--gl-split-aside-width-wide</code> (440&nbsp;px)</td></tr>
+      </tbody>
+    </table></div>
+    <p>A sheet from below may float (since 1.44.0): <code>--gl-sheet-bottom-inset</code> keeps it that far from the overlay&rsquo;s sides and foot, with all its corners rounded, and <code>--gl-sheet-bottom-width</code> (560&nbsp;px) is the widest it grows. The split&rsquo;s sheet sets both; unset, a sheet from below looks as before.</p>
+  </section>
+
+  <!-- CHIP FIELD -->
+  <section class="docs-section" id="chip-field">
+    <h2>Chip field</h2>
+    <p>A field that holds its chosen values as chips (since 1.44.0), with a text input after the last one: links to other records, the values of a choice that allows several, tags, recipients. The box is an <a href="#input"><code>.glass-input</code></a> that grows with its rows; <code>__chips</code> wraps the chips, a <code>__more</code> for the folded ones and the <code>__input</code>, and <code>__icon</code> stands at the end, a magnifier or a chevron. A chip is <code>.glass-chip</code>: <code>--link</code> for a record, a tint of the primary over the state scrim; on a <a href="#badge"><code>.glass-badge</code></a>, with <code>--tone</code>, a value of a choice in its colour. The &times; of every chip, <code>__remove</code> on a 24&nbsp;px target, shows while the field has the focus. <code>--folded</code> keeps one line: the chips that do not fit are <code>[hidden]</code> behind &ldquo;+n&rdquo;. The suggestions are a <a href="#menu"><code>.glass-menu</code></a> with <code>__menu</code>, as wide as the field, over the scrim of glass on glass. <code>&lt;glk-chip-field&gt;</code> in GlassKit Elements brings the combobox, the keyboard, the folding and the form.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--sm">
+        <div class="glass-input-group">
+          <label class="glass-label" for="docs-chips-orders">Linked orders</label>
+          <div class="glass-input glass-chip-field is-focused">
+            <div class="glass-chip-field__chips">
+              <div class="glass-chip-field__values" role="list" aria-label="Linked orders, 2 chosen">
+                <span class="glass-chip glass-chip--link" role="listitem"><a class="glass-chip__label" href="#chip-field"><span class="glass-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span><span class="glass-chip__text">Order 3105</span></a><button class="glass-chip__remove" type="button" aria-label="Remove Order 3105"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button></span>
+                <span class="glass-chip glass-chip--link" role="listitem"><a class="glass-chip__label" href="#chip-field"><span class="glass-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span><span class="glass-chip__text">Order 2950</span></a><button class="glass-chip__remove" type="button" aria-label="Remove Order 2950"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button></span>
+              </div>
+              <input class="glass-chip-field__input" id="docs-chips-orders" role="combobox" aria-expanded="true" aria-controls="docs-chips-list" aria-autocomplete="list" value="29">
+            </div>
+            <span class="glass-chip-field__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16" y2="16"/></svg></span>
+          </div>
+        </div>
+        <div class="glass-menu glass-chip-field__menu" id="docs-chips-list" role="listbox" aria-label="Linked orders" aria-multiselectable="true">
+          <div class="glass-menu__item is-focused" role="option" aria-selected="false"><span class="glass-menu__label">Order <span class="glass-chip-field__match">29</span>88 <span class="glass-chip-field__detail"><span aria-hidden="true">&middot; </span>Example Ltd.</span></span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></div>
+          <div class="glass-menu__item" role="option" aria-selected="false"><span class="glass-menu__label">Order <span class="glass-chip-field__match">29</span>71 <span class="glass-chip-field__detail"><span aria-hidden="true">&middot; </span>Example Ltd.</span></span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></div>
+          <div class="glass-menu__item is-checked" role="option" aria-selected="true"><span class="glass-menu__label">Order <span class="glass-chip-field__match">29</span>50 <span class="glass-chip-field__detail"><span aria-hidden="true">&middot; </span>Example Ltd.</span></span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></div>
+        </div>
+        <div class="glass-input glass-chip-field glass-chip-field--folded">
+          <div class="glass-chip-field__chips">
+            <div class="glass-chip-field__values" role="list" aria-label="Range, 4 chosen">
+              <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#0a84ff"><span class="glass-chip__label"><span class="glass-chip__text">Indoor</span></span></span>
+              <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#f5a623"><span class="glass-chip__label"><span class="glass-chip__text">Outdoor</span></span></span>
+              <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#ff375f" hidden><span class="glass-chip__label"><span class="glass-chip__text">Online</span></span></span>
+              <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#30b0c7" hidden><span class="glass-chip__label"><span class="glass-chip__text">Phone</span></span></span>
+            </div>
+            <button class="glass-chip-field__more" type="button" tabindex="-1" aria-label="2 more">+2</button>
+            <input class="glass-chip-field__input" role="combobox" aria-label="Range" aria-expanded="false" aria-autocomplete="list">
+          </div>
+          <span class="glass-chip-field__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-input glass-chip-field"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-chip-field__chips"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-chip-field__values"</span> <span class="attr">role=</span><span class="val">"list"</span> <span class="attr">aria-label=</span><span class="val">"Linked orders, 2 chosen"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-chip glass-chip--link"</span> <span class="attr">role=</span><span class="val">"listitem"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;a</span> <span class="attr">class=</span><span class="val">"glass-chip__label"</span> <span class="attr">href=</span><span class="val">"/orders/3105"</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-chip__icon"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span><span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-chip__text"</span><span class="tag">&gt;</span>Order 3105<span class="tag">&lt;/span</span><span class="tag">&gt;</span><span class="tag">&lt;/a</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-chip__remove"</span> <span class="attr">type=</span><span class="val">"button"</span> <span class="attr">aria-label=</span><span class="val">"Remove Order 3105"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span><span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-chip glass-badge glass-badge--tone"</span> <span class="attr">role=</span><span class="val">"listitem"</span> <span class="attr">style=</span><span class="val">"--gl-badge-tone:#0a84ff"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-chip-field__more"</span> <span class="attr">type=</span><span class="val">"button"</span> <span class="attr">aria-label=</span><span class="val">"2 more"</span> <span class="attr">hidden</span><span class="tag">&gt;</span>+2<span class="tag">&lt;/button</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">class=</span><span class="val">"glass-chip-field__input"</span> <span class="attr">role=</span><span class="val">"combobox"</span> <span class="attr">aria-expanded=</span><span class="val">"false"</span> <span class="attr">aria-autocomplete=</span><span class="val">"list"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/div</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-chip-field__icon"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span><span class="tag">&lt;svg</span> <span class="attr">…</span><span class="tag">&gt;</span><span class="tag">&lt;/svg</span><span class="tag">&gt;</span><span class="tag">&lt;/span</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/div</span><span class="tag">&gt;</span></div>
+    </div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-chip-field</code></td><td>On a <code>.glass-input</code>: the field&rsquo;s box, from <code>--gl-control-height</code> high, growing with its rows; the field&rsquo;s focus ring while anything in it has the focus, or with <code>.is-focused</code></td></tr>
+        <tr><td><code>__chips</code>, <code>__values</code>, <code>__input</code>, <code>__icon</code></td><td>The chips, wrapped at <code>--gl-chip-field-gap</code> (6&nbsp;px), up to <code>--gl-chip-field-rows</code> rows before it scrolls; their list, <code>role="list"</code>, without a box of its own; the text input; the magnifier or the chevron</td></tr>
+        <tr><td><code>__more</code>, <code>--folded</code></td><td>&ldquo;+n&rdquo;, a pill on the well of a neutral badge; one line, the chips that do not fit <code>[hidden]</code></td></tr>
+        <tr><td><code>--readonly</code>, <code>--disabled</code></td><td>No input and no &times;; 40&nbsp;% opacity, nothing reacts</td></tr>
+        <tr><td><code>.glass-chip</code></td><td>A value, <code>--gl-chip-height</code> (24&nbsp;px) high: <code>__label</code> with <code>__icon</code> and <code>__text</code>, cut with an ellipsis; <code>__remove</code>, the &times; on a 24&nbsp;px target</td></tr>
+        <tr><td><code>--link</code>, <code>.glass-badge.glass-chip</code></td><td>A record: the primary at 7&nbsp;% over the state scrim, the ink of a primary badge; a value in the badge&rsquo;s look, toned with <code>.glass-badge--tone</code></td></tr>
+        <tr><td><code>__menu</code></td><td>On a <code>.glass-menu</code>: the suggestions, as wide as the field, no narrower than <code>--gl-chip-field-menu-min</code> (260&nbsp;px), over <code>--gl-chip-field-menu-scrim</code>; rows with <code>.is-focused</code> and <code>.is-checked</code></td></tr>
+        <tr><td><code>__detail</code>, <code>__match</code>, <code>__dot</code></td><td>A row&rsquo;s second part in the small text; the typed part, semibold; a value&rsquo;s tone</td></tr>
+        <tr><td><code>__empty</code>, <code>__loading</code>, <code>__footer</code></td><td>The row of no match; two skeleton rows; rows of the page&rsquo;s own under a line</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <!-- UTILITIES -->
   <section class="docs-section" id="utilities">
     <h2>Utilities</h2>
@@ -4075,13 +4522,17 @@ toast.classList.add('is-visible');</div>
         <tr><td>Skeleton</td><td><code>.glass-skeleton</code></td><td><code>__line</code>, <code>__line--title</code></td></tr>
         <tr><td>Table</td><td><code>.glass-table</code></td><td><code>-wrap</code>, <code>-wrap--sticky</code>, <code>-frame</code>, <code>__num</code>, <code>__muted</code>, <code>__sort</code>, <code>__sort-icon</code>, <code>[aria-sort]</code>, <code>__actions</code>, <code>__empty</code>, <code>--sticky</code>, <code>--scrolls</code>, <code>--list</code>; <code>--sticky-first</code>, <code>-frame--sticky-first</code>, <code>__select</code>, <code>tr.is-selected</code> (since 1.42.0)</td></tr>
         <tr><td>Prose</td><td><code>.glass-prose</code></td><td>–</td></tr>
+        <tr><td>Code</td><td><code>.glass-code</code></td><td><code>__caption</code>, <code>__copy</code>, <code>__pre</code>, <code>--wrap</code>, <code>--inline</code> (since 1.44.0)</td></tr>
         <tr><td>Segmented</td><td><code>.glass-segmented</code></td><td><code>--full</code>, <code>--scroll</code>, <code>--wrap</code>, <code>--icons</code>, <code>__item</code>, <code>__item--success</code>/<code>--warning</code>/<code>--error</code>, <code>__dot</code>, <code>__icon</code>, <code>__badge</code>, <code>[aria-pressed]</code>, <code>--droplet</code>, <code>--sm</code> (since 1.42.0)</td></tr>
         <tr><td>Steps</td><td><code>.glass-steps</code></td><td><code>__item</code>, <code>__item--done</code>, <code>__item--current</code>, <code>__num</code>, <code>__label</code>, <code>__line</code></td></tr>
         <tr><td>Sheet</td><td><code>.glass-sheet-overlay</code> + <code>.glass-sheet</code></td><td><code>.is-active</code>, <code>--inline</code>, <code>__grip</code>, <code>__title</code>, <code>__body</code>, <code>__actions</code>; overlay <code>--start</code>, <code>--end</code>, <code>--modeless</code>, <code>--contained</code> (since 1.42.0)</td></tr>
+        <tr><td>Split</td><td><code>.glass-split</code></td><td><code>__pane</code>, <code>__rail</code>, <code>__main</code>, <code>__aside</code>, <code>__head</code>, <code>__body</code>, <code>__foot</code>, <code>__railbutton</code>, <code>__sheet</code>, <code>--rail-folded</code>, <code>--aside-sheet</code>, <code>--narrow</code>, <code>--wide</code> (since 1.44.0)</td></tr>
         <tr><td>Empty state</td><td><code>.glass-empty</code></td><td><code>__icon</code>, <code>__title</code>, <code>__text</code>, <code>__action</code></td></tr>
         <tr><td>Date strip</td><td><code>.glass-date-strip</code></td><td><code>__day</code>, <code>__day--today</code>, <code>__wd</code>, <code>__num</code>, <code>__mark</code>, <code>__mark--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>, <code>[aria-pressed]</code>, <code>:disabled</code></td></tr>
         <tr><td>Calendar</td><td><code>.glass-calendar</code></td><td><code>__head</code>, <code>__title</code>, <code>__nav</code>, <code>__grid</code>, <code>__wd</code>, <code>__day</code>, <code>__day--today</code>, <code>__day--other</code>, <code>__marks</code>, <code>__mark--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>, <code>[aria-pressed]</code>, <code>[aria-disabled]</code></td></tr>
+        <tr><td>Month</td><td><code>.glass-month</code></td><td><code>__head</code>, <code>__nav</code>, <code>__title</code>, <code>__today</code>, <code>__meta</code>, <code>__end</code>, <code>__grid</code>, <code>__week</code>, <code>__week--head</code>, <code>__weekday</code>, <code>__day</code>, <code>__day--today</code>, <code>__day--other</code>, <code>__num</code>, <code>__item</code>, <code>__item--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>/<code>--info</code>, <code>__more</code>, <code>__popover</code>, <code>__list</code>, <code>__foot</code>, <code>__empty</code>, <code>--week</code>, <code>--list</code>, <code>--bare</code> (since 1.44.0)</td></tr>
         <tr><td>Image picker</td><td><code>.glass-image-picker</code></td><td><code>__preview</code>, <code>__preview--round</code>, <code>__meta</code>, <code>__label</code>, <code>__hint</code>, <code>__actions</code></td></tr>
+        <tr><td>Drop zone</td><td><code>.glass-dropzone</code></td><td><code>__icon</code>, <code>__title</code>, <code>__hint</code>, <code>__file</code>, <code>__name</code>, <code>__size</code>, <code>__progress</code>, <code>__actions</code>; <code>.is-drop-target</code>, <code>--wrong</code>, <code>--ready</code>, <code>--disabled</code> (since 1.43.0)</td></tr>
         <tr><td>Popover</td><td><code>.glass-popover</code></td><td><code>--top</code>, <code>--start</code>, <code>--end</code>, <code>.is-open</code>, <code>[popover]</code>, <code>[data-side="top"]</code></td></tr>
         <tr><td>Tooltip</td><td><code>.glass-tooltip</code></td><td><code>[popover]</code>; <code>__hint</code>, a second line (since 1.39.0)</td></tr>
         <tr><td>Menu</td><td><code>.glass-menu</code></td><td><code>__item</code>, <code>__item--danger</code>, <code>__check</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__separator</code>, <code>__group-label</code>, <code>[aria-checked]</code>, <code>[aria-disabled]</code>, <code>.is-checked</code>, <code>.is-focused</code>, <code>.is-focus-visible</code>, <code>[popover]</code>; <code>--columns</code>, <code>__group</code>, <code>__icon--tile</code> (since 1.42.0)</td></tr>
@@ -4089,16 +4540,19 @@ toast.classList.add('is-visible');</div>
         <tr><td>Textarea</td><td><code>.glass-textarea</code></td><td><code>:disabled</code>; <code>.glass-textarea-wrap</code> with <code>__actions</code>, <code>--actions</code> (since 1.42.0)</td></tr>
         <tr><td>Select</td><td><code>.glass-select</code></td><td><code>:disabled</code>; a placeholder option in the placeholder colour (since 1.37.0)</td></tr>
         <tr><td>Search</td><td><code>.glass-search</code></td><td>–</td></tr>
+        <tr><td>Chip field</td><td><code>.glass-chip-field</code> + <code>.glass-chip</code></td><td><code>__chips</code>, <code>__input</code>, <code>__icon</code>, <code>__more</code>, <code>__menu</code>, <code>--folded</code>, <code>--readonly</code>, <code>--disabled</code>; <code>.glass-chip--link</code>, <code>__remove</code> (since 1.44.0)</td></tr>
         <tr><td>Toggle</td><td><code>.glass-toggle</code></td><td><code>:checked</code>, <code>:disabled</code>; <code>--label-start</code>, <code>--full</code> (since 1.39.0)</td></tr>
         <tr><td>Checkbox</td><td><code>.glass-checkbox</code></td><td><code>:checked</code>, <code>:indeterminate</code> (since 1.42.0), <code>:disabled</code></td></tr>
         <tr><td>Radio</td><td><code>.glass-radio</code></td><td><code>:checked</code>, <code>:disabled</code></td></tr>
         <tr><td>Range</td><td><code>.glass-range</code></td><td><code>:disabled</code></td></tr>
         <tr><td>Progress</td><td><code>.glass-progress</code></td><td><code>--sm</code>, <code>--lg</code>, <code>--success</code>, <code>--error</code></td></tr>
+        <tr><td>Small figures</td><td><code>.glass-distribution</code>, <code>.glass-meter</code>, <code>.glass-columns</code>, <code>.glass-figure-line</code></td><td><code>__part</code>, <code>__part--other</code>, <code>--list</code> with <code>__row</code>, <code>__name</code>, <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__fill</code> and the tones; <code>__col</code>, <code>__col--current</code>, <code>--axis</code>; <code>__value</code>, <code>__label</code>, <code>--split</code>; <code>--sm</code> (since 1.44.0)</td></tr>
         <tr><td>Modal</td><td><code>.glass-modal-overlay</code></td><td><code>.is-active</code></td></tr>
         <tr><td>Toast</td><td><code>.glass-toast</code></td><td><code>--success</code>, <code>--error</code>, <code>--warning</code>, <code>.is-visible</code>, <code>__action</code>, <code>__close</code>; <code>[popover]</code> in the top layer (since 1.39.0)</td></tr>
         <tr><td>Tab-Bar</td><td><code>.glass-tab-bar</code></td><td><code>__item</code> with <code>.is-active</code>, <code>__icon</code>, <code>__label</code>, <code>__badge</code> (<code>--dot</code> since 1.38.0), <code>__leading</code>, <code>__trailing</code>, <code>--droplet</code>, <code>--vertical</code>, <code>--rail</code>, <code>--labels</code>, <code>--start</code>, <code>--end</code>, <code>--top</code></td></tr>
         <tr><td>Tab-Bar Floating</td><td><code>.glass-tab-bar-dock</code> + <code>.glass-tab-bar--floating</code></td><td><code>__accessory</code>, <code>__accessory--accent</code>/<code>--success</code>/<code>--error</code>, <code>__accessory-item</code>, <code>__accessory-label</code>, <code>--accessory-left</code>, <code>-dock--vertical</code>, <code>-dock--start</code></td></tr>
         <tr><td>Breadcrumbs</td><td><code>.glass-<wbr>breadcrumbs</code></td><td><code>__list</code>, <code>__item</code>, <code>__crumb</code>, <code>__current</code>, <code>__overflow</code>, <code>__item--overflow</code>, <code>.is-drop-target</code>, <code>.is-drop-refused</code></td></tr>
+        <tr><td>Pager</td><td><code>.glass-pager</code></td><td><code>__range</code>, <code>__shown</code>, <code>__jump</code>, <code>__field</code>, <code>__sizes</code>, <code>__size</code>, <code>__nav</code>, <code>__page</code>, <code>__page--prev</code>, <code>__page--next</code>, <code>__page--current</code>, <code>__gap</code>, <code>--narrow</code>, <code>--lg</code> (since 1.44.0)</td></tr>
         <tr><td>Accordion</td><td><code>.glass-accordion</code></td><td><code>.is-open</code> on items; <code>__summary</code> beside the title (since 1.39.0)</td></tr>
       </tbody>
     </table></div>
@@ -4111,7 +4565,7 @@ toast.classList.add('is-visible');</div>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Feature</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td>Copy-paste HTML</td><td>All 38 components with exact nesting and BEM hierarchy</td></tr>
+        <tr><td>Copy-paste HTML</td><td>All 45 components with exact nesting and BEM hierarchy</td></tr>
         <tr><td>Design token tables</td><td>Colors, surfaces, blur, radii, spacing, shadows, typography</td></tr>
         <tr><td>State class mapping</td><td><code>is-active</code>, <code>is-open</code>, <code>is-visible</code>, <code>:checked</code> – where each belongs</td></tr>
         <tr><td>Composition patterns</td><td>6 full page layouts: Login, Dashboard, Form, Modal, Settings, Progress</td></tr>

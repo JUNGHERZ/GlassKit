@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.43.0) with 39 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.44.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -14,7 +14,7 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.43.0) wi
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
 
-> **New in 1.43.0 — tones, states and the parts of records.** A status says what kind of hint it is (`.glass-status--info`, `--success`, `--warning`, `--error`, with the new `--gl-color-info`) and comes small with an action (`--sm`, `__action`). Progress bars take `--warning`, `--neutral`, a tinted track and an indeterminate run; skeleton lines follow the text colour and a `__block` stands in for a picture. A checkbox shows an inherited value, a denial and a place on a photo (`--inherited`, `--denied`, `--on-media`, the radio too); a segmented row fades where more options wait, folds the rest into `__more`, and shows an inherited value. A list of cards and stacked rows, a reference above a text area's text, buttons of an input field, a modal for the whole window (`--media`, with a head for every modal), a drop zone (3.41), several sort keys and an action in a table's header, a table foot that stays, a second header row that sticks below the first, a span of days in the calendar, and a sheet from below whose actions stay in view. **Where a project drew its own status tones, file zone, reply quote, password buttons, full-window viewer, summary row or date range, replace that** (3.11–3.41).
+> **New in 1.44.0 — a code block, a pager, small figures, a month of records, a split surface and a chip field.** `.glass-code` holds text to read and copy, a block that scrolls or wraps or one value on a row (3.42). `.glass-pager` is the foot of a long list: the range, a jump, the page size and the page buttons (3.43). `.glass-distribution`, `.glass-meter`, `.glass-columns` and `.glass-figure-line` draw a distribution, a share and a few periods beside their figure, on a categorical palette, `--gl-palette-1` to `-3` (3.44). `.glass-month` lays records out by day (3.45); `.glass-split` sets a rail, a work area and a detail column side by side (3.46); `.glass-chip-field` holds chosen values as chips, with a list of suggestions (3.47). A sheet from below may float (`--gl-sheet-bottom-inset`, `--gl-sheet-bottom-width`), `--gl-list-trailing-shrink` works, and a badge and a button as wide as its text keep their text on one line. **Where a project drew its own code box, pager, marks of a summary row, month grid, three-pane editor or tag input, replace that** (3.42–3.47).
 
 > **New in 1.42.1 — the other glass gives its controls the card's values.** An accordion's item, a list and its tiles, the rows of a table as cards, a popover, a menu and the box of a text area with actions set the card's `--gl-ctx-*` values, and the deeper `--gl-nested-*` ones on other glass; each glass surface marks what lies in it with `--gl-in-glass-*`, through slots and shadow roots too (3.6). **Where a project lightened or darkened the controls in its lists, accordions or popovers by hand, check whether that is still needed.**
 
@@ -180,6 +180,10 @@ All visual values are controlled via CSS Custom Properties. For custom theming, 
 | `--gl-color-error` | `#ff3b30` | `#dc3545` | Error |
 | `--gl-color-warning` | `#ffcc00` | `#e6a800` | Warning |
 | `--gl-color-info` | `#0a84ff` | `#007aff` | A hint that is no state: the info tone of a status (since 1.43.0); `-surface`, `-border` and `-on-surface` as the other states |
+| `--gl-palette-1` / `-2` / `-3` | `#2d9df4` / `#e19000` / `#ff9ed2` | `#0076cb` / `#b87500` / `#a93163` | The categorical palette of the figures, the first three values of a list (since 1.44.0); 3:1 or more in their well, ≥ 10 apart under protanopia and deuteranopia (OKLab ΔE ×100) |
+| `--gl-figure-muted` | `#989898` | `#7b868e` | The figures' quiet grey: further values ("other"), the periods that are not the current one (since 1.44.0) |
+| `--gl-meter-track` | `rgba(0,0,0,0.30)` | `rgba(255,255,255,0.30)` | The ground of a meter's track, under 22 % of its tone (since 1.44.0) |
+| `--gl-figure-label-color` | `var(--gl-color-text)` | `initial` → the muted text | The word of a figure line (since 1.44.0) |
 | `--gl-color-success-dark` | `#2da44e` | `#1e7e34` | Gradient end / stronger fill |
 | `--gl-color-error-dark` | `#d63027` | `#b02a37` | Gradient end / stronger fill |
 
@@ -1733,7 +1737,7 @@ iOS-style grouped settings list. Items can carry a leading icon, a title with op
 ```
 
 
-**Cards and stacked rows (since 1.43.0).** `.glass-list--cards`: every row a pane of glass of its own (the list's surface, edge light and shadow), `--gl-list-card-gap` between them, no dividers, in the row's layout — not the tile's; the chosen card wears a 2px ring of `--gl-list-card-selected-ring`. In a shadow root put `.glass-list__item--card` on the row. `.glass-list__item--stacked` moves the trailing content under the text in a narrow row (GlassKit Elements: `<glk-list stack-below="400px">`); `--gl-list-trailing-shrink: 1` lets the trailing content give way first.
+**Cards and stacked rows (since 1.43.0).** `.glass-list--cards`: every row a pane of glass of its own (the list's surface, edge light and shadow), `--gl-list-card-gap` between them, no dividers, in the row's layout — not the tile's; the chosen card wears a 2px ring of `--gl-list-card-selected-ring`. In a shadow root put `.glass-list__item--card` on the row. `.glass-list__item--stacked` moves the trailing content under the text in a narrow row (GlassKit Elements: `<glk-list stack-below="400px">`); `--gl-list-trailing-shrink: 1` lets the trailing content give way first, as far as it can — text wraps, a badge or a button keeps its width (working since 1.44.0; in 1.43.0 it had no effect).
 
 ```html
 <ul class="glass-list glass-list--cards">
@@ -2120,6 +2124,7 @@ Show: remove `hidden`, force a reflow (`void overlay.offsetHeight`), add `.is-ac
 | `.glass-sheet__grip`, `__title`, `__body`, `__actions` | Grip bar, heading, body, action column |
 | `.glass-sheet__head` > `__leading`, `__heading` (`__eyebrow` + `__title` + `__subtitle`), `__trailing`, `__close` | The head (since 1.35.0): a chip or mark before the title, a short line above it, a badge after it, a round 32px glass close button (44px target) at its end; a title alone in `__head` stands as before. Since 1.36.0 `__subtitle` holds a badge or a line below the title, `--gl-sheet-close-size`, `--gl-sheet-close-icon-size` and `--gl-sheet-close-icon-stroke` (32px, 16px, 2) resize the × and its glyph, and `__head[hidden]` takes no room (it kept 8px) |
 | `.glass-sheet-overlay--start` / `--end` | The panel at that side (since 1.35.0): full height less `--gl-sheet-side-inset` (16px), `--gl-sheet-side-width` (440px), card corners, slides in from the side (mirrored in RTL), no grip, actions side by side. `--gl-sheet-side-inset-block-start` and `-block-end` (since 1.36.0) set top and bottom on their own, below a fixed bar. Since 1.42.0 the head and the actions stay at the panel's ends and the body scrolls between them |
+| `--gl-sheet-bottom-inset`, `--gl-sheet-bottom-width` | A sheet from below may float (since 1.44.0): that far from the overlay's sides and foot, its lower corners rounded as its upper ones, at most `--gl-sheet-bottom-width` (560px) wide. Unset, the sheet stays as it was. `.glass-split` sets both for its detail column |
 | `.glass-sheet-overlay--modeless` | No scrim, no blur, only the panel takes the pointer — open the dialog with `show()`; the page stays usable and later modals lie above it. `--gl-sheet-z-index` (1000) |
 | `.glass-sheet-overlay--contained` | With `show()`: placed against the nearest positioned ancestor — a pane with `position: relative` — instead of the window; the side inset measures from that box, and from below the panel rises no higher than 88 % of it (since 1.42.0). A `showModal()` dialog lies in the top layer and keeps the window |
 | `--gl-sheet-bg` | Replaces the panel's surface (since 1.35.0). In dark mode the glow starts at `--gl-dialog-glow-top`, and controls on it take the dialog values (see the tokens in section 2) |
@@ -2486,6 +2491,242 @@ A large place to drop a file or to choose one (since 1.43.0) — the first step 
 | `--wrong` | A file of the wrong kind: the error tone, a sentence why in `__title` |
 | `--busy` / `--ready` | The file being read / taken |
 
+
+---
+
+### 3.42 Code block
+
+Text to read and to copy, not to edit (since 1.44.0): a webhook's body, the names of its signature headers, a command, an embed snippet. A `<figure>`: the `<figcaption>` names it, a copy button stands at the caption's end, and the text lies below them in a `<pre>` in the fixed-width font (`--gl-font-family-mono`), in a well — in dark mode the one the glass around it gives its controls, in light mode 4 % of the text colour. A long line scrolls sideways inside the block, never the page. GlassKit Elements' `<glk-code>` brings the copy, its confirmation and the measuring.
+
+```html
+<figure class="glass-code">
+  <figcaption class="glass-code__caption" id="payload-caption">Example payload</figcaption>
+  <button class="glass-code__copy" type="button" aria-label="Copy: Example payload"><svg viewBox="0 0 24 24">…</svg></button>
+  <pre class="glass-code__pre" tabindex="0" role="group" aria-labelledby="payload-caption" style="--gl-code-max-height: 240px">{ "event": "item.created" }</pre>
+</figure>
+<figure class="glass-code glass-code--inline">
+  <figcaption class="glass-code__caption">Signature headers</figcaption>
+  <button class="glass-code__copy" type="button" aria-label="Copy: Signature headers"><svg viewBox="0 0 24 24">…</svg></button>
+  <pre class="glass-code__pre">signature-id · signature-timestamp · signature</pre>
+</figure>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-code` | The `<figure>`: caption and button on one row, the text below |
+| `__caption` | The `<figcaption>`, the block's name, in a field label's size; hidden while empty |
+| `__copy` | The copy button: a 32px square with a 44px target at the caption's end; `aria-label` names it |
+| `__pre` | The text, 13px (`--gl-code-font-size`), in a well (`--gl-code-bg`), in the text colour (`--gl-code-color`); scrolls sideways, and down above `--gl-code-max-height`; `data-more-below` fades its last 16px; left to right on a right-to-left page too; a muted dash while empty |
+| `--wrap` | Long lines break at any character and keep their indent |
+| `--inline` | One value on a row: the caption above it, the value in a small well cut with an ellipsis, the button at the row's end |
+
+A block that scrolls takes `tabindex="0"`, `role="group"` and `aria-labelledby` on its caption, so the keyboard can reach it and the arrow keys move it; a block that does not scroll has none of them. **Do not** put the copy button into the `<figcaption>`: it would become part of the figure's name.
+
+---
+
+### 3.43 Pager
+
+The foot of a long list or table (since 1.44.0): "1–50 of 1,238", a jump to a page, the page size, previous, numbered pages with an ellipsis, next. A `<nav>` named by `aria-label`, one row under a line; a row that does not fit wraps, the buttons at its end. The current page lies on `--gl-color-primary-fill` where it is set, else on the primary's dark tone with a fifth of black, as today in the month, where white reads 5.2:1 (dark) and 5.4:1 (light); in dark mode `--gl-pager-current-rim`, a light edge, marks it on the glass. GlassKit Elements' `<glk-pager>` brings the numbers, the jump, the menu of sizes and the measuring.
+
+```html
+<nav class="glass-pager" aria-label="Pages of records">
+  <span class="glass-pager__range" role="status"><span class="glass-pager__shown">551–600</span> of 1,238</span>
+  <label class="glass-pager__jump">Go to page <input class="glass-pager__field" inputmode="numeric" value="12" aria-label="Go to page, 1–25"></label>
+  <span class="glass-pager__sizes"><button class="glass-pager__size" type="button" aria-haspopup="menu">50 per page <svg viewBox="0 0 24 24">…</svg></button></span>
+  <div class="glass-pager__nav">
+    <button class="glass-pager__page glass-pager__page--prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24">…</svg></button>
+    <button class="glass-pager__page" type="button" aria-label="Page 1">1</button>
+    <span class="glass-pager__gap" aria-hidden="true">…</span>
+    <button class="glass-pager__page glass-pager__page--current" type="button" aria-current="page" aria-label="Page 12">12</button>
+    <span class="glass-pager__gap" aria-hidden="true">…</span>
+    <button class="glass-pager__page" type="button" aria-label="Page 25">25</button>
+    <button class="glass-pager__page glass-pager__page--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24">…</svg></button>
+  </div>
+</nav>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-pager` | The `<nav>`: one row under a line, wrapping where it does not fit |
+| `__range`, `__shown` | "1–50 of 1,238", `role="status"`; the rows shown in the text colour, semibold |
+| `__jump`, `__field` | "Go to page" and its field, `--gl-pager-field-chars` (2) wide, in a well |
+| `__sizes`, `__size` | The page size: a middle dot after the jump, a button with a chevron that opens a menu (3.37) |
+| `__nav` | Previous, the pages and next, 4px apart |
+| `__page` | A page button, `--gl-pager-button-size` (32px) high and at least as wide, rounded by `--gl-pager-radius` (`--gl-radius-xs`); `[aria-disabled="true"]` dimmed, still focusable |
+| `__page--current` | The current page, filled, with `aria-current="page"` |
+| `__page--prev`, `__page--next` | Previous and next: a chevron, mirrored right to left, an edge and a tertiary button's ground |
+| `__gap` | The ellipsis for the pages left out, `aria-hidden` |
+| `--narrow` | The range, previous and next only |
+| `--lg` | 44px buttons, as on a coarse pointer (`pointer: coarse`) |
+
+Keep previous and next focusable at the ends: `aria-disabled="true"`, not `disabled`, so the focus does not fall out of the row. Keep the number of slots the same while paging — the first and the last page, the current one between its neighbours, gaps for the rest — so next stays under the pointer.
+
+---
+
+### 3.44 Small figures
+
+Small marks that say what a column of records or a group adds up to (since 1.44.0) — a table's summary row, a list of groups, a tile — without a chart library. A mark never carries text: the figure in text beside it (`.glass-figure-line`) is the information, the mark repeats it and is named from its data. GlassKit Elements' `<glk-distribution>`, `<glk-meter>` and `<glk-columns>` compute the parts, the names and the buttons.
+
+```html
+<div class="glass-distribution" role="img" aria-label="Status of 1,238 records: Open 980, Pending 221, Done 37">
+  <span class="glass-distribution__part" style="flex-grow: 980"></span>
+  <span class="glass-distribution__part glass-distribution__part--2" style="flex-grow: 221"></span>
+  <span class="glass-distribution__part glass-distribution__part--3" style="flex-grow: 37"></span>
+</div>
+<div class="glass-figure-line"><span class="glass-figure-line__value">79 %</span><span class="glass-figure-line__label">Open</span></div>
+
+<div class="glass-meter" role="meter" aria-label="Share of yes" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+  <div class="glass-meter__fill" style="width: 92%"></div>
+</div>
+
+<div class="glass-columns" role="img" aria-label="Records per week: W38 84, …, W49 41 (current)">
+  <span class="glass-columns__col" style="height: 89%"></span> …
+  <span class="glass-columns__col glass-columns__col--current" style="height: 44%"></span>
+</div>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-distribution` | One bar split into `__part`s, each as wide as its `flex-grow` (the count); 8px parts (`--gl-figure-height`), at least 3px wide, 2px apart (`--gl-figure-gap`), the bar at least 86px (`--gl-figure-min-width`) |
+| `__part--2` / `--3` / `--other` | The value's place in its own list: `--gl-palette-2`, `-3`, `--gl-figure-muted`; none = `--gl-palette-1`; `--gl-figure-tone` any colour |
+| `.glass-meter` > `__fill` | One share: the fill as wide as it, in a track tinted 22 % in its tone over `--gl-meter-track`, with an edge of 30 % |
+| `.glass-meter--success` / `--warning` / `--error` / `--info` / `--neutral` | The fill in a state colour (its `-on-surface` step) or the text at 75 %; `--gl-meter-tone` a page's own |
+| `.glass-distribution--sm`, `.glass-meter--sm` | 4px parts and fill, for dense rows |
+| `.glass-columns` > `__col`, `__col--current` | One column per period, `--gl-columns-width` (6px) wide, up to `--gl-columns-height` (16px; 20px in a tile) high by its `height`; grey, the current one `--gl-palette-1` |
+| `.glass-columns--axis` > `__plot`, `__axis`, `__periods` | With a scale, in a well: plot `--gl-columns-axis-height` (80px), lines at the half and the top, figures 0 / half / top at the end, first and last period below |
+| `.glass-distribution--list` > `__row` (`--2` / `--3` / `--other`) | The detail rows on one grid, in a well: `__name` (a `.glass-badge--tone`), `__bar` (share of the largest), `__count`, `__share`; rows `--gl-figure-row-height` (36px) |
+| `.glass-figure-line` > `__value`, `__label` | The figure: value semibold, the word after it on the baseline in `--gl-figure-label-color`; tabular figures |
+| `.glass-figure-line--split` | The word at the start, the value at the end: "Sum … 12,480" |
+| `button.glass-distribution__part`, `button.glass-distribution__row`, `button.glass-columns__col` | To press, for a filter: a part's target 8px above and below, the others step back on hover and focus, the focus ring as an outline |
+
+**The colour follows the value, never its rank.** Give each value the modifier of its place in its own list (Open, Pending, Done), not of its size; leave a filtered value out (or `hidden`) and keep the others' modifiers. Only the first three are coloured; more values take `--other`, and past about 20 fold into one "Other" part.
+
+**Contrast.** Each mark lies in a well of its own, `--gl-ctx-state-scrim` 2px around its parts: in the dark theme the brightest glass (a card on a card, luminance 0.26) leaves no colour 3:1 by itself. In the well every part reads 3:1 or more on the page, a card, a card on a card and an opaque summary row, in both themes. Do not put a part on bare glass, and do not draw borders between parts — the 2px gaps keep them apart.
+
+**Do not** put text into a mark, colour a value by its rank, or use `.glass-meter` for a task's progress (`.glass-progress`) — a meter is a measure, `role="meter"`.
+
+---
+
+### 3.45 Month
+
+A month of records (since 1.44.0) — a view, not a picker: tickets by due date, orders by the day they ship. A pane of glass with a head, a `role="grid"` of six weeks and a foot line; each day holds its number, a few items and "+2" for the rest, today's number in a pill on the accent, the days of the months around it on a faint ground. In dark mode it lies in a well, as the drop zone does, so its text reads 4.5:1 or more on a card on a card too. GlassKit Elements' `<glk-month>` builds it, with the keyboard of a grid, a week view and a list below a width of its own.
+
+```html
+<div class="glass-month">
+  <div class="glass-month__head">
+    <button class="glass-month__nav" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="glass-month__nav" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="glass-month__title">November 2026</div>
+    <button class="glass-month__today">Today</button>
+    <div class="glass-month__meta">by due date</div>
+    <div class="glass-month__end"><!-- .glass-segmented--sm: Month | Week --></div>
+  </div>
+  <div class="glass-month__grid" role="grid" aria-label="November 2026">
+    <div class="glass-month__week glass-month__week--head" role="row">
+      <div class="glass-month__weekday" role="columnheader" aria-label="Monday">Mon</div> <!-- × 7 -->
+    </div>
+    <div class="glass-month__week" role="row">
+      <div class="glass-month__day glass-month__day--other" role="gridcell" aria-label="Monday 26 October, previous month, no items"><span class="glass-month__num" aria-hidden="true">26</span></div>
+      <div class="glass-month__day" role="gridcell" aria-label="Thursday 5 November, 4 items">
+        <span class="glass-month__num" aria-hidden="true">5</span>
+        <a class="glass-month__item glass-month__item--success" href="/tickets/r1">Printer jam, floor 2</a>
+        <button class="glass-month__item" style="--gl-month-item-tone: #7c3aed">Window latch</button>
+        <button class="glass-month__more" aria-label="2 more on 5 November">+2</button>
+      </div>
+      <!-- seven days a week, six weeks; today: .glass-month__day--today with aria-current="date" -->
+    </div>
+  </div>
+  <div class="glass-month__foot">11 items in November</div>
+</div>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-month` | A pane of glass; in dark mode in a well, `--gl-dialog-well` on the page and `--gl-nested-well` on other glass (`--gl-month-bg` sets another ground); `--bare` without glass |
+| `__head`, `__nav`, `__title`, `__today`, `__meta`, `__end`, `__head-actions` | The head: 32px round arrows side by side, the month's name, a 32px "Today", a muted line, the controls at its end |
+| `__grid`, `__week`, `__week--head`, `__weekday` | Seven columns; the weekday row 34px; six rows of at least `--gl-month-row-min` (104px), each as high as the tallest day |
+| `__day`, `--today`, `--other` | A day; today's number in a pill, white on `--gl-color-primary-fill`, else on the primary's dark end darkened by a fifth, with a rim in `--gl-color-primary-on-surface`; a day of another month on `--gl-month-zebra` (the text colour at 3 %), its number muted |
+| `__num` | The number in the text colour, tabular figures |
+| `__item` | A link or a button, `--gl-month-item-height` (24px), cut with an ellipsis; a dot in `--gl-month-item-tone`, a tint of 13 % over the state scrim (20 % under the pointer), an edge of 26 % |
+| `__item--primary` / `--success` / `--warning` / `--error` / `--info` | A GlassKit tone; any colour through `--gl-month-item-tone`. The dot is lifted by `--gl-tone-lift` in dark mode and darkened by `--gl-month-dot-shade` in light mode |
+| `__more` | "+2": the rest of the day, in a popover |
+| `.glass-month__popover`, `__list`, `__list-title` | The day's full list in a `.glass-popover`, over the well in dark mode; its items wrap |
+| `--week` | One week: no weekday row, the weekday beside each number, all items |
+| `--list` | The days one below the other: the date at the start (`--gl-month-list-date`, 7.5em), the items after it; a day left out carries `[hidden]` |
+| `__foot`, `__empty` | A muted line under the grid; a place for an empty state instead of the grid |
+
+---
+
+### 3.46 Split surface
+
+A surface for wide tools (since 1.44.0): three panes of glass side by side — a rail of navigation, the work area and a column of details — as high as their container. As it narrows, `--rail-folded` takes the rail's column away (its navigation goes into a `.glass-popover` behind `__railbutton`, first in the work area's head) and `--aside-sheet` the detail column (its content goes into a modeless, contained `.glass-sheet-overlay` with `__sheet`). GlassKit Elements' `<glk-split>` measures its own width, sets the modifiers and moves the content.
+
+```html
+<div class="glass-split" style="height: 100%">
+  <div class="glass-split__pane glass-split__rail">
+    <nav class="glass-split__nav" aria-label="Sections">
+      <div class="glass-split__list"><ul class="glass-list glass-list--bare">…</ul></div>
+      <div class="glass-split__foot">…Settings, Archive…</div>
+    </nav>
+  </div>
+  <div class="glass-split__pane glass-split__main">
+    <div class="glass-split__head">…tabs, actions…</div>
+    <div class="glass-split__body">…the work area…</div>
+  </div>
+  <aside class="glass-split__pane glass-split__aside" aria-label="Field">
+    <div class="glass-split__head">…</div>
+    <div class="glass-split__body">…</div>
+    <div class="glass-split__foot">…</div>
+  </aside>
+</div>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-split` | The panes in a row, `--gl-split-gap` (20px) apart, as high as the container, at most `--gl-split-cap` (2240px) wide and centred |
+| `__pane` | A pane of glass: a `--gl-surface-2` → `--gl-surface-1` gradient on `--gl-split-scrim` (dark mode), card corners and shadow, a fine edge; glass for the controls in it |
+| `__rail`, `__main`, `__aside` | The rail (`--gl-split-rail-width`, 264px), the work area (the rest), the details (`--gl-split-aside-width`, 400px) |
+| `__head`, `__body`, `__foot` | A pane's head and foot at its ends, each with a line; the body scrolls between them |
+| `__nav`, `__list` | The rail's navigation, in the rail or folded into the popover; its rows, which scroll |
+| `__railbutton` (`-icon`, `-label`, `-chevron`) | The folded rail's button, in a `.glass-popover-anchor` first in the head: where the user is, cut with an ellipsis; `aria-expanded="true"` turns the chevron |
+| `__sheet` | On the details' `.glass-sheet-overlay--contained`: as wide as the column, `--gl-split-sheet-inset` (12px) from the edges; from below as wide as the surface |
+| `--rail-folded` / `--aside-sheet` | The rail's column / the detail column taken away |
+| `--narrow` / `--wide` | `--gl-split-aside-width-narrow` (372px) / `--gl-split-rail-width-wide` (280px) and `--gl-split-aside-width-wide` (440px) |
+
+A sheet from below may float (since 1.44.0): `--gl-sheet-bottom-inset` (unset 0) keeps it that far from the overlay's sides and foot, with all corners rounded; `--gl-sheet-bottom-width` (560px) is the widest it grows.
+
+---
+
+### 3.47 Chip field
+
+A field that holds its chosen values as chips (since 1.44.0), with a text input after the last one: links to other records, the values of a choice that allows several, tags, recipients. GlassKit Elements' `<glk-chip-field>` brings the combobox, the keyboard, the folding into "+n" and the form.
+
+```html
+<div class="glass-input glass-chip-field">
+  <div class="glass-chip-field__chips">
+    <div class="glass-chip-field__values" role="list" aria-label="Linked orders, 2 chosen">
+      <span class="glass-chip glass-chip--link" role="listitem">
+        <a class="glass-chip__label" href="/orders/3105"><span class="glass-chip__icon"><svg viewBox="0 0 24 24">…</svg></span><span class="glass-chip__text">Order 3105</span></a>
+        <button class="glass-chip__remove" type="button" aria-label="Remove Order 3105"><svg viewBox="0 0 24 24">…</svg></button>
+      </span>
+      <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#0a84ff"><span class="glass-chip__label"><span class="glass-chip__text">Indoor</span></span></span>
+    </div>
+    <button class="glass-chip-field__more" type="button" aria-label="2 more" hidden>+2</button>
+    <input class="glass-chip-field__input" role="combobox" aria-expanded="false" aria-autocomplete="list">
+  </div>
+  <span class="glass-chip-field__icon" aria-hidden="true"><svg viewBox="0 0 24 24">…</svg></span>
+</div>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-chip-field` | On a `.glass-input`: the box grows with its rows from `--gl-control-height`; the field's focus ring while anything in it has the focus, or with `.is-focused` |
+| `__chips`, `__values`, `__input`, `__icon` | The chips, wrapped at `--gl-chip-field-gap` (6px), up to `--gl-chip-field-rows` rows before it scrolls; their `role="list"` without a box of its own; the text input; a magnifier or a chevron |
+| `__more`, `--folded` | "+n" as a pill on the well of a neutral badge; one line, the chips that do not fit `[hidden]` |
+| `--readonly`, `--disabled` | No input and no ×; 40% opacity, nothing reacts |
+| `.glass-chip` | A value, `--gl-chip-height` (24px) high: `__label` with `__icon` and `__text`; `__remove`, the × on a 24px target, shown while the field has the focus |
+| `--link` / `.glass-badge.glass-chip` | A record: the primary at 7% over the state scrim, a primary badge's ink; a value in the badge's look, toned with `.glass-badge--tone` |
+| `__menu` | On a `.glass-menu`: the suggestions, as wide as the field, at least `--gl-chip-field-menu-min` (260px), over `--gl-chip-field-menu-scrim`; rows `.glass-menu__item` with `.is-focused` and `.is-checked`; `__detail`, `__match`, `__dot`, `__empty`, `__loading`, `__footer` |
 ---
 
 ## 4. Utility Classes
@@ -3085,11 +3326,13 @@ Key points:
 | Textarea | `.glass-textarea` | `:disabled`; `.glass-textarea-wrap` with `__actions`, `--actions` (since 1.42.0) |
 | Select | `.glass-select` | `:disabled` |
 | Search | `.glass-search` | – |
+| Chip field | `.glass-chip-field` + `.glass-chip` | `__chips`, `__input`, `__icon`, `__more`, `__menu`, `--folded`, `--readonly`, `--disabled`; `.glass-chip--link`, `__remove` (since 1.44.0) |
 | Toggle | `.glass-toggle` | `:checked`, `:disabled` |
 | Checkbox | `.glass-checkbox` | `:checked`, `:indeterminate` (since 1.42.0), `:disabled` |
 | Radio | `.glass-radio` | `:checked`, `:disabled` |
 | Range | `.glass-range` | `:disabled` |
 | Progress | `.glass-progress` | `--sm`, `--lg`, `--success`, `--error` |
+| Small figures | `.glass-distribution`, `.glass-meter`, `.glass-columns`, `.glass-figure-line` | `__part`, `__part--other`, `--list` with `__row`, `__name`, `__bar`, `__count`, `__share`; `__fill` and the tones; `__col`, `__col--current`, `--axis`; `__value`, `__label`, `--split`; `--sm` (since 1.44.0) |
 | Modal | `.glass-modal-overlay` | `.is-active` |
 | Toast | `.glass-toast` | `--success`, `--error`, `--warning`, `.is-visible`, `__action`, `__close` |
 | Tab Bar | `.glass-tab-bar` | `.is-active` on items, `__icon`, `__label`, `__badge`, `__leading`, `__trailing`, `__accessory-item`, `__accessory-label`, `--floating`, `--droplet`, `--vertical`, `--start`, `--end`, `--rail`, `--labels`, `--top`; `.glass-tab-bar-dock--vertical`, `-dock--start` / `--end` |
@@ -3100,17 +3343,22 @@ Key points:
 | Menu | `.glass-menu` | `[popover]`, `__item`, `__item--danger`, `__check`, `__icon`, `__label`, `__trailing`, `__separator`, `__group-label`, `[aria-checked]` / `.is-checked`, `[aria-disabled]` / `.is-disabled`, `.is-focused`, `.is-focus-visible`; `--columns`, `__group`, `__icon--tile` (since 1.42.0) |
 | Tree | `.glass-tree` | `__row`, `__twisty`, `__icon`, `__label`, `__trailing`, `__group`, `.is-expanded`, `.is-selected`, `.is-leaf`, `.is-loading`, `.is-error`, `.is-disabled`, `.is-flash`, `.is-focus-visible` |
 | Breadcrumbs | `.glass-breadcrumbs` | `__list`, `__item`, `__item--overflow`, `__crumb`, `__current`, `__overflow`, `.is-drop-target`, `.is-drop-refused` |
+| Pager | `.glass-pager` | `__range`, `__shown`, `__jump`, `__field`, `__sizes`, `__size`, `__nav`, `__page`, `__page--prev`, `__page--next`, `__page--current`, `__gap`, `--narrow`, `--lg` (since 1.44.0) |
 | Sorting | `.is-sort-source` | `.is-sort-before`, `-after`, `-inside`, `-refused`; `.glass-sort__ghost`, `.glass-sort__handle` |
 | Skeleton | `.glass-skeleton` | `__line`, `__line--title` |
 | Table | `.glass-table` | `-wrap`, `-wrap--sticky`, `-frame`, `__num`, `__muted`, `__sort`, `__sort-icon`, `__actions`, `__empty`, `--sticky`, `--scrolls`, `--list`, `[aria-sort]`; `--sticky-first`, `-frame--sticky-first`, `__select`, `.is-selected` (since 1.42.0) |
 | Prose | `.glass-prose` | – |
+| Code block | `.glass-code` | `__caption`, `__copy`, `__pre`, `--wrap`, `--inline` (since 1.44.0) |
 | Segmented | `.glass-segmented` | `--full`, `--scroll`, `--wrap`, `--icons`, `--droplet`, `--sm` (since 1.42.0), `__item`, `__item--success`/`--warning`/`--error`, `__dot`, `__icon`, `__badge`, `[aria-pressed]` |
 | Steps | `.glass-steps` | `__item`, `__item--done`, `__item--current`, `__num`, `__label`, `__line` |
 | Sheet | `.glass-sheet-overlay` + `.glass-sheet` | `.is-active`, `--inline`, `__grip`, `__title`, `__body`, `__actions`; overlay `--start`, `--end`, `--modeless`, `--contained` (since 1.42.0) |
+| Split surface | `.glass-split` | `__pane`, `__rail`, `__main`, `__aside`, `__head`, `__body`, `__foot`, `__railbutton`, `__sheet`, `--rail-folded`, `--aside-sheet`, `--narrow`, `--wide` (since 1.44.0) |
 | Empty state | `.glass-empty` | `__icon`, `__title`, `__text`, `__action` |
 | Date strip | `.glass-date-strip` | `__day`, `__day--today`, `__wd`, `__num`, `__mark`, `__mark--primary`/`--success`/`--warning`/`--error`, `[aria-pressed]`, `:disabled` |
 | Calendar | `.glass-calendar` | `__head`, `__title`, `__nav`, `__grid`, `__wd`, `__day`, `__day--today`, `__day--other`, `__marks`, `__mark--primary`/`--success`/`--warning`/`--error`, `[aria-pressed]`, `[aria-disabled]` |
+| Month | `.glass-month` | `__head`, `__nav`, `__title`, `__today`, `__meta`, `__end`, `__grid`, `__week`, `__week--head`, `__weekday`, `__day`, `__day--today`, `__day--other`, `__num`, `__item`, `__item--primary`/`--success`/`--warning`/`--error`/`--info`, `__more`, `__popover`, `__list`, `__foot`, `__empty`, `--week`, `--list`, `--bare` (since 1.44.0) |
 | Image picker | `.glass-image-picker` | `__preview`, `__preview--round`, `__meta`, `__label`, `__hint`, `__actions` |
+| Drop zone | `.glass-dropzone` | `__icon`, `__title`, `__hint`, `__file`, `__name`, `__size`, `__progress`, `__actions`; `.is-drop-target`, `--wrong`, `--busy`, `--ready`, `--disabled` (since 1.43.0) |
 
 ---
 

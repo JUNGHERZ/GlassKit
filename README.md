@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.43.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.44.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
-  <img src="https://img.shields.io/badge/components-38-green?style=flat-square" alt="Components">
+  <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.43.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.44.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -16,7 +16,7 @@
 
 <p align="center">
   <strong>A modern glassmorphism CSS component library.</strong><br>
-  38 Components · Dark & Light Mode · No Dependencies · Design Tokens
+  45 Components · Dark & Light Mode · No Dependencies · Design Tokens
 </p>
 
 <p align="center">
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.43/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.44/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.43` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.44` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.43/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -185,8 +185,10 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Tab Bar** | `.glass-tab-bar` | Fixed bottom navigation; any icon — SVG, icon font, image — follows its states. The same bar as a sidebar (`--vertical`), fixed to a side edge (`--start` / `--end`), an icon rail (`--rail`, with `--labels` the label under the icon) or a top bar (`--top`); places before and after the items (`__leading`, `__trailing`) |
 | **Tab Bar – Floating** | `.glass-tab-bar--floating` + `.glass-tab-bar-dock` | Pill-shaped Liquid-Glass tab bar with optional `.glass-tab-bar__accessory` capsule, upright at a side with `.glass-tab-bar-dock--vertical`, a rail of its own glass with `--vertical --rail` (fixed at a side with `--start` / `--end`); `--droplet` for a gliding selection |
 | **Breadcrumbs** | `.glass-breadcrumbs` | The path through nested levels: CSS separators, a "…" for folded levels, crumbs as drop targets |
+| **Pager** | `.glass-pager` | The foot of a long list or table: the range, a jump to a page, the page size, previous, page numbers with an ellipsis, next; the current page on a fill white reads 4.5:1 on; narrow, the range and the arrows only |
 | **Accordion** | `.glass-accordion` | Collapsible content sections |
 | **Divider** | `.glass-divider` | Fading separator line |
+| **Split surface** | `.glass-split` | Three panes of glass side by side for wide tools — a rail, the work area, the details — that give way by the surface's own width: the rail into a button with a popover, the details into a sheet at the end or from below (since 1.44.0) |
 
 ### Content
 
@@ -203,7 +205,10 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Sorting** | `.is-sort-*` + `.glass-sort__ghost` | The states of a drag that reorders a list, a tree or tiles: source, drop line (upright between tiles), inside, refused, a grip |
 | **Skeleton** | `.glass-skeleton` | Shimmer lines while content loads, in a share of the text colour; a block for a picture |
 | **Table** | `.glass-table` | Plain `<table>` on glass — hairline rows, tabular numbers; sort buttons with ranks for several keys, an action beside a header, a sticky header and foot, a fixed first column, a row action column, rows to choose, an empty row, cards for narrow places |
+| **Figures** | `.glass-distribution`, `.glass-meter`, `.glass-columns` | Small marks for what a column of records adds up to: a bar split into parts, one share, a column per period; a detail list and a scale; a categorical palette, 3:1 in a well of their own on any glass; the figure beside them in `.glass-figure-line` |
+| **Month** | `.glass-month` | A month of records: a few items per day with a dot in their tone, "+2" for the rest, today in a pill, the neighbouring months dimmed; a week, a list for narrow places |
 | **Prose** | `.glass-prose` | Rendered Markdown / running text with one class |
+| **Code block** | `.glass-code` | Text to read and copy in the fixed-width font, in a well, with a caption and a copy button; scrolls sideways or wraps, a height that scrolls with a fade; one value on a row (`--inline`) |
 | **Segmented** | `.glass-segmented` | Small exclusive choice as one control, with tone dots, icons or counts, icons alone with `--icons`; scrolls (fading where more wait), wraps or folds into a last option when crowded; an inherited value; `--sm` for toolbars; `--droplet` for a gliding selection |
 | **Steps** | `.glass-steps` | Progress through a short flow; container-query aware |
 | **Sheet** | `.glass-sheet` | Bottom sheet — the mobile sibling of the modal; at a side, modeless, inside a pane; head and actions stay in view |
@@ -240,6 +245,7 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Calendar** | `.glass-calendar` | One month of day buttons, up to three dots each; a span of days and preset chips |
 | **Image picker** | `.glass-image-picker` | Preview plate, label, hint and actions for choosing one image; a frame while a file is dragged over it |
 | **Drop zone** | `.glass-dropzone` | A large place to drop a file or choose one; lit while a file is over it, states for a wrong file, one being read and one taken |
+| **Chip field** | `.glass-chip-field` | Chosen values as chips in a field, with a text input after them: link chips for records, toned pills of a choice; "+n" for what does not fit on one line, a list of suggestions on the menu's glass |
 
 ---
 
@@ -540,6 +546,10 @@ All visual values are controlled via CSS Custom Properties:
 --gl-color-control-text   /* labels of segmented options and tertiary buttons; dark: the text at 85 % (since 1.42.0) */
 --gl-tone-lift            /* the white a page's own tone takes for a glyph on dark glass, 50 % (since 1.42.0) */
 --gl-color-info / -surface / -border / -on-surface   /* the info tone of a status; blue in both themes (since 1.43.0) */
+--gl-palette-1 / -2 / -3  /* the categorical palette of the figures, the first three values of a list (since 1.44.0) */
+--gl-figure-muted         /* the figures' quiet grey: further values, periods that are not the current one (since 1.44.0) */
+--gl-meter-track          /* the ground of a meter's track, under 22 % of its tone (since 1.44.0) */
+--gl-figure-label-color   /* the word of a figure line; dark: the text colour, light: muted (since 1.44.0) */
 --gl-skeleton-tone        /* skeleton lines and blocks; 12 % of the text colour unless set (since 1.43.0) */
 --gl-badge-selected-color /* a chosen badge's label; dark: the text colour */
 --gl-color-primary-fill   /* flat accent fills that carry text: chosen day, current step; defaults to the primary */
@@ -658,6 +668,14 @@ All visual values are controlled via CSS Custom Properties:
 --gl-segmented-badge-border     /* hairline inside a neutral count; unset: none */
 --gl-list-flush-inset           /* how far a --flush list reaches out; set by the card and the modal body, else 20px */
 --gl-gloss-droplet              /* highlight in the drop of --droplet rows; off with data-surface */
+--gl-font-family-mono     /* the fixed-width font: the code block, prose code; ui-monospace, 'SF Mono', Menlo, monospace (since 1.44.0) */
+--gl-code-bg / --gl-code-color / --gl-code-font-size   /* the code block's well, text colour and size; unset: the well of the glass around it, the text colour, 13px (since 1.44.0) */
+--gl-code-max-height      /* the code block's height above which it scrolls; unset: none (since 1.44.0) */
+--gl-pager-button-size    /* the pager's buttons, 32px; 44px on a coarse pointer and with --lg (since 1.44.0) */
+--gl-pager-radius         /* their corners; unset: --gl-radius-xs (since 1.44.0) */
+--gl-pager-current-rim    /* the light edge of the current page in dark mode; unset in light mode (since 1.44.0) */
+--gl-sheet-bottom-inset / --gl-sheet-bottom-width   /* a sheet from below that floats: its distance from the sides and the foot, its widest; unset: as before (since 1.44.0) */
+--gl-list-trailing-shrink       /* 1: a list row's trailing content gives way before the title, as far as it can (since 1.43.0, working since 1.44.0) */
 ```
 
 The full token reference can be found in the [Documentation](docs.html).
@@ -811,7 +829,7 @@ glasskit/
 
 The full documentation with **live previews**, **copy-paste code blocks**, and **class reference tables** is available in `docs.html`:
 
-- Sidebar navigation to all 38 components
+- Sidebar navigation to all 45 components
 - Live previews on a real glassmorphism background
 - Design token reference
 - Theming guide
@@ -853,7 +871,7 @@ GlassKit ships with an **AI-optimized component reference** in [`SKILL.md`](SKIL
 
 ### What it provides
 
-- **Copy-paste-ready HTML** for all 38 components with exact nesting rules
+- **Copy-paste-ready HTML** for all 45 components with exact nesting rules
 - **Complete design token tables** (colors, surfaces, blur, radii, spacing, shadows, typography)
 - **State class reference** – which class goes where (`is-active`, `is-open`, `is-visible`, `:checked`)
 - **8 composition patterns** – full page layouts (Login, Dashboard, Form, Modal, Settings, iOS Settings, Progress, Back office)
@@ -916,6 +934,7 @@ Interactive States:
                         Button, Pill, Tab Bar Accessory, Modal action, list row
   [aria-disabled]     → a.glass-btn and the other buttons (link still navigates), menu items
   .is-drop-target     → Drop zone, Image picker: a file is dragged over it (since 1.43.0)
+  :focus-within       → Chip field: the field's ring and every chip's × (since 1.44.0; .is-focused does the same)
 
 Status Modifiers (since 1.43.0):
   .glass-status--info / --success / --warning / --error · --sm · __action
@@ -1005,6 +1024,11 @@ Tree:
 Breadcrumbs:
   .glass-breadcrumbs · __list / __item / __item--overflow · __crumb / __current / __overflow · .is-drop-target / .is-drop-refused
 
+Pager (since 1.44.0):
+  .glass-pager · __range > __shown · __jump > __field · __sizes > __size · __nav > __page / __gap
+  __page--current [aria-current="page"] · __page--prev / --next [aria-disabled] · --narrow · --lg
+  --gl-pager-button-size / --gl-pager-radius / --gl-pager-current-rim / --gl-pager-field-chars
+
 Sorting:
   .is-sort-source / -before / -after / -inline / -inside / -refused · .glass-sort__ghost · .glass-sort__handle
   --gl-sort-duration / --gl-sort-easing
@@ -1042,6 +1066,13 @@ Sheet:
   .glass-sheet-overlay--contained  (inside a positioned pane, with show(); since 1.42.0)
   (head and actions stay in view, the body scrolls: at a side since 1.42.0, from below since 1.43.0)
   dialog.glass-sheet-overlay       (a native <dialog>, opened with showModal(), since 1.30.0)
+  --gl-sheet-bottom-inset / --gl-sheet-bottom-width   (a sheet from below that floats; since 1.44.0)
+
+Split surface (since 1.44.0):
+  .glass-split · __pane · __rail / __main / __aside · __head / __body / __foot · __nav > __list + __foot
+  .glass-split--rail-folded / --aside-sheet / --narrow / --wide
+  __railbutton (-icon / -label / -chevron) in a .glass-popover-anchor · __sheet on the details' .glass-sheet-overlay--contained
+  --gl-split-rail-width / -rail-width-wide / -aside-width / -aside-width-narrow / -aside-width-wide · --gl-split-gap / -sheet-inset / -cap · --gl-split-scrim
 
 Empty state:
   .glass-empty__icon / __title / __text / __action
@@ -1054,12 +1085,40 @@ Calendar:
   --gl-color-primary-fill          (the chosen day's fill, also in the date strip and the current step's number)
   __day--range-start / --range-end / --in-range / --in-preview · .glass-calendar__presets   (a span of days; --gl-calendar-range-bg; since 1.43.0)
 
+Month (since 1.44.0):
+  .glass-month · __head > __nav + __nav + __title + __today + __meta + __end · __foot · __empty
+  __grid > __week (--head > __weekday) > __day / --today / --other · __num · __more
+  __item / --primary / --success / --warning / --error / --info · --gl-month-item-tone
+  .glass-month--week / --list / --bare · .glass-month__popover > __list + __list-title
+  --gl-month-row-min · --gl-month-item-height · --gl-month-zebra · --gl-month-bg · --gl-month-dot-shade
+
 Image picker:
   .glass-image-picker__preview / --round · __label / __hint / __actions · .is-drop-target (since 1.43.0)
 
 Drop zone (since 1.43.0):
   .glass-dropzone · __icon / __title / __hint / __actions · __file > __name + __size · __progress
   .is-drop-target · --wrong / --busy / --ready · --gl-dropzone-min-height
+
+Code block (since 1.44.0):
+  .glass-code > __caption + __copy + __pre · --wrap · --inline
+  __pre[data-more-below]   (more waits below: the last 16px fade) · --gl-code-max-height
+
+Figures (since 1.44.0):
+  .glass-distribution > __part (flex-grow: the count) · __part--2 / --3 / --other · --sm
+  .glass-meter > __fill (width) · --success / --warning / --error / --info / --neutral · --sm · --gl-meter-tone
+  .glass-columns > __col (height) · __col--current · --axis > __plot + __axis + __periods
+  .glass-distribution--list > __row (--2 / --3 / --other) > __name.glass-badge--tone + __bar + __count + __share
+  .glass-figure-line > __value + __label · --split
+  button.glass-distribution__part / __row · button.glass-columns__col   (to press: a larger target, the others step back)
+  --gl-palette-1 … -3 · --gl-figure-muted · --gl-figure-tone · --gl-meter-track · --gl-figure-label-color
+  --gl-figure-height (8px) · --gl-figure-gap (2px) · --gl-figure-min-width (86px) · --gl-figure-row-height (36px)
+  --gl-columns-width (6px) · --gl-columns-height (16px) · --gl-columns-axis-height (80px)
+
+Chip field (since 1.44.0):
+  .glass-input.glass-chip-field · __chips > __values (role="list") + __more + __input · __icon · --folded / --readonly / --disabled · .is-focused
+  .glass-chip · __label > __icon + __text · __remove · --link · .glass-badge.glass-chip (+ .glass-badge--tone)
+  .glass-menu.glass-chip-field__menu · __detail / __match / __dot · __empty / __loading / __footer
+  --gl-chip-height · --gl-chip-field-gap / -rows / -padding-y / -input-min / -menu-min / -menu-scrim
 
 Textarea:
   .glass-textarea-wrap > .glass-textarea + __actions · --actions   (actions inside; --gl-textarea-actions-size; since 1.42.0)
