@@ -21,7 +21,7 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Compatibility
 
-- **Lists, accordions, popovers, menus, tables as cards and text areas with actions look a little different in dark mode,** as cards did in 1.42.0: the segmented track, the tertiary buttons and the neutral badges on them lie in a well, and a list header's count too; the tinted badges lie on a darker scrim. A page that set the `--gl-ctx-*` values on these surfaces itself keeps them.
+- **Lists, accordions, popovers, menus, tables as cards and text areas with actions look a little different in dark mode,** as cards did in 1.42.0: the segmented track, the tertiary buttons and the neutral badges on them lie in a well, the tinted badges on a darker scrim. A list's section header stands beside the list's glass, not on it, and keeps its count as it was. A page that set the `--gl-ctx-*` values on these surfaces itself keeps them.
 - **A card sets `--gl-ctx-control-text` as well now,** to nothing on the page and to the full text colour on other glass. A page that set this hook on an element around a card sets it on the card.
 
 Measured in Chromium 153, WebKit 26.6 and Firefox 151, 1.42.0 against 1.42.1, by the measure of 1.42.0: the text's colour against the rendered ground at 27 points of its box, with the text hidden, the worst point counting, in a 1440 × 900 window.
