@@ -7,6 +7,63 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.42.0] – 2026-12-03
+
+### Added
+
+- **Controls that read on glass: a card gives them the dialog's values, glass on glass deeper ones.** Each glass surface adds white over what lies below it. In dark mode, on the brightest part of the background, the chosen segmented option read 3.3:1 on a card and 2.5:1 on a card on a card, a tertiary button 2.6:1 and 2.0:1. The dialogs have had values of their own for the controls on them since 1.35.0; cards had none.
+  - `.glass-card` now sets the same `--gl-ctx-*` values as `.glass-modal` and `.glass-sheet`: the segmented track, the tertiary button and the neutral badge lie in `--gl-dialog-well`, the tinted badges on `--gl-dialog-scrim`, and badges and tertiary buttons take no blur of their own.
+  - Glass on glass takes deeper ones: a card in a card, in a modal or in a sheet, a glowing card, and `.glass-card--nested`, for a card whose pane is glass of another kind or lies in another shadow root. `--gl-nested-well`, `--gl-nested-raised` under the chosen option, `--gl-nested-scrim` under the tinted badges, and `--gl-nested-control-text`, the full text colour, for the labels.
+  - The labels of segmented options that are not chosen and of tertiary buttons are `--gl-color-control-text`, the text at 85 %, everywhere in dark mode: the muted text read 3.6 to 4.0:1 on the brightest part of the page.
+  - The neutral badge and the tinted ones have hooks now, `--gl-ctx-badge-bg` and `--gl-ctx-state-scrim`, and the labels `--gl-ctx-control-text`, beside the hooks the dialogs have.
+  - Light mode keeps its controls. Only the scrims change there, white at 50 % under the dark text of the tinted badges, which read 4.38:1 on a modal.
+
+  ([#34](https://github.com/JUNGHERZ/GlassKit/issues/34))
+- **A toast has a ground of its own.** A toast floats over whatever the page shows, and its glass let a light picture or a preview through: its white text read 1.28:1 there, the action 2.8:1. The glass now lies on the page's darkest background at 80 %, `--gl-toast-ground`; `--gl-toast-bg` replaces the whole background. ([#34](https://github.com/JUNGHERZ/GlassKit/issues/34))
+- **A square button for an icon alone: `.glass-btn--icon`.** As wide as the button is high, at each size and in the compact density: 56, 44 and 64 px, and 40, 32 and 48 px in the compact density. ([GlassKit Elements #76](https://github.com/JUNGHERZ/GlassKit-Elements/issues/76))
+- **The pill's size as a token: `--gl-pill-size`.** 46 px as before, 40 px in the compact density; the theme toggle takes it too. A toolbar sets its own, `--gl-pill-size: 36px`. ([GlassKit Elements #76](https://github.com/JUNGHERZ/GlassKit-Elements/issues/76))
+- **A small segmented control: `.glass-segmented--sm`.** A row of about 32 px beside small buttons, for the toolbar of a pane, and icon-only options 26 px square. Its room is three tokens now, `--gl-segmented-padding`, `--gl-segmented-item-padding` and `--gl-segmented-icon-item-size`, and the compact density sets them as `--sm` does: the control kept its 42 and 44 px there. ([GlassKit Elements #78](https://github.com/JUNGHERZ/GlassKit-Elements/issues/78))
+- **A badge in a tone of the page's own: `.glass-badge--tone` with `--gl-badge-tone`.** For the values of a choice that are no states: shifts, kinds, teams. The ground is a tint of the tone, the border a stronger one, and the text a third of the tone in the theme's text colour, so that any tone, light or dark, chosen or not, reads 4.5:1 in both themes without a value of its own. The issue proposed a text colour per tone; a mix with the text colour reaches every tone at once. `--gl-badge-tone` is declared nowhere, so it reaches the badge from an element around it, where `--gl-badge-accent` did not. ([GlassKit Elements #77](https://github.com/JUNGHERZ/GlassKit-Elements/issues/77))
+- **Columns and tiles in a menu: `.glass-menu--columns`, `.glass-menu__group`, `.glass-menu__icon--tile`.**
+  - `--columns` lays the items out in `--gl-menu-columns` columns, two unless set, and lets the panel grow to `--gl-menu-max-width`, 640 px. The items of each group flow into the columns, the group's label and the separators span them. Narrower than 480 px it is one column again.
+  - `__icon--tile` puts a tinted tile behind the icon, 26 px, `--gl-menu-icon-tile-size`, in the item's `--gl-menu-item-tone`. In dark mode the icon takes `--gl-tone-lift`, half white: a mid-tone such as `#7c3aed` read 1.2:1 on its tint, now 3.2:1. `--gl-menu-icon-size` sets the icon, 18 px.
+
+  ([GlassKit Elements #74](https://github.com/JUNGHERZ/GlassKit-Elements/issues/74))
+- **A list header that folds and counts: `.glass-list__fold` and `.glass-list__count`.** A button across the section header, with a chevron that `aria-expanded` turns, the name, and at its end the number of rows, which stays while the list is folded. Its label is the control text, 4.5:1 on glass where the muted header is not. `.glass-list[hidden]` folds the list. ([GlassKit Elements #75](https://github.com/JUNGHERZ/GlassKit-Elements/issues/75))
+- **An empty list takes a dragged item: `.glass-list.is-sort-empty`.** While a drag is on, an empty list of a sort is as high as `--gl-sort-empty-min-height`, 56 px; `.is-sort-inside` on it, or on a folded list's `__fold`, marks the target. ([GlassKit Elements #75](https://github.com/JUNGHERZ/GlassKit-Elements/issues/75))
+- **A fixed first column: `.glass-table--sticky-first`.** The cells that name the rows stay at the inline start while the table scrolls sideways. Once it scrolls they lie on a ground of their own, `--gl-table-sticky-bg`, else `--gl-table-header-bg`, else the theme's middle background, solid: at the 94 % of the actions' ground the columns passing under them showed through the names. A shade at their end edge marks where the other columns pass under them; `.glass-table-frame--sticky-first` drops the frame's start shade, since the column has its own. With `--sticky` the corner lies above both, and a column of checkboxes before them stays with them. ([GlassKit Elements #71](https://github.com/JUNGHERZ/GlassKit-Elements/issues/71))
+- **Rows to choose: `.glass-table__select` and `tr.is-selected`.** A column of checkboxes, `--gl-table-select-width` (44 px) wide with the box at 18 px, one in the header for all the rows, and a tint for a chosen row, `--gl-table-selected-bg`. As cards the box stands at the card's start and the card is tinted as a whole. ([GlassKit Elements #72](https://github.com/JUNGHERZ/GlassKit-Elements/issues/72))
+- **A mixed checkbox.** `.glass-checkbox__input:indeterminate` shows a dash on the checked fill, for the box that stands for all the rows. ([GlassKit Elements #72](https://github.com/JUNGHERZ/GlassKit-Elements/issues/72))
+- **Actions inside a text area: `.glass-textarea-wrap` and `__actions`.** A send button at the bottom end corner, as chat and prompt fields have it. The field keeps `--gl-textarea-actions-size` free at its bottom, the small button's height, so the text never runs under them, and only what can be used takes the pointer. `.glass-textarea-wrap--actions` keeps the room while the actions are hidden. ([GlassKit Elements #79](https://github.com/JUNGHERZ/GlassKit-Elements/issues/79))
+- **A sheet inside a pane: `.glass-sheet-overlay--contained`.** For `show()`: the overlay is placed against its nearest positioned ancestor instead of the window, the side inset measures from that box, and a sheet from below rises no higher than 88 % of it. A `showModal()` dialog lies in the top layer and keeps the window. ([GlassKit Elements #73](https://github.com/JUNGHERZ/GlassKit-Elements/issues/73))
+
+### Changed
+
+- **A side sheet keeps its head and its actions in view.** The body scrolls between them; before, the whole panel scrolled, and with long content the actions were out of sight until its end, where the head was gone. 4 px of room inside the body keep the focus rings of its fields. ([GlassKit Elements #73](https://github.com/JUNGHERZ/GlassKit-Elements/issues/73))
+- **The segmented track is a well in dark mode on the page and on cards too,** `--gl-dialog-well`, as it has been on dialogs: on the brightest part of the page the chosen option's white read 4.0:1 on the light track, now 5.1:1. ([#34](https://github.com/JUNGHERZ/GlassKit/issues/34))
+- **`--gl-dialog-control`, the tertiary button on dialog glass, is the well now,** `var(--gl-dialog-well)` instead of `var(--gl-surface-1)`, and so is the button on a card. ([#34](https://github.com/JUNGHERZ/GlassKit/issues/34))
+
+### Fixed
+
+- **The header of a numeric column stood at the start.** `.glass-table th` outranked `.glass-table__num`, so above figures at the end their header and its sort button stood at the start. It stands at the end now, the sort arrow before the label, so the label stays flush with the figures; the label gives the button its baseline, as in the other headers, so the row keeps its height. ([#33](https://github.com/JUNGHERZ/GlassKit/issues/33))
+- **A popover's trigger ran over what came after it.** `.glass-popover-anchor` kept the width of its content, and a trigger with one line of text that ends in an ellipsis never shrank. The anchor is never wider than its place now. ([GlassKit Elements #70](https://github.com/JUNGHERZ/GlassKit-Elements/issues/70))
+
+### Compatibility
+
+- **The no-JS light mirror of GlassKit Web** needs the light values of `--gl-dialog-scrim`, `--gl-nested-well`, `--gl-nested-raised`, `--gl-nested-scrim`, `--gl-nested-control-text`, `--gl-color-control-text` and `--gl-tone-lift`. Its `check:tokens` names them.
+- **Cards look a little different in dark mode:** the segmented track, the tertiary buttons and the neutral badges on them lie in a well. A page that set the `--gl-ctx-*` values on its cards itself keeps them.
+- **The compact density reaches the pill, the theme toggle and the segmented control,** as GlassKit Elements #76 and #78 asked: the pill and the theme toggle are 40 px instead of 46, the segmented control a row of about 32 px instead of 42 and 44. A page that wants them as before sets `--gl-pill-size: 46px`, `--gl-segmented-padding: 4px`, `--gl-segmented-item-padding: 8px 14px` and `--gl-segmented-icon-item-size: 34px` in its compact block.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151, 1.41.0 against 1.42.0, by the issue's measure: the text's colour against the rendered ground at 27 points of its box, with the text hidden, the worst point counting, in a 1440 × 900 window in the middle of the scene.
+- **Dark, a card on a card:** the chosen segmented option 2.53 → 5.56, the one beside it 2.41 → 6.70, the tertiary button 2.03 → 6.34, the neutral badge 2.72 → 6.52, `--success` 3.15 → 5.23 (Chromium; WebKit and Firefox read higher). On a glowing card on a card the lowest is now 4.78, before 1.94.
+- **Dark, a card on the page:** every control 5.0:1 or more, before 2.57 for the tertiary button. On the page the chosen segmented option and the tertiary button read 5.1 and 4.9, before 4.0 and 3.6.
+- **A toast over a light area:** the text 1.28 → 6.20, the action 2.80 → 5.70.
+- **Light:** every control on the page, on cards and in dialogs 4.57:1 or more; the tinted badges on a modal read 4.38 to 4.45 before.
+- **Tones:** twelve tones from slate to pink, chosen or not, on the page, a card and a modal, read 4.92:1 or more in both themes.
+- **Pages:** the showcase and the landing pages render as in 1.41.0 apart from what this release changes. In dark mode the controls on the showcase's cards and the segmented controls of the landing page's demo lie in the well, their labels brighter. In light mode the header of the showcase's amount column stands flush with its figures, and a tinted badge on a card lies on the light scrim, one or two levels darker. The docs gain the new sections.
+
+---
+
 ## [1.41.0] – 2026-11-19
 
 ### Added
@@ -1685,6 +1742,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.42.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.42.0
 [1.41.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.41.0
 [1.40.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.40.0
 [1.39.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.39.0

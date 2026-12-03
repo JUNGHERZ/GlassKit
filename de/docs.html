@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.41.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.42.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -478,7 +478,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.41.0</span>
+      <span class="docs-hero__badge">v1.42.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">38 Komponenten</span>
@@ -520,6 +520,8 @@
         <tr><td><code>--gl-focus-ring</code></td><td>color-mix(in srgb, var(--gl-color-primary) 15%, #ffffff)</td><td>Die Markierung der Tastatur, eine deckende Farbe; <code>--gl-border-focus</code> und <code>--gl-shadow-focus</code> nehmen sie. Im hellen Theme <code>var(--gl-color-primary-on-surface)</code> &mdash; seit 1.40.0, siehe <a href="#focus-marks">Fokusmarkierungen</a></td></tr>
         <tr><td><code>--gl-color-text</code></td><td>#ffffff</td><td>Standard-Textfarbe</td></tr>
         <tr><td><code>--gl-color-text-muted</code></td><td>rgba(255,255,255,0.65)</td><td>Sekundärer Text</td></tr>
+        <tr><td><code>--gl-color-control-text</code></td><td>color-mix(in srgb, var(--gl-color-text) 85%, transparent)</td><td>Die Beschriftung einer nicht gewählten Option der Segmentwahl, eines tertiären Buttons und eines einklappbaren Listenkopfs (seit 1.42.0): Der gedämpfte Text las auf der hellsten Stelle des Hintergrunds 3,6 bis 4,0:1. Im hellen Modus der gedämpfte Text &mdash; siehe <a href="#glass-on-glass">Bedienelemente auf Glas</a></td></tr>
+        <tr><td><code>--gl-tone-lift</code></td><td>50%</td><td>Der Anteil Weiß, den ein eigener Ton der Seite bekommt, wo er ein Zeichen auf dunklem Glas zeichnet, das Icon auf einer <a href="#menu">Menü-Kachel</a> (seit 1.42.0); der helle Modus zeichnet den Ton, wie er ist</td></tr>
         <tr><td><code>--gl-color-success</code></td><td>#34c759</td><td>Erfolg-Status</td></tr>
         <tr><td><code>--gl-color-error</code></td><td>#ff3b30</td><td>Fehler-Status</td></tr>
         <tr><td><code>--gl-color-warning</code></td><td>#ffcc00</td><td>Warn-Status</td></tr>
@@ -583,6 +585,10 @@
         <tr><td><code>--gl-toggle-thumb-size</code></td><td>22px</td><td>18px</td><td>Toggle-Knopf</td></tr>
         <tr><td><code>--gl-check-size</code></td><td>24px</td><td>20px</td><td>Checkbox, Radio</td></tr>
         <tr><td><code>--gl-modal-action-height</code></td><td>52px</td><td>44px</td><td>Modal-Aktionen</td></tr>
+        <tr><td><code>--gl-pill-size</code></td><td>nicht gesetzt &rarr; 46px</td><td>40px</td><td>Pill und Theme-Toggle (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-segmented-padding</code></td><td>nicht gesetzt &rarr; 4px</td><td>2px</td><td>Segmentwahl, um ihre Optionen herum (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-segmented-item-padding</code></td><td>nicht gesetzt &rarr; 8px 14px</td><td>4px 10px</td><td>Option der Segmentwahl mit Beschriftung (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-segmented-icon-item-size</code></td><td>nicht gesetzt &rarr; 34px</td><td>26px</td><td>Option der Segmentwahl nur mit Icon (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -715,7 +721,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <!-- DENSITY -->
   <section class="docs-section" id="density">
     <h2>Dichte (Kompakt)</h2>
-    <p>Admin-Oberflächen, Desktop-Layouts und schmale Formulare brauchen dichtere Bedienelemente. Seit 1.21.0 sind ihre Größen <a href="#tokens">Dichte-Tokens</a>, und <code>data-density="compact"</code> am <code>&lt;html&gt;</code>-Element setzt einen kleineren Satz: Felder und Buttons 40px hoch statt 52 und 56, kleinere Toggles, Checkboxen und Radios, dichtere Listenzeilen und Modal-Aktionen. Farben, Schrift und Abstände bleiben, wie sie sind. Ohne das Attribut behält jedes Element die Größe, die es immer hatte.</p>
+    <p>Admin-Oberflächen, Desktop-Layouts und schmale Formulare brauchen dichtere Bedienelemente. Seit 1.21.0 sind ihre Größen <a href="#tokens">Dichte-Tokens</a>, und <code>data-density="compact"</code> am <code>&lt;html&gt;</code>-Element setzt einen kleineren Satz: Felder und Buttons 40px hoch statt 52 und 56, kleinere Toggles, Checkboxen und Radios, dichtere Listenzeilen und Modal-Aktionen. Farben, Schrift und Abstände bleiben, wie sie sind. Ohne das Attribut behält jedes Element die Größe, die es immer hatte. Seit 1.42.0 folgen ihm auch Pill, Theme-Toggle und Segmentwahl: die Pill ein Kreis von 40px, die Zeile der Segmentwahl etwa 32px hoch neben den kleinen Buttons.</p>
     <div class="docs-preview">
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
         <div class="gl-stack gl-stack--sm">
@@ -844,6 +850,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       <thead><tr><th>Klasse</th><th>Beschreibung</th></tr></thead>
       <tbody>
         <tr><td><code>.glass-pill</code></td><td>Standard Glas-Kreis (46×46px)</td></tr>
+        <tr><td><code>--gl-pill-size</code></td><td>Die Größe der Pill und des Theme-Toggles, ungesetzt 46px, 40px in der <a href="#density">kompakten Dichte</a> (seit 1.42.0). Auf einer Werkzeugleiste gesetzt, ergibt der Token einen kleineren runden Button: <code>--gl-pill-size: 36px</code></td></tr>
         <tr><td><code>.glass-theme-toggle</code></td><td>Runder Button: Mond, Sonne und seit 1.41.0 die Sonne mit A für Auto, mit <code>data-theme-mode="auto"</code> auf <code>&lt;html&gt;</code> (siehe <a href="#theme-auto">Theming</a>)</td></tr>
       </tbody>
     </table></div>
@@ -1369,7 +1376,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.41/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.42/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// jede --droplet-Zeile der Seite; attachDroplet(row) für eine</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -1540,8 +1547,34 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>.glass-card--glow</code></td><td>Hell → milchig Verlauf + Lichtstreifen</td></tr>
         <tr><td><code>.glass-card__icon</code></td><td>Zentrierter Icon-Wrapper</td></tr>
         <tr><td><code>.glass-card__text</code></td><td>Beschreibungstext</td></tr>
+        <tr><td><code>.glass-card--nested</code></td><td>Eine Karte auf Glas, die GlassKit nicht an ihrem Markup erkennt (seit 1.42.0): siehe unten</td></tr>
       </tbody>
     </table></div>
+
+    <h3 id="glass-on-glass">Bedienelemente auf Glas</h3>
+    <p>Jede Glasfläche legt Weiß über das, was unter ihr liegt. Auf der hellsten Stelle des Hintergrunds fielen die Beschriftungen von Bedienelementen auf einer Karte auf 2,6:1, auf einer Karte auf einer Karte auf 2,0:1. Seit 1.42.0 gibt eine Karte den Bedienelementen darauf die Werte, die ihnen Modal und Sheet seit 1.35.0 geben, und Glas auf Glas nimmt tiefere. All das gilt im dunklen Modus; im hellen Modus ändert sich nur der Grund der getönten Badges, ein heller Scrim unter ihrer dunklen Schrift.</p>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Wo</th><th>Was die Bedienelemente nehmen</th></tr></thead>
+      <tbody>
+        <tr><td>Auf der Seite</td><td>Die Spur der Segmentwahl liegt in der Mulde, <code>--gl-dialog-well</code>; die Beschriftungen der Optionen einer Segmentwahl und tertiärer Buttons sind <code>--gl-color-control-text</code>, der Text zu 85&nbsp;%</td></tr>
+        <tr><td>Auf einer Karte, einem Modal, einem Sheet</td><td>Wie auf der Seite, dazu liegen der tertiäre Button und das neutrale Badge in der Mulde, die getönten Badges auf <code>--gl-dialog-scrim</code>; Badges und tertiäre Buttons nehmen keinen eigenen Blur</td></tr>
+        <tr><td>Glas auf Glas: eine Karte in einer Karte, einem Modal oder einem Sheet, eine Glow-Card, eine Karte mit <code>.glass-card--nested</code></td><td>Das tiefere <code>--gl-nested-well</code> unter der Spur, dem tertiären Button und dem neutralen Badge, die gewählte Option auf <code>--gl-nested-raised</code>, die getönten Badges auf <code>--gl-nested-scrim</code>, die Beschriftungen in <code>--gl-nested-control-text</code>, der vollen Textfarbe</td></tr>
+      </tbody>
+    </table></div>
+    <p>Eine Karte in einer Karte erkennt GlassKit am Markup. Eine Karte auf einem Bereich aus Glas anderer Art oder in einem anderen Shadow Root sagt es mit <code>.glass-card--nested</code>; <code>&lt;glk-card&gt;</code> aus GlassKit Elements erkennt das selbst. Die Werte werden vererbt und erreichen so auch die Bedienelemente von GlassKit Elements in ihren Shadow Roots. Eigene Werte setzt eine Seite über die Haken <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> und <code>--gl-ctx-control-backdrop</code>.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;section</span> <span class="attr">class=</span><span class="val">"pane"</span><span class="tag">&gt;</span>          <span class="cmt">&lt;!-- eigenes Glas der Seite --&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-card glass-card--nested"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="cmt">/* Die dunklen Werte, zum Anpassen: */</span>
+:root {
+  --gl-dialog-scrim: <span class="val">rgba(0, 0, 0, 0.40)</span>;
+  --gl-nested-well: <span class="val">rgba(0, 0, 0, 0.28)</span>;
+  --gl-nested-raised: <span class="val">rgba(255, 255, 255, 0.08)</span>;
+  --gl-nested-scrim: <span class="val">rgba(0, 0, 0, 0.55)</span>;
+}</div>
+    </div>
   </section>
 
   <!-- BUTTONS -->
@@ -1565,11 +1598,22 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--sm</code></td><td>44px Höhe</td></tr>
         <tr><td><code>--lg</code></td><td>64px Höhe</td></tr>
         <tr><td><code>--auto</code></td><td>Auto-Breite</td></tr>
+        <tr><td><code>--icon</code></td><td>Quadratisch, für ein Icon allein: so breit wie hoch, in jeder Größe und Dichte (seit 1.42.0). <code>aria-label</code> gibt ihm den Namen</td></tr>
         <tr><td><code>:disabled</code>, <code>[aria-disabled="true"]</code></td><td>Gedimmt auf 0,45, Cursor not-allowed, kein Hover (seit 1.21.2)</td></tr>
         <tr><td><code>svg.glass-icon--fill</code></td><td>Bewusst gefülltes Icon (z.&nbsp;B. Brand-Logos)</td></tr>
       </tbody>
     </table></div>
-    <p>Auf dem Glas eines Modals oder eines Sheets ist ein tertiärer Button im dunklen Modus eine Stufe dunkler, <code>--gl-dialog-control</code>, und nimmt keinen eigenen Blur (seit 1.35.0): Seine gedämpfte Beschriftung las dort 3 bis 4:1.</p>
+    <div class="docs-preview docs-preview--row docs-preview--compact">
+      <button class="glass-btn glass-btn--tertiary glass-btn--sm glass-btn--icon" aria-label="Filter"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button>
+      <button class="glass-btn glass-btn--tertiary glass-btn--sm glass-btn--icon" aria-label="Sortieren"><svg viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button>
+      <button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto">Exportieren</button>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-btn glass-btn--tertiary glass-btn--sm glass-btn--icon"</span> <span class="attr">aria-label=</span><span class="val">"Filter"</span><span class="tag">&gt;</span>
+  <span class="cmt">&lt;!-- SVG --&gt;</span>
+<span class="tag">&lt;/button&gt;</span></div>
+    </div>
+    <p>Auf dem Glas eines Modals oder eines Sheets nimmt ein tertiärer Button keinen eigenen Blur (seit 1.35.0), und im dunklen Modus liegt er in der Mulde, <code>--gl-dialog-control</code>, auch auf einer Karte (seit 1.42.0). Seine Beschriftung ist <code>--gl-color-control-text</code>, im dunklen Modus der Text zu 85&nbsp;% (seit 1.42.0): Der gedämpfte Text las auf der hellsten Stelle der Seite 3,6:1. Siehe <a href="#glass-on-glass">Bedienelemente auf Glas</a>.</p>
     <p>Ein deaktivierter Button &mdash; <code>disabled</code>, oder <code>aria-disabled="true"</code> an einem <code>a.glass-btn</code>, der sich nicht deaktivieren lässt &mdash; ist gedimmt, zeigt den Cursor not-allowed und hebt sich beim Hover nicht mehr an (seit 1.21.2; vorher sah er genau aus wie ein aktiver). Der Link selbst navigiert weiter, wenn die Seite ihn nicht abfängt. Dasselbe gilt für Pill, Tab-Bar-Accessory, Modal-Aktionen, interaktive Listenzeilen und die Monatspfeile des Kalenders; Toggle, Checkbox und Radio dimmen Bedienelement und Label, Select, Textarea und Range dimmen wie das Input.</p>
     <p>Buttons haben seit 1.31.0 eigene Haken. <code>--gl-btn-radius</code> rundet sie, ungesetzt <code>--gl-radius-btn</code>, das sich Listen, Statuskarte, Toasts, Akkordeon und Segmentwahl teilen: <code>--gl-btn-radius: 9999px</code> auf <code>:root</code> ergibt Buttons in Pillenform und lässt die anderen, wie sie sind. <code>--gl-btn-padding-x</code> ist der Raum neben der Beschriftung, ungesetzt 24&nbsp;px, der Innenabstand, den bisher nur <code>--auto</code> hatte; jeder andere Button hatte die 6&nbsp;px des Browsers, sodass ein kleiner, der seine Breite aus dem Text nahm, in einer Reihe von Aktionen den Text mit seinen Kanten berührte. <code>--sm</code> liest zuerst <code>--gl-btn-radius-sm</code> und <code>--gl-btn-padding-x-sm</code>, dann die Haken darüber, und behält seinen Radius von 12&nbsp;px, solange keiner gesetzt ist; so formt ein Wert jede Größe.</p>
     <p>Seit 1.32.0 ersetzt <code>--gl-btn-primary-bg</code> den ganzen Hintergrund von <code>--primary</code>, so wie Schalter und Radio ihre eigenen haben; ungesetzt ist es der Verlauf von <code>--gl-color-primary</code> über <code>-mid</code> zu <code>-dark</code>. Ein Produkt, das bei weißer Schrift bleibt, lässt den Verlauf so dunkler beginnen und die Markenfarbe in Ruhe; das Rezept steht unter <a href="#primary-text">Primärfarbe als Text</a>.</p>
@@ -1590,6 +1634,20 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
 
     <p>Varianten: <code>--primary</code>, <code>--success</code>, <code>--warning</code> (seit 1.18.0) und <code>--error</code>. Jede nimmt Fl&auml;che, Rand und Schrift aus den Token <code>-surface</code>, <code>-border</code> und <code>-on-surface</code> ihrer Statusfarbe &mdash; wer die Statusfarbe umf&auml;rbt, f&auml;rbt das ganze Badge um.</p>
+
+    <h3 id="badge-tone">Ein eigener Ton der Seite</h3>
+    <p>Seit 1.42.0 tönt <code>--tone</code> ein Badge in einer Farbe, die die Seite wählt, für die Werte einer Auswahl, die keine Zustände sind: Schichten, Arten, Teams. <code>--gl-badge-tone</code> nennt sie, am Badge oder an einem Element darum. Der Grund ist eine Tönung des Tons, der Rand eine kräftigere, und die Schrift ein Drittel des Tons in der Textfarbe des Themes, sodass jeder Ton, hell oder dunkel, in beiden Themes 4,5:1 liest, auf der Seite, einer Karte oder einem Dialog, ohne eigenen Wert für jede Stelle. Gewählt vertieft es seinen eigenen Ton.</p>
+    <div class="docs-preview docs-preview--row docs-preview--compact">
+      <span class="glass-badge glass-badge--tone" style="--gl-badge-tone:#2f7cf6">Früh</span>
+      <span class="glass-badge glass-badge--tone" style="--gl-badge-tone:#14b8a6">Spät</span>
+      <span class="glass-badge glass-badge--tone" style="--gl-badge-tone:#7c3aed">Nacht</span>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-badge glass-badge--tone"</span> <span class="attr">style=</span><span class="val">"--gl-badge-tone: #7c3aed"</span><span class="tag">&gt;</span>Nacht<span class="tag">&lt;/span&gt;</span>
+
+<span class="cmt">/* Oder einmal für eine Spalte: */</span>
+.shift-night { --gl-badge-tone: <span class="val">#7c3aed</span>; }</div>
+    </div>
 
     <h3>Chips</h3>
     <p>Ein Badge dient auch als Filter-Chip. <code>--interactive</code> macht ihn anfassbar &mdash; Zeiger, Hover-T&ouml;nung, Fokusring &mdash; und <code>--selected</code> zeigt, welcher Chip aktiv ist. Nimm einen echten <code>&lt;button&gt;</code> und leg den Zustand in <code>aria-pressed</code>, damit die Zeile per Tastatur bedienbar ist und als Umschalter angesagt wird.</p>
@@ -1817,6 +1875,8 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>.glass-list--bare</code></td><td>Entfernt Hintergrund, Border &amp; Shadow &mdash; für die Einbettung in <code>.glass-popover</code> oder <code>.glass-card</code>.</td></tr>
         <tr><td><code>.glass-list__item</code></td><td>Listenzeile (als <code>&lt;li&gt;</code>, <code>&lt;a&gt;</code> oder <code>&lt;button&gt;</code>)</td></tr>
         <tr><td><code>.glass-list__section-header</code></td><td>Sektionslabel oberhalb einer <code>.glass-list</code> &mdash; Uppercase, klein, gedämpft</td></tr>
+        <tr><td><code>.glass-list__fold</code></td><td>Im Sektionslabel: ein Button, der die Liste einklappt, mit einem Chevron, den <code>aria-expanded</code> dreht (seit 1.42.0, <a href="#list-fold">unten</a>)</td></tr>
+        <tr><td><code>.glass-list__count</code></td><td>Am Ende von <code>.glass-list__fold</code>: wie viele Zeilen die Liste hat, auch während sie eingeklappt ist (seit 1.42.0)</td></tr>
         <tr><td><code>.glass-list__item--interactive</code></td><td>Fügt Hover- / Focus- / Active-States hinzu; für die Tastatur ein 2&nbsp;px breiter Ring in <code>--gl-border-focus</code> innerhalb der Zeile (seit 1.32.0; vorher zeigte nur eine Tönung den Fokus)</td></tr>
         <tr><td><code>.glass-list__item--center</code></td><td>Zentrierte Single-Text-Variante mit Ellipsis-Truncation</td></tr>
         <tr><td><code>.glass-list__item--danger</code></td><td>Roter Text für destruktive Aktionen</td></tr>
@@ -1840,6 +1900,26 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-list__item is-flash"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/li&gt;</span>   <span class="cmt">&lt;!-- anderswo geändert, leuchtet einmal auf --&gt;</span></div>
     </div>
+    <h3 id="list-fold">Ein Kopf zum Einklappen</h3>
+    <p>Seit 1.42.0 kann ein Sektionslabel seine Liste einklappen, für eine lange Gliederung in Abschnitten. <code>.glass-list__fold</code> ist ein Button über die ganze Breite des Kopfs: ein Chevron, der Name und an seinem Ende <code>.glass-list__count</code>, die Zahl der Zeilen, die bleibt, während die Liste eingeklappt ist. <code>aria-expanded</code> sagt den Zustand und dreht den Chevron, <code>aria-controls</code> nennt die Liste, und <code>hidden</code> an der Liste klappt sie ein. Die Beschriftung nimmt <code>--gl-color-control-text</code>, das auf Glas 4,5:1 liest, wo der gedämpfte Text eines schlichten Kopfs darunter bleibt.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="glass-list__section-header"><button class="glass-list__fold" type="button" aria-expanded="true" aria-controls="docs-fold-contact" onclick="docsToggleFold(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Kontakt</span><span class="glass-list__count">2</span></button></div>
+      <ul class="glass-list" id="docs-fold-contact"><li class="glass-list__item"><div class="glass-list__content"><div class="glass-list__title">E-Mail</div></div></li><li class="glass-list__item"><div class="glass-list__content"><div class="glass-list__title">Telefon</div></div></li></ul>
+      <div class="glass-list__section-header" style="margin-top:var(--gl-space-md)"><button class="glass-list__fold" type="button" aria-expanded="false" aria-controls="docs-fold-payment" onclick="docsToggleFold(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Zahlung</span><span class="glass-list__count">3</span></button></div>
+      <ul class="glass-list" id="docs-fold-payment" hidden><li class="glass-list__item"><div class="glass-list__content"><div class="glass-list__title">IBAN</div></div></li><li class="glass-list__item"><div class="glass-list__content"><div class="glass-list__title">Kontoinhaber</div></div></li><li class="glass-list__item"><div class="glass-list__content"><div class="glass-list__title">Mandat</div></div></li></ul>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__section-header"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-list__fold"</span> <span class="attr">type=</span><span class="val">"button"</span> <span class="attr">aria-expanded=</span><span class="val">"false"</span> <span class="attr">aria-controls=</span><span class="val">"payment"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;svg</span> <span class="attr">viewBox=</span><span class="val">"0 0 24 24"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;&lt;path</span> <span class="attr">d=</span><span class="val">"m6 9 6 6 6-6"</span><span class="tag">/&gt;&lt;/svg&gt;</span>
+    <span class="tag">&lt;span&gt;</span>Zahlung<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-list__count"</span><span class="tag">&gt;</span>3<span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;ul</span> <span class="attr">class=</span><span class="val">"glass-list"</span> <span class="attr">id=</span><span class="val">"payment"</span> <span class="attr">hidden</span><span class="tag">&gt;</span>…<span class="tag">&lt;/ul&gt;</span></div>
+    </div>
+    <p>Der Innenabstand des Buttons reicht in den des Kopfs hinein, sodass der Chevron dort steht, wo der Text eines schlichten Kopfs beginnt, und die Zahl dort endet, wo er enden würde. In GlassKit Elements: <code>&lt;glk-list header="Zahlung" collapsible collapsed&gt;</code>, das seine Zeilen selbst zählt.</p>
+
     <h3 id="list-flush">Bündig</h3>
     <p><code>--flush</code> führt die Liste von Kante zu Kante ihres Containers, ohne seitlichen Rand und Radius. Die Liste wächst auf beiden Seiten um den Innenabstand des Containers, <code>--gl-list-flush-inset</code>: <code>.glass-card</code> und <code>.glass-modal__body</code> setzen ihn auf ihren eigenen Innenabstand, anderswo sind es 20&nbsp;px (<code>--gl-space-lg</code>), solange der Container ihn nicht setzt. Seit 1.29.1 &mdash; vorher behielt die Liste ihre Breite und rückte nur zum Anfang.</p>
     <div class="docs-preview docs-preview--constrained">
@@ -2135,6 +2215,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>.is-sort-inline</code></td><td>Mit <code>.is-sort-before</code> oder <code>.is-sort-after</code>: Die Linie steht aufrecht an der Anfangs- oder Endkante des Elements, f&uuml;r Elemente nebeneinander &mdash; Kacheln in einem Raster (seit 1.34.0)</td></tr>
         <tr><td><code>.is-sort-inside</code></td><td>Das Element nimmt das gezogene auf: getönt, mit Ring &mdash; seit 1.34.0 auch &uuml;ber dem Hover einer interaktiven Zeile und &uuml;ber dem gew&auml;hlten Zustand</td></tr>
         <tr><td><code>.is-sort-refused</code></td><td>Das Element nimmt es nicht: Fehlerfläche und -ring; eine Linie wird rot</td></tr>
+        <tr><td><code>.glass-list.is-sort-empty</code></td><td>Eine leere Liste beim Sortieren, solange ein Element gezogen wird: so hoch wie <code>--gl-sort-empty-min-height</code> (56&nbsp;px), damit sie ein Element aufnehmen kann; <code>.is-sort-inside</code> an ihr markiert sie als Ziel, ebenso am <a href="#list-fold"><code>.glass-list__fold</code></a> einer eingeklappten Liste (seit 1.42.0)</td></tr>
         <tr><td><code>.glass-sort__ghost</code></td><td>Die angehobene Kopie, die dem Zeiger folgt; <code>[popover]</code> im Top Layer</td></tr>
         <tr><td><code>.glass-sort__handle</code></td><td>Der Griff: Nur er startet ein Ziehen, und ein Finger darauf zieht sofort</td></tr>
       </tbody>
@@ -2282,8 +2363,11 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>__action</code></td><td>Eine Aktion: Pille im Ton des Toasts, 44 px Trefferfl&auml;che, schrumpft nie (seit 1.19.0)</td></tr>
         <tr><td><code>__close</code></td><td>Das &times;, 28 px mit 44 px Trefferfl&auml;che (seit 1.19.0)</td></tr>
         <tr><td><code>--gl-toast-top</code></td><td>Abstand vom oberen Rand, Vorgabe <code>var(--gl-space-4xl)</code> (seit 1.19.0)</td></tr>
+        <tr><td><code>--gl-toast-ground</code></td><td>Worauf das Glas des Toasts liegt, ungesetzt der dunkelste Hintergrund des Themes zu 80&nbsp;% (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-toast-bg</code></td><td>Der ganze Hintergrund, Glas und Grund, für einen eigenen Toast der Seite (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
+    <p>Ein Toast schwebt über allem, was die Seite zeigt, und sein Glas allein ließ ein helles Bild oder eine Vorschau durch: Die weiße Schrift las über einer hellen Fläche 1,3:1. Seit 1.42.0 liegt das Glas auf einem Grund, <code>--gl-color-bg-dark</code> zu 80&nbsp;%, sodass sich die Schrift liest wie auf dem eigenen Hintergrund der Seite.</p>
     <p>In der obersten Ebene (seit 1.39.0): Ein Toast liegt unter einem Modal oder Sheet, das der Browser in die oberste Ebene legt, ganz gleich welcher <code>z-index</code> &mdash; unter dem verschwommenen Overlay, unlesbar. Gib ihm <code>popover="manual"</code> und rufe <code>showPopover()</code> auf &mdash; bei jedem Zeigen neu, nach <code>hidePopover()</code>, damit er über einem seither geöffneten Dialog liegt. <code>.glass-toast[popover]</code> nimmt die eigene Box des Popovers zurück; Ort und Aussehen bleiben die des Toasts. Halte ihn offen, während er versteckt ist: Er bleibt unsichtbar und lässt den Zeiger durch, und als Live-Region wird er weiter vorgelesen. Neben einem Modal ist er zu sehen, aber wie alles außerhalb des Dialogs nicht bedienbar und nicht angesagt. <code>&lt;glk-toast&gt;</code> in GlassKit Elements tut das.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-toast glass-toast--error"</span> <span class="attr">role=</span><span class="val">"status"</span> <span class="attr">popover=</span><span class="val">"manual"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
@@ -2371,7 +2455,7 @@ toast.classList.add('is-visible');</div>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Klasse</th><th>Beschreibung</th></tr></thead>
       <tbody>
-        <tr><td><code>.glass-popover-anchor</code></td><td>Positionierungs-Kontext für den Popover (umschließt Trigger + Popover)</td></tr>
+        <tr><td><code>.glass-popover-anchor</code></td><td>Positionierungs-Kontext für den Popover (umschließt Trigger + Popover); nie breiter als sein Platz (seit 1.42.0), sodass ein Trigger, dessen einzige Zeile mit Auslassungspunkten endet, mit ihm schrumpft, statt über das Folgende zu laufen</td></tr>
         <tr><td><code>.glass-popover</code></td><td>Floating Glass-Surface, ausgeblendet bis <code>.is-open</code></td></tr>
         <tr><td><code>.glass-popover.is-open</code></td><td>Sichtbarer Zustand &mdash; Fade- + Scale-Animation</td></tr>
         <tr><td><code>.glass-popover--top</code></td><td>Öffnet nach oben (über dem Trigger)</td></tr>
@@ -2486,8 +2570,33 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>__separator</code></td><td>Eine Haarlinie zwischen Gruppen (<code>role="separator"</code>)</td></tr>
         <tr><td><code>__group-label</code></td><td>Die kleine, gedämpfte Überschrift einer Gruppe</td></tr>
         <tr><td><code>.is-focused</code>, <code>.is-focus-visible</code></td><td>Fokuszustände für ein Skript, das den Fokus woanders hält</td></tr>
+        <tr><td><code>.glass-menu--columns</code></td><td>Die Einträge in <code>--gl-menu-columns</code> (2) Spalten, das Panel bis <code>--gl-menu-max-width</code> (640&nbsp;px) breit; unter 480&nbsp;px eine Spalte (seit 1.42.0)</td></tr>
+        <tr><td><code>__group</code></td><td>Eine Gruppe von Einträgen, für die Spalten: Ihre Einträge liegen darin, ihr Label quer darüber (seit 1.42.0); jedes Element mit <code>role="group"</code> im Panel tut dasselbe</td></tr>
+        <tr><td><code>__icon--tile</code></td><td>Eine getönte Kachel von <code>--gl-menu-icon-tile-size</code> (26&nbsp;px) hinter dem Icon, im <code>--gl-menu-item-tone</code> des Eintrags (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-menu-icon-size</code></td><td>Das Icon, ungesetzt 18&nbsp;px (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
+
+    <h3 id="menu-columns">Spalten und Kacheln</h3>
+    <p>Eine Palette aus mehreren Gruppen, etwa die Feldtypen eines Formular-Baukastens, scrollt in einer schmalen Spalte, obwohl ein breiter Bildschirm Platz für alles hat. Seit 1.42.0 legt <code>.glass-menu--columns</code> die Einträge in <code>--gl-menu-columns</code> Spalten an, zwei, wenn nichts gesetzt ist, und lässt das Panel bis <code>--gl-menu-max-width</code> wachsen, 640&nbsp;px. Die Einträge jeder Gruppe, <code>.glass-menu__group</code> oder eines Elements mit <code>role="group"</code>, fließen in die Spalten, und das Label der Gruppe und die Trennlinien reichen über alle Spalten. Schmaler als 480&nbsp;px ist es wieder eine Spalte. In <code>&lt;glk-menu columns="2"&gt;</code> aus GlassKit Elements folgen die Pfeiltasten dem Layout: Pfeil runter und hoch innerhalb einer Spalte und an ihrem Ende weiter in die nächste, Pfeil links und rechts quer über eine Zeile.</p>
+    <p><code>.glass-menu__icon--tile</code> legt eine getönte Kachel hinter das Icon, sodass sich die Arten auf einen Blick unterscheiden: 26&nbsp;px, das Icon im <code>--gl-menu-item-tone</code> des Eintrags auf einer Tönung davon. Im dunklen Modus nimmt das Icon <code>--gl-tone-lift</code>, halb Weiß, damit sich ein mittlerer Ton wie <code>#7c3aed</code> vom dunklen Glas abhebt: Unverändert las er 1,2:1, damit 3,2:1.</p>
+    <div class="docs-preview docs-preview--row">
+      <div class="glass-menu glass-menu--columns" role="menu" aria-label="Feld hinzufügen" style="--gl-menu-max-width:440px"><div class="glass-menu__group" role="group" aria-label="Basis"><div class="glass-menu__group-label" aria-hidden="true">Basis</div><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#2f7cf6"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span><span class="glass-menu__label">Text</span></button><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#2f7cf6"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h10"/></svg></span><span class="glass-menu__label">Langer Text</span></button><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#14b8a6"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></span><span class="glass-menu__label">Zahl</span></button><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#14b8a6"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span class="glass-menu__label">Datum</span></button></div><div class="glass-menu__separator" role="separator"></div><div class="glass-menu__group" role="group" aria-label="Auswahl"><div class="glass-menu__group-label" aria-hidden="true">Auswahl</div><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#7c3aed"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg></span><span class="glass-menu__label">Auswahl</span></button><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#7c3aed"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg></span><span class="glass-menu__label">Checkboxen</span></button></div><div class="glass-menu__separator" role="separator"></div><div class="glass-menu__group" role="group" aria-label="Medien"><div class="glass-menu__group-label" aria-hidden="true">Medien</div><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#e8852d"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span class="glass-menu__label">Bild</span></button><button class="glass-menu__item" type="button" role="menuitem" tabindex="-1" style="--gl-menu-item-tone:#e8852d"><span class="glass-menu__icon glass-menu__icon--tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span class="glass-menu__label">Datei</span></button></div></div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-menu glass-menu--columns"</span> <span class="attr">role=</span><span class="val">"menu"</span> <span class="attr">popover=</span><span class="val">"manual"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-menu__group"</span> <span class="attr">role=</span><span class="val">"group"</span> <span class="attr">aria-label=</span><span class="val">"Basis"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-menu__group-label"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>Basis<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-menu__item"</span> <span class="attr">role=</span><span class="val">"menuitem"</span> <span class="attr">tabindex=</span><span class="val">"-1"</span> <span class="attr">style=</span><span class="val">"--gl-menu-item-tone: #2f7cf6"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-menu__icon glass-menu__icon--tile"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- SVG --&gt;</span><span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-menu__label"</span><span class="tag">&gt;</span>Text<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/button&gt;</span>
+    …
+  <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-menu__separator"</span> <span class="attr">role=</span><span class="val">"separator"</span><span class="tag">&gt;&lt;/div&gt;</span>
+  …
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
   </section>
 
   <!-- INPUT -->
@@ -2600,6 +2709,25 @@ toast.classList.add('is-visible');</div>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cls">:root</span> { <span class="attr">--gl-textarea-field-sizing</span>: <span class="val">content</span>; }</div>
     </div>
+    <h3 id="textarea-actions">Aktionen im Feld</h3>
+    <p>Ein Prompt- oder Nachrichtenfeld hat seinen Button im Feld, in der unteren Ecke an seinem Ende. Seit 1.42.0 hält <code>.glass-textarea-wrap</code> die Textarea und <code>.glass-textarea-wrap__actions</code> in einer Zelle, die Aktionen an ihrem Ende und unten. Das Feld hält unten <code>--gl-textarea-actions-size</code> frei, die Höhe eines kleinen Buttons, 44&nbsp;px oder 32&nbsp;px in der kompakten Dichte, sodass der Text nie unter sie läuft. Wie bei Präfix und Suffix des Inputs nimmt nur den Zeiger, was sich bedienen lässt: Ein Klick neben den Button landet im Feld.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="glass-textarea-wrap">
+        <textarea class="glass-textarea" aria-label="Nachricht" placeholder="Frag etwas&hellip;"></textarea>
+        <div class="glass-textarea-wrap__actions">
+          <button class="glass-btn glass-btn--primary glass-btn--sm glass-btn--icon" type="button" aria-label="Senden"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-textarea-wrap"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;textarea</span> <span class="attr">class=</span><span class="val">"glass-textarea"</span> <span class="attr">aria-label=</span><span class="val">"Nachricht"</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-textarea-wrap__actions"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-btn glass-btn--primary glass-btn--sm glass-btn--icon"</span> <span class="attr">aria-label=</span><span class="val">"Senden"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- SVG --&gt;</span><span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+    <p>Der Raum liegt unter dem Text, über die ganze Breite des Feldes, eine Reihe mehrerer Aktionen braucht also nicht mehr davon; eine höhere Aktion setzt den Token auf ihre Höhe. Das Feld hält den Raum frei, solange der Wrap Aktionen enthält, die nicht <code>hidden</code> sind; <code>.glass-textarea-wrap--actions</code> hält ihn immer frei, für Aktionen, die kommen und gehen. <code>&lt;glk-textarea&gt;</code> aus GlassKit Elements hat einen Slot für sie, <code>actions</code>, und einen für eine Zeile unter dem Feld, <code>hint</code>.</p>
   </section>
 
   <!-- SELECT -->
@@ -2689,6 +2817,13 @@ toast.classList.add('is-visible');</div>
       </div>
     </div>
     <p>Wie beim Toggle liegt das Input über der Box, und ein leeres <code>__label</code> nimmt keinen Platz ein (seit 1.20.0).</p>
+    <p>Gemischt (seit 1.42.0): Ein Kästchen, das für mehrere steht, wie das Kästchen für alle Zeilen einer Tabelle, zeigt einen Strich auf der angehakten Füllung, solange nur einige gewählt sind. Der Zustand ist das eigene <code>indeterminate</code> des Inputs, per Skript gesetzt; der Browser sagt ihn als gemischt an.</p>
+    <div class="docs-preview docs-preview--compact">
+      <label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" data-docs-mixed><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Alle Zeilen</span></label>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="cls">checkbox</span>.indeterminate = <span class="val">true</span>;   <span class="cmt">// einige, nicht alle</span></div>
+    </div>
   </section>
 
   <!-- RADIO -->
@@ -2844,7 +2979,7 @@ toast.classList.add('is-visible');</div>
       <tbody>
         <tr><td><code>.glass-table-wrap</code></td><td>Optionaler Container mit seitlichem Scrollen</td></tr>
         <tr><td><code>.glass-table</code></td><td>Die Tabelle: Haarlinien, Hover-Hervorhebung</td></tr>
-        <tr><td><code>.glass-table__num</code></td><td>Rechtsb&uuml;ndig, Tabellenziffern &mdash; auf <code>th</code> und <code>td</code></td></tr>
+        <tr><td><code>.glass-table__num</code></td><td>Rechtsb&uuml;ndig, Tabellenziffern &mdash; auf <code>th</code> und <code>td</code>; seit 1.42.0 steht auch die Kopfzelle am Ende, über ihren Ziffern, mit dem Sortierpfeil vor dem Label</td></tr>
         <tr><td><code>.glass-table__muted</code></td><td>Sekund&auml;re Textfarbe f&uuml;r eine Zelle</td></tr>
       </tbody>
     </table></div>
@@ -2908,6 +3043,38 @@ toast.classList.add('is-visible');</div>
     </div>
     <p>Ein paar Zeilen Skript setzen <code>--scrolls</code> und die Attribute des Rahmens aus der Scrollposition des Wraps, wie in der Vorschau. <code>&lt;glk-table&gt;</code> aus GlassKit Elements erledigt all das um eine native Tabelle in seinem Light DOM, die ihre Semantik behält, Kopieren und Einfügen, die Suche auf der Seite und vom Server gerendertes Markup: <code>data-sort</code> an einer Kopfzelle fügt den Button und <code>aria-sort</code> hinzu, ein Klick sendet ein abbrechbares <code>glk-table-sort</code>, und <code>sticky-header</code> und <code>list-below</code> schalten die Layouts.</p>
 
+    <h3 id="table-sticky-first">Feste erste Spalte, Zeilen zum Auswählen</h3>
+    <p>Seit 1.42.0 hält <code>--sticky-first</code> die Zellen, die die Zeilen benennen, im Blick, während die Tabelle seitlich scrollt, so wie <code>--sticky</code> den Kopf hält. Sobald sie scrollt, liegen sie auf einem eigenen Grund, <code>--gl-table-sticky-bg</code>, sonst dem des Kopfs, sonst dem mittleren Hintergrund des Themes, deckend, damit die Spalten, die unter ihnen vorbeiziehen, nicht durchscheinen, und mit einem Schatten an ihrem Endrand; der Rahmen zeichnet dann an seinem Startrand keinen Schatten, <code>.glass-table-frame--sticky-first</code>. Mit <code>--sticky</code> liegt die Ecke über beiden. Eine Spalte mit Checkboxen davor bleibt bei ihnen.</p>
+    <p><code>.glass-table__select</code> ist diese Spalte: <code>--gl-table-select-width</code> (44&nbsp;px) breit, das Kästchen mit 18&nbsp;px in ihrer Mitte, eines im Kopf für alle Zeilen, gemischt, solange nur einige gewählt sind. <code>.is-selected</code> an einer Zeile tönt sie in <code>--gl-table-selected-bg</code>, in <code>--list</code> als ganze Karte, an deren Anfang dann das Kästchen steht. Welche Zeilen gewählt sind, hält die Seite fest; <code>&lt;glk-table selectable&gt;</code> aus GlassKit Elements tut das, mit der Umschalttaste für einen Bereich.</p>
+    <div class="docs-preview" data-docs-table data-docs-select>
+      <div class="glass-table-frame glass-table-frame--sticky-first">
+        <div class="glass-table-wrap">
+          <table class="glass-table glass-table--sticky-first" style="min-width:860px">
+            <thead><tr><th class="glass-table__select"><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" aria-label="Alle Zeilen" data-docs-all><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></th><th>Titel</th><th>Art</th><th>Status</th><th>Autor</th><th>Geändert</th><th class="glass-table__num">Aufrufe</th></tr></thead>
+            <tbody><tr class="is-selected"><td class="glass-table__select"><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" aria-label="Öffnungszeiten, Sommer auswählen" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td><td>Öffnungszeiten, Sommer</td><td>Seite</td><td>Veröffentlicht</td><td>Anna</td><td>2026-11-28</td><td class="glass-table__num">1.204</td></tr><tr><td class="glass-table__select"><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" aria-label="Preisliste 2027 auswählen"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td><td>Preisliste 2027</td><td>Download</td><td>Entwurf</td><td>Ben</td><td>2026-11-30</td><td class="glass-table__num">318</td></tr><tr class="is-selected"><td class="glass-table__select"><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" aria-label="Team auswählen" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td><td>Team</td><td>Seite</td><td>Veröffentlicht</td><td>Anna</td><td>2026-10-02</td><td class="glass-table__num">2.876</td></tr><tr><td class="glass-table__select"><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" aria-label="Anfahrt auswählen"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td><td>Anfahrt</td><td>Seite</td><td>Prüfung</td><td>Chris</td><td>2026-11-12</td><td class="glass-table__num">940</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-table-frame glass-table-frame--sticky-first"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-table-wrap"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;table</span> <span class="attr">class=</span><span class="val">"glass-table glass-table--sticky-first"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;thead&gt;&lt;tr&gt;</span>
+        <span class="tag">&lt;th</span> <span class="attr">class=</span><span class="val">"glass-table__select"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- .glass-checkbox, aria-label="Alle Zeilen" --&gt;</span><span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;th&gt;</span>Titel<span class="tag">&lt;/th&gt;</span> …
+      <span class="tag">&lt;/tr&gt;&lt;/thead&gt;</span>
+      <span class="tag">&lt;tbody&gt;</span>
+        <span class="tag">&lt;tr</span> <span class="attr">class=</span><span class="val">"is-selected"</span><span class="tag">&gt;</span>
+          <span class="tag">&lt;td</span> <span class="attr">class=</span><span class="val">"glass-table__select"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- .glass-checkbox, checked --&gt;</span><span class="tag">&lt;/td&gt;</span>
+          <span class="tag">&lt;td&gt;</span>Öffnungszeiten, Sommer<span class="tag">&lt;/td&gt;</span> …
+        <span class="tag">&lt;/tr&gt;</span>
+      <span class="tag">&lt;/tbody&gt;</span>
+    <span class="tag">&lt;/table&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+
     <h3 id="table-list">Als Karten</h3>
     <p><code>--list</code> macht aus jeder Zeile eine Karte für schmale Stellen, mit dem Namen der Spalte vor jedem Wert aus <code>data-label</code> an den Zellen. Die Aktionen wandern an das obere Ende der Karte, Zahlen behalten ihre Tabellenziffern. Der Kopf bleibt für assistive Technik da, nur unsichtbar, und die Labels sind generierter Inhalt ohne eigenen Text, sodass ein Screenreader die Spalte nicht doppelt hört. Eine Tabelle, die nicht mehr als Tabelle gelayoutet wird, kann ihre Semantik verlieren; setz ihre Rollen deshalb ausdrücklich. <code>&lt;glk-table list-below="640px"&gt;</code> schaltet nach der eigenen Breite um, nicht nach der des Viewports, und schreibt Labels und Rollen selbst.</p>
     <div class="docs-preview docs-preview--constrained" style="--gl-btn-padding-x-sm:8px;--gl-btn-height-sm:32px;">
@@ -2968,6 +3135,10 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>.glass-table-frame</code></td><td>Um den Wrap; schattiert den Start- oder Endrand mit <code>data-more-start</code>, <code>data-more-end</code></td></tr>
         <tr><td><code>__empty</code></td><td>Unter der Tabelle in ihrem Wrap, der Platz für einen Leerzustand</td></tr>
         <tr><td><code>--list</code></td><td>Jede Zeile eine Karte, die Labels aus <code>data-label</code>, die Aktionen am oberen Ende</td></tr>
+        <tr><td><code>--sticky-first</code></td><td>Die erste Spalte bleibt am Zeilenanfang, während die Tabelle seitlich scrollt, auf eigenem Grund mit einem Schatten an ihrem Endrand; eine <code>__select</code>-Spalte davor bleibt bei ihr. Nicht für <code>--list</code> (seit 1.42.0)</td></tr>
+        <tr><td><code>.glass-table-frame--sticky-first</code></td><td>Der Rahmen einer solchen Tabelle: kein Schatten an seinem Startrand, die Spalte hat ihren eigenen</td></tr>
+        <tr><td><code>__select</code></td><td>Die Spalte mit Checkboxen, um Zeilen zu wählen, im Kopf das Kästchen für alle (seit 1.42.0)</td></tr>
+        <tr><td><code>tr.is-selected</code></td><td>Eine gewählte Zeile, getönt in <code>--gl-table-selected-bg</code>; als Karte die ganze Karte</td></tr>
       </tbody>
     </table></div>
     <div class="docs-table-wrap"><table class="docs-table">
@@ -2977,6 +3148,9 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-table-header-padding</code></td><td><code>8px 10px</code></td><td>Der Raum in den Kopfzellen</td></tr>
         <tr><td><code>--gl-table-max-height</code></td><td><code>60vh</code></td><td>Wie hoch ein haftender Wrap wird, bevor er scrollt</td></tr>
         <tr><td><code>--gl-table-header-bg</code></td><td><code>--gl-color-bg-mid</code> zu 94&nbsp;%</td><td>Die Fläche des haftenden Kopfs und die der Aktionen, solange die Tabelle seitlich scrollt</td></tr>
+        <tr><td><code>--gl-table-sticky-bg</code></td><td><code>--gl-table-header-bg</code>, sonst <code>--gl-color-bg-mid</code></td><td>Der Grund der festen ersten Spalte, solange die Tabelle seitlich scrollt, ungesetzt deckend (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-table-select-width</code></td><td><code>44px</code></td><td>Die Spalte mit Checkboxen (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-table-selected-bg</code></td><td>die Primärfarbe zu 12&nbsp;%</td><td>Eine gewählte Zeile (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -3070,11 +3244,12 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--icons</code></td><td>Nur Icons, quadratische Optionen; die Namen stehen in <code>aria-label</code> (seit 1.28.0)</td></tr>
         <tr><td><code>__icon--color</code></td><td>Ein farbiges Logo behält seine eigenen Füllungen und Konturen; ohne zieht ein SVG Linien wie ein Linien-Icon (seit 1.35.0)</td></tr>
         <tr><td><code>--droplet</code></td><td>Die gewählte Option sitzt auf einem Glastropfen, der zur nächsten gleitet (seit 1.27.0)</td></tr>
+        <tr><td><code>--sm</code></td><td>Klein, wie in der <a href="#density">kompakten Dichte</a>: eine Zeile von etwa 32&nbsp;px neben kleinen Buttons, Optionen nur mit Icon 26&nbsp;px im Quadrat (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
     <h3 id="segmented-icons">Icons</h3>
     <p>Seit 1.28.0 kann eine Option ein Icon in <code>.glass-segmented__icon</code> zeigen, vor ihrer Beschriftung: Ein SVG zieht seine Linien in der Farbe der Option, jedes andere Element &mdash; ein Font-Icon, eine <code>&lt;img&gt;</code>-Maske &mdash; übernimmt diese Farbe, ein Font-Icon auch die 18&nbsp;px der Box. Unter dem <a href="#droplet">Tropfen</a> wächst das Icon wie der Ton-Punkt. <code>--icons</code> macht eine Zeile nur aus Icons, etwa einen Schalter Hell / Dunkel / Automatisch: Die Optionen werden quadratisch, und jede trägt ihren Namen als <code>aria-label</code>, als <code>title</code> auch für den Tooltip. Die Icon-Box bekommt <code>aria-hidden="true"</code>, damit der Text eines Font-Icons nicht in den Namen gerät.</p>
-    <p>Ein farbiges Logo als Icon &mdash; das Zeichen einer Bildquelle &mdash; nimmt <code>.glass-segmented__icon--color</code> (seit 1.35.0) und behält seine eigenen Füllungen und Konturen; vorher erbten seine Formen die Kontur des Linien-Icons und standen in der Textfarbe umrandet da. <code>--gl-segmented-bg</code> setzt die Spur (seit 1.35.0); auf dem Glas eines Modals oder eines Sheets im dunklen Modus ist sie eine Mulde, <code>--gl-dialog-well</code>, mit der gewählten Option auf <code>--gl-dialog-raised</code>.</p>
+    <p>Ein farbiges Logo als Icon &mdash; das Zeichen einer Bildquelle &mdash; nimmt <code>.glass-segmented__icon--color</code> (seit 1.35.0) und behält seine eigenen Füllungen und Konturen; vorher erbten seine Formen die Kontur des Linien-Icons und standen in der Textfarbe umrandet da. <code>--gl-segmented-bg</code> setzt die Spur (seit 1.35.0). Im dunklen Modus ist sie eine Mulde, <code>--gl-dialog-well</code>: auf dem Glas eines Modals oder eines Sheets seit 1.35.0, mit der gewählten Option auf <code>--gl-dialog-raised</code>, auf einer Karte und auf der Seite seit 1.42.0. Auf der hellsten Stelle des Hintergrunds las das Weiß der gewählten Option auf einer hellen Spur 4,0:1. Die Beschriftungen der nicht gewählten Optionen nehmen <code>--gl-color-control-text</code>, den Text zu 85&nbsp;% (seit 1.42.0); siehe <a href="#glass-on-glass">Bedienelemente auf Glas</a>.</p>
     <div class="docs-preview docs-preview--compact" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
       <div class="glass-segmented" role="group" aria-label="Ansicht" data-docs-segmented>
         <button class="glass-segmented__item" aria-pressed="true"><span class="glass-segmented__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>Liste</button>
@@ -3095,6 +3270,24 @@ toast.classList.add('is-visible');</div>
   <span class="cmt">&lt;!-- Dunkel, Automatisch --&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
+    <h3 id="segmented-size">Größe</h3>
+    <p>Für die Werkzeugleiste eines Bereichs, einen Umschalter für Ansicht oder Vorschau neben kleinen Buttons: <code>--sm</code> (seit 1.42.0) macht die Zeile etwa 32&nbsp;px hoch und die Optionen einer <code>--icons</code>-Zeile 26&nbsp;px im Quadrat, über den 24&nbsp;px, die ein Ziel braucht. Die <a href="#density">kompakte Dichte</a> gibt jeder Segmentwahl dieselbe Größe. Drei Tokens halten sie: <code>--gl-segmented-padding</code> (4&nbsp;px, die Spur um die Optionen), <code>--gl-segmented-item-padding</code> (8&nbsp;px 14&nbsp;px) und <code>--gl-segmented-icon-item-size</code> (34&nbsp;px); <code>--sm</code> und die Dichte setzen sie auf 2&nbsp;px, 4&nbsp;px 10&nbsp;px und 26&nbsp;px.</p>
+    <div class="docs-preview docs-preview--row docs-preview--compact" style="--gl-btn-height-sm:32px;--gl-btn-padding-x-sm:12px">
+      <div class="glass-segmented glass-segmented--sm" role="group" aria-label="Ansicht">
+        <button class="glass-segmented__item" type="button" aria-pressed="true">Tabelle</button>
+        <button class="glass-segmented__item" type="button" aria-pressed="false">Kacheln</button>
+        <button class="glass-segmented__item" type="button" aria-pressed="false">Board</button>
+      </div>
+      <div class="glass-segmented glass-segmented--sm glass-segmented--icons" role="group" aria-label="Vorschau">
+        <button class="glass-segmented__item" type="button" aria-pressed="true" aria-label="Smartphone" title="Smartphone"><span class="glass-segmented__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></span></button>
+        <button class="glass-segmented__item" type="button" aria-pressed="false" aria-label="Tablet" title="Tablet"><span class="glass-segmented__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></span></button>
+      </div>
+      <button class="glass-btn glass-btn--tertiary glass-btn--sm glass-btn--auto" type="button">Exportieren</button>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-segmented glass-segmented--sm"</span> <span class="attr">role=</span><span class="val">"group"</span> <span class="attr">aria-label=</span><span class="val">"Ansicht"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+
     <h3 id="segmented-active">Fläche der gewählten Option</h3>
     <p>Seit 1.28.0 sind Fläche, Schatten und Textfarbe der gewählten Option Tokens, wie beim aktiven Eintrag der Tab-Bar: Auf einem dunklen Marken-Hintergrund ließ die helle Fläche ein weißes Label unter 4,5:1. Alle drei sind ungesetzt; der <a href="#droplet">Tropfen</a> übernimmt dieselbe Fläche und denselben Schatten, ein Wertepaar dient also beiden Darstellungen. Der Schatten steht in Schattenlisten: Abschalten mit einem Nullschatten, nicht mit <code>none</code>.</p>
     <div class="docs-table-wrap"><table class="docs-table">
@@ -3287,6 +3480,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>__close</code></td><td>Ein runder Schließen-Button aus Glas, 32&nbsp;px mit 44&nbsp;px Trefferfläche, am Ende des Kopfs; <code>--gl-sheet-close-size</code>, <code>--gl-sheet-close-icon-size</code> (16&nbsp;px) und <code>--gl-sheet-close-icon-stroke</code> (2) ändern ihn und sein Zeichen (seit 1.36.0)</td></tr>
         <tr><td><code>.glass-sheet-overlay--start</code>, <code>--end</code></td><td>Das Panel an dieser Seite, volle Höhe, von der Seite, ohne Griff, Aktionen nebeneinander (seit 1.35.0)</td></tr>
         <tr><td><code>.glass-sheet-overlay--modeless</code></td><td>Kein Scrim und kein Blur; nur das Panel nimmt den Zeiger &mdash; für ein mit <code>show()</code> geöffnetes Sheet</td></tr>
+        <tr><td><code>.glass-sheet-overlay--contained</code></td><td>Mit <code>show()</code>: am nächsten positionierten Vorfahren ausgerichtet, einem Bereich, statt am Fenster; von unten steigt es nicht höher als 88&nbsp;% dieser Box (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
     <h3 id="sheet-head">Der Kopf</h3>
@@ -3342,6 +3536,8 @@ toast.classList.add('is-visible');</div>
 
     <h3 id="sheet-side">An einer Seite, nicht-modal</h3>
     <p><code>.glass-sheet-overlay--end</code> oder <code>--start</code> (seit 1.35.0) setzt das Panel an diese Seite des Fensters: so hoch wie das Fenster weniger <code>--gl-sheet-side-inset</code> (16&nbsp;px) an beiden Enden und so weit vom Rand entfernt, <code>--gl-sheet-side-width</code> (440&nbsp;px) breit, mit den Ecken einer Karte. Es gleitet von dieser Seite herein, von rechts nach links gespiegelt, hat keinen Griff, und seine Aktionen stehen nebeneinander an seinem Fuß &mdash; ein Seitenpanel auf dem Desktop. <code>--modeless</code> lässt die Seite bedienbar: kein Scrim und kein Blur, nur das Panel nimmt den Zeiger. Öffne diesen Dialog mit <code>show()</code> statt <code>showModal()</code>: Die Seite ist nicht inert, ihre gewählte Zeile bleibt sichtbar, und ein später geöffnetes Modal liegt über dem Sheet. <code>--gl-sheet-z-index</code> (1000) stapelt es. Seit 1.36.0 setzen <code>--gl-sheet-side-inset-block-start</code> und <code>--gl-sheet-side-inset-block-end</code> oben und unten für sich &mdash; etwa unter einer festen Kopfleiste &mdash; und fallen auf <code>--gl-sheet-side-inset</code> zurück, das für die Seite und den Weg herein bleibt.</p>
+    <p>Seit 1.42.0 bleiben Kopf und Aktionen eines seitlichen Sheets an seinen beiden Enden, und der Inhalt scrollt dazwischen. Vorher scrollte das ganze Panel: Bei langem Inhalt waren die Aktionen bis zu seinem Ende nicht zu sehen, und dort war der Kopf verschwunden. 4&nbsp;px Raum innerhalb des Inhalts, die sein Außenabstand wieder ausgleicht, erhalten die Fokusringe seiner Felder.</p>
+    <p>Ein Sheet, das zu einem Bereich eines Layouts gehört, nimmt <code>.glass-sheet-overlay--contained</code> (seit 1.42.0): Das Overlay wird am nächsten positionierten Vorfahren ausgerichtet statt am Fenster, gib dem Bereich also <code>position: relative</code>. Der seitliche Abstand misst von dieser Box aus, und ein Sheet von unten steigt nicht höher als 88&nbsp;% davon. Das gilt für <code>show()</code>: Ein mit <code>showModal()</code> geöffneter Dialog liegt im Top Layer, wo ihn kein Vorfahr hält, und behält seinen Platz im Fenster.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;dialog</span> <span class="attr">class</span>=<span class="val">"glass-sheet-overlay glass-sheet-overlay--end"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- showModal(), dann .is-active --&gt;</span>
   <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"glass-sheet"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
@@ -3351,22 +3547,32 @@ toast.classList.add('is-visible');</div>
 <span class="tag">&lt;/dialog&gt;</span>
 
 <span class="cmt">/* Unter einer festen Leiste von 68px, 16px vom oberen Rand */</span>
-<span class="cls">.my-side-sheet</span> { <span class="attr">--gl-sheet-side-inset</span>: <span class="val">24px</span>; <span class="attr">--gl-sheet-side-inset-block-start</span>: <span class="val">100px</span>; }</div>
+<span class="cls">.my-side-sheet</span> { <span class="attr">--gl-sheet-side-inset</span>: <span class="val">24px</span>; <span class="attr">--gl-sheet-side-inset-block-start</span>: <span class="val">100px</span>; }
+
+<span class="cmt">&lt;!-- In einem Bereich (1.42.0): Der Bereich ist positioniert --&gt;</span>
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"pane"</span> <span class="attr">style</span>=<span class="val">"position: relative"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;dialog</span> <span class="attr">class</span>=<span class="val">"glass-sheet-overlay glass-sheet-overlay--end glass-sheet-overlay--modeless glass-sheet-overlay--contained"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/dialog&gt;</span>
+<span class="tag">&lt;/section&gt;</span></div>
     </div>
 
     <h3 id="sheet-dark">Dunkles Glas</h3>
-    <p>Das Glas eines Modals oder eines Sheets ist heller als die Seite, oben am meisten. Im dunklen Modus beginnt seit 1.35.0 der Schimmer beider beim mittleren Schimmer der Karte, und die Bedienelemente darauf nehmen eigene Werte, wo die Seite keine gesetzt hat: Ein Segmented Control liegt in einer Mulde mit der gewählten Option eine Stufe dunkler, ein tertiärer Button ist eine Stufe dunkler, Badges und tertiäre Buttons nehmen keinen eigenen Blur, und Akzenttext nimmt <a href="#primary-on-glass"><code>--gl-color-primary-on-glass</code></a>. Oben auf einem hohen Sheet im dunklen Modus las weiße Schrift auf Badges und Segmenten in 1.34.0 2,9 bis 4,7:1 und liest jetzt 4,7 bis 7,7:1, in Chromium, WebKit und Firefox. Der helle Modus behält Schimmer und Bedienelemente. <code>--gl-sheet-bg</code> und <code>--gl-modal-bg</code> ersetzen die ganze Fläche.</p>
+    <p>Das Glas eines Modals oder eines Sheets ist heller als die Seite, oben am meisten. Im dunklen Modus beginnt seit 1.35.0 der Schimmer beider beim mittleren Schimmer der Karte, und die Bedienelemente darauf nehmen eigene Werte, wo die Seite keine gesetzt hat: Ein Segmented Control liegt in einer Mulde mit der gewählten Option eine Stufe dunkler, ein tertiärer Button ist eine Stufe dunkler (seit 1.42.0 in der Mulde), Badges und tertiäre Buttons nehmen keinen eigenen Blur, und Akzenttext nimmt <a href="#primary-on-glass"><code>--gl-color-primary-on-glass</code></a>. Oben auf einem hohen Sheet im dunklen Modus las weiße Schrift auf Badges und Segmenten in 1.34.0 2,9 bis 4,7:1 und liest jetzt 4,7 bis 7,7:1, in Chromium, WebKit und Firefox. Der helle Modus behält Schimmer und Bedienelemente. <code>--gl-sheet-bg</code> und <code>--gl-modal-bg</code> ersetzen die ganze Fläche.</p>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Token</th><th>Dunkler Wert</th><th>Verwendung</th></tr></thead>
       <tbody>
         <tr><td><code>--gl-dialog-glow-top</code></td><td>var(--gl-card-glow-mid)</td><td>Wo der Schimmer eines Modals und eines Sheets beginnt</td></tr>
         <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.10)</td><td>Die Spur eines Segmented Controls auf Dialogglas</td></tr>
         <tr><td><code>--gl-dialog-raised</code></td><td>var(--gl-surface-3)</td><td>Seine gewählte Option</td></tr>
-        <tr><td><code>--gl-dialog-control</code></td><td>var(--gl-surface-1)</td><td>Ein tertiärer Button auf Dialogglas</td></tr>
+        <tr><td><code>--gl-dialog-control</code></td><td>var(--gl-dialog-well)</td><td>Ein tertiärer Button auf Dialogglas (seit 1.42.0; vorher <code>var(--gl-surface-1)</code>)</td></tr>
         <tr><td><code>--gl-badge-selected-color</code></td><td>var(--gl-color-text)</td><td>Die Beschriftung eines gewählten Badges, überall</td></tr>
+        <tr><td><code>--gl-dialog-scrim</code></td><td>rgba(0, 0, 0, 0.40)</td><td>Der Grund der getönten Badges auf einer Karte, einem Modal oder einem Sheet (seit 1.42.0); im hellen Modus rgba(255, 255, 255, 0.50)</td></tr>
+        <tr><td><code>--gl-nested-well</code></td><td>rgba(0, 0, 0, 0.28)</td><td>Glas auf Glas: die Spur der Segmentwahl, der tertiäre Button, das neutrale Badge (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-nested-raised</code></td><td>rgba(255, 255, 255, 0.08)</td><td>Glas auf Glas: die gewählte Option der Segmentwahl (seit 1.42.0)</td></tr>
+        <tr><td><code>--gl-nested-scrim</code></td><td>rgba(0, 0, 0, 0.55)</td><td>Glas auf Glas: der Grund der getönten Badges (seit 1.42.0); im hellen Modus rgba(255, 255, 255, 0.50)</td></tr>
+        <tr><td><code>--gl-nested-control-text</code></td><td>var(--gl-color-text)</td><td>Glas auf Glas: die Beschriftungen der Optionen einer Segmentwahl und tertiärer Buttons (seit 1.42.0)</td></tr>
       </tbody>
     </table></div>
-    <p>Alle fünf sind im hellen Modus ohne Wert. Ein Segmented Control oder ein Badge, dessen Tokens die Seite setzt, behält sie auch auf Dialogglas.</p>
+    <p>Bis auf die beiden Scrims sind sie im hellen Modus ohne Wert. Ein Segmented Control oder ein Badge, dessen Tokens die Seite setzt, behält sie auch auf Dialogglas. Seit 1.42.0 nimmt auch eine Karte diese Werte, und Glas auf Glas die tieferen <code>--gl-nested-*</code>: siehe <a href="#glass-on-glass">Bedienelemente auf Glas</a>.</p>
     <script>
       (() => {
         const ov = document.getElementById('docs-sheet'), panel = ov.querySelector('.glass-sheet');
@@ -3658,37 +3864,37 @@ toast.classList.add('is-visible');</div>
       <tbody>
         <tr><td>Hintergrund</td><td><code>.glass-bg</code></td><td><code>--has-tab-bar</code></td></tr>
         <tr><td>Navigation</td><td><code>.glass-nav</code></td><td>–</td></tr>
-        <tr><td>Pill-Button</td><td><code>.glass-pill</code></td><td><code>:disabled</code></td></tr>
+        <tr><td>Pill-Button</td><td><code>.glass-pill</code></td><td><code>:disabled</code>; <code>--gl-pill-size</code> (seit 1.42.0)</td></tr>
         <tr><td>Theme-Toggle</td><td><code>.glass-theme-toggle</code></td><td>–</td></tr>
         <tr><td>Titel</td><td><code>.glass-title</code></td><td>–</td></tr>
-        <tr><td>Card</td><td><code>.glass-card</code></td><td><code>--glow</code></td></tr>
-        <tr><td>Button</td><td><code>.glass-btn</code></td><td><code>--primary</code>, <code>--secondary</code>, <code>--tertiary</code>, <code>--sm</code>, <code>--lg</code>, <code>--auto</code>, <code>:disabled</code></td></tr>
-        <tr><td>Badge</td><td><code>.glass-badge</code></td><td><code>--primary</code>, <code>--success</code>, <code>--warning</code>, <code>--error</code>, <code>--interactive</code>, <code>--selected</code>, <code>--md</code></td></tr>
+        <tr><td>Card</td><td><code>.glass-card</code></td><td><code>--glow</code>, <code>--nested</code> (seit 1.42.0)</td></tr>
+        <tr><td>Button</td><td><code>.glass-btn</code></td><td><code>--primary</code>, <code>--secondary</code>, <code>--tertiary</code>, <code>--sm</code>, <code>--lg</code>, <code>--auto</code>, <code>--icon</code> (seit 1.42.0), <code>:disabled</code></td></tr>
+        <tr><td>Badge</td><td><code>.glass-badge</code></td><td><code>--primary</code>, <code>--success</code>, <code>--warning</code>, <code>--error</code>, <code>--interactive</code>, <code>--selected</code>, <code>--md</code>, <code>--tone</code> mit <code>--gl-badge-tone</code> (seit 1.42.0)</td></tr>
         <tr><td>Avatar</td><td><code>.glass-avatar</code></td><td><code>--sm</code>, <code>--lg</code>; <code>--gl-avatar-size</code> (seit 1.37.0)</td></tr>
         <tr><td>Divider</td><td><code>.glass-divider</code></td><td>–</td></tr>
         <tr><td>Status</td><td><code>.glass-status</code></td><td>–</td></tr>
-        <tr><td>Liste</td><td><code>.glass-list</code></td><td><code>--flush</code>, <code>--bare</code>, <code>__item--interactive</code>, <code>__item--center</code>, <code>__item--danger</code>, <code>__item--accent</code>, <code>__leading--lg</code>, <code>__subtitle--wrap</code>, <code>__value</code>, <code>__section-header</code>, <code>.is-flash</code></td></tr>
+        <tr><td>Liste</td><td><code>.glass-list</code></td><td><code>--flush</code>, <code>--bare</code>, <code>__item--interactive</code>, <code>__item--center</code>, <code>__item--danger</code>, <code>__item--accent</code>, <code>__leading--lg</code>, <code>__subtitle--wrap</code>, <code>__value</code>, <code>__section-header</code>, <code>__fold</code> und <code>__count</code> (seit 1.42.0), <code>.is-flash</code></td></tr>
         <tr><td>Baum</td><td><code>.glass-tree</code></td><td><code>__row</code>, <code>__twisty</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__group</code>, <code>.is-expanded</code>, <code>.is-leaf</code>, <code>.is-selected</code>, <code>.is-loading</code>, <code>.is-error</code>, <code>.is-flash</code>, <code>.is-disabled</code>, <code>.is-focus-visible</code>, <code>--gl-tree-level</code></td></tr>
-        <tr><td>Sortieren</td><td><code>.glass-sort__<wbr>ghost</code>, <code>.glass-sort__<wbr>handle</code></td><td><code>.is-sort-source</code>, <code>.is-sort-before</code>, <code>.is-sort-after</code>, <code>.is-sort-inside</code>, <code>.is-sort-refused</code></td></tr>
+        <tr><td>Sortieren</td><td><code>.glass-sort__<wbr>ghost</code>, <code>.glass-sort__<wbr>handle</code></td><td><code>.is-sort-source</code>, <code>.is-sort-before</code>, <code>.is-sort-after</code>, <code>.is-sort-inside</code>, <code>.is-sort-refused</code>, <code>.glass-list.is-sort-empty</code> (seit 1.42.0)</td></tr>
         <tr><td>Skeleton</td><td><code>.glass-skeleton</code></td><td><code>__line</code>, <code>__line--title</code></td></tr>
-        <tr><td>Tabelle</td><td><code>.glass-table</code></td><td><code>-wrap</code>, <code>-wrap--sticky</code>, <code>-frame</code>, <code>__num</code>, <code>__muted</code>, <code>__sort</code>, <code>__sort-icon</code>, <code>[aria-sort]</code>, <code>__actions</code>, <code>__empty</code>, <code>--sticky</code>, <code>--scrolls</code>, <code>--list</code></td></tr>
+        <tr><td>Tabelle</td><td><code>.glass-table</code></td><td><code>-wrap</code>, <code>-wrap--sticky</code>, <code>-frame</code>, <code>__num</code>, <code>__muted</code>, <code>__sort</code>, <code>__sort-icon</code>, <code>[aria-sort]</code>, <code>__actions</code>, <code>__empty</code>, <code>--sticky</code>, <code>--scrolls</code>, <code>--list</code>; <code>--sticky-first</code>, <code>-frame--sticky-first</code>, <code>__select</code>, <code>tr.is-selected</code> (seit 1.42.0)</td></tr>
         <tr><td>Flie&szlig;text</td><td><code>.glass-prose</code></td><td>–</td></tr>
-        <tr><td>Segmentwahl</td><td><code>.glass-segmented</code></td><td><code>--full</code>, <code>--scroll</code>, <code>--wrap</code>, <code>--icons</code>, <code>__item</code>, <code>__item--success</code>/<code>--warning</code>/<code>--error</code>, <code>__dot</code>, <code>__icon</code>, <code>__badge</code>, <code>[aria-pressed]</code>, <code>--droplet</code></td></tr>
+        <tr><td>Segmentwahl</td><td><code>.glass-segmented</code></td><td><code>--full</code>, <code>--scroll</code>, <code>--wrap</code>, <code>--icons</code>, <code>__item</code>, <code>__item--success</code>/<code>--warning</code>/<code>--error</code>, <code>__dot</code>, <code>__icon</code>, <code>__badge</code>, <code>[aria-pressed]</code>, <code>--droplet</code>, <code>--sm</code> (seit 1.42.0)</td></tr>
         <tr><td>Schrittanzeige</td><td><code>.glass-steps</code></td><td><code>__item</code>, <code>__item--done</code>, <code>__item--current</code>, <code>__num</code>, <code>__label</code>, <code>__line</code></td></tr>
-        <tr><td>Bottom-Sheet</td><td><code>.glass-sheet-overlay</code> + <code>.glass-sheet</code></td><td><code>.is-active</code>, <code>--inline</code>, <code>__grip</code>, <code>__title</code>, <code>__body</code>, <code>__actions</code></td></tr>
+        <tr><td>Bottom-Sheet</td><td><code>.glass-sheet-overlay</code> + <code>.glass-sheet</code></td><td><code>.is-active</code>, <code>--inline</code>, <code>__grip</code>, <code>__title</code>, <code>__body</code>, <code>__actions</code>; Overlay <code>--start</code>, <code>--end</code>, <code>--modeless</code>, <code>--contained</code> (seit 1.42.0)</td></tr>
         <tr><td>Leerzustand</td><td><code>.glass-empty</code></td><td><code>__icon</code>, <code>__title</code>, <code>__text</code>, <code>__action</code></td></tr>
         <tr><td>Wochenstreifen</td><td><code>.glass-date-strip</code></td><td><code>__day</code>, <code>__day--today</code>, <code>__wd</code>, <code>__num</code>, <code>__mark</code>, <code>__mark--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>, <code>[aria-pressed]</code>, <code>:disabled</code></td></tr>
         <tr><td>Monatskalender</td><td><code>.glass-calendar</code></td><td><code>__head</code>, <code>__title</code>, <code>__nav</code>, <code>__grid</code>, <code>__wd</code>, <code>__day</code>, <code>__day--today</code>, <code>__day--other</code>, <code>__marks</code>, <code>__mark--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>, <code>[aria-pressed]</code>, <code>[aria-disabled]</code></td></tr>
         <tr><td>Bildauswahl</td><td><code>.glass-image-picker</code></td><td><code>__preview</code>, <code>__preview--round</code>, <code>__meta</code>, <code>__label</code>, <code>__hint</code>, <code>__actions</code></td></tr>
         <tr><td>Popover</td><td><code>.glass-popover</code></td><td><code>--top</code>, <code>--start</code>, <code>--end</code>, <code>.is-open</code>, <code>[popover]</code>, <code>[data-side="top"]</code></td></tr>
         <tr><td>Tooltip</td><td><code>.glass-tooltip</code></td><td><code>[popover]</code>; <code>__hint</code>, eine zweite Zeile (seit 1.39.0)</td></tr>
-        <tr><td>Menü</td><td><code>.glass-menu</code></td><td><code>__item</code>, <code>__item--danger</code>, <code>__check</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__separator</code>, <code>__group-label</code>, <code>[aria-checked]</code>, <code>[aria-disabled]</code>, <code>.is-checked</code>, <code>.is-focused</code>, <code>.is-focus-visible</code>, <code>[popover]</code></td></tr>
+        <tr><td>Menü</td><td><code>.glass-menu</code></td><td><code>__item</code>, <code>__item--danger</code>, <code>__check</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__separator</code>, <code>__group-label</code>, <code>[aria-checked]</code>, <code>[aria-disabled]</code>, <code>.is-checked</code>, <code>.is-focused</code>, <code>.is-focus-visible</code>, <code>[popover]</code>; <code>--columns</code>, <code>__group</code>, <code>__icon--tile</code> (seit 1.42.0)</td></tr>
         <tr><td>Input</td><td><code>.glass-input</code></td><td><code>--error</code>, <code>:disabled</code>; <code>.glass-input-wrap</code> mit <code>__prefix</code> / <code>__suffix</code>; <code>.glass-input-group--label-end</code> mit <code>__label-end</code> und <code>__counter</code> (seit 1.37.0)</td></tr>
-        <tr><td>Textarea</td><td><code>.glass-textarea</code></td><td><code>:disabled</code></td></tr>
+        <tr><td>Textarea</td><td><code>.glass-textarea</code></td><td><code>:disabled</code>; <code>.glass-textarea-wrap</code> mit <code>__actions</code>, <code>--actions</code> (seit 1.42.0)</td></tr>
         <tr><td>Select</td><td><code>.glass-select</code></td><td><code>:disabled</code>; eine Platzhalter-Option in der Platzhalterfarbe (seit 1.37.0)</td></tr>
         <tr><td>Suchfeld</td><td><code>.glass-search</code></td><td>–</td></tr>
         <tr><td>Toggle</td><td><code>.glass-toggle</code></td><td><code>:checked</code>, <code>:disabled</code>; <code>--label-start</code>, <code>--full</code> (seit 1.39.0)</td></tr>
-        <tr><td>Checkbox</td><td><code>.glass-checkbox</code></td><td><code>:checked</code>, <code>:disabled</code></td></tr>
+        <tr><td>Checkbox</td><td><code>.glass-checkbox</code></td><td><code>:checked</code>, <code>:indeterminate</code> (seit 1.42.0), <code>:disabled</code></td></tr>
         <tr><td>Radio</td><td><code>.glass-radio</code></td><td><code>:checked</code>, <code>:disabled</code></td></tr>
         <tr><td>Range</td><td><code>.glass-range</code></td><td><code>:disabled</code></td></tr>
         <tr><td>Progress</td><td><code>.glass-progress</code></td><td><code>--sm</code>, <code>--lg</code>, <code>--success</code>, <code>--error</code></td></tr>
@@ -3772,6 +3978,16 @@ node_modules/@jungherz-de/glasskit/SKILL.md</div>
     if (document.documentElement.dataset.themeMode === 'auto') setThemeMode('auto');
   });
 
+  // Checkbox-Vorschau: der gemischte Zustand (GlassKit 1.42.0)
+  for (const box of document.querySelectorAll('[data-docs-mixed]')) box.indeterminate = true;
+
+  // Listen-Vorschau: Der Kopf klappt seine Liste ein und aus (GlassKit 1.42.0)
+  function docsToggleFold(btn) {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  }
+
   // Popover-Demo-Toggle (so benannt um Konflikt mit nativem HTMLElement.togglePopover zu vermeiden)
   function docsTogglePopover(btn, e) {
     const popover = btn.nextElementSibling;
@@ -3803,6 +4019,23 @@ node_modules/@jungherz-de/glasskit/SKILL.md</div>
   }
 </script>
 <script>
+  // Tabellen-Vorschau: Zeilen zum Auswählen und das Kästchen für alle (GlassKit 1.42.0)
+  for (const box of document.querySelectorAll('[data-docs-select]')) {
+    const all = box.querySelector('[data-docs-all]');
+    const rows = () => [...box.querySelectorAll('tbody tr')];
+    const sync = () => {
+      const chosen = rows().filter(row => row.querySelector('input').checked).length;
+      for (const row of rows()) row.classList.toggle('is-selected', row.querySelector('input').checked);
+      all.checked = chosen > 0 && chosen === rows().length;
+      all.indeterminate = chosen > 0 && chosen < rows().length;
+    };
+    box.addEventListener('change', e => {
+      if (e.target === all) for (const row of rows()) row.querySelector('input').checked = all.checked;
+      sync();
+    });
+    sync();
+  }
+
   // Tabellen-Vorschau: sortiert nach einer Spalte und schattiert die Ränder,
   // hinter denen weitere Spalten warten, wie es <glk-table> tut
   for (const box of document.querySelectorAll('[data-docs-table]')) {
