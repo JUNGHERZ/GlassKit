@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.42.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.42.1-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-38-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.42.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.42.1-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -535,6 +535,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-color-primary-on-glass /* the primary as text on cards, modals and sheets; dark: 60 % primary text in white */
 --gl-dialog-glow-top / --gl-dialog-well / --gl-dialog-raised / --gl-dialog-control   /* dark glass of modal and sheet: glow start, segmented well, its chosen option, tertiary button */
 --gl-dialog-scrim / --gl-nested-well / --gl-nested-raised / --gl-nested-scrim / --gl-nested-control-text   /* controls on a card, and on glass on glass (since 1.42.0) */
+--gl-in-glass-well / -raised / -scrim / -control-text   /* set by GlassKit on what lies in glass: lists, accordions, popovers, menus in it take the deeper values (since 1.42.1) */
 --gl-color-control-text   /* labels of segmented options and tertiary buttons; dark: the text at 85 % (since 1.42.0) */
 --gl-tone-lift            /* the white a page's own tone takes for a glyph on dark glass, 50 % (since 1.42.0) */
 --gl-badge-selected-color /* a chosen badge's label; dark: the text colour */
@@ -921,6 +922,7 @@ Button Modifiers:
 Card Modifiers:
   .glass-card--glow
   .glass-card--nested              (glass on glass the markup does not show; since 1.42.0)
+  (accordion items, lists, tiles, table rows as cards, popovers, menus and text areas with actions give their controls the card's values; since 1.42.1)
   --gl-dialog-well / -raised / -control / -scrim · --gl-nested-well / -raised / -scrim / -control-text
   --gl-color-control-text          (labels of segmented options and tertiary buttons)
 

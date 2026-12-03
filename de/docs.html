@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.42.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.42.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -478,7 +478,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.42.0</span>
+      <span class="docs-hero__badge">v1.42.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">38 Komponenten</span>
@@ -1552,16 +1552,16 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </table></div>
 
     <h3 id="glass-on-glass">Bedienelemente auf Glas</h3>
-    <p>Jede Glasfläche legt Weiß über das, was unter ihr liegt. Auf der hellsten Stelle des Hintergrunds fielen die Beschriftungen von Bedienelementen auf einer Karte auf 2,6:1, auf einer Karte auf einer Karte auf 2,0:1. Seit 1.42.0 gibt eine Karte den Bedienelementen darauf die Werte, die ihnen Modal und Sheet seit 1.35.0 geben, und Glas auf Glas nimmt tiefere. All das gilt im dunklen Modus; im hellen Modus ändert sich nur der Grund der getönten Badges, ein heller Scrim unter ihrer dunklen Schrift.</p>
+    <p>Jede Glasfläche legt Weiß über das, was unter ihr liegt. Auf der hellsten Stelle des Hintergrunds fielen die Beschriftungen von Bedienelementen auf einer Karte auf 2,6:1, auf einer Karte auf einer Karte auf 2,0:1. Seit 1.42.0 gibt eine Karte den Bedienelementen darauf die Werte, die ihnen Modal und Sheet seit 1.35.0 geben, und Glas auf Glas nimmt tiefere. Seit 1.42.1 tut das übrige Glas dasselbe: der Eintrag eines Akkordeons, eine Liste und ihre Kacheln, die Zeilen einer Tabelle als Karten, ein Popover, ein Menü und die Box eines Textbereichs mit Aktionen. All das gilt im dunklen Modus; im hellen Modus ändert sich nur der Grund der getönten Badges, ein heller Scrim unter ihrer dunklen Schrift.</p>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Wo</th><th>Was die Bedienelemente nehmen</th></tr></thead>
       <tbody>
         <tr><td>Auf der Seite</td><td>Die Spur der Segmentwahl liegt in der Mulde, <code>--gl-dialog-well</code>; die Beschriftungen der Optionen einer Segmentwahl und tertiärer Buttons sind <code>--gl-color-control-text</code>, der Text zu 85&nbsp;%</td></tr>
-        <tr><td>Auf einer Karte, einem Modal, einem Sheet</td><td>Wie auf der Seite, dazu liegen der tertiäre Button und das neutrale Badge in der Mulde, die getönten Badges auf <code>--gl-dialog-scrim</code>; Badges und tertiäre Buttons nehmen keinen eigenen Blur</td></tr>
-        <tr><td>Glas auf Glas: eine Karte in einer Karte, einem Modal oder einem Sheet, eine Glow-Card, eine Karte mit <code>.glass-card--nested</code></td><td>Das tiefere <code>--gl-nested-well</code> unter der Spur, dem tertiären Button und dem neutralen Badge, die gewählte Option auf <code>--gl-nested-raised</code>, die getönten Badges auf <code>--gl-nested-scrim</code>, die Beschriftungen in <code>--gl-nested-control-text</code>, der vollen Textfarbe</td></tr>
+        <tr><td>Auf einer Karte, einem Modal, einem Sheet; seit 1.42.1 auf dem Eintrag eines Akkordeons, einer Liste, einer Kachel, der Zeile einer Tabelle als Karte, einem Popover, einem Menü, der Box eines Textbereichs</td><td>Wie auf der Seite, dazu liegen der tertiäre Button und das neutrale Badge in der Mulde, die getönten Badges auf <code>--gl-dialog-scrim</code>; Badges und tertiäre Buttons nehmen keinen eigenen Blur</td></tr>
+        <tr><td>Glas auf Glas: eine Karte in einer Karte, einem Modal oder einem Sheet, eine Glow-Card, eine Karte mit <code>.glass-card--nested</code>; seit 1.42.1 jedes der Gläser oben auf anderem Glas, etwa eine Liste in einer Karte oder eine Karte im Eintrag eines Akkordeons</td><td>Das tiefere <code>--gl-nested-well</code> unter der Spur, dem tertiären Button und dem neutralen Badge, die gewählte Option auf <code>--gl-nested-raised</code>, die getönten Badges auf <code>--gl-nested-scrim</code>, die Beschriftungen in <code>--gl-nested-control-text</code>, der vollen Textfarbe</td></tr>
       </tbody>
     </table></div>
-    <p>Eine Karte in einer Karte erkennt GlassKit am Markup. Eine Karte auf einem Bereich aus Glas anderer Art oder in einem anderen Shadow Root sagt es mit <code>.glass-card--nested</code>; <code>&lt;glk-card&gt;</code> aus GlassKit Elements erkennt das selbst. Die Werte werden vererbt und erreichen so auch die Bedienelemente von GlassKit Elements in ihren Shadow Roots. Eigene Werte setzt eine Seite über die Haken <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> und <code>--gl-ctx-control-backdrop</code>.</p>
+    <p>Glas auf Glas erkennt GlassKit am Markup: Jede Glasfläche markiert, was in ihr liegt, mit <code>--gl-in-glass-well</code>, <code>--gl-in-glass-raised</code>, <code>--gl-in-glass-scrim</code> und <code>--gl-in-glass-control-text</code>, und die Flächen darin nehmen sie (seit 1.42.1). Markierungen und Werte werden vererbt, gehen also durch Slots und Shadow Roots und erreichen die Bedienelemente von GlassKit Elements. Eine Liste ohne eigenes Glas (<code>--bare</code>) und eine Liste aus Kacheln haben kein Glas und nehmen, was um sie herum liegt; Modal und Sheet liegen im Top Layer über einem Scrim und behalten die Werte des Dialogs, wo immer sie im Dokument stehen. Eine Karte auf einem Bereich aus Glas anderer Art sagt es mit <code>.glass-card--nested</code>. Eigene Werte setzt eine Seite über die Haken <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> und <code>--gl-ctx-control-backdrop</code>.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;section</span> <span class="attr">class=</span><span class="val">"pane"</span><span class="tag">&gt;</span>          <span class="cmt">&lt;!-- eigenes Glas der Seite --&gt;</span>
   <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-card glass-card--nested"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/div&gt;</span>

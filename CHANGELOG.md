@@ -7,6 +7,31 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.42.1] – 2026-12-03
+
+### Fixed
+
+- **Controls on the other glass read as on a card.** 1.42.0 gave the controls on a card the dialog's values, but an accordion's item, a list and its tiles, the rows of a table as cards, a popover, a menu and the box of a text area with actions are glass as well, and the controls on them kept the page's values. In dark mode the chosen segmented option read 3.9:1 on an open accordion item and 3.4:1 on one in a card, the tertiary button 2.8:1 in a popover, the neutral badge 3.2:1 there. The issue's correction measured these places in a host application.
+  - These surfaces set the card's `--gl-ctx-*` values now: the segmented track, the tertiary button and the neutral badge lie in the well, the tinted badges on the scrim, and badges and tertiary buttons take no blur of their own. On other glass they take the deeper `--gl-nested-*` values: a list or an accordion in a card, a popover over one, a card in an accordion's item.
+  - Each glass surface marks what lies in it with `--gl-in-glass-well`, `--gl-in-glass-raised`, `--gl-in-glass-scrim` and `--gl-in-glass-control-text`, and the surfaces within take them. They are inherited, so GlassKit sees glass on glass through slots and shadow roots too, and the lists, accordions, popovers, menus, text areas and tables of GlassKit Elements follow without code of their own.
+  - A bare list and a list of tiles have no glass of their own and take what lies around them. A modal and a sheet lie in the top layer over a scrim and keep the dialog's values wherever they stand in the document.
+  - Accent text keeps its colour on these surfaces; only a card turns it into `--gl-color-primary-on-glass`, as before.
+
+  ([#34](https://github.com/JUNGHERZ/GlassKit/issues/34))
+
+### Compatibility
+
+- **Lists, accordions, popovers, menus, tables as cards and text areas with actions look a little different in dark mode,** as cards did in 1.42.0: the segmented track, the tertiary buttons and the neutral badges on them lie in a well, and a list header's count too; the tinted badges lie on a darker scrim. A page that set the `--gl-ctx-*` values on these surfaces itself keeps them.
+- **A card sets `--gl-ctx-control-text` as well now,** to nothing on the page and to the full text colour on other glass. A page that set this hook on an element around a card sets it on the card.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151, 1.42.0 against 1.42.1, by the measure of 1.42.0: the text's colour against the rendered ground at 27 points of its box, with the text hidden, the worst point counting, in a 1440 × 900 window.
+- **Dark, the lowest control on each surface:** an open accordion item 2.82 → 4.59, one in a card 3.40 → 4.81, a list 3.53 → 5.31, one in a card 3.78 → 5.25, a popover 2.88 → 4.69, one over a card 3.44 → 4.87, tiles 3.53 → 5.23, a table's rows as cards 4.06 → 5.23, in a card 4.37 → 5.78, a text area's box 4.14 → 5.90, in a card 3.99 → 6.50.
+- **The issue's worst place,** the chosen segmented option on an accordion item in a pane: 2.39 in 1.41.0, 3.40 in 1.42.0, 5.25 now (Chromium; WebKit and Firefox read higher).
+- **Unchanged:** the page, a card, a card on a card, a glowing card, a modal, a card in a modal and the toast read as in 1.42.0. **Light:** 4.58:1 or more everywhere, as in 1.42.0; on the new surfaces the lowest value stays or rises, a list from 4.84 to 4.90. With `data-surface="tint"` the dark theme reads 5.15:1 or more on them now, before as low as 3.56; in the light theme the preset reads as in 1.42.0 or a little higher, and still below 4.5:1 in places.
+- **Pages:** the landing pages and the showcase render as in 1.42.0. In the docs two demos change: the tinted badge in a list row lies on the darker scrim, and the rows of the table as cards have their action button in the well and their badges on the scrim.
+
+---
+
 ## [1.42.0] – 2026-12-03
 
 ### Added
@@ -1742,6 +1767,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.42.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.42.1
 [1.42.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.42.0
 [1.41.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.41.0
 [1.40.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.40.0

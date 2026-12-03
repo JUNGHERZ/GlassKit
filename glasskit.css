@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.42.0
+   Jungherz GmbH – v1.42.1
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -4579,8 +4579,20 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
    (GlassKit Elements' <glk-card> finds its own). The hooks a page can set
    itself: --gl-ctx-segmented-bg, --gl-ctx-segmented-active-bg,
    --gl-ctx-btn-tertiary-bg, --gl-ctx-badge-bg, --gl-ctx-state-scrim,
-   --gl-ctx-control-text and --gl-ctx-control-backdrop. */
-.glass-card, .glass-modal, .glass-sheet {
+   --gl-ctx-control-text and --gl-ctx-control-backdrop.
+
+   The other glass (since 1.42.1): an accordion's item, a list and its
+   tiles, the rows of a table laid out as a list, a popover, a menu and the
+   box of a text area with actions give their controls the card's values,
+   and the deeper ones on other glass; accent text keeps its colour on
+   them. A bare list and a list of tiles have no glass of their own and
+   take what lies around them. Each glass surface sets --gl-in-glass-well,
+   --gl-in-glass-raised, --gl-in-glass-scrim and --gl-in-glass-control-text
+   on what lies in it, and the surfaces within take them: inherited, so
+   through slots and shadow roots too. A modal and a sheet lie in the top
+   layer over a scrim and keep the dialog's values wherever they stand in
+   the document. */
+.glass-modal, .glass-sheet {
   --gl-ctx-segmented-bg: var(--gl-dialog-well);
   --gl-ctx-segmented-active-bg: var(--gl-dialog-raised);
   --gl-ctx-btn-tertiary-bg: var(--gl-dialog-control);
@@ -4588,6 +4600,33 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   --gl-ctx-state-scrim: var(--gl-dialog-scrim);
   --gl-ctx-control-backdrop: none;
   --gl-ctx-primary-text: var(--gl-color-primary-on-glass);
+}
+.glass-card,
+.glass-accordion__item,
+.glass-list:not(.glass-list--bare, .glass-list--grid),
+.glass-list__item--tile,
+:where(.glass-list--grid) > .glass-list__item,
+.glass-table--list tr,
+.glass-popover,
+.glass-menu,
+.glass-textarea-wrap {
+  --gl-ctx-segmented-bg: var(--gl-in-glass-well, var(--gl-dialog-well));
+  --gl-ctx-segmented-active-bg: var(--gl-in-glass-raised, var(--gl-dialog-raised));
+  --gl-ctx-btn-tertiary-bg: var(--gl-in-glass-well, var(--gl-dialog-control));
+  --gl-ctx-badge-bg: var(--gl-in-glass-well, var(--gl-dialog-well));
+  --gl-ctx-state-scrim: var(--gl-in-glass-scrim, var(--gl-dialog-scrim));
+  --gl-ctx-control-text: var(--gl-in-glass-control-text);
+  --gl-ctx-control-backdrop: none;
+}
+.glass-card { --gl-ctx-primary-text: var(--gl-color-primary-on-glass); }
+:is(.glass-card, .glass-modal, .glass-sheet, .glass-accordion__item,
+    .glass-list:not(.glass-list--bare, .glass-list--grid), .glass-list__item--tile,
+    :where(.glass-list--grid) > .glass-list__item, .glass-table--list tr,
+    .glass-popover, .glass-menu) > * {
+  --gl-in-glass-well: var(--gl-nested-well);
+  --gl-in-glass-raised: var(--gl-nested-raised);
+  --gl-in-glass-scrim: var(--gl-nested-scrim);
+  --gl-in-glass-control-text: var(--gl-nested-control-text);
 }
 .glass-card .glass-card,
 :is(.glass-modal, .glass-sheet) .glass-card,

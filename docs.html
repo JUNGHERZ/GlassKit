@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.42.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.42.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -478,7 +478,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.42.0</span>
+      <span class="docs-hero__badge">v1.42.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">38 Components</span>
@@ -1552,16 +1552,16 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </table></div>
 
     <h3 id="glass-on-glass">Controls on glass</h3>
-    <p>Each glass surface adds white over what lies below it. On the brightest part of the background the labels of controls on a card fell to 2.6:1, on a card on a card to 2.0:1. Since 1.42.0 a card gives the controls on it the values a modal and a sheet have given them since 1.35.0, and glass on glass takes deeper ones. All of it is dark mode; in light mode only the ground of the tinted badges changes, a light scrim under their dark text.</p>
+    <p>Each glass surface adds white over what lies below it. On the brightest part of the background the labels of controls on a card fell to 2.6:1, on a card on a card to 2.0:1. Since 1.42.0 a card gives the controls on it the values a modal and a sheet have given them since 1.35.0, and glass on glass takes deeper ones. Since 1.42.1 the other glass does the same: an accordion&rsquo;s item, a list and its tiles, the rows of a table as cards, a popover, a menu and the box of a text area with actions. All of it is dark mode; in light mode only the ground of the tinted badges changes, a light scrim under their dark text.</p>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Where</th><th>What the controls take</th></tr></thead>
       <tbody>
         <tr><td>On the page</td><td>The segmented track lies in the well, <code>--gl-dialog-well</code>; the labels of segmented options and tertiary buttons are <code>--gl-color-control-text</code>, the text at 85&nbsp;%</td></tr>
-        <tr><td>On a card, a modal, a sheet</td><td>As on the page, and the tertiary button and the neutral badge lie in the well, the tinted badges on <code>--gl-dialog-scrim</code>; badges and tertiary buttons take no blur of their own</td></tr>
-        <tr><td>Glass on glass: a card in a card, a modal or a sheet, a glowing card, a card with <code>.glass-card--nested</code></td><td>The deeper <code>--gl-nested-well</code> under the track, the tertiary button and the neutral badge, the chosen option on <code>--gl-nested-raised</code>, the tinted badges on <code>--gl-nested-scrim</code>, the labels in <code>--gl-nested-control-text</code>, the full text colour</td></tr>
+        <tr><td>On a card, a modal, a sheet; since 1.42.1 on an accordion&rsquo;s item, a list, a tile, a table&rsquo;s row as a card, a popover, a menu, a text area&rsquo;s box</td><td>As on the page, and the tertiary button and the neutral badge lie in the well, the tinted badges on <code>--gl-dialog-scrim</code>; badges and tertiary buttons take no blur of their own</td></tr>
+        <tr><td>Glass on glass: a card in a card, a modal or a sheet, a glowing card, a card with <code>.glass-card--nested</code>; since 1.42.1 any of the glass above on other glass, such as a list in a card or a card in an accordion&rsquo;s item</td><td>The deeper <code>--gl-nested-well</code> under the track, the tertiary button and the neutral badge, the chosen option on <code>--gl-nested-raised</code>, the tinted badges on <code>--gl-nested-scrim</code>, the labels in <code>--gl-nested-control-text</code>, the full text colour</td></tr>
       </tbody>
     </table></div>
-    <p>GlassKit sees a card in a card from the markup. A card whose pane is glass of another kind, or that lies in another shadow root, says so with <code>.glass-card--nested</code>; GlassKit Elements&rsquo; <code>&lt;glk-card&gt;</code> finds its own. The values are inherited, so they reach the controls of GlassKit Elements in their shadow roots. A page sets its own through the hooks <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> and <code>--gl-ctx-control-backdrop</code>.</p>
+    <p>GlassKit sees glass on glass from the markup: each glass surface marks what lies in it with <code>--gl-in-glass-well</code>, <code>--gl-in-glass-raised</code>, <code>--gl-in-glass-scrim</code> and <code>--gl-in-glass-control-text</code>, and the surfaces within take them (since 1.42.1). The marks and the values are inherited, so they pass through slots and shadow roots and reach the controls of GlassKit Elements. A bare list and a list of tiles have no glass of their own and take what lies around them; a modal and a sheet lie in the top layer over a scrim and keep the dialog&rsquo;s values wherever they stand in the document. A card whose pane is glass of another kind says so with <code>.glass-card--nested</code>. A page sets its own through the hooks <code>--gl-ctx-segmented-bg</code>, <code>--gl-ctx-segmented-active-bg</code>, <code>--gl-ctx-btn-tertiary-bg</code>, <code>--gl-ctx-badge-bg</code>, <code>--gl-ctx-state-scrim</code>, <code>--gl-ctx-control-text</code> and <code>--gl-ctx-control-backdrop</code>.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;section</span> <span class="attr">class=</span><span class="val">"pane"</span><span class="tag">&gt;</span>          <span class="cmt">&lt;!-- glass of the page's own --&gt;</span>
   <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-card glass-card--nested"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/div&gt;</span>
