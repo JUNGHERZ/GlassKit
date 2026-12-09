@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.44.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.0</span>
+      <span class="docs-hero__badge">v1.44.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -509,6 +509,7 @@
 <span class="cmt">&lt;!-- Light Mode --&gt;</span>
 <span class="tag">&lt;html</span> <span class="attr">data-theme=</span><span class="val">"light"</span><span class="tag">&gt;</span></div>
     </div>
+    <p><strong><code>hidden</code> hides every part (since 1.44.1).</strong> A class of the kit that sets a <code>display</code> used to outweigh the browser&rsquo;s own rule for the attribute: a badge, a close button or a tab with <code>hidden</code> was still drawn. Now <code>hidden</code> takes out every element with a <code>glass-</code> class, and <code>.gl-stack</code> and <code>.gl-row</code>, whatever its modifiers and its place say. <code>hidden="until-found"</code> stays the browser&rsquo;s: the box stays, and find-in-page can reveal the content.</p>
   </section>
 
   <!-- TOKENS -->

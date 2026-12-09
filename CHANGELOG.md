@@ -7,6 +7,23 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.44.1] – 2026-12-09
+
+### Fixed
+
+- **`hidden` hides every part of the kit.** A class of the kit that sets a `display` outweighed the browser's own rule for the attribute, so a part with `hidden` was still drawn: the badge of a tab (`.glass-tab-bar__badge`, the pill and the dot) and, among others, `.glass-segmented__badge`, `.glass-toast__close`, a tab itself, the tab bar's accessory, `.glass-sheet__actions`, `.glass-empty__action`, `.glass-menu__item`, `.glass-chip__remove` and a `.glass-code__copy` outside its block. In the sidebar a long label then ran under a badge that should have been gone, since the label keeps room for a badge only while one shows. One rule now takes out every element with a class of the kit while it carries `hidden`, with `display: none !important`, as Bootstrap's Reboot does for every element: a class that starts with `glass-` at the start of the attribute or after a space, a tab or a line break, and `.gl-stack` and `.gl-row`. An app's own `.hourglass-icon` keeps the browser's rules, and so does `hidden="until-found"`, which keeps the box so that find-in-page can reveal the content. ([#36](https://github.com/JUNGHERZ/GlassKit/issues/36))
+
+### Compatibility
+
+- **`hidden` wins over every `display` of a part of the kit.** A page that set `hidden` on a part and showed it all the same through a `display` of its own now sees the part go. Workarounds such as `.glass-tab-bar__badge[hidden] { display: none; }` are no longer needed.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **Every class of the stylesheet,** 478 of them, alone with `hidden` on a card: 124 were drawn, now none, from the unminified and the minified stylesheet alike. In the sidebar of the issue both badges were `flex` and are `none` now, and the label keeps no room for them.
+- **Classes after a tab or a line break** are taken out too; an app's `.hourglass-spinner` with `hidden` and a `display` of its own keeps it; `hidden="until-found"` keeps `display: block` with `content-visibility: hidden`.
+- **Unchanged:** the docs, the showcase and the landing pages in both languages look the same in all three engines, but for a spinner caught at another moment. In GlassKit Elements' docs and showcase, in both languages, every hidden part in the shadow roots (723 to 727 on a docs page, 206 on a showcase) was already hidden by the rules of single parts and still is.
+
+---
+
 ## [1.44.0] – 2026-12-03
 
 ### Added
@@ -1858,6 +1875,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.44.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.1
 [1.44.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.0
 [1.43.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.43.0
 [1.42.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.42.1

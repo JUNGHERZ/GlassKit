@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.44.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.0</span>
+      <span class="docs-hero__badge">v1.44.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -509,6 +509,7 @@
 <span class="cmt">&lt;!-- Light Mode --&gt;</span>
 <span class="tag">&lt;html</span> <span class="attr">data-theme=</span><span class="val">"light"</span><span class="tag">&gt;</span></div>
     </div>
+    <p><strong><code>hidden</code> blendet jedes Teil aus (seit 1.44.1).</strong> Eine Klasse des Kits, die ein <code>display</code> setzt, wog bisher schwerer als die eigene Regel des Browsers für das Attribut: Ein Badge, ein Schließen-Button oder ein Tab mit <code>hidden</code> wurde trotzdem gezeichnet. Jetzt nimmt <code>hidden</code> jedes Element mit einer <code>glass-</code>-Klasse heraus, dazu <code>.gl-stack</code> und <code>.gl-row</code>, was auch immer seine Modifier und sein Platz sagen. <code>hidden="until-found"</code> bleibt beim Browser: Die Box bleibt, und die Suche auf der Seite kann den Inhalt aufdecken.</p>
   </section>
 
   <!-- TOKENS -->

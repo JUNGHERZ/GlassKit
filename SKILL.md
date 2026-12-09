@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.44.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.44.1) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.44.0) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.44.1 — `hidden` hides every part.** A class of the kit that sets a `display` no longer outweighs the attribute: a badge, a close button or a tab with `hidden` is gone, and a sidebar label keeps no room for a hidden badge (1. Naming Convention). **Where a project added `[hidden] { display: none }` for parts of the kit, it can go.**
 
 > **New in 1.44.0 — a code block, a pager, small figures, a month of records, a split surface and a chip field.** `.glass-code` holds text to read and copy, a block that scrolls or wraps or one value on a row (3.42). `.glass-pager` is the foot of a long list: the range, a jump, the page size and the page buttons (3.43). `.glass-distribution`, `.glass-meter`, `.glass-columns` and `.glass-figure-line` draw a distribution, a share and a few periods beside their figure, on a categorical palette, `--gl-palette-1` to `-3` (3.44). `.glass-month` lays records out by day (3.45); `.glass-split` sets a rail, a work area and a detail column side by side (3.46); `.glass-chip-field` holds chosen values as chips, with a list of suggestions (3.47). A sheet from below may float (`--gl-sheet-bottom-inset`, `--gl-sheet-bottom-width`), `--gl-list-trailing-shrink` works, and a badge and a button as wide as its text keep their text on one line. **Where a project drew its own code box, pager, marks of a summary row, month grid, three-pane editor or tag input, replace that** (3.42–3.47).
 
@@ -87,6 +89,7 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.44.0) wi
   - Element: `glass-card__text`, `glass-modal__header`
   - Modifier: `glass-btn--primary`, `glass-avatar--lg`
 - **State classes:** `is-active`, `is-open`, `is-visible` (standalone, not BEM)
+- **`hidden` (since 1.44.1):** takes out every element with a `glass-` class, and `.gl-stack` and `.gl-row`, whatever `display` its class, modifiers or place set (`display: none !important`). Set it on a part that should go — a badge, a close button, a tab, an empty action row. `hidden="until-found"` stays the browser's. **Do not** add `[hidden] { display: none }` rules of your own for parts of the kit, and do not show a part that carries `hidden` through a `display` of your own.
 
 ### Theming
 

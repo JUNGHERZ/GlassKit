@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.44.0
+   Jungherz GmbH – v1.44.1
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -41,6 +41,22 @@
 [class*="glass-"]::after,
 [class*="gl-"] {
   box-sizing: border-box;
+}
+
+/* hidden hides every part of the kit (since 1.44.1). The browser's own
+   [hidden] { display: none } loses to any rule here that sets a display, so
+   a badge, a close button or a whole tab with hidden was still drawn (#36),
+   and a row that keeps room for a badge only while one shows put its text
+   under it. !important, as Bootstrap's Reboot does: no modifier or context
+   rule of the kit outweighs hidden. A class of the kit is one that starts
+   with glass- at the start of the attribute or after a space, a tab or a
+   line break, so an app's own .hourglass-icon keeps the browser's rules.
+   hidden="until-found" stays the browser's too: it hides the content and
+   keeps the box, so find-in-page can reveal it. The [hidden] rules at single
+   parts further down predate this one; those for children without a class
+   of the kit (.glass-code [hidden] and the like) still count. */
+:is([class^="glass-"], [class*=" glass-"], [class*="\9 glass-"], [class*="\a glass-"], .gl-stack, .gl-row)[hidden]:not([hidden="until-found" i]) {
+  display: none !important;
 }
 
 
