@@ -7,6 +7,34 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.44.2] – 2026-12-10
+
+### Fixed
+
+- **The floating tab bar on a phone: centred, and as near the edge as the home indicator allows.** ([#37](https://github.com/JUNGHERZ/GlassKit/issues/37))
+  - `.glass-tab-bar-dock` was centred by a transform and capped at the window less its edges, while the bar in it is as wide as its content. A bar wider than the cap kept its start and ran out on the right only: five items with long German labels, 374 px, left the screen by 30 px on a phone 360 px wide and by 15 px at 375 px. The dock is now as wide as the window and centres the bar and the accessory, `--gl-space-md` clear of the edges or clear of a safe area at the sides. A bar wider than that room overflows both sides alike. Clicks beside the bar reach the page: the dock lets them through, the bar and the accessory take them.
+  - The dock put the whole bottom safe area on top of `--gl-tab-bar-floating-bottom`: on an iPhone in portrait, 16 + 34 px, the bar stood 50 px above the edge, high over the home indicator. It now reaches part of the way into a bottom safe area, by `--gl-tab-bar-floating-sink`, and never comes closer to the edge than `--gl-tab-bar-floating-bottom`: 30 px in portrait, 27 px in landscape, 16 px without a safe area as before.
+  - `.glass-bg--has-tab-bar-floating` kept 88 px whatever the safe area, while the bar's top edge stood 111 px above an iPhone's edge: scrolled to the end, the last 23 px of a page stayed under the bar. It now adds the bar's distance over a safe area too, 102 px in portrait.
+- **A row at 0 in `.glass-distribution--list` keeps its count and share in their columns.** A row is a subgrid of the list's four columns and its parts were placed in turn, so a row whose bar was hidden or left out moved its count into the bar's column, right after the name, and its share into the count's: in "succeeded 12 · escalated 0 · failed 3" the zero's figures stood under the others' bars. Each part now has its column. ([GlassKit Elements #106](https://github.com/JUNGHERZ/GlassKit-Elements/issues/106))
+
+### Added
+
+- **`--gl-tab-bar-item-padding-x`**, the room at the sides of a floating item, on the bottom edge and upright; unset `--gl-space-sm`, as before. With `var(--gl-space-xs)` the five German items take 334 px and fit a phone 360 px wide, 13 px from each edge. A page had to reach into the item for this. ([#37](https://github.com/JUNGHERZ/GlassKit/issues/37))
+- **`--gl-tab-bar-floating-sink`**, how far the floating bar reaches into a bottom safe area; unset 20 px in portrait and 10 px in landscape. `0px` keeps the whole safe area under the bar, as before. Both tokens are unset, with their values in the rules, as `--gl-tab-bar-item-radius` is; a sink set on `:root` holds in both orientations. ([#37](https://github.com/JUNGHERZ/GlassKit/issues/37))
+
+### Compatibility
+
+- **The dock is as wide as the window.** A page that moved `.glass-tab-bar-dock` with a `transform: translateX(-50%)` of its own drops it: the dock starts at the left edge now and centres its content itself. A fixed host of a page's own around a static dock, to fix the bar's height and width, still works and can go.
+- **Over a bottom safe area the bar stands lower,** by 20 px in portrait and 10 px in landscape, and `.glass-bg--has-tab-bar-floating` keeps room for the bar's distance there. Without a safe area — a desktop browser, a phone's browser without `viewport-fit=cover` — both stay as they were.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **The issue's bar** at 360, 375, 390, 402 and 430 px: from 16 / −30, 16 / −15, 16 / 0, 16 / 12 and 28 / 28 px at the left and right to −7 / −7, 0 / 0, 8 / 8, 14 / 14 and 28 / 28 px in Chromium (374 px); WebKit and Firefox draw the bar 397 px wide with their fallback font and centre it alike. With `--gl-tab-bar-item-padding-x: var(--gl-space-xs)` it is 334 px in Chromium, 13 px from each edge at 360 px; 357 px in WebKit and Firefox. GlassKit Elements' `<glk-tab-dock>` and `<glk-tab-item>` measure the same.
+- **A bottom safe area,** emulated in Chromium as in the issue: in portrait (34 px) the bar's bottom edge is 30 px above the window's instead of 50, in landscape (21 px, and 47 px at the sides) 27 instead of 37, with the bar centred between the side safe areas. The padding is 102 and 99 px instead of 88; scrolled to the end, the page's last line ends 11 px above the bar in both, where 23 and 10 px of it lay under the bar.
+- **The list:** a row at 0 with its bar hidden, and one without a bar in its markup, keep count and share in the columns of the other rows; before, they stood in the bar's and the count's columns, 33 and 40 px further left.
+- **Unchanged:** the upright dock at either edge, left to right and right to left, in GlassKit and in GlassKit Elements. On the docs, the showcase and the landing pages in both languages all 24,696 elements outside the floating docks keep their boxes; in the docks the bars and the accessories stand where they stood, within a quarter of a pixel, now centred by the layout and not by a transform.
+
+---
+
 ## [1.44.1] – 2026-12-09
 
 ### Fixed
@@ -1875,6 +1903,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.44.2]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.2
 [1.44.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.1
 [1.44.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.0
 [1.43.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.43.0

@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.44.1) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.44.2) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.44.1) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.44.2 — the floating bar on a phone, and a list row at 0.** `.glass-tab-bar-dock` is as wide as the window and centres the bar, clear of the edges and the side safe areas, and lets clicks beside the bar through; a bar too wide overflows both sides alike, and `--gl-tab-bar-item-padding-x: var(--gl-space-xs)` fits five long labels on a 360px phone. Over a bottom safe area the bar reaches in by `--gl-tab-bar-floating-sink` (unset 20px in portrait, 10px in landscape): 30px above an iPhone's edge, not 50px; `.glass-bg--has-tab-bar-floating` keeps the same room. In `.glass-distribution--list` a row without its `__bar` keeps its figures in their columns. **Where a project fixed the bar's height or width from outside, or placed the list's count and share with `grid-column`, that can go; a page that moved the dock with a `translateX(-50%)` of its own drops it.**
 
 > **New in 1.44.1 — `hidden` hides every part.** A class of the kit that sets a `display` no longer outweighs the attribute: a badge, a close button or a tab with `hidden` is gone, and a sidebar label keeps no room for a hidden badge (1. Naming Convention). **Where a project added `[hidden] { display: none }` for parts of the kit, it can go.**
 
@@ -608,13 +610,15 @@ Pill-shaped, centered, floating bar (iOS 26 Liquid Glass style). Wrap it in `.gl
 
 | Class | Description |
 |---|---|
-| `.glass-tab-bar-dock` | Wrapper: fixed bottom-center, holds bar + accessory |
+| `.glass-tab-bar-dock` | Wrapper: fixed at the bottom, as wide as the window; centres bar + accessory clear of the edges and their safe areas, clicks beside them reach the page (since 1.44.2) |
 | `.glass-tab-bar-dock--accessory-left` | Modifier: accessory on the left |
 | `.glass-tab-bar--floating` | Pill shape, max-content width, spotlight active state (`--gl-tab-bar-spotlight-color`, the primary) |
 | `.glass-tab-bar--droplet` | The active item sits on a drop of glass that glides to the next one (since 1.27.0, see below) |
 | `.glass-tab-bar__accessory` | Standalone glass capsule next to the bar; its icon colour sits on the button, so a font icon follows hover and the variants (since 1.28.0) |
 | `.glass-tab-bar__accessory--accent` / `--success` / `--error` | Filled colored accessory (white icon, also on hover) |
-| `.glass-bg--has-tab-bar-floating` | Background padding for the floating variant |
+| `.glass-bg--has-tab-bar-floating` | Background padding for the floating variant, with the bar's room over a bottom safe area (since 1.44.2) |
+
+**On a phone (since 1.44.2).** A bar wider than the window less its edges overflows both sides alike; set `--gl-tab-bar-item-padding-x` (unset `--gl-space-sm`) to `var(--gl-space-xs)` and five long German labels take 334px instead of 374px, a fit from 360px. Over a bottom safe area (`viewport-fit=cover`, a web app on the home screen) the bar reaches part of the way into it by `--gl-tab-bar-floating-sink`, unset 20px in portrait and 10px in landscape, never closer to the edge than `--gl-tab-bar-floating-bottom`: on an iPhone 30px above the edge in portrait, 27px in landscape. `0px` keeps the whole safe area under it, as before. Do not centre the dock with `left: 50%; transform: translateX(-50%)` of your own, and do not wrap a fixed host around it to fix its height: both are the dock's now.
 
 #### Droplet (since 1.27.0) — recommended
 
@@ -784,6 +788,8 @@ A desktop rail that names its items: `--labels` next to `--rail` keeps the label
 | `--gl-tab-bar-rail-width` | `72px` | Width of the rail (a labelled one usually 96px) |
 | `--gl-tab-bar-rail-item-height` | `62px` | Least height of an item in a rail with labels |
 | `--gl-tab-bar-item-radius` | a capsule; `16px` in a rail with labels | Corners of the floating items, the labelled rail's items and the drop |
+| `--gl-tab-bar-item-padding-x` | `--gl-space-sm` | Room at the sides of a floating item, on the bottom edge and upright (since 1.44.2) |
+| `--gl-tab-bar-floating-sink` | `20px` in portrait, `10px` in landscape | How far the floating bar reaches into a bottom safe area, never closer to the edge than `--gl-tab-bar-floating-bottom` (since 1.44.2) |
 | `--gl-tab-bar-floating-inset` | `16px` | Distance of a floating rail at an edge from that edge and from the viewport's ends |
 | `--gl-tab-bar-rail-radius` | `--gl-radius-card` | Corners of a floating rail, docked or not |
 
@@ -2597,7 +2603,7 @@ Small marks that say what a column of records or a group adds up to (since 1.44.
 | `.glass-distribution--sm`, `.glass-meter--sm` | 4px parts and fill, for dense rows |
 | `.glass-columns` > `__col`, `__col--current` | One column per period, `--gl-columns-width` (6px) wide, up to `--gl-columns-height` (16px; 20px in a tile) high by its `height`; grey, the current one `--gl-palette-1` |
 | `.glass-columns--axis` > `__plot`, `__axis`, `__periods` | With a scale, in a well: plot `--gl-columns-axis-height` (80px), lines at the half and the top, figures 0 / half / top at the end, first and last period below |
-| `.glass-distribution--list` > `__row` (`--2` / `--3` / `--other`) | The detail rows on one grid, in a well: `__name` (a `.glass-badge--tone`), `__bar` (share of the largest), `__count`, `__share`; rows `--gl-figure-row-height` (36px) |
+| `.glass-distribution--list` > `__row` (`--2` / `--3` / `--other`) | The detail rows on one grid, in a well: `__name` (a `.glass-badge--tone`), `__bar` (share of the largest), `__count`, `__share`; rows `--gl-figure-row-height` (36px). Each part has its column, so a row at 0 may leave its bar out or hide it (since 1.44.2) |
 | `.glass-figure-line` > `__value`, `__label` | The figure: value semibold, the word after it on the baseline in `--gl-figure-label-color`; tabular figures |
 | `.glass-figure-line--split` | The word at the start, the value at the end: "Sum … 12,480" |
 | `button.glass-distribution__part`, `button.glass-distribution__row`, `button.glass-columns__col` | To press, for a filter: a part's target 8px above and below, the others step back on hover and focus, the focus ring as an outline |

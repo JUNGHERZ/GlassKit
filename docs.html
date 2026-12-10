@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.44.1 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.2 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.1</span>
+      <span class="docs-hero__badge">v1.44.2</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -823,7 +823,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       <tbody>
         <tr><td><code>.glass-bg</code></td><td>Full background with aurora light effects</td></tr>
         <tr><td><code>.glass-bg--has-tab-bar</code></td><td>Modifier: bottom padding for tab bar</td></tr>
-        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Modifier: bottom padding for floating tab bar + accessory</td></tr>
+        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Modifier: bottom padding for floating tab bar + accessory, with the bar&rsquo;s room over a bottom safe area (since 1.44.2)</td></tr>
       </tbody>
     </table></div>
     <div class="docs-code-wrapper">
@@ -1114,6 +1114,8 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--gl-tab-bar-item-radius</code></td><td>a capsule; <code>16px</code> in a rail with labels</td><td>Corners of the floating items, of a labelled rail&rsquo;s items and of the drop (since 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-floating-inset</code></td><td><code>16px</code></td><td>Distance of a floating rail at an edge from that edge and from the viewport&rsquo;s ends (since 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-rail-radius</code></td><td><code>--gl-radius-card</code></td><td>Corners of a floating rail, docked or not (since 1.33.0)</td></tr>
+        <tr><td><code>--gl-tab-bar-item-padding-x</code></td><td><code>--gl-space-sm</code></td><td>Room at the sides of a floating item; <code>var(--gl-space-xs)</code> fits five long labels on a phone 360&nbsp;px wide (since 1.44.2)</td></tr>
+        <tr><td><code>--gl-tab-bar-floating-sink</code></td><td><code>20px</code> in portrait, <code>10px</code> in landscape</td><td>How far the floating bar reaches into a bottom safe area, never closer to the edge than <code>--gl-tab-bar-floating-bottom</code>; <code>0px</code> keeps the whole safe area under it (since 1.44.2)</td></tr>
       </tbody>
     </table></div>
 
@@ -1275,19 +1277,30 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td><code>.glass-tab-bar-dock</code></td><td>Wrapper: fixed bottom-center, holds bar + accessory</td></tr>
+        <tr><td><code>.glass-tab-bar-dock</code></td><td>Wrapper: fixed at the bottom and as wide as the window, centres bar + accessory clear of the edges and their safe areas; clicks beside them reach the page (since 1.44.2)</td></tr>
         <tr><td><code>.glass-tab-bar-dock--accessory-left</code></td><td>Modifier: place accessory on the left</td></tr>
         <tr><td><code>.glass-tab-bar--floating</code></td><td>Modifier on <code>.glass-tab-bar</code>: pill shape, max-content width</td></tr>
         <tr><td><code>.glass-tab-bar__accessory</code></td><td>Standalone glass capsule next to the bar</td></tr>
         <tr><td><code>.glass-tab-bar__accessory--accent</code></td><td>Filled with primary color</td></tr>
         <tr><td><code>.glass-tab-bar__accessory--success</code></td><td>Filled with success color</td></tr>
         <tr><td><code>.glass-tab-bar__accessory--error</code></td><td>Filled with error color</td></tr>
-        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Background padding helper for the floating variant</td></tr>
+        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Background padding helper for the floating variant, with the bar&rsquo;s room over a bottom safe area (since 1.44.2)</td></tr>
         <tr><td><code>.glass-tab-bar--droplet</code></td><td>Modifier: the active item sits on a drop of glass that glides to the next one (since 1.27.0, see <a href="#droplet">Droplet</a>)</td></tr>
         <tr><td><code>.glass-tab-bar-dock--vertical</code></td><td>Modifier: the dock upright at the end edge, vertically centred; the bar inside takes <code>--vertical</code> (since 1.32.0)</td></tr>
         <tr><td><code>.glass-tab-bar-dock--start</code></td><td>With <code>--vertical</code>: at the start edge instead</td></tr>
       </tbody>
     </table></div>
+
+    <h3 id="tab-bar-floating-phone" style="margin-top:var(--gl-space-lg);">On a phone</h3>
+    <p>Since 1.44.2 the dock is as wide as the window and centres the bar and the accessory, <code>--gl-space-md</code> clear of the edges or clear of a safe area there; clicks beside the bar reach the page. A bar wider than that room overflows both sides alike, where it ran out on the right before. <code>--gl-tab-bar-item-padding-x</code> narrows its items to fit: with <code>var(--gl-space-xs)</code> five items with long German labels (&ldquo;&Uuml;bersicht&rdquo;, &ldquo;Anbindungen&rdquo;) take 334&nbsp;px instead of 374&nbsp;px and fit a phone 360&nbsp;px wide.</p>
+    <p>Over a bottom safe area &mdash; with <code>viewport-fit=cover</code>, or in a web app on the home screen &mdash; the bar reaches part of the way into it, the room of the home indicator: by <code>--gl-tab-bar-floating-sink</code>, unset 20&nbsp;px in portrait and 10&nbsp;px in landscape, and never closer to the edge than <code>--gl-tab-bar-floating-bottom</code>. On an iPhone it stands 30&nbsp;px above the edge in portrait and 27&nbsp;px in landscape, where it stood 50 and 37&nbsp;px, and <code>.glass-bg--has-tab-bar-floating</code> keeps as much room under the page, so its end no longer stays under the bar. Without a safe area nothing changes: 16&nbsp;px.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="cmt">/* Five long labels on a small phone */</span>
+<span class="cls">:root</span> { <span class="attr">--gl-tab-bar-item-padding-x</span>: <span class="val">var(--gl-space-xs)</span>; }
+
+<span class="cmt">/* The whole safe area under the bar, as before 1.44.2 */</span>
+<span class="cls">:root</span> { <span class="attr">--gl-tab-bar-floating-sink</span>: <span class="val">0px</span>; }</div>
+    </div>
 
     <h3 id="tab-bar-floating-vertical" style="margin-top:var(--gl-space-lg);">Upright at a side</h3>
     <p>Since 1.32.0 the floating bar also stands upright at a side, where a thumb rests on a phone held sideways. <code>.glass-tab-bar-dock--vertical</code> on the dock and <code>--vertical</code> on the bar stack the items as they stand on the bottom edge, icon over label, with the accessory below them (above with <code>--accessory-left</code>), vertically centred at the end edge; <code>.glass-tab-bar-dock--start</code> moves it to the other one. Both keep clear of the safe area and follow the writing direction. With <code>--droplet</code> the drop runs up and down:</p>
@@ -4283,7 +4296,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>.glass-distribution--sm</code>, <code>.glass-meter--sm</code></td><td>4&nbsp;px parts and fill, for dense rows</td></tr>
         <tr><td><code>.glass-columns</code>, <code>__col</code>, <code>__col--current</code></td><td>Columns <code>--gl-columns-width</code> (6&nbsp;px) wide, up to <code>--gl-columns-height</code> (16&nbsp;px) high, as high as their <code>height</code>; the grey, the current one <code>--gl-palette-1</code></td></tr>
         <tr><td><code>.glass-columns--axis</code>, <code>__plot</code>, <code>__axis</code>, <code>__periods</code></td><td>With a scale, in a well: a plot <code>--gl-columns-axis-height</code> (80&nbsp;px) high, lines at the half and the top, their figures at the end, the first and the last period below</td></tr>
-        <tr><td><code>.glass-distribution--list</code></td><td>The detail list, in a well, on one grid: <code>__row</code> (<code>--gl-figure-row-height</code>, 36&nbsp;px) with <code>__name</code> (a <code>.glass-badge--tone</code>), <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__row--2 / --3 / --other</code></td></tr>
+        <tr><td><code>.glass-distribution--list</code></td><td>The detail list, in a well, on one grid: <code>__row</code> (<code>--gl-figure-row-height</code>, 36&nbsp;px) with <code>__name</code> (a <code>.glass-badge--tone</code>), <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__row--2 / --3 / --other</code>. Each part has its column, so a row at 0 without its bar keeps its count and share under the others (since 1.44.2)</td></tr>
         <tr><td><code>.glass-figure-line</code>, <code>__value</code>, <code>__label</code></td><td>The figure: the value semibold, the word after it on the baseline in <code>--gl-figure-label-color</code>, tabular figures</td></tr>
         <tr><td><code>.glass-figure-line--split</code></td><td>The word at the start, the value at the end (&ldquo;Sum &hellip; 12,480&rdquo;)</td></tr>
         <tr><td><code>button.glass-distribution__part</code>, <code>__row</code>, <code>button.glass-columns__col</code></td><td>Parts, rows and columns to press: a larger target, the others step back, the focus ring</td></tr>

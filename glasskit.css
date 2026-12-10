@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.44.1
+   Jungherz GmbH – v1.44.2
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -797,10 +797,24 @@
   padding-bottom: var(--gl-tab-bar-height);
 }
 
+/* The room for a floating bar: as high as the accessory, the bar's distance
+   from the bottom edge and a gap. Since 1.44.2 that distance is the dock's,
+   with the part of a bottom safe area the bar does not sink into (see
+   .glass-tab-bar-dock): on an iPhone the bar stood higher than the room
+   kept for it, and the end of the page stayed under it. */
 .glass-bg--has-tab-bar-floating {
   padding-bottom: calc(var(--gl-tab-bar-accessory-size)
-                       + var(--gl-tab-bar-floating-bottom)
+                       + max(var(--gl-tab-bar-floating-bottom),
+                             calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 10px)))
                        + var(--gl-space-md));
+}
+@media (orientation: portrait) {
+  .glass-bg--has-tab-bar-floating {
+    padding-bottom: calc(var(--gl-tab-bar-accessory-size)
+                         + max(var(--gl-tab-bar-floating-bottom),
+                               calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 20px)))
+                         + var(--gl-space-md));
+  }
 }
 
 
@@ -2454,14 +2468,38 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 /* ============================================================
    18b. TAB BAR – FLOATING (Liquid Glass)
    ============================================================ */
+/* The dock is as wide as the window and centres the bar and the accessory
+   (since 1.44.2, #37). Centred by a transform and capped at the window
+   less its edges, it kept its start where the bar was wider than that and
+   let the bar run out at the end only: five long labels left the screen
+   on the right of a phone. Now such a bar overflows both sides alike, and
+   --gl-tab-bar-item-padding-x narrows its items to fit. The padding keeps
+   the bar clear of the side edges and of a safe area there; the room
+   beside the bar lets clicks through to the page.
+   Its distance from the bottom edge gives back part of a bottom safe area
+   (since 1.44.2): that room is the home indicator's, and a floating bar may
+   reach into it. With the whole of it on top of --gl-tab-bar-floating-bottom
+   an iPhone's bar stood 50px above the edge, high over the indicator.
+   --gl-tab-bar-floating-sink, unset 10px and 20px in portrait, is how far
+   it reaches in; never closer to the edge than --gl-tab-bar-floating-bottom:
+   30px in portrait, 27px in landscape, 16px without a safe area. */
 .glass-tab-bar-dock {
-  position: fixed; left: 50%;
-  bottom: calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  display: flex; align-items: center;
+  position: fixed; left: 0; right: 0;
+  bottom: max(var(--gl-tab-bar-floating-bottom),
+              calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 10px)));
+  display: flex; align-items: center; justify-content: center;
   gap: var(--gl-tab-bar-floating-gap);
   z-index: var(--gl-tab-bar-z-index, 900);
-  max-width: calc(100vw - 2 * var(--gl-space-md));
+  padding-left: max(var(--gl-space-md), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gl-space-md), env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.glass-tab-bar-dock > * { pointer-events: auto; }
+@media (orientation: portrait) {
+  .glass-tab-bar-dock {
+    bottom: max(var(--gl-tab-bar-floating-bottom),
+                calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 20px)));
+  }
 }
 
 .glass-tab-bar-dock--accessory-left { flex-direction: row-reverse; }
@@ -2486,11 +2524,14 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 
 /* --gl-tab-bar-item-radius (since 1.33.0) rounds the floating items and the
    drop, unset a capsule: rounded squares in a rail, the 12px of the
-   segmented control in a compact top bar. */
+   segmented control in a compact top bar. --gl-tab-bar-item-padding-x
+   (since 1.44.2) is the room on either side of an item, unset
+   --gl-space-sm: --gl-space-xs fits five long labels on a phone 360px
+   wide. */
 .glass-tab-bar--floating .glass-tab-bar__item {
   position: relative;
   border-radius: var(--gl-tab-bar-item-radius, var(--gl-radius-full));
-  padding: var(--gl-space-2xs) var(--gl-space-sm);
+  padding: var(--gl-space-2xs) var(--gl-tab-bar-item-padding-x, var(--gl-space-sm));
   min-width: auto;
   align-items: center;
 }
@@ -2921,7 +2962,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-tab-bar--floating.glass-tab-bar--vertical .glass-tab-bar__item {
   flex-direction: column; gap: var(--gl-space-2xs);
   width: auto; min-height: 0;
-  padding: var(--gl-space-2xs) var(--gl-space-sm);
+  padding: var(--gl-space-2xs) var(--gl-tab-bar-item-padding-x, var(--gl-space-sm));
 }
 .glass-tab-bar--floating.glass-tab-bar--vertical .glass-tab-bar__label {
   flex: none; font-size: var(--gl-tab-bar-label-size, 10px);
@@ -3025,6 +3066,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   flex-direction: column;
   top: 50%; bottom: auto;
   transform: translateY(-50%);
+  padding: 0;
   max-width: none; max-height: calc(100dvh - 2 * var(--gl-space-md));
   /* The edge by the writing direction, for browsers without :dir(); the
      rules below add the safe area of the physical side. */
@@ -6288,6 +6330,14 @@ button.glass-columns__col:focus-visible::after { outline: 2px solid var(--gl-foc
   box-shadow: 0 0 0 var(--gl-figure-gap, 2px) var(--gl-ctx-state-scrim, var(--gl-state-scrim, transparent));
   transition: inline-size 0.2s ease;
 }
+/* Each part of a row in its own column (since 1.44.2, #106). Placed in turn,
+   a row without its bar (a value of 0, drawn as nothing) moved its count
+   into the bar's column and its share into the count's, under the bars of
+   the other rows. */
+.glass-distribution__row > .glass-distribution__name { grid-column: 1; }
+.glass-distribution__row > .glass-distribution__bar { grid-column: 2; }
+.glass-distribution__row > .glass-distribution__count { grid-column: 3; }
+.glass-distribution__row > .glass-distribution__share { grid-column: 4; }
 .glass-distribution__count {
   text-align: end;
   font-size: var(--gl-font-size-sm); font-weight: var(--gl-font-weight-semibold);

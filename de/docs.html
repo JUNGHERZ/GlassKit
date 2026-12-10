@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.44.1 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.2 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.1</span>
+      <span class="docs-hero__badge">v1.44.2</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -823,7 +823,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       <tbody>
         <tr><td><code>.glass-bg</code></td><td>Vollständiger Hintergrund mit Aurora-Lichteffekten</td></tr>
         <tr><td><code>.glass-bg--has-tab-bar</code></td><td>Modifier: Padding unten für Tab-Bar</td></tr>
-        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Modifier: Padding unten für Floating-Tab-Bar + Accessory</td></tr>
+        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Modifier: Padding unten für Floating-Tab-Bar + Accessory, mit dem Platz der Leiste über einem unteren Sicherheitsbereich (seit 1.44.2)</td></tr>
       </tbody>
     </table></div>
     <div class="docs-code-wrapper">
@@ -1114,6 +1114,8 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--gl-tab-bar-item-radius</code></td><td>eine Kapsel; <code>16px</code> in einer Rail mit Labels</td><td>Ecken der schwebenden Einträge, der Einträge einer Rail mit Labels und des Tropfens (seit 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-floating-inset</code></td><td><code>16px</code></td><td>Abstand einer schwebenden Rail an einer Kante von dieser Kante und von den Enden des Viewports (seit 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-rail-radius</code></td><td><code>--gl-radius-card</code></td><td>Ecken einer schwebenden Rail, angedockt oder nicht (seit 1.33.0)</td></tr>
+        <tr><td><code>--gl-tab-bar-item-padding-x</code></td><td><code>--gl-space-sm</code></td><td>Raum an den Seiten eines schwebenden Eintrags; mit <code>var(--gl-space-xs)</code> passen fünf lange Beschriftungen auf ein Handy mit 360&nbsp;px Breite (seit 1.44.2)</td></tr>
+        <tr><td><code>--gl-tab-bar-floating-sink</code></td><td><code>20px</code> im Hochformat, <code>10px</code> im Querformat</td><td>Wie weit die schwebende Leiste in einen unteren Sicherheitsbereich reicht, nie näher am Rand als <code>--gl-tab-bar-floating-bottom</code>; <code>0px</code> lässt den ganzen Sicherheitsbereich unter ihr (seit 1.44.2)</td></tr>
       </tbody>
     </table></div>
 
@@ -1275,19 +1277,30 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Klasse</th><th>Beschreibung</th></tr></thead>
       <tbody>
-        <tr><td><code>.glass-tab-bar-dock</code></td><td>Wrapper: fest unten zentriert, hält Tab-Bar + Accessory</td></tr>
+        <tr><td><code>.glass-tab-bar-dock</code></td><td>Wrapper: fest unten und so breit wie das Fenster, zentriert Tab-Bar + Accessory mit Abstand zu den Rändern und ihren Sicherheitsbereichen; Klicks daneben erreichen die Seite (seit 1.44.2)</td></tr>
         <tr><td><code>.glass-tab-bar-dock--accessory-left</code></td><td>Modifier: Accessory links statt rechts</td></tr>
         <tr><td><code>.glass-tab-bar--floating</code></td><td>Modifier auf <code>.glass-tab-bar</code>: Pillenform, max-content-Breite</td></tr>
         <tr><td><code>.glass-tab-bar__accessory</code></td><td>Eigenständige Glas-Kapsel neben der Tab-Bar</td></tr>
         <tr><td><code>.glass-tab-bar__accessory--accent</code></td><td>Gefüllt mit Primärfarbe</td></tr>
         <tr><td><code>.glass-tab-bar__accessory--success</code></td><td>Gefüllt mit Success-Farbe</td></tr>
         <tr><td><code>.glass-tab-bar__accessory--error</code></td><td>Gefüllt mit Error-Farbe</td></tr>
-        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Background-Padding-Helper für die Floating-Variante</td></tr>
+        <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Background-Padding-Helper für die Floating-Variante, mit dem Platz der Leiste über einem unteren Sicherheitsbereich (seit 1.44.2)</td></tr>
         <tr><td><code>.glass-tab-bar--droplet</code></td><td>Modifier: Der aktive Eintrag sitzt auf einem Glastropfen, der zum nächsten gleitet (seit 1.27.0, siehe <a href="#droplet">Droplet</a>)</td></tr>
         <tr><td><code>.glass-tab-bar-dock--vertical</code></td><td>Modifier: das Dock aufrecht am Endrand, senkrecht zentriert; die Bar darin bekommt <code>--vertical</code> (seit 1.32.0)</td></tr>
         <tr><td><code>.glass-tab-bar-dock--start</code></td><td>Mit <code>--vertical</code>: stattdessen am Startrand</td></tr>
       </tbody>
     </table></div>
+
+    <h3 id="tab-bar-floating-phone" style="margin-top:var(--gl-space-lg);">Auf dem Handy</h3>
+    <p>Seit 1.44.2 ist das Dock so breit wie das Fenster und zentriert Leiste und Accessory, mit <code>--gl-space-md</code> Abstand zu den Rändern oder zu einem Sicherheitsbereich dort; Klicks neben der Leiste erreichen die Seite. Eine Leiste, die breiter ist als dieser Platz, ragt nach beiden Seiten gleich weit hinaus, wo sie vorher rechts aus dem Bild lief. <code>--gl-tab-bar-item-padding-x</code> macht ihre Einträge schmaler: Mit <code>var(--gl-space-xs)</code> brauchen fünf Einträge mit langen deutschen Beschriftungen (&bdquo;&Uuml;bersicht&ldquo;, &bdquo;Anbindungen&ldquo;) 334&nbsp;px statt 374&nbsp;px und passen auf ein Handy mit 360&nbsp;px Breite.</p>
+    <p>Über einem unteren Sicherheitsbereich &mdash; mit <code>viewport-fit=cover</code> oder in einer Web-App auf dem Home-Bildschirm &mdash; reicht die Leiste ein Stück hinein, in den Platz des Home-Indikators: um <code>--gl-tab-bar-floating-sink</code>, ohne Wert 20&nbsp;px im Hochformat und 10&nbsp;px im Querformat, und nie näher am Rand als <code>--gl-tab-bar-floating-bottom</code>. Auf einem iPhone steht sie im Hochformat 30&nbsp;px über dem Rand und im Querformat 27&nbsp;px, wo es 50 und 37&nbsp;px waren, und <code>.glass-bg--has-tab-bar-floating</code> hält unter der Seite ebenso viel Platz frei, sodass ihr Ende nicht mehr unter der Leiste bleibt. Ohne Sicherheitsbereich ändert sich nichts: 16&nbsp;px.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="cmt">/* Fünf lange Beschriftungen auf einem kleinen Handy */</span>
+<span class="cls">:root</span> { <span class="attr">--gl-tab-bar-item-padding-x</span>: <span class="val">var(--gl-space-xs)</span>; }
+
+<span class="cmt">/* Der ganze Sicherheitsbereich unter der Leiste, wie vor 1.44.2 */</span>
+<span class="cls">:root</span> { <span class="attr">--gl-tab-bar-floating-sink</span>: <span class="val">0px</span>; }</div>
+    </div>
 
     <h3 id="tab-bar-floating-vertical" style="margin-top:var(--gl-space-lg);">Aufrecht an der Seite</h3>
     <p>Seit 1.32.0 steht die Floating-Bar auch aufrecht an einer Seite, dort, wo ein Daumen auf einem quer gehaltenen Telefon liegt. <code>.glass-tab-bar-dock--vertical</code> am Dock und <code>--vertical</code> an der Bar stapeln die Einträge so, wie sie an der unteren Kante stehen, Icon über Label, mit dem Accessory darunter (darüber mit <code>--accessory-left</code>), senkrecht zentriert am Endrand; <code>.glass-tab-bar-dock--start</code> rückt es an den anderen. Beide halten den sicheren Bereich frei und folgen der Schreibrichtung. Mit <code>--droplet</code> läuft der Tropfen auf und ab:</p>
@@ -4283,7 +4296,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>.glass-distribution--sm</code>, <code>.glass-meter--sm</code></td><td>4&nbsp;px hohe Teile und Füllung, für dichte Zeilen</td></tr>
         <tr><td><code>.glass-columns</code>, <code>__col</code>, <code>__col--current</code></td><td>Säulen <code>--gl-columns-width</code> (6&nbsp;px) breit, bis <code>--gl-columns-height</code> (16&nbsp;px) hoch, so hoch wie ihr <code>height</code>; grau, die laufende <code>--gl-palette-1</code></td></tr>
         <tr><td><code>.glass-columns--axis</code>, <code>__plot</code>, <code>__axis</code>, <code>__periods</code></td><td>Mit Skala, in einer Mulde: eine Fläche <code>--gl-columns-axis-height</code> (80&nbsp;px) hoch, Linien bei der Hälfte und oben, ihre Zahlen am Ende, darunter der erste und der letzte Zeitraum</td></tr>
-        <tr><td><code>.glass-distribution--list</code></td><td>Die Detailliste, in einer Mulde, auf einem Raster: <code>__row</code> (<code>--gl-figure-row-height</code>, 36&nbsp;px) mit <code>__name</code> (ein <code>.glass-badge--tone</code>), <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__row--2 / --3 / --other</code></td></tr>
+        <tr><td><code>.glass-distribution--list</code></td><td>Die Detailliste, in einer Mulde, auf einem Raster: <code>__row</code> (<code>--gl-figure-row-height</code>, 36&nbsp;px) mit <code>__name</code> (ein <code>.glass-badge--tone</code>), <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__row--2 / --3 / --other</code>. Jeder Teil hat seine Spalte, so behält eine Zeile bei 0 ohne Balken Anzahl und Anteil unter denen der anderen (seit 1.44.2)</td></tr>
         <tr><td><code>.glass-figure-line</code>, <code>__value</code>, <code>__label</code></td><td>Die Zahl: der Wert halbfett, das Wort danach auf der Grundlinie in <code>--gl-figure-label-color</code>, Tabellenziffern</td></tr>
         <tr><td><code>.glass-figure-line--split</code></td><td>Das Wort am Anfang, der Wert am Ende (&bdquo;Summe &hellip; 12.480&ldquo;)</td></tr>
         <tr><td><code>button.glass-distribution__part</code>, <code>__row</code>, <code>button.glass-columns__col</code></td><td>Teile, Zeilen und Säulen zum Drücken: eine größere Zielfläche, die anderen treten zurück, der Fokusring</td></tr>

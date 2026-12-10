@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.44.1-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.44.2-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.44.1-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.44.2-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -326,6 +326,8 @@ Since **1.33.0** a rail can name its items and stand as a pane of its own glass.
 
 Three tokens shape the items without touching global ones: `--gl-tab-bar-icon-size` (24px), `--gl-tab-bar-item-radius` (the drop and the floating items, a capsule unless set; 16px in a rail with labels) and `--gl-tab-bar-active-weight` — a compact top bar like a segmented control takes 18px, 12px and semibold. The items transition only colour, surface, shadow, opacity and the press, so a bar that changes its layout takes its new size at once.
 
+On a phone (since 1.44.2) the floating dock is as wide as the window and centres the bar, clear of the edges and of the safe areas at the sides; a bar wider than that overflows both sides alike, and `--gl-tab-bar-item-padding-x: var(--gl-space-xs)` narrows its items to fit (five long German labels: 334px, a 360px phone). Over a bottom safe area the bar reaches part of the way in, by `--gl-tab-bar-floating-sink` (unset 20px in portrait, 10px in landscape): 30px above an iPhone's edge in portrait instead of 50px, and `.glass-bg--has-tab-bar-floating` keeps the same room under the page.
+
 ---
 
 ## 🌗 Theming
@@ -626,6 +628,8 @@ All visual values are controlled via CSS Custom Properties:
 --gl-tab-bar-rail-item-height   /* 62px; least height of an item in a rail with labels */
 --gl-tab-bar-floating-inset     /* 16px; a floating rail's distance from its edge and the ends */
 --gl-tab-bar-rail-radius        /* a floating rail's corners; unset --gl-radius-card */
+--gl-tab-bar-item-padding-x     /* room at the sides of a floating item; unset --gl-space-sm */
+--gl-tab-bar-floating-sink      /* how far the floating bar reaches into a bottom safe area; unset 20px in portrait, 10px in landscape */
 --gl-badge-md-height            /* 36px; a choice chip (.glass-badge--md) */
 --gl-flash-color                /* the flash of a changed list item or tree row; unset: the primary at 30 % */
 --gl-droplet-duration, -easing, -trail-duration, -trail-delay, -trail-easing   /* the drop's journey */
@@ -1129,7 +1133,7 @@ Background Modifiers:
   .glass-bg--has-tab-bar-floating
 
 Tab Bar – Floating:
-  .glass-tab-bar-dock
+  .glass-tab-bar-dock              (as wide as the window; centres bar + accessory)
   .glass-tab-bar--floating
   .glass-tab-bar--droplet          (gliding selection, with glasskit-droplet.js)
   .glass-tab-bar__accessory
@@ -1137,6 +1141,7 @@ Tab Bar – Floating:
   --gl-tab-bar-active-bg / -shadow · --gl-tab-bar-spotlight-opacity · --gl-tab-bar-active-glow
   --gl-tab-bar-color / -hover-color · --gl-tab-bar-label-size · --gl-tab-bar-z-index
   --gl-tab-bar-icon-size · --gl-tab-bar-item-radius · --gl-tab-bar-active-weight
+  --gl-tab-bar-item-padding-x · --gl-tab-bar-floating-sink   (narrower items; the reach into a bottom safe area)
   --gl-droplet-duration / -easing / -trail-duration / -trail-delay / -trail-easing / -lift / -lift-duration / -settle-duration / -settle-easing / -lens-duration / -lens-easing
 
 Tab Bar – Layouts:
