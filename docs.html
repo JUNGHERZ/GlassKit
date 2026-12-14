@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.44.3 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.4 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.3</span>
+      <span class="docs-hero__badge">v1.44.4</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -3783,6 +3783,7 @@ toast.classList.add('is-visible');</div>
     <h3 id="sheet-side">At a side, modeless</h3>
     <p><code>.glass-sheet-overlay--end</code> or <code>--start</code> (since 1.35.0) puts the panel at that side of the window: as high as the window less <code>--gl-sheet-side-inset</code> (16&nbsp;px) at both ends and that far from its edge, <code>--gl-sheet-side-width</code> (440&nbsp;px) wide, with a card&rsquo;s corners. It slides in from that side, mirrored right to left, has no grip, and its actions stand side by side at its foot &mdash; a side panel on a desktop. <code>--modeless</code> leaves the page usable: no scrim and no blur, only the panel takes the pointer. Open that dialog with <code>show()</code> instead of <code>showModal()</code>: the page is not inert, its chosen row stays in view, and a modal opened later lies above the sheet. <code>--gl-sheet-z-index</code> (1000) stacks it. Since 1.36.0 <code>--gl-sheet-side-inset-block-start</code> and <code>--gl-sheet-side-inset-block-end</code> set the top and the bottom on their own &mdash; below a fixed top bar, say &mdash; and fall back to <code>--gl-sheet-side-inset</code>, which stays the side&rsquo;s and the way in.</p>
     <p>Since 1.42.0 the head and the actions of a side sheet stay at its two ends, and the body scrolls between them, and since 1.43.0 those of a sheet from below, inside a pane as well; the grip stays at the top. Before, the whole panel scrolled: with long content the actions were out of sight until its end, and there the head was gone. 4&nbsp;px of room inside the body, which its margin takes back, keep the focus rings of its fields. Content outside a <code>__body</code> still scrolls with the panel.</p>
+    <p>Since 1.44.4 the body of a sheet and of a modal holds what is absolutely positioned in it. A visually hidden text &mdash; a field&rsquo;s name with <code>label-hidden</code>, a control&rsquo;s live region, the input over a checkbox&rsquo;s box &mdash; stood against the panel before, at its place in the body&rsquo;s content: far down a long form it gave the panel a scroll range of its own, and past the body&rsquo;s end the title scrolled out of view. A scrolling pane of your own around a form wants the same: give it <code>position: relative</code>.</p>
     <p>A sheet that belongs to one pane of a layout takes <code>.glass-sheet-overlay--contained</code> (since 1.42.0): the overlay is placed against the nearest positioned ancestor instead of the window, so give the pane <code>position: relative</code>. The side inset measures from that box, and a sheet from below rises no higher than 88&nbsp;% of it. This is for <code>show()</code>: a dialog opened with <code>showModal()</code> lies in the top layer, where no ancestor holds it, and keeps its place in the window.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;dialog</span> <span class="attr">class</span>=<span class="val">"glass-sheet-overlay glass-sheet-overlay--end"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- showModal(), then .is-active --&gt;</span>

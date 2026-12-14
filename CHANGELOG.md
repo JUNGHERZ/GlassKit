@@ -7,6 +7,23 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.44.4] – 2026-12-14
+
+### Fixed
+
+- **A sheet and a modal no longer scroll their panel past the body.** `.glass-sheet__body` and `.glass-modal__body` hold what is absolutely positioned in them: they are `position: relative`. The panel is a containing block — the sheet through its `backdrop-filter`, the modal through `position` — and the scrolling body was not. So a visually hidden text (a field's name with `label-hidden`, a control's live region, the status texts of several GlassKit Elements) and the input laid over a checkbox's box stood against the panel, at their places in the body's content. Far down a long form they gave the panel a scroll range of its own: past the body's end a wheel or a swipe scrolled the title and the first fields out of view, and a focus could shift a modal's frame the same way. ([GlassKit-Elements #107](https://github.com/JUNGHERZ/GlassKit-Elements/issues/107))
+
+### Compatibility
+
+- **A part of your own inside a sheet's or a modal's body with `position: absolute` and offsets** now stands against the body, no longer against the panel. The workaround of GlassKit-Elements #107, `::part(body) { position: relative; }`, can go.
+- **A scrolling pane of your own around a form** needs the same, `position: relative`; the docs and SKILL.md say so now.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151, with GlassKit Elements built on this release:
+- **The issue's case:** a side sheet, a sheet from below and a modal whose body scrolls, each with ten `glk-input`, a `glk-segmented` and a `glk-checkbox`, at 1440×700. The panels had a scroll range of their own of 401, 461 and 668 px (403, 463 and 668 in Firefox); now none. Scrolled to the body's end and on with the wheel, the title stays where it was, and the body still scrolls to its end. A modal taller than the window still lets its dialog scroll to a focused field.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages every one of the 24,944 elements keeps its box in each engine, and the close button's enlarged hit area reaches as far as before.
+
+---
+
 ## [1.44.3] – 2026-12-14
 
 ### Fixed
@@ -1919,6 +1936,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.44.4]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.4
 [1.44.3]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.3
 [1.44.2]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.2
 [1.44.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.1

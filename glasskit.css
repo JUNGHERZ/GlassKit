@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.44.3
+   Jungherz GmbH – v1.44.4
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -5349,6 +5349,15 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   flex: 1 1 auto; min-height: 0; overflow: auto;
   margin: calc(-1 * var(--gl-space-2xs)); padding: var(--gl-space-2xs);
 }
+/* The body holds what is positioned in it (since 1.44.4). The panel is a
+   containing block — the sheet through its backdrop-filter, the modal
+   through position — and the body was not: a visually hidden text, 1px
+   and absolutely positioned (a field's name with label-hidden, the live
+   region of a control), stood against the panel at its place in the
+   body's content. Far down a long form it gave the panel a scroll range of
+   its own: past the body's end the sheet scrolled its title out of view,
+   and a focus could shift a modal's frame. */
+.glass-sheet__body, .glass-modal__body { position: relative; }
 :is(.glass-sheet-overlay--start, .glass-sheet-overlay--end) .glass-sheet__actions { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
 .glass-sheet-overlay--modeless {
   background: none;

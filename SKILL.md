@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.44.3) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.44.4) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -2154,6 +2154,8 @@ Show: remove `hidden`, force a reflow (`void overlay.offsetHeight`), add `.is-ac
 
 **From below too (since 1.43.0):** the head and the actions of a sheet from below stay at the panel's ends and `.glass-sheet__body` scrolls between them, also with `--contained`; the grip stays at the top. Content outside a `__body` still scrolls with the panel.
 
+**The body holds what is positioned in it (since 1.44.4).** `.glass-sheet__body` and `.glass-modal__body` are `position: relative`, so absolutely positioned parts inside them — visually hidden texts (a field's name with `label-hidden`, live regions), the inputs laid over the boxes of checkbox, radio and toggle — stand against the body, not the panel. Before, far down a long form they gave the panel a scroll range of its own, and past the body's end the title scrolled out of view. A part of your own inside the body with `position: absolute` and offsets is placed against the body too. A scrolling pane of your own around a form needs the same: `position: relative` on the pane.
+
 ---
 
 ### 3.32 Empty state
@@ -3271,6 +3273,7 @@ Key points:
 11. **Droplet needs its module** – `--droplet` on a tab bar or segmented row does nothing until `glasskit-droplet.js` attaches (`attachDroplets()`); recommend both together, and leave the `data-droplet*` attributes and the `--gl-droplet-left/-right/-top/-bottom` properties to the module. The timing tokens (`--gl-droplet-duration` and the rest, since 1.32.0) are the project's to set.
 12. **One navigation, every layout** – a sidebar, an icon rail and a top bar are the tab bar with `--vertical`, `--rail` and `--top` (since 1.32.0). Keep one set of items and switch the modifiers; mark the open view with `aria-current="page"` and name the `<nav>`.
 13. **Top-layer panels need a script** – `.glass-popover[popover]`, `.glass-tooltip` and `.glass-menu` are drawn by GlassKit and placed by script (`gkPlace()` in 3.25); the keyboard of menu and tree is script as well (since 1.32.0). GlassKit Elements brings both.
+14. **A scrolling pane of your own is `position: relative`** – an `overflow: auto` box around a form that is not GlassKit's own body (a sheet's and a modal's are since 1.44.4). Visually hidden texts and the inputs over the boxes of checkbox, radio and toggle are absolutely positioned; with a static pane they stand against the next positioned ancestor and give it a scroll range of its own past the pane's end.
 
 ### ❌ Common Mistakes
 
@@ -3286,6 +3289,7 @@ Key points:
 | Manually adding `<hr>` or divider element between `.glass-list__item`s | Remove it — dividers are automatic via `::after` |
 | Putting `glass-list` inside `glass-popover` without `--bare` | Add `.glass-list--bare` to strip the double glass surface |
 | JS function named `togglePopover()` | Rename to `gkTogglePopover()` or similar to avoid native API clash |
+| A panel scrolls on past its scrolling body, title and all | Make the scrolling box `position: relative` (GlassKit's sheet and modal bodies are since 1.44.4) |
 | Putting `.is-open` on the trigger button instead of `.glass-popover` | The state class belongs on the popover element |
 | Animating the selection of a tab bar or segmented row with your own script | `--droplet` plus `glasskit-droplet.js` (since 1.27.0) |
 | Setting `data-droplet*` or `--gl-droplet-left` / `-right` / `-top` / `-bottom` by hand | Let `attachDroplet()` set them; only the timing tokens are the project's (since 1.32.0) |

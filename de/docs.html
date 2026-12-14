@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.44.3 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.4 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.3</span>
+      <span class="docs-hero__badge">v1.44.4</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -3783,6 +3783,7 @@ toast.classList.add('is-visible');</div>
     <h3 id="sheet-side">An einer Seite, nicht-modal</h3>
     <p><code>.glass-sheet-overlay--end</code> oder <code>--start</code> (seit 1.35.0) setzt das Panel an diese Seite des Fensters: so hoch wie das Fenster weniger <code>--gl-sheet-side-inset</code> (16&nbsp;px) an beiden Enden und so weit vom Rand entfernt, <code>--gl-sheet-side-width</code> (440&nbsp;px) breit, mit den Ecken einer Karte. Es gleitet von dieser Seite herein, von rechts nach links gespiegelt, hat keinen Griff, und seine Aktionen stehen nebeneinander an seinem Fuß &mdash; ein Seitenpanel auf dem Desktop. <code>--modeless</code> lässt die Seite bedienbar: kein Scrim und kein Blur, nur das Panel nimmt den Zeiger. Öffne diesen Dialog mit <code>show()</code> statt <code>showModal()</code>: Die Seite ist nicht inert, ihre gewählte Zeile bleibt sichtbar, und ein später geöffnetes Modal liegt über dem Sheet. <code>--gl-sheet-z-index</code> (1000) stapelt es. Seit 1.36.0 setzen <code>--gl-sheet-side-inset-block-start</code> und <code>--gl-sheet-side-inset-block-end</code> oben und unten für sich &mdash; etwa unter einer festen Kopfleiste &mdash; und fallen auf <code>--gl-sheet-side-inset</code> zurück, das für die Seite und den Weg herein bleibt.</p>
     <p>Seit 1.42.0 bleiben Kopf und Aktionen eines seitlichen Sheets an seinen beiden Enden, und der Inhalt scrollt dazwischen, seit 1.43.0 auch die eines Sheets von unten, auch in einem Bereich; der Griff bleibt oben. Vorher scrollte das ganze Panel: Bei langem Inhalt waren die Aktionen bis zu seinem Ende nicht zu sehen, und dort war der Kopf verschwunden. 4&nbsp;px Raum innerhalb des Inhalts, die sein Außenabstand wieder ausgleicht, erhalten die Fokusringe seiner Felder. Inhalt außerhalb eines <code>__body</code> scrollt weiter mit dem Panel.</p>
+    <p>Seit 1.44.4 hält der Inhalt eines Sheets und eines Modals, was in ihm absolut positioniert ist. Ein unsichtbarer Text &mdash; der Name eines Feldes mit <code>label-hidden</code>, die Live-Region eines Bedienelements, das Eingabefeld über dem Kästchen einer Checkbox &mdash; stand vorher am Panel, an seiner Stelle im Inhalt: Weit unten in einem langen Formular gab er dem Panel einen eigenen Scrollweg, und hinter dem Ende des Inhalts scrollte der Titel aus dem Bild. Ein eigener scrollender Bereich um ein Formular braucht dasselbe: <code>position: relative</code>.</p>
     <p>Ein Sheet, das zu einem Bereich eines Layouts gehört, nimmt <code>.glass-sheet-overlay--contained</code> (seit 1.42.0): Das Overlay wird am nächsten positionierten Vorfahren ausgerichtet statt am Fenster, gib dem Bereich also <code>position: relative</code>. Der seitliche Abstand misst von dieser Box aus, und ein Sheet von unten steigt nicht höher als 88&nbsp;% davon. Das gilt für <code>show()</code>: Ein mit <code>showModal()</code> geöffneter Dialog liegt im Top Layer, wo ihn kein Vorfahr hält, und behält seinen Platz im Fenster.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;dialog</span> <span class="attr">class</span>=<span class="val">"glass-sheet-overlay glass-sheet-overlay--end"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- showModal(), dann .is-active --&gt;</span>
