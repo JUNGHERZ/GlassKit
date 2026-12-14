@@ -7,6 +7,22 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.44.3] – 2026-12-14
+
+### Fixed
+
+- **The secondary button's label holds 4.5:1 in the dark theme.** Its milk glass is a light plate in both themes, so it sets its own dark ink, `--gl-color-text-on-light`, `#1a3a4a` in both. In the dark theme the gradient's lower stop is 55 % white over a dark ground, and there the label read below 4.5:1: 3.9 to 4.41:1 in the issue's app, on a glass pane, in a list, in a sheet and in a sheet over its dimmed ground. In the dark theme the ink is now `#0e2530`, the theme's deepest teal, and the button's icons (`--gl-icon-on-secondary`) take the same; the light theme keeps `#1a3a4a`, above 11:1. The milk surfaces stay as they were, so nothing else that uses them changes. ([#38](https://github.com/JUNGHERZ/GlassKit/issues/38))
+
+### Compatibility
+
+- **A darker label and icon on the secondary button in the dark theme.** A page that set the label's colour itself to reach 4.5:1 — `glk-button::part(button) { color: … }` in GlassKit Elements, the workaround of #38 — can drop it for plain secondary buttons.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151, the label's colour against the lower stop of its gradient over what lies behind the button, as in the issue:
+- **Six places,** a plain button on a glass pane and in a list on glass, and GlassKit Elements' `<glk-button variant="secondary">` on a `<glk-card>`, in a `<glk-list-item>`, in an inline `<glk-sheet>` and in a modal one over its dimmed ground, each on three grounds: GlassKit's aurora, a plain `--gl-color-bg-dark` and black. Before, the label read from 4.02:1 (in a list over black) to 6.42:1, with 4.36 to 4.59:1 in the modal sheet on the aurora and 4.34 to 4.51:1 on the plain dark ground; now from 5.3:1 to 8.47:1 in every engine, 5.75 to 6.05:1 in the modal sheet on the aurora.
+- **Unchanged:** the light theme, 11.9 to 12:1 before and after. The built `glasskit.min.css` and GlassKit Elements' bundles differ from 1.44.2 in nothing but these two values of the dark theme.
+
+---
+
 ## [1.44.2] – 2026-12-10
 
 ### Fixed
@@ -1903,6 +1919,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.44.3]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.3
 [1.44.2]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.2
 [1.44.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.1
 [1.44.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.0

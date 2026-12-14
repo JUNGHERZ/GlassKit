@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.44.2) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.44.3) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -181,6 +181,7 @@ All visual values are controlled via CSS Custom Properties. For custom theming, 
 | `--gl-color-text` | `#ffffff` | `#1a2a36` | Default text color |
 | `--gl-color-text-muted` | `rgba(255,255,255,0.65)` | `rgba(26,42,54,0.68)` | Secondary text — 4.5:1 on the page and on glass since 1.31.0 (before 60 % / 55 %) |
 | `--gl-color-text-heading` | `#ffffff` | `#0f1f2a` | Headings |
+| `--gl-color-text-on-light` | `#0e2530` | `#1a3a4a` | Dark ink on the milk glass of `.glass-btn--secondary` (and its icons, `--gl-icon-on-secondary`) — 4.5:1 in dark mode too since 1.44.3, also over a dimmed or black ground (before `#1a3a4a` in both themes, 3.9 to 4.4:1 in dark mode). Use it for text on your own milk surfaces |
 | `--gl-color-success` | `#34c759` | `#28a745` | Success |
 | `--gl-color-error` | `#ff3b30` | `#dc3545` | Error |
 | `--gl-color-warning` | `#ffcc00` | `#e6a800` | Warning |

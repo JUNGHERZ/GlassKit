@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.44.2
+   Jungherz GmbH – v1.44.3
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -85,7 +85,12 @@
   /* Muted text keeps 4.5:1 on the page and on glass: 65 % since 1.31.0,
      before 60 % (4.45:1 on glass). The select's chevron below follows. */
   --gl-color-text-muted:     rgba(255, 255, 255, 0.65);
-  --gl-color-text-on-light:  #1a3a4a;
+  /* Ink on the milk glass of the secondary button. The milk is a light
+     plate in both themes, but in dark mode its lower stop (55 % white) lies
+     over a dark ground: #1a3a4a, the light theme's ink, read 3.9 to 4.4:1
+     there. The dark theme's deepest teal reads 5.2:1 in a sheet over its
+     dimmed ground and 4.7:1 even over black (since 1.44.3). */
+  --gl-color-text-on-light:  #0e2530;
   --gl-color-text-heading:   #ffffff;
   /* The select's chevron, drawn in the muted text colour of each theme. */
   --gl-select-chevron:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
@@ -259,7 +264,7 @@
   --gl-icon-muted:           rgba(255, 255, 255, 0.45);
   --gl-icon-strong:          rgba(255, 255, 255, 0.8);
   --gl-icon-on-primary:      var(--gl-color-on-primary, #ffffff);
-  --gl-icon-on-secondary:    #1a3a4a;
+  --gl-icon-on-secondary:    #0e2530;   /* the secondary button's ink, above */
   --gl-icon-on-tertiary:     rgba(255, 255, 255, 0.6);
 
   /* ---- Blur ---- */
