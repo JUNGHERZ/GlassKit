@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.44.4) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.44.5) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -438,6 +438,8 @@ With Tab-Bar (adds bottom padding):
 |---|---|
 | `.glass-bg` | Full-screen background with aurora light effects |
 | `.glass-bg--has-tab-bar` | Modifier: bottom padding for tab bar (82px) |
+
+**The background clips without scrolling (since 1.44.5).** `.glass-bg` has `overflow: clip`, not `overflow-x: hidden`: `hidden` made it a scroll container. On a wide, short window its light streak reached past its lower edge and gave it a scroll range of its own (19px at 1440×560 under an app shell of `height: 100vh`), `position: sticky` inside held to the background and never stuck, and `scrollIntoView()` moved it sideways. Now a sticky header inside sticks to the window, and what reaches past the background's edges is cut, at its end as at its sides: a box of your own with `position: absolute` that runs past the end is clipped there. On `<html>` or `<body>` the class keeps `overflow-x: hidden`: the overflow goes to the window there, and clip would stop the page from scrolling. Put it on a `<div>` around the content, as above.
 
 ---
 
@@ -2026,7 +2028,7 @@ More options than fit — seven areas on a phone: without a modifier the row sta
 |---|---|
 | `.glass-segmented` | The group: inset glass track, buttons inside |
 | `.glass-segmented--full` | Buttons share the width |
-| `.glass-segmented--scroll` | One row that scrolls sideways when the options do not fit, scrollbar hidden (since 1.17.0) |
+| `.glass-segmented--scroll` | One row that scrolls sideways when the options do not fit, scrollbar hidden (since 1.17.0); marked `data-fits` while every option fits, it clips nothing (since 1.44.5) |
 | `.glass-segmented--wrap` | Breaks the row into lines when the options do not fit (since 1.17.0) |
 | `.glass-segmented__item` | One option; `aria-pressed="true"` marks the chosen one, `disabled` dims it |
 | `.glass-segmented__item--success` / `--warning` / `--error` | Tone: sets `--gl-segmented-tone` for the dot |
@@ -2078,7 +2080,7 @@ More options than fit — seven areas on a phone: without a modifier the row sta
 ```
 
 
-**Edges, a last option, an inherited value (since 1.43.0).** A `--scroll` row marked `data-more-start` / `data-more-end` (set by GlassKit Elements) fades out over `--gl-segmented-fade` (24px) at that edge, right to left too. `.glass-segmented__more` with `__chevron` is a last option that opens a menu of the options that did not fit; `.glass-segmented__item[hidden]` takes an option out of the row. `.glass-segmented--inherited`: a dashed frame, the applying option outlined (`--gl-segmented-inherited-color`).
+**Edges, a last option, an inherited value (since 1.43.0).** A `--scroll` row marked `data-more-start` / `data-more-end` (set by GlassKit Elements) fades out over `--gl-segmented-fade` (24px) at that edge, right to left too. While every option fits, GlassKit Elements marks it `data-fits` instead (since 1.44.5), and the row clips nothing: the shadow under the chosen option and under the drop shows in full, as in a row without `--scroll`, and with `--droplet` the drag starts on any option. A scroll box cuts at its padding, so that shadow ended at the row's lower edge though nothing scrolled. Without a script the row stays a scroll box. `.glass-segmented__more` with `__chevron` is a last option that opens a menu of the options that did not fit; `.glass-segmented__item[hidden]` takes an option out of the row. `.glass-segmented--inherited`: a dashed frame, the applying option outlined (`--gl-segmented-inherited-color`).
 
 ---
 
@@ -3290,6 +3292,8 @@ Key points:
 | Putting `glass-list` inside `glass-popover` without `--bare` | Add `.glass-list--bare` to strip the double glass surface |
 | JS function named `togglePopover()` | Rename to `gkTogglePopover()` or similar to avoid native API clash |
 | A panel scrolls on past its scrolling body, title and all | Make the scrolling box `position: relative` (GlassKit's sheet and modal bodies are since 1.44.4) |
+| `position: sticky` inside `.glass-bg` never sticks, the background scrolls a little on a wide, short window | Since 1.44.5 `.glass-bg` clips without scrolling; an `overflow: clip` of your own on it can go. On `<body>` the class keeps `overflow-x: hidden` — put it on a `<div>` around the content |
+| The shadow under a `--scroll` segmented row's chosen option ends at the row's edge | Set `data-fits` on the row while every option fits (GlassKit Elements does, since 1.44.5) |
 | Putting `.is-open` on the trigger button instead of `.glass-popover` | The state class belongs on the popover element |
 | Animating the selection of a tab bar or segmented row with your own script | `--droplet` plus `glasskit-droplet.js` (since 1.27.0) |
 | Setting `data-droplet*` or `--gl-droplet-left` / `-right` / `-top` / `-bottom` by hand | Let `attachDroplet()` set them; only the timing tokens are the project's (since 1.32.0) |

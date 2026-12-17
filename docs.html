@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.44.4 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.5 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.4</span>
+      <span class="docs-hero__badge">v1.44.5</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -832,6 +832,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <span class="cmt">&lt;!-- Inhalte --&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
+    <p>Since 1.44.5 the background clips without scrolling: <code>overflow: clip</code>, where <code>overflow-x: hidden</code> made it a scroll container. On a wide, short window its light streak reached past its lower edge and gave it a scroll range of its own under an app shell as high as the window &mdash; 19&nbsp;px at 1440&times;560 &mdash; <code>position: sticky</code> inside held to the background and never stuck, and <code>scrollIntoView()</code> moved it sideways. Now a sticky header inside sticks to the window, and what reaches past the background&rsquo;s edges is cut, at its end as at its sides. On <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code> the class keeps <code>overflow-x: hidden</code>: the overflow goes to the window there, and clip would stop the page from scrolling. Put it on a <code>&lt;div&gt;</code> around the content.</p>
   </section>
 
   <!-- NAV -->
@@ -3484,11 +3485,12 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--droplet</code></td><td>The chosen option sits on a drop of glass that glides to the next one (since 1.27.0)</td></tr>
         <tr><td><code>--sm</code></td><td>Small, as in the <a href="#density">compact density</a>: a row of about 32&nbsp;px beside small buttons, icon-only options 26&nbsp;px square (since 1.42.0)</td></tr>
               <tr><td><code>data-more-start / data-more-end</code></td><td>On a <code>--scroll</code> row while it can scroll that way: the row fades out over <code>--gl-segmented-fade</code> (24&nbsp;px) at that edge, right to left too (since 1.43.0)</td></tr>
+        <tr><td><code>data-fits</code></td><td>On a <code>--scroll</code> row while every option fits: the row clips nothing, so the shadow under the chosen option and under the drop shows in full, as in a row that does not scroll (since 1.44.5)</td></tr>
         <tr><td><code>__more</code>, <code>__chevron</code></td><td>The last option of a row that folds what does not fit into a menu, with a chevron after its label (since 1.43.0)</td></tr>
         <tr><td><code>--inherited</code></td><td>The value applies from a general rule: a dashed frame, the option outlined instead of filled (since 1.43.0)</td></tr>
 </tbody>
     </table></div>
-    <p>Since 1.43.0 a row that scrolls shows where more options wait: GlassKit Elements marks it with <code>data-more-start</code> and <code>data-more-end</code> while it can scroll that way, as it marks the table&rsquo;s frame, and the row fades out over <code>--gl-segmented-fade</code> there. A focused option scrolls clear of the fade (<code>scroll-padding</code>). A row can also keep what fits and fold the rest into a last option, <code>.glass-segmented__more</code>, that opens a <a href="#menu">menu</a> of them: <code>&lt;glk-segmented overflow="menu"&gt;</code> measures and folds.</p>
+    <p>Since 1.43.0 a row that scrolls shows where more options wait: GlassKit Elements marks it with <code>data-more-start</code> and <code>data-more-end</code> while it can scroll that way, as it marks the table&rsquo;s frame, and the row fades out over <code>--gl-segmented-fade</code> there. A focused option scrolls clear of the fade (<code>scroll-padding</code>). While every option fits, it marks the row <code>data-fits</code> instead (since 1.44.5), and the row clips nothing: a scroll box cuts at its padding, so the shadow under the chosen option ended at the row&rsquo;s lower edge though nothing scrolled. With <code>--droplet</code> such a row takes the drag from any option, as a row without <code>--scroll</code> does. Without a script the row stays a scroll box. A row can also keep what fits and fold the rest into a last option, <code>.glass-segmented__more</code>, that opens a <a href="#menu">menu</a> of them: <code>&lt;glk-segmented overflow="menu"&gt;</code> measures and folds.</p>
     <p><code>--inherited</code> (since 1.43.0) shows a value that is not set here, a general rule&rsquo;s: a dashed frame and the applying option outlined instead of filled, in <code>--gl-segmented-inherited-color</code> &mdash; by shape, not only by colour.</p>
     <div class="docs-preview docs-preview--compact">
       <div class="glass-segmented glass-segmented--inherited" role="group" aria-label="See"><button class="glass-segmented__item" type="button" aria-pressed="false">No</button><button class="glass-segmented__item" type="button" aria-pressed="true">Short</button><button class="glass-segmented__item" type="button" aria-pressed="false">All</button></div>

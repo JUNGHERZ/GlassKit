@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.44.4 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.44.5 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.44.4</span>
+      <span class="docs-hero__badge">v1.44.5</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -832,6 +832,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <span class="cmt">&lt;!-- Inhalte --&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
+    <p>Seit 1.44.5 schneidet der Hintergrund ab, ohne zu scrollen: <code>overflow: clip</code>, wo <code>overflow-x: hidden</code> ihn zu einem Scroll-Container machte. In einem breiten, niedrigen Fenster reichte sein Lichtstreifen über seine Unterkante hinaus und gab ihm unter einer App-Hülle so hoch wie das Fenster einen eigenen Scrollweg &mdash; 19&nbsp;px bei 1440&times;560 &mdash;, <code>position: sticky</code> darin hielt sich an den Hintergrund und blieb nie stehen, und <code>scrollIntoView()</code> verschob ihn seitlich. Jetzt bleibt ein Sticky-Header darin am Fenster stehen, und was über die Ränder des Hintergrunds hinausreicht, wird abgeschnitten, an seinem Ende wie an den Seiten. Auf <code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code> behält die Klasse <code>overflow-x: hidden</code>: Dort geht der Überlauf ans Fenster, und clip würde die Seite am Scrollen hindern. Setze sie auf ein <code>&lt;div&gt;</code> um den Inhalt.</p>
   </section>
 
   <!-- NAV -->
@@ -3484,11 +3485,12 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--droplet</code></td><td>Die gewählte Option sitzt auf einem Glastropfen, der zur nächsten gleitet (seit 1.27.0)</td></tr>
         <tr><td><code>--sm</code></td><td>Klein, wie in der <a href="#density">kompakten Dichte</a>: eine Zeile von etwa 32&nbsp;px neben kleinen Buttons, Optionen nur mit Icon 26&nbsp;px im Quadrat (seit 1.42.0)</td></tr>
               <tr><td><code>data-more-start / data-more-end</code></td><td>An einer <code>--scroll</code>-Zeile, solange sie in diese Richtung scrollen kann: Die Zeile blendet über <code>--gl-segmented-fade</code> (24&nbsp;px) an diesem Rand aus, auch von rechts nach links (seit 1.43.0)</td></tr>
+        <tr><td><code>data-fits</code></td><td>An einer <code>--scroll</code>-Zeile, solange jede Option hineinpasst: Die Zeile schneidet nichts ab, der Schatten unter der gewählten Option und unter dem Tropfen zeigt sich ganz, wie in einer Zeile, die nicht scrollt (seit 1.44.5)</td></tr>
         <tr><td><code>__more</code>, <code>__chevron</code></td><td>Die letzte Option einer Zeile, die einklappt, was nicht passt, in ein Menü, mit einem Chevron hinter ihrer Beschriftung (seit 1.43.0)</td></tr>
         <tr><td><code>--inherited</code></td><td>Der Wert gilt aus einer allgemeinen Regel: ein gestrichelter Rahmen, die Option umrandet statt gefüllt (seit 1.43.0)</td></tr>
 </tbody>
     </table></div>
-    <p>Seit 1.43.0 zeigt eine Zeile, die scrollt, wo weitere Optionen warten: GlassKit Elements markiert sie mit <code>data-more-start</code> und <code>data-more-end</code>, solange sie in diese Richtung scrollen kann, wie es den Rahmen der Tabelle markiert, und die Zeile blendet dort über <code>--gl-segmented-fade</code> aus. Eine Option mit dem Fokus scrollt aus der Ausblendung heraus (<code>scroll-padding</code>). Eine Zeile kann auch behalten, was passt, und den Rest in eine letzte Option einklappen, <code>.glass-segmented__more</code>, die ein <a href="#menu">Menü</a> davon öffnet: <code>&lt;glk-segmented overflow="menu"&gt;</code> misst und klappt ein.</p>
+    <p>Seit 1.43.0 zeigt eine Zeile, die scrollt, wo weitere Optionen warten: GlassKit Elements markiert sie mit <code>data-more-start</code> und <code>data-more-end</code>, solange sie in diese Richtung scrollen kann, wie es den Rahmen der Tabelle markiert, und die Zeile blendet dort über <code>--gl-segmented-fade</code> aus. Eine Option mit dem Fokus scrollt aus der Ausblendung heraus (<code>scroll-padding</code>). Solange jede Option hineinpasst, markiert es die Zeile stattdessen mit <code>data-fits</code> (seit 1.44.5), und die Zeile schneidet nichts ab: Ein Scroll-Container schneidet an seinem Innenabstand ab, so endete der Schatten unter der gewählten Option an der Unterkante der Zeile, obwohl nichts scrollte. Mit <code>--droplet</code> nimmt eine solche Zeile das Ziehen an jeder Option an, wie eine Zeile ohne <code>--scroll</code>. Ohne Skript bleibt die Zeile ein Scroll-Container. Eine Zeile kann auch behalten, was passt, und den Rest in eine letzte Option einklappen, <code>.glass-segmented__more</code>, die ein <a href="#menu">Menü</a> davon öffnet: <code>&lt;glk-segmented overflow="menu"&gt;</code> misst und klappt ein.</p>
     <p><code>--inherited</code> (seit 1.43.0) zeigt einen Wert, der nicht hier gesetzt ist, sondern aus einer allgemeinen Regel gilt: ein gestrichelter Rahmen und die geltende Option umrandet statt gefüllt, in <code>--gl-segmented-inherited-color</code> &mdash; durch die Form, nicht nur durch die Farbe.</p>
     <div class="docs-preview docs-preview--compact">
       <div class="glass-segmented glass-segmented--inherited" role="group" aria-label="Sehen"><button class="glass-segmented__item" type="button" aria-pressed="false">Nein</button><button class="glass-segmented__item" type="button" aria-pressed="true">Kurz</button><button class="glass-segmented__item" type="button" aria-pressed="false">Alles</button></div>

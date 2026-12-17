@@ -7,6 +7,26 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.44.5] – 2026-12-17
+
+### Fixed
+
+- **`.glass-bg` no longer scrolls on its own.** Its `overflow-x: hidden` made it a scroll container, `overflow-y` computing to `auto` beside it. On a wide, short window the rotated light streak of its `::before` reached past its lower edge and gave the background a scroll range of its own under an app shell as high as the window: 19 px at 1440×560, 37 px at 1920×700. A wheel or a swipe over the page could scroll the background by that much, `position: sticky` inside held to the background and never stuck, and `scrollIntoView({ inline: 'center' })` moved the background sideways. `.glass-bg` has `overflow: clip` now, as the issue suggested: its decorations are cut at its edges both ways, and the page alone scrolls. On `<html>` and `<body>` the class keeps `overflow-x: hidden`, as it does in a browser without `overflow: clip` (Safari before 16): there the overflow goes to the window, and clip would stop the page from scrolling. ([#40](https://github.com/JUNGHERZ/GlassKit/issues/40))
+- **A `--scroll` segmented row that fits shows the shadow under its chosen option.** A scroll box clips at its padding, so the shadow under the chosen option — and under the drop of `--droplet`, `0 4px 14px` — ended at the row's lower edge though nothing scrolled. `.glass-segmented--scroll[data-fits]` clips nothing; GlassKit Elements 1.44.5 marks the row so while every option fits, as it marks `data-more-start` and `data-more-end`. The issue suggested clipping only while one of those is set, but a row of plain markup has no script to set them and would never scroll; without `data-fits` the row stays a scroll box. With `--droplet` a row that fits takes the drag from any option, as a row without `--scroll` does. ([#39](https://github.com/JUNGHERZ/GlassKit/issues/39))
+
+### Compatibility
+
+- **A sticky element inside `.glass-bg` sticks now,** to the window. An `overflow: clip` on `.glass-bg` in a project's own stylesheet, the workaround of #40, can go.
+- **What runs past the end of `.glass-bg` is cut there,** as it was at its sides: a box of your own with `position: absolute` below the content gave the background a scroll range before. Keep such a box inside the background, or open it in the top layer (`[popover]`).
+- **`.glass-segmented--scroll` has `min-width: 0`.** As a scroll box it could shrink in a flex or grid row already; a row that fits and clips nothing still can, so the script sees when it stops fitting.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **The issue's case (#40):** `<div class="glass-bg"><main style="height: 100vh">` had a scroll range of its own of 19 px at 1440×560 and of 37 px at 1920×700 in each engine; now none, and a `scrollTop` set on it stays 0. In a background 3000 px tall, a sticky header stood 1000 px above the window after a scroll of 1000 px, now at its top. `scrollIntoView({ inline: 'center' })` in a strip at the window's right edge moved the background 541 px sideways, now not at all, and the strip still scrolls to the box. On `<body class="glass-bg">` and `<html class="glass-bg">` the page scrolls with the wheel as before.
+- **The issue's case (#39):** GlassKit Elements' `<glk-segmented overflow="scroll">` with three options in a row 600 px wide, with and without `droplet`: below the chosen option the shadow shows now as below a row without `overflow`, where it ended at the row's edge, and no box moves. Too narrow, the row scrolls, fades its edges and keeps the chosen option in view as before, also after it fit, at every width from 150 to 900 px.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every one of the __GK_COUNT__ elements keeps its box in each engine.
+
+---
+
 ## [1.44.4] – 2026-12-14
 
 ### Fixed
@@ -1936,6 +1956,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.44.5]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.5
 [1.44.4]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.4
 [1.44.3]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.3
 [1.44.2]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.2

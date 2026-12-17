@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.44.4
+   Jungherz GmbH – v1.44.5
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -797,6 +797,17 @@
    them (modal, sheet: z-index 1000) was trapped at level 1 and painted
    below a tab bar (900) that came later in the DOM. */
 .glass-bg > * { position: relative; }
+
+/* clip, not hidden (since 1.44.5, #40): overflow-x: hidden made the
+   background a scroll container, overflow-y computing to auto beside it.
+   On a wide, short window the rotated light streak reached past its lower
+   edge and gave it a scroll range of its own, position: sticky inside held
+   to it, and scrollIntoView() moved it sideways. clip cuts the decorations
+   at its edges both ways and leaves the scrolling to the page, as on the
+   sheet's overlay. On <html> or <body> the overflow goes to the window,
+   where clip would stop the page from scrolling: there, and in a browser
+   without clip (Safari before 16), the background keeps hidden. */
+.glass-bg:not(:where(html, body)) { overflow: clip; }
 
 .glass-bg--has-tab-bar {
   padding-bottom: var(--gl-tab-bar-height);
@@ -2690,9 +2701,12 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 .glass-segmented.glass-segmented--droplet { position: relative; }
 .glass-tab-bar.glass-tab-bar--droplet[data-droplet],
 .glass-segmented.glass-segmented--droplet[data-droplet] { isolation: isolate; touch-action: pan-y; }
-/* A row that scrolls keeps its swipe; the chosen option takes the drag. */
+/* A row that scrolls keeps its swipe; the chosen option takes the drag.
+   While every option fits (data-fits, since 1.44.5) it has nothing to
+   swipe, and the drag starts anywhere, as in a row that does not scroll. */
 .glass-segmented--scroll.glass-segmented--droplet[data-droplet] { touch-action: auto; }
 .glass-segmented--scroll.glass-segmented--droplet[data-droplet] .glass-segmented__item[aria-pressed="true"] { touch-action: pan-y; }
+.glass-segmented--scroll[data-fits].glass-segmented--droplet[data-droplet] { touch-action: pan-y; }
 
 :is(.glass-tab-bar.glass-tab-bar--droplet, .glass-segmented.glass-segmented--droplet)[data-droplet]::before {
   content: '';
@@ -4909,6 +4923,16 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - var(--gl-segmented-fade, 24px)), transparent);
 }
+/* Every option fits (since 1.44.5, #39): the script marks the row with
+   data-fits while it has nothing to scroll, and the row clips nothing, so
+   the shadow of the chosen option and of the drop shows in full, as in a
+   row without --scroll. A scroll box cuts what lies past its padding: the
+   shadow under the chosen option ended at the row's lower edge though
+   nothing scrolled. Without the script the row stays a scroll box. Like a
+   scroll box, a row that clips nothing yields to a narrow flex or grid
+   parent (min-width: 0), so the script sees when it stops fitting. */
+.glass-segmented--scroll { min-width: 0; }
+.glass-segmented--scroll[data-fits] { overflow: visible; }
 /* Folded into a menu (since 1.43.0): the options that do not fit leave the
    row for a last option, __more, that opens a menu of them — a chevron
    after its label. GlassKit Elements' <glk-segmented overflow="menu">
