@@ -23,7 +23,7 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Measured in Chromium 153, WebKit 26.6 and Firefox 151:
 - **The issue's case (#40):** `<div class="glass-bg"><main style="height: 100vh">` had a scroll range of its own of 19 px at 1440×560 and of 37 px at 1920×700 in each engine; now none, and a `scrollTop` set on it stays 0. In a background 3000 px tall, a sticky header stood 1000 px above the window after a scroll of 1000 px, now at its top. `scrollIntoView({ inline: 'center' })` in a strip at the window's right edge moved the background 541 px sideways, now not at all, and the strip still scrolls to the box. On `<body class="glass-bg">` and `<html class="glass-bg">` the page scrolls with the wheel as before.
 - **The issue's case (#39):** GlassKit Elements' `<glk-segmented overflow="scroll">` with three options in a row 600 px wide, with and without `droplet`: below the chosen option the shadow shows now as below a row without `overflow`, where it ended at the row's edge, and no box moves. Too narrow, the row scrolls, fades its edges and keeps the chosen option in view as before, also after it fit, at every width from 150 to 900 px.
-- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every one of the __GK_COUNT__ elements keeps its box in each engine.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every one of the 24,950 elements keeps its box in each engine.
 
 ---
 
