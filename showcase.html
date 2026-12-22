@@ -460,6 +460,111 @@
         <input class="glass-input" type="search" placeholder="Search documents…">
       </div>
 
+      <!-- CHIP FIELD – linked records folded on one line; a choice of several, its suggestions shown open -->
+      <p class="section-label">Chip field</p>
+      <div class="gl-stack gl-stack--sm gl-mb-md">
+        <div class="glass-input-group">
+          <span class="glass-label" id="sc-orders-label">Linked orders</span>
+          <div class="glass-input glass-chip-field glass-chip-field--folded glass-chip-field--readonly" id="sc-orders">
+            <div class="glass-chip-field__chips">
+              <div class="glass-chip-field__values" role="list" aria-labelledby="sc-orders-label">
+                <span class="glass-chip glass-chip--link" role="listitem"><a class="glass-chip__label" href="#sc-orders"><span class="glass-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span><span class="glass-chip__text">Order 3105</span></a></span>
+                <span class="glass-chip glass-chip--link" role="listitem"><a class="glass-chip__label" href="#sc-orders"><span class="glass-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span><span class="glass-chip__text">Order 2988</span></a></span>
+                <span class="glass-chip glass-chip--link" role="listitem" hidden><a class="glass-chip__label" href="#sc-orders"><span class="glass-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span><span class="glass-chip__text">Order 2971</span></a></span>
+                <span class="glass-chip glass-chip--link" role="listitem" hidden><a class="glass-chip__label" href="#sc-orders"><span class="glass-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></span><span class="glass-chip__text">Order 2950</span></a></span>
+              </div>
+              <button class="glass-chip-field__more" type="button" aria-label="2 more">+2</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass-input-group">
+          <label class="glass-label" for="sc-range-input">Range</label>
+          <div class="glass-input glass-chip-field" id="sc-range">
+            <div class="glass-chip-field__chips">
+              <div class="glass-chip-field__values" role="list" aria-label="Range, 2 chosen">
+                <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#0a84ff"><span class="glass-chip__label"><span class="glass-chip__text">Indoor</span></span><button class="glass-chip__remove" type="button" aria-label="Remove Indoor"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button></span>
+                <span class="glass-chip glass-badge glass-badge--tone" role="listitem" style="--gl-badge-tone:#ff375f"><span class="glass-chip__label"><span class="glass-chip__text">Online</span></span><button class="glass-chip__remove" type="button" aria-label="Remove Online"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button></span>
+              </div>
+              <input class="glass-chip-field__input" id="sc-range-input" autocomplete="off">
+            </div>
+            <span class="glass-chip-field__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </div>
+        </div>
+        <div class="glass-menu glass-chip-field__menu" id="sc-range-menu" role="group" aria-label="Suggestions">
+          <button class="glass-menu__item is-checked" type="button" value="Indoor" aria-pressed="true"><span class="glass-menu__icon"><span class="glass-chip-field__dot" style="--gl-badge-tone:#0a84ff"></span></span><span class="glass-menu__label">Indoor</span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></button>
+          <button class="glass-menu__item" type="button" value="Outdoor" aria-pressed="false"><span class="glass-menu__icon"><span class="glass-chip-field__dot" style="--gl-badge-tone:#f5a623"></span></span><span class="glass-menu__label">Outdoor</span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></button>
+          <button class="glass-menu__item is-checked" type="button" value="Online" aria-pressed="true"><span class="glass-menu__icon"><span class="glass-chip-field__dot" style="--gl-badge-tone:#ff375f"></span></span><span class="glass-menu__label">Online</span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></button>
+          <button class="glass-menu__item" type="button" value="Phone" aria-pressed="false"><span class="glass-menu__icon"><span class="glass-chip-field__dot" style="--gl-badge-tone:#30b0c7"></span></span><span class="glass-menu__label">Phone</span><span class="glass-menu__check"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12 10 17 19 7"/></svg></span></button>
+          <div class="glass-chip-field__empty" hidden>No match</div>
+        </div>
+      </div>
+      <script>
+        // The line shows the chips that fit, "+n" the rest. A suggestion adds or removes its
+        // chip, the × and Backspace take one away, typing filters, Enter adds the first match.
+        (() => {
+          const orders = document.getElementById('sc-orders'), line = orders.firstElementChild;
+          const links = [...orders.querySelectorAll('.glass-chip')], more = orders.querySelector('.glass-chip-field__more');
+          const show = n => {
+            links.forEach((chip, i) => { chip.hidden = i >= n; });
+            more.hidden = n === links.length;
+            more.textContent = `+${links.length - n}`;
+            more.setAttribute('aria-label', `${links.length - n} more`);
+          };
+          const fold = () => {
+            if (!orders.classList.contains('glass-chip-field--folded')) return;
+            let n = links.length;
+            do show(n); while (line.scrollWidth > line.clientWidth && --n);
+          };
+          fold(); addEventListener('resize', fold);
+          more.addEventListener('click', () => {
+            const next = links.find(chip => chip.hidden);
+            orders.classList.remove('glass-chip-field--folded');
+            show(links.length);
+            next.querySelector('a').focus();
+          });
+          orders.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+
+          const field = document.getElementById('sc-range'), input = field.querySelector('input');
+          const values = field.querySelector('.glass-chip-field__values'), pattern = values.firstElementChild.cloneNode(true);
+          const menu = document.getElementById('sc-range-menu'), rows = [...menu.querySelectorAll('.glass-menu__item')];
+          const nameOf = chip => chip.textContent.trim();
+          const toggle = name => {
+            const row = rows.find(r => r.value === name), old = [...values.children].find(c => nameOf(c) === name);
+            if (old) old.remove();
+            else {
+              const chip = pattern.cloneNode(true);
+              chip.style.cssText = row.querySelector('.glass-chip-field__dot').style.cssText;
+              chip.querySelector('.glass-chip__text').textContent = name;
+              chip.querySelector('.glass-chip__remove').setAttribute('aria-label', `Remove ${name}`);
+              values.append(chip);
+            }
+            row.classList.toggle('is-checked', !old);
+            row.setAttribute('aria-pressed', String(!old));
+            values.setAttribute('aria-label', `Range, ${values.children.length} chosen`);
+          };
+          const filter = () => {
+            const typed = input.value.trim().toLowerCase();
+            for (const r of rows) r.hidden = !r.value.toLowerCase().includes(typed);
+            menu.lastElementChild.hidden = rows.some(r => !r.hidden);
+          };
+          // A press leaves the focus in the input: the × shows only while the field has it.
+          field.addEventListener('mousedown', e => { if (e.target !== input) { e.preventDefault(); input.focus(); } });
+          field.addEventListener('click', e => { const x = e.target.closest('.glass-chip__remove'); if (x) { toggle(nameOf(x.parentElement)); input.focus(); } });
+          menu.addEventListener('mousedown', e => e.preventDefault());
+          menu.addEventListener('click', e => { const row = e.target.closest('.glass-menu__item'); if (row) toggle(row.value); });
+          input.addEventListener('input', filter);
+          input.addEventListener('keydown', e => {
+            const found = rows.filter(r => !r.hidden), last = values.lastElementChild;
+            if (e.key === 'Enter' && input.value.trim() && found.length) {
+              const first = found.find(r => !r.classList.contains('is-checked'));
+              if (first) toggle(first.value);
+              input.value = ''; filter();
+            }
+            if (e.key === 'Backspace' && !input.value && last) toggle(nameOf(last));
+          });
+        })();
+      </script>
+
       <hr class="glass-divider gl-mb-md">
 
       <!-- TOGGLES -->
@@ -598,6 +703,100 @@
         </table>
       </div>
 
+      <!-- PAGER – the foot of a long list; --narrow with previous and next alone -->
+      <p class="section-label">Pager</p>
+      <div class="gl-stack gl-stack--sm gl-mb-md">
+        <nav class="glass-pager" id="sc-pager" aria-label="Pages of records" data-total="1238" data-page="12" style="padding-inline:0">
+          <span class="glass-pager__range" role="status"><span class="glass-pager__shown">551&ndash;600</span> of 1,238 records</span>
+          <label class="glass-pager__jump">Go to page<input class="glass-pager__field" inputmode="numeric" value="12" aria-label="Go to page, 1&ndash;25"></label>
+          <div class="glass-pager__nav">
+            <button class="glass-pager__page glass-pager__page--prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="glass-pager__page" type="button" aria-label="Page 1">1</button>
+            <span class="glass-pager__gap" aria-hidden="true">&hellip;</span>
+            <button class="glass-pager__page glass-pager__page--current" type="button" aria-current="page" aria-label="Page 12">12</button>
+            <span class="glass-pager__gap" aria-hidden="true">&hellip;</span>
+            <button class="glass-pager__page" type="button" aria-label="Page 25">25</button>
+            <button class="glass-pager__page glass-pager__page--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </nav>
+        <nav class="glass-pager glass-pager--narrow" id="sc-pager-narrow" aria-label="Pages of records, narrow" data-total="1238" data-page="1" style="padding-inline:0">
+          <span class="glass-pager__range" role="status"><span class="glass-pager__shown">1&ndash;50</span> of 1,238</span>
+          <div class="glass-pager__nav">
+            <button class="glass-pager__page glass-pager__page--prev" type="button" aria-label="Previous page" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="glass-pager__page glass-pager__page--next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </nav>
+      </div>
+      <script>
+        // The numbers keep their five places, so next stays under the pointer. At the
+        // ends previous and next stay in the tab order: aria-disabled, not disabled.
+        for (const pager of document.querySelectorAll('#sc-pager, #sc-pager-narrow')) {
+          const size = 50, total = Number(pager.dataset.total), last = Math.ceil(total / size);
+          const nav = pager.querySelector('.glass-pager__nav'), field = pager.querySelector('.glass-pager__field');
+          const prev = nav.firstElementChild, next = nav.lastElementChild;
+          const format = n => n.toLocaleString(document.documentElement.lang);
+          let page = Number(pager.dataset.page);
+          const go = to => {
+            page = Math.min(last, Math.max(1, to || page));
+            const from = (page - 1) * size;
+            pager.querySelector('.glass-pager__shown').textContent = `${format(from + 1)}–${format(Math.min(total, from + size))}`;
+            prev.setAttribute('aria-disabled', String(page === 1));
+            next.setAttribute('aria-disabled', String(page === last));
+            if (!field) return;
+            field.value = page;
+            const places = page < 4 ? [1, 2, 3, 0, last] : page > last - 3 ? [1, 0, last - 2, last - 1, last] : [1, 0, page, 0, last];
+            const inNumbers = nav.contains(document.activeElement) && document.activeElement !== prev && document.activeElement !== next;
+            while (prev.nextElementSibling !== next) prev.nextElementSibling.remove();
+            for (const n of places) {
+              const el = document.createElement(n ? 'button' : 'span');
+              el.className = n ? 'glass-pager__page' : 'glass-pager__gap';
+              el.textContent = n || '…';
+              if (n) { el.type = 'button'; el.setAttribute('aria-label', `Page ${n}`); } else el.setAttribute('aria-hidden', 'true');
+              if (n === page) { el.classList.add('glass-pager__page--current'); el.setAttribute('aria-current', 'page'); }
+              next.before(el);
+            }
+            if (inNumbers) nav.querySelector('[aria-current]').focus();
+          };
+          nav.addEventListener('click', e => {
+            const button = e.target.closest('.glass-pager__page');
+            if (button) go(button === prev ? page - 1 : button === next ? page + 1 : Number(button.textContent));
+          });
+          field?.addEventListener('change', () => go(parseInt(field.value, 10)));
+          // Where a finger's 44px buttons leave no room for the numbers, they go.
+          const fit = () => { pager.classList.remove('glass-pager--narrow'); pager.classList.toggle('glass-pager--narrow', nav.offsetWidth > pager.clientWidth); };
+          if (field) { fit(); addEventListener('resize', fit); }
+        }
+      </script>
+
+      <!-- FIGURES – small marks beside their number: the parts of a whole, a share, periods -->
+      <p class="section-label">Figures</p>
+      <div class="gl-stack gl-stack--sm gl-mb-md">
+        <div class="glass-card" style="padding:var(--gl-space-md);display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px">
+          <div class="gl-stack" style="flex:1 1 86px;gap:5px">
+            <div class="glass-distribution" role="img" aria-label="Status of 1,238 records: Open 980, Pending 221, Done 37"><span class="glass-distribution__part" style="flex-grow:980"></span><span class="glass-distribution__part glass-distribution__part--2" style="flex-grow:221"></span><span class="glass-distribution__part glass-distribution__part--3" style="flex-grow:37"></span></div>
+            <div class="glass-figure-line"><span class="glass-figure-line__value">79&nbsp;%</span><span class="glass-figure-line__label">Open</span></div>
+          </div>
+          <div class="gl-stack" style="flex:1 1 86px;gap:5px">
+            <div class="glass-meter" role="meter" aria-label="Share of yes" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="glass-meter__fill" style="width:92%"></div></div>
+            <div class="glass-figure-line"><span class="glass-figure-line__value">92&nbsp;%</span><span class="glass-figure-line__label">yes</span></div>
+          </div>
+          <div class="gl-stack" style="gap:5px">
+            <div class="glass-columns" role="img" aria-label="Records per week: W38 84, W39 86, W40 88, W41 85, W42 92, W43 88, W44 91, W45 93, W46 89, W47 92, W48 94, W49 41 (current)"><span class="glass-columns__col" style="height:89%"></span><span class="glass-columns__col" style="height:91%"></span><span class="glass-columns__col" style="height:94%"></span><span class="glass-columns__col" style="height:90%"></span><span class="glass-columns__col" style="height:98%"></span><span class="glass-columns__col" style="height:94%"></span><span class="glass-columns__col" style="height:97%"></span><span class="glass-columns__col" style="height:99%"></span><span class="glass-columns__col" style="height:95%"></span><span class="glass-columns__col" style="height:98%"></span><span class="glass-columns__col" style="height:100%"></span><span class="glass-columns__col glass-columns__col--current" style="height:44%"></span></div>
+            <div class="glass-figure-line"><span class="glass-figure-line__value">96</span><span class="glass-figure-line__label">per week</span></div>
+          </div>
+        </div>
+        <div class="glass-distribution glass-distribution--list" role="list" aria-label="Status">
+          <div class="glass-distribution__row" role="listitem"><span class="glass-badge glass-badge--tone glass-distribution__name"><span>Open</span></span><span class="glass-distribution__bar" style="width:100%" aria-hidden="true"></span><span class="glass-distribution__count">980</span><span class="glass-distribution__share">79&nbsp;%</span></div>
+          <div class="glass-distribution__row glass-distribution__row--2" role="listitem"><span class="glass-badge glass-badge--tone glass-distribution__name"><span>Pending</span></span><span class="glass-distribution__bar" style="width:23%" aria-hidden="true"></span><span class="glass-distribution__count">221</span><span class="glass-distribution__share">18&nbsp;%</span></div>
+          <div class="glass-distribution__row glass-distribution__row--3" role="listitem"><span class="glass-badge glass-badge--tone glass-distribution__name"><span>Done</span></span><span class="glass-distribution__bar" style="width:4%" aria-hidden="true"></span><span class="glass-distribution__count">37</span><span class="glass-distribution__share">3&nbsp;%</span></div>
+        </div>
+        <div class="glass-columns glass-columns--axis" role="img" aria-label="Records per week: W38 84, W39 86, W40 88, W41 85, W42 92, W43 88, W44 91, W45 93, W46 89, W47 92, W48 94, W49 41 (current)">
+          <div class="glass-columns__plot"><span class="glass-columns__col" style="height:84%"></span><span class="glass-columns__col" style="height:86%"></span><span class="glass-columns__col" style="height:88%"></span><span class="glass-columns__col" style="height:85%"></span><span class="glass-columns__col" style="height:92%"></span><span class="glass-columns__col" style="height:88%"></span><span class="glass-columns__col" style="height:91%"></span><span class="glass-columns__col" style="height:93%"></span><span class="glass-columns__col" style="height:89%"></span><span class="glass-columns__col" style="height:92%"></span><span class="glass-columns__col" style="height:94%"></span><span class="glass-columns__col glass-columns__col--current" style="height:41%"></span></div>
+          <div class="glass-columns__axis" aria-hidden="true"><span>100</span><span>50</span><span>0</span></div>
+          <div class="glass-columns__periods" aria-hidden="true"><span>W38</span><span>W49 (current)</span></div>
+        </div>
+      </div>
+
       <!-- PROSE -->
       <p class="section-label">Prose</p>
       <div class="glass-prose gl-mb-md">
@@ -606,6 +805,37 @@
         <ul><li>Dark mode is the default</li><li>Light mode via <code>data-theme="light"</code></li></ul>
         <blockquote>The glass effect needs a coloured background to show.</blockquote>
       </div>
+
+      <!-- CODE BLOCK – text to read and to copy; --inline for one value on a row -->
+      <p class="section-label">Code block</p>
+      <div class="gl-stack gl-stack--sm gl-mb-md">
+        <figure class="glass-code">
+          <figcaption class="glass-code__caption" id="sc-code">Example payload (shortened)</figcaption>
+          <button class="glass-code__copy" type="button" aria-label="Copy: Example payload (shortened)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" hidden><polyline points="5 12 10 17 19 7"/></svg></button>
+          <pre class="glass-code__pre" tabindex="0" role="group" aria-labelledby="sc-code">{
+  "id": "a91f3c07e25b4d6f8c13e7a2",
+  "type": "item.created",
+  "item": {"no": 3105, "title": "Kick-off", "budget": 1200}
+}</pre>
+        </figure>
+        <figure class="glass-code glass-code--inline">
+          <figcaption class="glass-code__caption">Signature headers</figcaption>
+          <button class="glass-code__copy" type="button" aria-label="Copy: Signature headers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" hidden><polyline points="5 12 10 17 19 7"/></svg></button>
+          <pre class="glass-code__pre">signature-id · signature-timestamp · signature</pre>
+        </figure>
+      </div>
+      <script>
+        // Copies the text; a check mark says so for a moment.
+        for (const button of document.querySelectorAll('.glass-code__copy')) {
+          const [copy, copied] = button.children, name = button.getAttribute('aria-label');
+          const show = done => { copy.toggleAttribute('hidden', done); copied.toggleAttribute('hidden', !done); button.setAttribute('aria-label', done ? 'Copied' : name); };
+          let timer;
+          button.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(button.nextElementSibling.textContent); } catch { return; }
+            show(true); clearTimeout(timer); timer = setTimeout(show, 1600, false);
+          });
+        }
+      </script>
 
       <!-- SEGMENTED -->
       <p class="section-label">Segmented</p>
@@ -706,11 +936,11 @@
 <button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Monday, 28 September 2026"><span class="glass-date-strip__wd">Mo</span><span class="glass-date-strip__num">28</span><span class="glass-date-strip__mark"></span></button>
 <button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Tuesday, 29 September 2026"><span class="glass-date-strip__wd">Tu</span><span class="glass-date-strip__num">29</span><span class="glass-date-strip__mark"></span></button>
 <button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Wednesday, 30 September 2026"><span class="glass-date-strip__wd">We</span><span class="glass-date-strip__num">30</span><span class="glass-date-strip__mark"></span></button>
-<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Thursday, 1 September 2026"><span class="glass-date-strip__wd">Th</span><span class="glass-date-strip__num">1</span><span class="glass-date-strip__mark"></span></button>
-<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Friday, 2 September 2026"><span class="glass-date-strip__wd">Fr</span><span class="glass-date-strip__num">2</span><span class="glass-date-strip__mark"></span></button>
-<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Saturday, 3 September 2026"><span class="glass-date-strip__wd">Sa</span><span class="glass-date-strip__num">3</span><span class="glass-date-strip__mark"></span></button>
-<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Sunday, 4 September 2026"><span class="glass-date-strip__wd">Su</span><span class="glass-date-strip__num">4</span><span class="glass-date-strip__mark"></span></button>
-<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Monday, 5 September 2026"><span class="glass-date-strip__wd">Mo</span><span class="glass-date-strip__num">5</span><span class="glass-date-strip__mark"></span></button>
+<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Thursday, 1 October 2026"><span class="glass-date-strip__wd">Th</span><span class="glass-date-strip__num">1</span><span class="glass-date-strip__mark"></span></button>
+<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Friday, 2 October 2026"><span class="glass-date-strip__wd">Fr</span><span class="glass-date-strip__num">2</span><span class="glass-date-strip__mark"></span></button>
+<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Saturday, 3 October 2026"><span class="glass-date-strip__wd">Sa</span><span class="glass-date-strip__num">3</span><span class="glass-date-strip__mark"></span></button>
+<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Sunday, 4 October 2026"><span class="glass-date-strip__wd">Su</span><span class="glass-date-strip__num">4</span><span class="glass-date-strip__mark"></span></button>
+<button class="glass-date-strip__day" type="button" aria-pressed="false" aria-label="Monday, 5 October 2026"><span class="glass-date-strip__wd">Mo</span><span class="glass-date-strip__num">5</span><span class="glass-date-strip__mark"></span></button>
 </div>
       </div>
 
@@ -771,6 +1001,25 @@
 </div>
       </div>
 
+      <!-- MONTH – records by date; --list, as on a phone, in place of the grid of seven columns -->
+      <p class="section-label">Month</p>
+      <div class="glass-month glass-month--list gl-mb-md">
+        <div class="glass-month__head">
+          <button class="glass-month__nav" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button class="glass-month__nav" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="glass-month__title">November 2026</div>
+          <div class="glass-month__end"><button class="glass-month__today" type="button">Today</button></div>
+        </div>
+        <div class="glass-month__grid" role="list" aria-label="November 2026">
+          <div class="glass-month__day" role="listitem"><span class="glass-month__num">Thu 5 Nov</span><button class="glass-month__item glass-month__item--success" type="button">Printer jam, floor 2</button><button class="glass-month__item glass-month__item--warning" type="button">Window latch</button><button class="glass-month__item" type="button" style="--gl-month-item-tone:#7c3aed">Lamp, hall B</button></div>
+          <div class="glass-month__day" role="listitem"><span class="glass-month__num">Thu 12 Nov</span><button class="glass-month__item glass-month__item--success" type="button">Door sensor</button></div>
+          <div class="glass-month__day" role="listitem"><span class="glass-month__num">Thu 19 Nov</span><button class="glass-month__item glass-month__item--info" type="button">Projector, room 4</button></div>
+          <div class="glass-month__day glass-month__day--today" role="listitem" aria-current="date"><span class="glass-month__num">Thu 26 Nov</span><button class="glass-month__item glass-month__item--warning" type="button">Lift button</button></div>
+          <div class="glass-month__day" role="listitem"><span class="glass-month__num">Mon 30 Nov</span><button class="glass-month__item glass-month__item--primary" type="button">Coffee machine</button><button class="glass-month__item glass-month__item--error" type="button">Fridge door</button></div>
+        </div>
+        <div class="glass-month__foot">8 items in November &middot; by due date</div>
+      </div>
+
       <!-- IMAGE PICKER -->
       <p class="section-label">Image picker</p>
       <div class="gl-stack gl-stack--md gl-mb-md">
@@ -790,6 +1039,45 @@
   </div>
 </div>
       </div>
+
+      <!-- DROP ZONE – drop a file on it or choose one; below it a file of the wrong kind -->
+      <p class="section-label">Drop zone</p>
+      <div class="gl-stack gl-stack--sm gl-mb-md">
+        <div class="glass-dropzone" id="sc-dropzone">
+          <span class="glass-dropzone__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><polyline points="7 9 12 4 17 9"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <div class="glass-dropzone__title" role="status">Drop a CSV or JSON file here</div>
+          <div class="glass-dropzone__hint">Up to 10 MB</div>
+          <div class="glass-dropzone__file" hidden><span class="glass-dropzone__name"></span><span class="glass-dropzone__size"></span></div>
+          <div class="glass-dropzone__actions"><button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button">Choose a file</button></div>
+          <input type="file" accept=".csv,.json" hidden>
+        </div>
+        <div class="glass-dropzone glass-dropzone--wrong"><span class="glass-dropzone__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9.5" y1="12.5" x2="14.5" y2="17.5"/><line x1="14.5" y1="12.5" x2="9.5" y2="17.5"/></svg></span><div class="glass-dropzone__title">This is an Excel file. Save it as CSV first.</div><div class="glass-dropzone__actions"><button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button">Choose another file</button></div></div>
+      </div>
+      <script>
+        // The file stays in the browser, only its name and size show. Without
+        // preventDefault() the browser would open a dropped file in place of the page.
+        (() => {
+          const zone = document.getElementById('sc-dropzone'), input = zone.querySelector('input'), button = zone.querySelector('button');
+          const part = name => zone.querySelector(`.glass-dropzone__${name}`);
+          const take = file => {
+            if (!file) return;
+            const fits = /\.(csv|json)$/i.test(file.name);
+            zone.classList.toggle('glass-dropzone--ready', fits);
+            zone.classList.toggle('glass-dropzone--wrong', !fits);
+            part('title').textContent = fits ? 'Ready to import' : 'This is not a CSV or JSON file.';
+            part('hint').hidden = fits; part('file').hidden = !fits;
+            part('name').textContent = file.name;
+            part('size').textContent = `${Math.max(1, Math.round(file.size / 1000)).toLocaleString(document.documentElement.lang)} KB`;
+            button.textContent = 'Choose another file';
+          };
+          const files = e => e.dataTransfer.types.includes('Files');
+          zone.addEventListener('dragover', e => { if (files(e)) { e.preventDefault(); zone.classList.add('is-drop-target'); } });
+          zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) zone.classList.remove('is-drop-target'); });
+          zone.addEventListener('drop', e => { if (files(e)) { e.preventDefault(); zone.classList.remove('is-drop-target'); take(e.dataTransfer.files[0]); } });
+          button.addEventListener('click', () => input.click());
+          input.addEventListener('change', () => { take(input.files[0]); input.value = ''; });
+        })();
+      </script>
 
       <hr class="glass-divider gl-mb-md">
 
@@ -1055,6 +1343,103 @@
             if (i === item) i.setAttribute('aria-current', 'page'); else i.removeAttribute('aria-current');
           }
         });
+      </script>
+
+      <!-- SPLIT SURFACE – a wide tool on a phone: its rail behind a button, its details in a sheet, shown open -->
+      <p class="section-label">Split surface</p>
+      <div class="gl-mb-md" style="height:460px">
+        <div class="glass-split glass-split--rail-folded glass-split--aside-sheet" id="sc-split">
+          <div class="glass-split__pane glass-split__main">
+            <div class="glass-split__head">
+              <div class="glass-popover-anchor">
+                <button class="glass-split__railbutton" type="button" aria-expanded="false" aria-controls="sc-split-nav"><svg class="glass-split__railbutton-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/></svg><span class="glass-split__railbutton-label">Projects</span><svg class="glass-split__railbutton-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="glass-popover glass-popover--start" id="sc-split-nav" style="width:max-content">
+                  <nav class="glass-split__nav" aria-label="Sections">
+                    <div class="glass-split__list"><div class="glass-list glass-list--bare">
+                      <button class="glass-list__item glass-list__item--interactive is-selected" type="button" aria-current="page"><span class="glass-list__content"><span class="glass-list__title">Projects</span></span><span class="glass-list__trailing">1,238</span></button>
+                      <button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__content"><span class="glass-list__title">Contacts</span></span><span class="glass-list__trailing">148</span></button>
+                      <button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__content"><span class="glass-list__title">Invoices</span></span><span class="glass-list__trailing">26</span></button>
+                    </div></div>
+                    <div class="glass-split__foot"><div class="glass-list glass-list--bare"><button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__content"><span class="glass-list__title">Settings</span></span></button></div></div>
+                  </nav>
+                </div>
+              </div>
+              <div class="glass-segmented glass-segmented--sm glass-segmented--scroll" role="group" aria-label="View"><button class="glass-segmented__item" type="button" aria-pressed="true">Fields</button><button class="glass-segmented__item" type="button" aria-pressed="false">Rules</button></div>
+            </div>
+            <div class="glass-split__body">
+              <div class="glass-list" role="group" aria-label="Fields">
+                <button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__content"><span class="glass-list__title">Name</span><span class="glass-list__subtitle">Text, required</span></span></button>
+                <button class="glass-list__item glass-list__item--interactive is-selected" type="button" aria-current="true"><span class="glass-list__content"><span class="glass-list__title">Email</span><span class="glass-list__subtitle">Text field</span></span></button>
+                <button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__content"><span class="glass-list__title">Phone</span><span class="glass-list__subtitle">Text field</span></span></button>
+              </div>
+              <div class="glass-list" role="group" aria-label="Rules" hidden>
+                <div class="glass-list__item"><span class="glass-list__content"><span class="glass-list__title">Budget over 1,000</span><span class="glass-list__subtitle">Needs an approval</span></span></div>
+                <div class="glass-list__item"><span class="glass-list__content"><span class="glass-list__title">Email</span><span class="glass-list__subtitle">Must be unique</span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-sheet-overlay glass-sheet-overlay--modeless glass-sheet-overlay--contained glass-split__sheet is-active" id="sc-split-sheet">
+            <div class="glass-sheet" role="dialog" aria-labelledby="sc-split-title">
+              <div class="glass-sheet__grip" aria-hidden="true"></div>
+              <div class="glass-sheet__head">
+                <div class="glass-sheet__heading"><h2 class="glass-sheet__title" id="sc-split-title">Email</h2><div class="glass-sheet__subtitle">Text field</div></div>
+                <button class="glass-sheet__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg></button>
+              </div>
+              <div class="glass-sheet__body"><div class="glass-input-group"><label class="glass-label" for="sc-split-label">Label</label><input class="glass-input" id="sc-split-label" value="Email"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>
+        // The rail's button opens the navigation, a field opens its details in a sheet
+        // inside the surface; closed, the sheet is hidden, so the keyboard skips it.
+        (() => {
+          const split = document.getElementById('sc-split'), rail = split.querySelector('.glass-split__railbutton');
+          const nav = document.getElementById('sc-split-nav'), sheet = document.getElementById('sc-split-sheet');
+          const [fields, rules] = split.querySelectorAll('.glass-split__body > .glass-list');
+          const views = split.querySelector('.glass-segmented'), tabs = [...views.children];
+          let field = fields.querySelector('.is-selected');
+          const mark = (rows, row, state) => { for (const r of rows) { r.classList.toggle('is-selected', r === row); if (r === row) r.setAttribute('aria-current', state); else r.removeAttribute('aria-current'); } };
+          const openNav = open => { nav.classList.toggle('is-open', open); rail.setAttribute('aria-expanded', String(open)); };
+          const showSheet = row => {
+            const back = sheet.contains(document.activeElement) ? field : null;
+            field = row;
+            mark(fields.children, row, 'true');
+            if (row) {
+              const [title, kind] = row.firstElementChild.children;
+              sheet.querySelector('.glass-sheet__title').textContent = title.textContent;
+              sheet.querySelector('.glass-sheet__subtitle').textContent = kind.textContent;
+              sheet.querySelector('input').value = title.textContent;
+              sheet.hidden = false;
+              void sheet.offsetHeight;
+            }
+            sheet.classList.toggle('is-active', !!row);
+            if (!row) Promise.allSettled(sheet.getAnimations({ subtree: true }).map(a => a.finished)).then(() => { if (!field) sheet.hidden = true; });
+            back?.focus();
+          };
+          fields.addEventListener('click', e => { const row = e.target.closest('button'); if (row) showSheet(row); });
+          sheet.querySelector('.glass-sheet__close').addEventListener('click', () => showSheet(null));
+          rail.addEventListener('click', () => { openNav(!nav.classList.contains('is-open')); showSheet(null); });
+          nav.addEventListener('click', e => {
+            const row = e.target.closest('button'); if (!row) return;
+            mark(nav.querySelectorAll('button'), row, 'page');
+            rail.querySelector('.glass-split__railbutton-label').textContent = row.querySelector('.glass-list__title').textContent;
+            openNav(false); rail.focus();
+          });
+          for (const tab of tabs) tab.addEventListener('click', () => {
+            for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
+            fields.hidden = tab !== tabs[0]; rules.hidden = tab !== tabs[1];
+            showSheet(null);
+          });
+          // The views scroll where the head has no room for both; data-fits while it has.
+          const fit = () => { views.removeAttribute('data-fits'); views.toggleAttribute('data-fits', views.scrollWidth <= views.clientWidth); };
+          fit(); addEventListener('resize', fit);
+          document.addEventListener('pointerdown', e => { if (!nav.parentElement.contains(e.target)) openNav(false); }, true);
+          split.addEventListener('keydown', e => {
+            if (e.key !== 'Escape') return;
+            if (nav.classList.contains('is-open')) { openNav(false); rail.focus(); } else if (field) showSheet(null);
+          });
+        })();
       </script>
 
       <hr class="glass-divider gl-mb-md">
