@@ -1,6 +1,6 @@
 {
   "name": "@jungherz-de/glasskit",
-  "version": "1.45.1",
+  "version": "1.46.0",
   "description": "A modern glassmorphism CSS component library – inspired by iOS 26 Liquid Glass. 45 components, dark & light mode, no dependencies.",
   "main": "glasskit.css",
   "style": "glasskit.css",
@@ -22,6 +22,7 @@
     "build": "npm run minify && npm run build:styles-js",
     "check:versions": "node check-versions.mjs",
     "check:package": "node check-package.mjs",
+    "check:glass": "node check-glass.mjs",
     "prepublishOnly": "npm run build"
   },
   "keywords": [

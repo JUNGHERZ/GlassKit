@@ -23,7 +23,7 @@
 #           Jekyll dazwischen (der Legacy-Build ist am 17.08.2026 einmal
 #           daran gescheitert).
 #
-# Lokal:    npm run build && npm run check:versions
+# Lokal:    npm run build && npm run check:versions && npm run check:glass
 # ============================================================
 
 name: Verify Build
@@ -76,6 +76,15 @@ jobs:
 
       - name: The package carries every file it points to
         run: npm run check:package
+
+      # GlassKit ist Glas: Was unter Menü, Popover, Toast, Tooltip und Tab-Bar
+      # liegt, muss durchscheinen, und was darauf steht, muss lesbar sein.
+      # Rechnet beides aus den gebauten Werten nach.
+      - name: The glass shows, and what stands on it reads
+        run: |
+          npm run check:glass
+          node check-glass.mjs glasskit.min.css
+          node check-glass.mjs glasskit-styles.js
 
       # ---- Pages-Artefakt (nur Push auf main, nicht für PRs) ----
       # Der Repo-Stand wie ihn der Legacy-Build auslieferte, plus min.css und

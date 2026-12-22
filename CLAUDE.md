@@ -1,0 +1,23 @@
+# Working on GlassKit
+
+## The rule: the glass has to show
+
+GlassKit is called GlassKit because it is glass. What lies under a tab bar, a menu, a popover, a toast, a tooltip, a modeless sheet or a dragged row shines through it, blurred and in its own colours.
+
+- **Text on it reads because the glass dims what lies under it** (`--gl-float-dim`), never because something covers it up. No opaque or nearly opaque ground under or in a surface that floats, however good the contrast figures look with it. 1.45.0 did that: every label read, 7 % of the page's colour were left at best, and the menus were flat dark panes.
+- **Both halves are measured.** `npm run check:glass` works out the contrast on the glass and how much of the page's colour comes through, and fails when either slips. It runs before every deploy and release. Do not lower its limits to get a change through. A new surface that floats goes into section 16b of `glasskit.css` and into `FLOATS` in `check-glass.mjs`.
+- **Figures are not enough, look at it.** Before a release that changes how existing surfaces look, compare before and after over a real, colourful page, in both themes, and on an iPhone or in its simulator.
+- **New components are made of the same material:** a surface token, the blur, `--gl-border-medium`, `--gl-shadow-card` and the light at the edges (`--gl-inset-*`), GlassKit's radii. What is chosen lies on `--gl-selected-bg`. Put a new one next to a card, a popover and the tab bar before it goes out.
+
+## Before a commit
+
+```bash
+npm run build && npm run check:versions && npm run check:package && npm run check:glass
+```
+
+## Where things are
+
+- `glasskit.css` is the source. `glasskit.min.css` and `glasskit-styles.js` are built from it and not committed.
+- Every change of behaviour goes into `README.md`, `SKILL.md` (the reference for AI assistants), `docs.html` and `CHANGELOG.md`; a new component also into `showcase.html`. The German pages in `de/` follow the English ones.
+- Markdown has no fixed line width.
+- A release is a tag, `vX.Y.Z`, pushed with its commit; the workflow publishes to npm. [GlassKit Elements](https://github.com/JUNGHERZ/GlassKit-Elements) bundles this stylesheet and is released after it, with the same minor version.

@@ -289,7 +289,7 @@
         </button>
       </nav>
 
-      <h1 class="glass-title gl-mb-xl">Component<br>Showcase v1.45.1</h1>
+      <h1 class="glass-title gl-mb-xl">Component<br>Showcase v1.46.0</h1>
 
       <!-- DENSITY -->
       <p class="section-label">Density</p>
@@ -1657,8 +1657,8 @@
   // active item tokens, or the droplet on the tab bar and on every segmented
   // row. #capsule / #droplet in the URL preselect one.
   const CAPSULE = {
-    '--gl-tab-bar-active-bg': 'color-mix(in srgb, var(--gl-color-text) 14%, transparent)',
-    '--gl-tab-bar-active-shadow': '0 2px 8px rgba(0, 0, 0, 0.12), var(--gl-inset-subtle)',
+    '--gl-tab-bar-active-bg': 'var(--gl-tab-bar-selected-bg, var(--gl-surface-3))',
+    '--gl-tab-bar-active-shadow': 'var(--gl-selected-shadow, 0 2px 8px rgba(0, 0, 0, 0.12), var(--gl-inset-subtle))',
     '--gl-tab-bar-spotlight-opacity': '0',
     '--gl-tab-bar-active-glow': 'none',
   };

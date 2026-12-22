@@ -64,6 +64,15 @@ jobs:
       - name: The package carries every file it points to
         run: npm run check:package
 
+      # ---- Das Glas prüfen ----
+      # GlassKit is glass: the page has to shine through what floats, and the
+      # text on it has to read. Fails when either half of that is lost.
+      - name: The glass shows, and what stands on it reads
+        run: |
+          npm run check:glass
+          node check-glass.mjs glasskit.min.css
+          node check-glass.mjs glasskit-styles.js
+
       # ---- Dateigrößen loggen ----
       - name: Log file sizes
         run: |

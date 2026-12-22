@@ -181,11 +181,12 @@
    dieselbe Fläche. Wer die inaktive Farbe heller setzt als
    --gl-icon-strong, setzt die Hover-Farbe mit.
 
-   Seit 1.45.0 liegt die Leiste auf einem Grund, damit ihre Labels
-   über jedem Inhalt lesbar bleiben: --gl-color-bg-dark zu 92 %.
-   --gl-tab-bar-ground setzt einen anderen, --gl-float-ground den
-   für alles, was schwebt (Leiste, Popover, Menü, Toast,
-   nicht-modales Sheet); transparent lässt das klare Glas.
+   Einen eigenen Hintergrund braucht die Leiste nicht, damit ihre
+   Labels über jedem Inhalt lesbar sind: Seit 1.46.0 dimmt ihr Glas,
+   was darunter liegt, und lässt es durchscheinen. Für ein dichteres
+   Glas legt --gl-tab-bar-ground einen Grund darunter,
+   --gl-float-ground unter alles, was schwebt (Leiste, Popover,
+   Menü, Toast, Tooltip, nicht-modales Sheet).
    ============================================================ */
 
 /*
@@ -194,7 +195,7 @@
   --gl-tab-bar-hover-color:      var(--gl-color-text);
   --gl-tab-bar-label-size:       12px;
   --gl-tab-bar-z-index:          100;
-  --gl-tab-bar-ground:           var(--gl-color-bg-dark);
+  --gl-tab-bar-ground:           color-mix(in srgb, var(--gl-color-bg-dark) 40%, transparent);
   --gl-segmented-active-bg:      var(--gl-color-primary);
   --gl-segmented-active-color:   var(--gl-color-on-primary);
 }
@@ -283,7 +284,7 @@
    BEISPIEL: Seitenleiste, Tooltip, Baum und Tabelle (seit 1.32.0)
 
    Eine breitere Icon-Leiste (--rail), mehr Platz für breite Zähler
-   in der Seitenleiste, Tooltips in beiden Themes dunkel, ein
+   in der Seitenleiste, breitere Tooltips, ein
    tieferer Einzug im Baum, ein grünes Aufleuchten geänderter
    Einträge, längere Breadcrumbs und eine dichtere Tabelle, deren
    Kopf unter einer 64px hohen Kopfleiste im sichtbaren Teil der
@@ -294,8 +295,7 @@
 :root {
   --gl-tab-bar-rail-width:       80px;
   --gl-tab-bar-badge-room:       44px;
-  --gl-tooltip-bg:               rgba(10, 20, 28, 0.94);
-  --gl-tooltip-color:            #ffffff;
+  --gl-tooltip-max-width:        320px;
   --gl-tree-indent:              24px;
   --gl-flash-color:              color-mix(in srgb, var(--gl-color-success) 30%, transparent);
   --gl-breadcrumbs-crumb-width:  260px;

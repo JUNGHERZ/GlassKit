@@ -7,6 +7,63 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.46.0] – 2026-12-22
+
+### Changed
+
+- **The glass shows again.** GlassKit is called GlassKit because it is glass: what lies under a tab bar, a menu or a toast shines through, blurred and in its own colours. 1.45.0 had laid a ground of 92 % under everything that floats, so that its text reads over any content. It read, and of the page's colour 7 % were left at best: a menu over a colourful page was a flat dark pane. The glass dims what lies under it instead, as Apple's Liquid Glass does, with three filters after the blur (`--gl-float-dim`): `contrast()` draws white and black together, `brightness()` takes both down, in the light theme up, and `saturate()` gives the colours back. In the dark theme 62 % of the page's colour come through now, in the light one 36 %, and text still reads 4.5:1 or more over a white document, a black page, strong colours and photos. The light at the edges, faint on the dark ground, shows again as well.
+- **All that floats is the same glass:** the tab bar and its accessory, menu, popover, toast, a modeless sheet and the row a drag carries; the tooltip, the list of a month's day and the suggestions of a chip field, which had grounds of their own, are too. The bar at the window's edge, the popover and the modeless sheet take a deeper one (`--gl-float-dim-deep`, 44 and 31 %), since they hold accent labels without a disc of their own or a page's own content. A sidebar and a rail that do not float stand beside the content and keep the clear glass.
+- **What stands on it takes tones for this glass:** muted text, icons and the labels of controls are stronger. "Delete" in a menu stands on a calm darker row, in the light theme on a lighter one, since no red reads on the glass itself. The icon of a toast takes the tone its action has, the check in a menu the lighter accent, and a link in a popover the accent of links on a card. The row under the pointer is darker with a light edge, where a lighter one took its text to 3.9:1.
+- **Below the active tab of a floating bar lies a disc,** `--gl-tab-bar-selected-bg`: smoked glass in the dark theme, deeper than before, white in the light one. The light behind the icon is softer for it.
+- **The floating bar stands where Apple's does.** On an iPhone it is 21px above the edge in portrait and 20px in landscape, as the bars of iOS 26 are, where it was 30 and 26px. `--gl-tab-bar-floating-sink` is 29px and 16px unset (20px and 10px before), and `.glass-bg--has-tab-bar-floating` keeps the matching room. Without a safe area nothing changes: 16px.
+- **The capsule in docs and showcase** lies on that disc instead of a light tint of the text colour, on which GlassKit's orange reads 1.9:1 now.
+
+### Added
+
+- **The tokens of that glass:** `--gl-float-dim` and `-dim-deep`, `--gl-float-sheen` and `-sheen-deep` (the white on it, mixed from the surfaces), `--gl-float-rim`, `-rim-flat` and `--gl-float-border`, `--gl-float-scrim`, `--gl-float-well` and `--gl-float-hover`; `--gl-color-text-muted-on-float`, `--gl-icon-on-float`, `--gl-color-error-on-float` and `--gl-color-success-on-float`; `--gl-tab-bar-selected-bg` and `--gl-tab-bar-spotlight-strength`.
+- **`npm run check:glass`,** the rule as a check: it works out from the shipped values how text and icons read on the glass over 16 page colours and how much of the page's colour comes through. It fails when either slips, when a part that floats gets a ground of its own, and when the filters hold something iOS drops or browsers clip differently. It runs before every deploy and every release. `CLAUDE.md` holds the rule in words.
+
+### Fixed
+
+- **Text that 1.45 left behind over a white page in the dark theme:** the title of a month's day list read 1.2:1 and its items 3.0:1, the second line of a chip field's suggestion 2.7:1 and its icon 1.8:1, a list row that deletes in a popover 2.3:1, the icon of an error toast 2.4:1, a tooltip's second line 3.7:1. Over a black page in the light theme the icon of a warning toast read 1.9:1 and the check in a menu 2.4:1. Text reads 4.5:1 or more now and icons 3:1 or more; the figures are below.
+- **A modeless sheet shows its glass while it slides in.** Its overlay faded, and an ancestor with an opacity below 1 cuts the glass off from the page. The panel fades itself now.
+
+### Compatibility
+
+- **What floats looks different,** in both themes. `:root { --gl-float-ground: color-mix(in srgb, var(--gl-color-bg-dark) 92%, transparent); }` brings the ground of 1.45 back, a smaller share gives a denser glass. `:root, [data-theme] { --gl-float-dim: brightness(1); --gl-float-dim-deep: brightness(1); }` leaves the page behind the glass as bright as it is, for a page with nothing but its own background there.
+- **What can go:** a `--gl-float-ground`, `--gl-tab-bar-ground` or a background of your own that was there because 1.45 had turned the glass into a pane, `transparent` first of all. Inside other glass, a menu in a card, `transparent` takes away the scrim that such a menu needs. A `--gl-tab-bar-floating-sink` that only moved the bar down can go too; one that stays keeps its value.
+- **Look at a surface of your own behind the active tab.** A light capsule (`--gl-tab-bar-active-bg` as a tint of the text colour) reads less on this glass: `var(--gl-tab-bar-selected-bg)` is the one that carries an accent label.
+- **Let a menu or a popover fade itself, not a wrapper around it.** An ancestor with an opacity below 1, a `filter`, a `mask`, a `clip-path`, a `mix-blend-mode` or a `backdrop-filter` of its own cuts the glass off, in Chrome also while an opacity animation runs on it. There was a ground to read on in 1.45; now there is nothing to dim. The top layer (`popover`) sees the page from anywhere. In GlassKit's own glass a scrim lies under the menu by itself; around a wrapper of your own that keeps its filter, set `--gl-float-ground: var(--gl-float-scrim)`.
+- **Text in your accent keeps your accent.** In GlassKit's own orange it reads 1.9 to 2.6:1 in the light theme, over a black page a little less in a popover and in the bar at the window's edge (2.0 and 1.9:1) than on the ground of 1.45 (2.4 and 2.2:1). `--gl-color-primary-text: var(--gl-color-primary-on-surface)` reads.
+- **Solid and tint surfaces and reduced transparency** keep their opaque panes, on `--gl-color-bg-dark` as before; only the inks above changed there. A browser that cannot filter what lies behind an element keeps the ground of 1.45.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **The text's colour against the pixels right beside it,** in Chromium, 97 kinds of text and icon on 20 floating parts over 19 grounds: white, black, grey, six strong colours, the page itself, a white document, a light and a dark photo, coloured tiles. The lowest of each, 1.45.1 and 1.46.0:
+
+  | Text or icon | Dark theme | Light theme |
+  |---|---|---|
+  | Floating bar, inactive label | 7.1 → 4.8 | 4.8 → 5.2 |
+  | Floating bar, inactive icon | 4.2 → 3.9 | 4.5 → 3.7 |
+  | Floating bar, active label, GlassKit's orange | 4.6 → 5.1 | 2.0 → 2.3 |
+  | Menu, label | 6.2 → 5.0 | 13.4 → 7.9 |
+  | Menu, "Delete" | 4.1 → 4.9 | 5.7 → 5.3 |
+  | Menu, shortcut | 3.7 → 4.9 | 5.0 → 4.9 |
+  | Popover, text | 8.2 → 9.6 | 13.4 → 11.0 |
+  | Popover, muted text | 4.5 → 9.0 | 5.0 → 6.4 |
+  | Popover, a list row that deletes | 2.3 → 6.3 | 4.1 → 5.0 |
+  | Toast, text | 8.3 → 4.8 | 13.0 → 8.8 |
+  | Toast, error icon | 2.4 → 3.1 | 4.0 → 4.3 |
+  | Tooltip, second line | 3.7 → 4.8 | 3.9 → 5.4 |
+  | Month, title of the day's list | 1.2 → 9.7 | 8.0 → 12.4 |
+  | Chip field, second line of a suggestion | 2.7 → 4.9 | 4.0 → 4.9 |
+
+  In the dark theme every one of the 97 reads 4.5:1, as an icon 3:1, or more. In the light theme what is in the accent does not.
+- **On an iPhone 17 with iOS 26.3,** in the simulator: the glass of a menu in the top layer, a menu in a card, a popover, a toast and the floating bar, in both themes, and the bar's distance from the edge, 21px and 20px.
+- **The same in every engine:** the filters, the sheen, the light and the ground of all 20 parts compute to the same values, and with `glasskit.css` and `glasskit.min.css` no computed property of the 12,947 boxes of docs and showcase differs, in both themes, at 1280 and at 390 px.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every element keeps its box in each engine; in forced colours what floats is opaque, in the system's colours.
+
+---
+
 ## [1.45.1] – 2026-12-22
 
 ### Fixed
@@ -2033,6 +2090,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.46.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.0
 [1.45.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.1
 [1.45.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.0
 [1.44.5]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.5
