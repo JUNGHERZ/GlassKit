@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.46.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.46.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.46.0</span>
+      <span class="docs-hero__badge">v1.46.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -845,7 +845,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
         <tr><td><code>.glass-bg</code></td><td>Full background with aurora light effects</td></tr>
-        <tr><td><code>.glass-bg--has-tab-bar</code></td><td>Modifier: bottom padding for tab bar</td></tr>
+        <tr><td><code>.glass-bg--has-tab-bar</code></td><td>Modifier: bottom padding for tab bar, as high as the bar is, over Android&rsquo;s three buttons too (since 1.46.1)</td></tr>
         <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Modifier: bottom padding for floating tab bar + accessory, with the bar&rsquo;s room over a bottom safe area (since 1.44.2)</td></tr>
       </tbody>
     </table></div>
@@ -896,7 +896,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <!-- TAB BAR -->
   <section class="docs-section" id="tab-bar">
     <h2>Tab-Bar</h2>
-    <p>Fixed bottom navigation with glass background and optional badge. The items sit in the middle of the bar; on an iPhone with <code>viewport-fit=cover</code> they keep to the top, above the home indicator (since 1.28.0; before, they sat at the top everywhere, with 26&nbsp;px empty below them on Android and the desktop).</p>
+    <p>Fixed bottom navigation with glass background and optional badge. The items sit in the middle of the bar; on an iPhone with <code>viewport-fit=cover</code> they keep to the top, above the home indicator (since 1.28.0; before, they sat at the top everywhere, with 26&nbsp;px empty below them on Android and the desktop). Over a bottom safe area of more than 34&nbsp;px, which holds buttons, the three of Android with 48&nbsp;px, the bar grows until icon and label are clear of them (since 1.46.1; before, the labels lay under the system&rsquo;s buttons).</p>
     <div class="docs-preview" style="position:relative;height:82px;overflow:hidden;">
       <nav class="glass-tab-bar" style="position:absolute;bottom:0;left:0;right:0;">
         <button class="glass-tab-bar__item is-active">
@@ -1183,7 +1183,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--gl-tab-bar-floating-inset</code></td><td><code>16px</code></td><td>Distance of a floating rail at an edge from that edge and from the viewport&rsquo;s ends (since 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-rail-radius</code></td><td><code>--gl-radius-card</code></td><td>Corners of a floating rail, docked or not (since 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-item-padding-x</code></td><td><code>--gl-space-sm</code></td><td>Room at the sides of a floating item; <code>var(--gl-space-xs)</code> fits five long labels on a phone 360&nbsp;px wide (since 1.44.2)</td></tr>
-        <tr><td><code>--gl-tab-bar-floating-sink</code></td><td><code>29px</code> in portrait, <code>16px</code> in landscape; <code>20px</code> and <code>10px</code> before 1.46.0</td><td>How far the floating bar reaches into a bottom safe area, never closer to the edge than <code>--gl-tab-bar-floating-bottom</code>; <code>0px</code> keeps the whole safe area under it (since 1.44.2)</td></tr>
+        <tr><td><code>--gl-tab-bar-floating-sink</code></td><td>the safe area less <code>5px</code>, <code>16px</code> at least; <code>29px</code> in portrait and <code>16px</code> in landscape in 1.46.0</td><td>How far the floating bar reaches into a bottom safe area of up to 34&nbsp;px, never closer to the edge than <code>--gl-tab-bar-floating-bottom</code>; <code>0px</code> keeps the whole safe area under it (since 1.44.2). On a taller one, which holds buttons, it rests whatever the value (since 1.46.1)</td></tr>
       </tbody>
     </table></div>
 
@@ -1361,7 +1361,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 
     <h3 id="tab-bar-floating-phone" style="margin-top:var(--gl-space-lg);">On a phone</h3>
     <p>Since 1.44.2 the dock is as wide as the window and centres the bar and the accessory, <code>--gl-space-md</code> clear of the edges or clear of a safe area there; clicks beside the bar reach the page. A bar wider than that room overflows both sides alike, where it ran out on the right before. <code>--gl-tab-bar-item-padding-x</code> narrows its items to fit: with <code>var(--gl-space-xs)</code> five items with long German labels (&ldquo;&Uuml;bersicht&rdquo;, &ldquo;Anbindungen&rdquo;) take 334&nbsp;px instead of 374&nbsp;px and fit a phone 360&nbsp;px wide.</p>
-    <p>Over a bottom safe area &mdash; with <code>viewport-fit=cover</code>, or in a web app on the home screen &mdash; the bar reaches part of the way into it, the room of the home indicator: by <code>--gl-tab-bar-floating-sink</code>, unset 29&nbsp;px in portrait and 16&nbsp;px in landscape, and never closer to the edge than <code>--gl-tab-bar-floating-bottom</code>. Since 1.46.0 it stands on an iPhone where the bars of iOS 26 do, 21&nbsp;px above the edge in portrait and 20&nbsp;px in landscape (30 and 26&nbsp;px before), and <code>.glass-bg--has-tab-bar-floating</code> keeps as much room under the page, so its end no longer stays under the bar. Without a safe area nothing changes: 16&nbsp;px.</p>
+    <p>Over a bottom safe area &mdash; with <code>viewport-fit=cover</code>, or in a web app on the home screen &mdash; what that holds decides (since 1.46.1). One of up to 34&nbsp;px holds a line at most, an iPhone&rsquo;s home indicator or the handle of Android&rsquo;s gestures, and the bar reaches into it: it stands 21&nbsp;px above the edge, or on top of the safe area where that is lower. On an iPhone that is where the bars of iOS 26 stand, 21&nbsp;px in portrait and 20&nbsp;px in landscape. A taller one holds buttons, the three of Android with 48&nbsp;px, and the bar rests on top of it; in 1.46.0 it stood 13&nbsp;px under them. <code>--gl-tab-bar-floating-sink</code> sets how far it reaches into the first kind instead, never closer to the edge than <code>--gl-tab-bar-floating-bottom</code>, and <code>.glass-bg--has-tab-bar-floating</code> keeps as much room under the page, so its end does not stay under the bar. Without a safe area the distance is 16&nbsp;px.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cmt">/* Five long labels on a small phone */</span>
 <span class="cls">:root</span> { <span class="attr">--gl-tab-bar-item-padding-x</span>: <span class="val">var(--gl-space-xs)</span>; }
@@ -2423,7 +2423,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
       </tbody>
     </table></div>
   
-    <p>A list that takes a dragged item as a whole &mdash; a column of a board whose order the page keeps &mdash; lights up with <code>.is-sort-inside</code> on the list itself, with no line between rows. Since 1.43.0 it may say what the drop does: <code>data-drop-label</code> on the list shows in its middle while it is the target, &ldquo;Set to Done&rdquo;, in the text colour on the theme&rsquo;s middle background with an edge in the accent colour. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
+    <p>A list that takes a dragged item as a whole &mdash; a column of a board whose order the page keeps &mdash; lights up with <code>.is-sort-inside</code> on the list itself, with no line between rows. Since 1.43.0 it may say what the drop does: <code>data-drop-label</code> on the list shows in its middle while it is the target, &ldquo;Set to Done&rdquo;, in the text colour on the theme&rsquo;s middle background with an edge in the accent colour. A list without corners of its own &mdash; cards, tiles or <code>--bare</code> &mdash; takes the corners of the cards while it is lit, and around cards and tiles the ring stands 4&nbsp;px off (since 1.46.1); a column that scrolls needs 6&nbsp;px of padding to show it. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
 </section>
 
   <!-- MODAL -->

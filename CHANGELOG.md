@@ -7,6 +7,30 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.46.1] – 2026-12-22
+
+### Fixed
+
+- **An upright floating tab bar with a drop shows one selection.** With `--floating` and `--vertical`, a rail included, the active item had a dark disc of its own under the drop, which is that disc already. The tab just tapped turned dark at once, ahead of the drop, and at rest the two lay on each other, almost black in the dark theme; the same while the drop was dragged. Under a placed drop the item has no surface of its own now, as in the bar at the bottom. Without a drop, and until it is placed, it keeps its disc. ([#47](https://github.com/JUNGHERZ/GlassKit/issues/47))
+- **The tab bar stays clear of the buttons in a bottom safe area.** The floating bar let 13px of any safe area lie under it. For the line of an iPhone's home indicator that is right; under the three buttons of Android, 48px high, it lay with its lower part. What the safe area holds decides now: into one of up to 34px the bar reaches, on a taller one it rests, whatever `--gl-tab-bar-floating-sink` says, and `.glass-bg--has-tab-bar-floating` keeps the matching room. The bar at the window's edge had the same fault, and worse: its labels lay under the buttons altogether. It grows over them until icon and label are clear, from 82 to 104px at 48px, and `.glass-bg--has-tab-bar` with it. ([#48](https://github.com/JUNGHERZ/GlassKit/issues/48))
+- **A list that takes a drop as a whole lights up with round corners.** Cards, tiles and bare lists have no corners of their own, so the tint of `.is-sort-inside` and `.is-sort-refused` was a square box behind the round cards, and its ring ran under their edges. While it is lit, such a list takes the cards' corners, and around cards and tiles the ring stands 4px off, with the tint in the room between; an empty list of cards too. Nothing moves for it, and a column that scrolls gets nothing more to scroll. ([#46](https://github.com/JUNGHERZ/GlassKit/issues/46))
+
+### Changed
+
+- **The floating bar keeps one distance over every line,** 21px, or the height of the safe area where that is lower. On an iPhone nothing changes: 21px in portrait and 20px in landscape. Over the gestures of Android (24px) and on an iPad (25px) it is 21px in both orientations now, where it was 16px in portrait and the whole safe area in landscape. A `--gl-tab-bar-floating-sink` of your own counts as before up to 34px.
+
+### Compatibility
+
+- **What can go:** a `background: none` of your own on the active item of an upright floating bar with a drop, a `bottom` or a `--gl-tab-bar-floating-sink` that lifted the bar over Android's buttons, and a `border-radius` of your own on a lit list of cards.
+- **A `height` of your own on `.glass-tab-bar`** still wins, and then the bar does not grow over buttons in the safe area. `--gl-tab-bar-height` sets the height and lets it grow. Room that a page keeps for the bar with that token stays at its value; `.glass-bg--has-tab-bar` follows the bar.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **The drop:** nine layouts of the bar, at the bottom, at the top and upright, docked and floating, rails with and without labels, in both themes, before a tap, on the way and at rest: no item paints anything under a drop, where three layouts did. The nine without a drop paint what they painted.
+- **The distances:** the dock, the bar and the page's room for each over 20 heights of a safe area from 0 to 80px, with 12 sets of the tokens, with `glasskit.css` and `glasskit.min.css`: 5,760 values, each as the rule says. On an iPhone 17 with iOS 26.3, in the simulator, dock, bar and room are what they were, in portrait and in landscape.
+- **Unchanged:** on the docs and the showcase, in both themes, at 1280 and at 390 px, the background of the active item in an upright floating bar with a drop is the only computed property that differs from 1.46.0; `glasskit.css` and `glasskit.min.css` give the same. On the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every element keeps its box.
+
+---
+
 ## [1.46.0] – 2026-12-22
 
 ### Changed
@@ -2090,6 +2114,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.46.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.1
 [1.46.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.0
 [1.45.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.1
 [1.45.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.0

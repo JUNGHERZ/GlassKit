@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.46.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.46.1) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -456,7 +456,7 @@ With Tab-Bar (adds bottom padding):
 | Class | Description |
 |---|---|
 | `.glass-bg` | Full-screen background with aurora light effects |
-| `.glass-bg--has-tab-bar` | Modifier: bottom padding for tab bar (82px) |
+| `.glass-bg--has-tab-bar` | Modifier: bottom padding for tab bar (82px; over Android's three buttons as high as the bar is there, since 1.46.1) |
 
 **The background clips without scrolling (since 1.44.5).** `.glass-bg` has `overflow: clip`, not `overflow-x: hidden`: `hidden` made it a scroll container. On a wide, short window its light streak reached past its lower edge and gave it a scroll range of its own (19px at 1440×560 under an app shell of `height: 100vh`), `position: sticky` inside held to the background and never stuck, and `scrollIntoView()` moved it sideways. Now a sticky header inside sticks to the window, and what reaches past the background's edges is cut, at its end as at its sides: a box of your own with `position: absolute` that runs past the end is clipped there. On `<html>` or `<body>` the class keeps `overflow-x: hidden`: the overflow goes to the window there, and clip would stop the page from scrolling. Put it on a `<div>` around the content, as above.
 
@@ -551,7 +551,7 @@ Keep the choice in `localStorage` and set it again from a script in `<head>`, be
 
 ### 3.4 Tab Bar
 
-Fixed bottom navigation with glass background. Requires `glass-bg--has-tab-bar` on the background container. The items sit in the middle of the bar; with a home indicator (an iPhone with `viewport-fit=cover`) they keep to the top, above it (since 1.28.0). The same bar is also a sidebar, an icon rail or a top bar (since 1.32.0, see "Sidebar, rail, top bar and side dock" below).
+Fixed bottom navigation with glass background. Requires `glass-bg--has-tab-bar` on the background container. The items sit in the middle of the bar; with a home indicator (an iPhone with `viewport-fit=cover`) they keep to the top, above it (since 1.28.0). Over a bottom safe area of more than 34px, which holds buttons (the three of Android, 48px), the bar grows until they are clear of it, 104px at 48px (since 1.46.1; before, their labels lay under the system's buttons). The same bar is also a sidebar, an icon rail or a top bar (since 1.32.0, see "Sidebar, rail, top bar and side dock" below).
 
 ```html
 <nav class="glass-tab-bar">
@@ -649,7 +649,7 @@ Pill-shaped, centered, floating bar (iOS 26 Liquid Glass style). Wrap it in `.gl
 | `.glass-tab-bar__accessory--accent` / `--success` / `--error` | Filled colored accessory (white icon, also on hover) |
 | `.glass-bg--has-tab-bar-floating` | Background padding for the floating variant, with the bar's room over a bottom safe area (since 1.44.2) |
 
-**On a phone (since 1.44.2).** A bar wider than the window less its edges overflows both sides alike; set `--gl-tab-bar-item-padding-x` (unset `--gl-space-sm`) to `var(--gl-space-xs)` and five long German labels take 334px instead of 374px, a fit from 360px. Over a bottom safe area (`viewport-fit=cover`, a web app on the home screen) the bar reaches part of the way into it by `--gl-tab-bar-floating-sink`, unset 29px in portrait and 16px in landscape (since 1.46.0; 20 and 10px before), never closer to the edge than `--gl-tab-bar-floating-bottom`: on an iPhone 21px above the edge in portrait and 20px in landscape, as the bars of iOS 26 stand. `0px` keeps the whole safe area under it, as before. Do not centre the dock with `left: 50%; transform: translateX(-50%)` of your own, and do not wrap a fixed host around it to fix its height: both are the dock's now.
+**On a phone (since 1.44.2).** A bar wider than the window less its edges overflows both sides alike; set `--gl-tab-bar-item-padding-x` (unset `--gl-space-sm`) to `var(--gl-space-xs)` and five long German labels take 334px instead of 374px, a fit from 360px. Over a bottom safe area (`viewport-fit=cover`, a web app on the home screen) what that holds decides (since 1.46.1). One of up to 34px holds a line at most, an iPhone's home indicator or the handle of Android's gestures: the bar reaches into it, 21px above the edge or on top of the safe area where that is lower, which is 21px on an iPhone in portrait and 20px in landscape, as the bars of iOS 26 stand. A taller one holds buttons, the three of Android with 48px: the bar rests on top of it. `--gl-tab-bar-floating-sink` sets how far it reaches into the first kind instead, never closer to the edge than `--gl-tab-bar-floating-bottom`; `0px` keeps the whole safe area under it. Do not raise the bar over Android's buttons yourself, and do not centre the dock with `left: 50%; transform: translateX(-50%)` of your own or wrap a fixed host around it to fix its height: all that is the dock's now.
 
 #### Droplet (since 1.27.0) — recommended
 
@@ -822,7 +822,7 @@ A desktop rail that names its items: `--labels` next to `--rail` keeps the label
 | `--gl-tab-bar-rail-item-height` | `62px` | Least height of an item in a rail with labels |
 | `--gl-tab-bar-item-radius` | a capsule; `16px` in a rail with labels | Corners of the floating items, the labelled rail's items and the drop |
 | `--gl-tab-bar-item-padding-x` | `--gl-space-sm` | Room at the sides of a floating item, on the bottom edge and upright (since 1.44.2) |
-| `--gl-tab-bar-floating-sink` | `29px` in portrait, `16px` in landscape (`20px` and `10px` before 1.46.0) | How far the floating bar reaches into a bottom safe area, never closer to the edge than `--gl-tab-bar-floating-bottom` (since 1.44.2) |
+| `--gl-tab-bar-floating-sink` | the safe area less `5px`, `16px` at least (`29px` in portrait and `16px` in landscape in 1.46.0) | How far the floating bar reaches into a bottom safe area of up to 34px, never closer to the edge than `--gl-tab-bar-floating-bottom` (since 1.44.2). On a taller one, which holds buttons, it rests whatever the value (since 1.46.1) |
 | `--gl-tab-bar-floating-inset` | `16px` | Distance of a floating rail at an edge from that edge and from the viewport's ends |
 | `--gl-tab-bar-rail-radius` | `--gl-radius-card` | Corners of a floating rail, docked or not |
 
@@ -2508,7 +2508,7 @@ The states of a drag that reorders a list or a tree (since 1.32.0). The dragged 
 `--gl-sort-duration` (180ms) and `--gl-sort-easing` (`ease-out`) time the rows that make room and the drop gliding into place; nothing moves under `prefers-reduced-motion`. Never make dragging the only way: a keyboard path (Space picks up, the arrows move, Space drops, Escape cancels) and announcements in a live region belong to it — `<glk-list sortable>` and `<glk-tree sortable>` have both.
 
 
-**A list that takes an item as a whole (since 1.43.0):** `.is-sort-inside` on the list itself, no line between rows; `data-drop-label` on the list shows what the drop does in its middle, "Set to Done".
+**A list that takes an item as a whole (since 1.43.0):** `.is-sort-inside` on the list itself, no line between rows; `data-drop-label` on the list shows what the drop does in its middle, "Set to Done". A list without corners of its own, cards, tiles or bare, takes the cards' corners while it is lit, and around cards and tiles the ring stands `--gl-space-2xs` (4px) off (since 1.46.1; a square box behind the round cards before): a column that scrolls and has no padding of its own cuts it off, give it 6px.
 
 
 ---
@@ -3324,6 +3324,7 @@ Key points:
 | JS function named `togglePopover()` | Rename to `gkTogglePopover()` or similar to avoid native API clash |
 | A panel scrolls on past its scrolling body, title and all | Make the scrolling box `position: relative` (GlassKit's sheet and modal bodies are since 1.44.4) |
 | A click on a field or a row in a scrolled table or split switches a toggle or a checkbox elsewhere | Fixed in 1.45.0: the control holds its invisible input. Before, `position: relative` on the control or on the box that scrolls |
+| A `background: none` of your own on the active item of an upright floating tab bar with a drop, or a `bottom` on `.glass-tab-bar-dock` for Android's three buttons | Not needed since 1.46.1: the drop is the only disc, and the bar rests on top of a safe area that holds buttons |
 | The dots in front of a month's items are missing in the light theme | Fixed in 1.45.1: `glasskit.min.css` had lost their colour. A `--gl-tone-lift: 0%` of your own that brought them back can go |
 | An icon in a primary button is missing, or a filled wedge | Since 1.45.0 icons are lines there too; an override that did this can go. Solid icons take `glass-icon--fill` |
 | A darker or opaque background of your own under or in the tab bar, a popover, a menu, a toast, so that they read over a picture or a document | Take it out: the glass dims what lies under it (since 1.46.0) and keeps the page's colours. Covered up it is no glass |

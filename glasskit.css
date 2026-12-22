@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.46.0
+   Jungherz GmbH – v1.46.1
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -1093,28 +1093,19 @@
    without clip (Safari before 16), the background keeps hidden. */
 .glass-bg:not(:where(html, body)) { overflow: clip; }
 
+/* The room for a bar at the bottom edge, as high as the bar is: see
+   --gl-ctx-tab-bar-height in 18. */
 .glass-bg--has-tab-bar {
-  padding-bottom: var(--gl-tab-bar-height);
+  padding-bottom: var(--gl-ctx-tab-bar-height);
 }
 
 /* The room for a floating bar: as high as the accessory, the bar's distance
-   from the bottom edge and a gap. Since 1.44.2 that distance is the dock's,
-   with the part of a bottom safe area the bar does not sink into (see
-   .glass-tab-bar-dock): on an iPhone the bar stood higher than the room
-   kept for it, and the end of the page stayed under it. */
+   from the bottom edge and a gap. Since 1.44.2 that distance is the dock's
+   (--gl-ctx-dock-bottom, see .glass-tab-bar-dock in 18b): on an iPhone the
+   bar stood higher than the room kept for it, and the end of the page stayed
+   under it. */
 .glass-bg--has-tab-bar-floating {
-  padding-bottom: calc(var(--gl-tab-bar-accessory-size)
-                       + max(var(--gl-tab-bar-floating-bottom),
-                             calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 16px)))
-                       + var(--gl-space-md));
-}
-@media (orientation: portrait) {
-  .glass-bg--has-tab-bar-floating {
-    padding-bottom: calc(var(--gl-tab-bar-accessory-size)
-                         + max(var(--gl-tab-bar-floating-bottom),
-                               calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 29px)))
-                         + var(--gl-space-md));
-  }
+  padding-bottom: calc(var(--gl-tab-bar-accessory-size) + var(--gl-ctx-dock-bottom) + var(--gl-space-md));
 }
 
 
@@ -2732,9 +2723,24 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 /* ============================================================
    18. TAB BAR
    ============================================================ */
+/* What a bottom safe area holds decides how far a bar may reach into it
+   (since 1.46.1, #48). Up to 34px it is a line at most, an iPhone's home
+   indicator or the handle of Android's gestures, and icon and label may
+   stand beside it. A taller one holds buttons, the three of Android with
+   48px, and the bar rests on top: there it grows until its items, 56px with
+   the room above them, are clear of them. Until 1.46.0 it stayed at
+   --gl-tab-bar-height, and the labels lay under the system's buttons.
+   The step between the two is the last factor: ninety-nine times what the
+   safe area has over 34px, below zero up to there and more than the bar
+   needs right after. */
+.glass-tab-bar,
+.glass-bg--has-tab-bar {
+  --gl-ctx-tab-bar-height: max(var(--gl-tab-bar-height),
+    min(calc(env(safe-area-inset-bottom, 0px) + 56px), calc((env(safe-area-inset-bottom, 0px) - 34px) * 99)));
+}
 .glass-tab-bar {
   position: fixed; bottom: 0; left: 0; right: 0;
-  height: var(--gl-tab-bar-height);
+  height: var(--gl-ctx-tab-bar-height);
   /* The content scrolls through under it: the glass of what floats (16b),
      the deeper one, for the active tab's label stands on it in the accent
      without a disc of its own. --gl-tab-bar-ground puts a ground under the
@@ -2898,19 +2904,26 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
    --gl-tab-bar-item-padding-x narrows its items to fit. The padding keeps
    the bar clear of the side edges and of a safe area there; the room
    beside the bar lets clicks through to the page.
-   Its distance from the bottom edge gives back part of a bottom safe area
-   (since 1.44.2): that room is the home indicator's, and a floating bar may
-   reach into it. With the whole of it on top of --gl-tab-bar-floating-bottom
-   an iPhone's bar stood 50px above the edge, high over the indicator.
-   --gl-tab-bar-floating-sink, unset 16px and 29px in portrait, is how far
-   it reaches in; never closer to the edge than --gl-tab-bar-floating-bottom:
-   21px in portrait, 20px in landscape (1.44.2 to 1.45.1: 30px and 26px),
-   16px without a safe area. The bars of iOS 26 stand 21pt and 20pt above
-   the edge, measured on an iPhone 17. */
+   Its distance from the bottom edge, --gl-ctx-dock-bottom, goes by what a
+   safe area there holds (see 18). Over a line the bar reaches into it, as
+   the bars of iOS 26 do, 21pt above the edge on an iPhone 17 and 20pt in
+   landscape: it stands 5px higher than without a safe area, 21px, or on top
+   of the safe area where that is lower. --gl-tab-bar-floating-sink sets how
+   far it reaches in instead; it never comes closer to the edge than
+   --gl-tab-bar-floating-bottom, 16px. Over buttons, more than 34px, it rests
+   on top of them whatever the sink (since 1.46.1, #48): 1.46.0 let 13px of
+   any safe area lie under the bar, and Android's three buttons covered its
+   lower part. */
+.glass-tab-bar-dock,
+.glass-bg--has-tab-bar-floating {
+  --gl-ctx-dock-bottom: max(var(--gl-tab-bar-floating-bottom),
+    calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px)
+         - var(--gl-tab-bar-floating-sink, max(16px, calc(env(safe-area-inset-bottom, 0px) - 5px)))),
+    min(env(safe-area-inset-bottom, 0px), calc((env(safe-area-inset-bottom, 0px) - 34px) * 99)));
+}
 .glass-tab-bar-dock {
   position: fixed; left: 0; right: 0;
-  bottom: max(var(--gl-tab-bar-floating-bottom),
-              calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 16px)));
+  bottom: var(--gl-ctx-dock-bottom);
   display: flex; align-items: center; justify-content: center;
   gap: var(--gl-tab-bar-floating-gap);
   z-index: var(--gl-tab-bar-z-index, 900);
@@ -2919,12 +2932,6 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
   pointer-events: none;
 }
 .glass-tab-bar-dock > * { pointer-events: auto; }
-@media (orientation: portrait) {
-  .glass-tab-bar-dock {
-    bottom: max(var(--gl-tab-bar-floating-bottom),
-                calc(var(--gl-tab-bar-floating-bottom) + env(safe-area-inset-bottom, 0px) - var(--gl-tab-bar-floating-sink, 29px)));
-  }
-}
 
 .glass-tab-bar-dock--accessory-left { flex-direction: row-reverse; }
 
@@ -3426,7 +3433,11 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-tab-bar--floating.glass-tab-bar--vertical .glass-tab-bar__label {
   flex: none; font-size: var(--gl-tab-bar-label-size, 10px);
 }
-.glass-tab-bar--floating.glass-tab-bar--vertical .glass-tab-bar__item.is-active { background: var(--gl-tab-bar-active-bg, var(--gl-tab-bar-selected-bg, var(--gl-selected-bg, none))); }
+/* The floating bar's disc instead of the sidebar's pane — but not under a
+   placed drop, which is the disc (since 1.46.1, #47): this rule came after
+   the one that clears the item there (18c), so the tapped tab turned dark at
+   once, ahead of the drop, and the drop then lay on it a second time. */
+.glass-tab-bar--floating.glass-tab-bar--vertical:where(:not(.glass-tab-bar--droplet[data-droplet])) .glass-tab-bar__item.is-active { background: var(--gl-tab-bar-active-bg, var(--gl-tab-bar-selected-bg, var(--gl-selected-bg, none))); }
 
 /* ---- Rail with labels (since 1.33.0) ---- */
 /* --labels with --rail: the label under the icon, as on the floating bar —
@@ -4901,6 +4912,22 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   box-shadow: inset 0 0 0 1.5px var(--gl-color-error-border);
 }
 .is-sort-refused::before { background: var(--gl-color-error); box-shadow: none; }
+/* A list without corners of its own, cards, tiles or bare, takes them while
+   it is lit as a whole (since 1.46.1, #46): the square ones stuck out behind
+   the round ones of the cards. Around cards and tiles the ring stands a few
+   pixels off, where it ran under their edges, and the tint fills the room
+   between. Shadow and outline, not a pane that reaches out: they give a
+   scroller around the list nothing to scroll. */
+:is(.glass-list--cards, .glass-list--grid, .glass-list--bare):is(.is-sort-inside, .is-sort-refused) { border-radius: var(--gl-radius-btn); }
+:is(.glass-list--cards, .glass-list--grid):is(.is-sort-inside, .is-sort-refused) { outline-offset: var(--gl-space-2xs); }
+:is(.glass-list--cards, .glass-list--grid).is-sort-inside {
+  box-shadow: 0 0 0 var(--gl-space-2xs) color-mix(in srgb, var(--gl-color-primary) 16%, transparent);
+  outline: 1.5px solid var(--gl-color-primary);
+}
+:is(.glass-list--cards, .glass-list--grid).is-sort-refused {
+  box-shadow: 0 0 0 var(--gl-space-2xs) var(--gl-color-error-surface);
+  outline: 1.5px solid var(--gl-color-error-border);
+}
 /* A list that takes a dragged item as a whole — a column of a board whose
    order the page keeps — may say what the drop does (since 1.43.0):
    data-drop-label on the list shows in its middle while it is the

@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.46.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.46.1-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.46.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.46.1-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 411 KB raw / 238 KB minified / 34 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 413 KB raw / 239 KB minified / 34 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -328,7 +328,7 @@ Since **1.33.0** a rail can name its items and stand as a pane of its own glass.
 
 Three tokens shape the items without touching global ones: `--gl-tab-bar-icon-size` (24px), `--gl-tab-bar-item-radius` (the drop and the floating items, a capsule unless set; 16px in a rail with labels) and `--gl-tab-bar-active-weight` — a compact top bar like a segmented control takes 18px, 12px and semibold. The items transition only colour, surface, shadow, opacity and the press, so a bar that changes its layout takes its new size at once.
 
-On a phone (since 1.44.2) the floating dock is as wide as the window and centres the bar, clear of the edges and of the safe areas at the sides; a bar wider than that overflows both sides alike, and `--gl-tab-bar-item-padding-x: var(--gl-space-xs)` narrows its items to fit (five long German labels: 334px, a 360px phone). Over a bottom safe area the bar reaches part of the way in, by `--gl-tab-bar-floating-sink` (unset 29px in portrait, 16px in landscape): 21px above an iPhone's edge in portrait and 20px in landscape, as the bars of iOS 26 stand (since 1.46.0; 30px and 26px before), and `.glass-bg--has-tab-bar-floating` keeps the same room under the page.
+On a phone (since 1.44.2) the floating dock is as wide as the window and centres the bar, clear of the edges and of the safe areas at the sides; a bar wider than that overflows both sides alike, and `--gl-tab-bar-item-padding-x: var(--gl-space-xs)` narrows its items to fit (five long German labels: 334px, a 360px phone). Over a bottom safe area what that holds decides (since 1.46.1): one of up to 34px holds a line at most, an iPhone's home indicator or the handle of Android's gestures, and the bar reaches into it, 21px above an iPhone's edge in portrait and 20px in landscape, as the bars of iOS 26 stand (since 1.46.0); a taller one holds buttons, the three of Android with 48px, and the bar rests on top. `--gl-tab-bar-floating-sink` sets how far it reaches into the first kind instead, and `.glass-bg--has-tab-bar-floating` keeps the same room under the page. The bar at the window's edge grows over such buttons until icon and label are clear of them, and `.glass-bg--has-tab-bar` with it.
 
 ---
 
@@ -652,7 +652,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-tab-bar-floating-inset     /* 16px; a floating rail's distance from its edge and the ends */
 --gl-tab-bar-rail-radius        /* a floating rail's corners; unset --gl-radius-card */
 --gl-tab-bar-item-padding-x     /* room at the sides of a floating item; unset --gl-space-sm */
---gl-tab-bar-floating-sink      /* how far the floating bar reaches into a bottom safe area; unset 29px in portrait, 16px in landscape */
+--gl-tab-bar-floating-sink      /* how far the floating bar reaches into a bottom safe area of up to 34px; unset all of it but 5px, 16px at least. On a taller one, which holds buttons, it rests (since 1.46.1) */
 --gl-badge-md-height            /* 36px; a choice chip (.glass-badge--md) */
 --gl-flash-color                /* the flash of a changed list item or tree row; unset: the primary at 30 % */
 --gl-droplet-duration, -easing, -trail-duration, -trail-delay, -trail-easing   /* the drop's journey */

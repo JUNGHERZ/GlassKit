@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.46.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.46.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.46.0</span>
+      <span class="docs-hero__badge">v1.46.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -845,7 +845,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       <thead><tr><th>Klasse</th><th>Beschreibung</th></tr></thead>
       <tbody>
         <tr><td><code>.glass-bg</code></td><td>Vollständiger Hintergrund mit Aurora-Lichteffekten</td></tr>
-        <tr><td><code>.glass-bg--has-tab-bar</code></td><td>Modifier: Padding unten für Tab-Bar</td></tr>
+        <tr><td><code>.glass-bg--has-tab-bar</code></td><td>Modifier: Padding unten für Tab-Bar, so hoch wie die Leiste, auch über den drei Tasten von Android (seit 1.46.1)</td></tr>
         <tr><td><code>.glass-bg--has-tab-bar-floating</code></td><td>Modifier: Padding unten für Floating-Tab-Bar + Accessory, mit dem Platz der Leiste über einem unteren Sicherheitsbereich (seit 1.44.2)</td></tr>
       </tbody>
     </table></div>
@@ -896,7 +896,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <!-- TAB BAR -->
   <section class="docs-section" id="tab-bar">
     <h2>Tab-Bar</h2>
-    <p>Fixierte Bottom-Navigation mit Glas-Hintergrund und optionalem Badge. Die Items sitzen in der Mitte der Leiste; auf einem iPhone mit <code>viewport-fit=cover</code> bleiben sie oben, über dem Home-Indikator (seit 1.28.0; vorher saßen sie überall oben, auf Android und am Desktop mit 26&nbsp;px Leere darunter).</p>
+    <p>Fixierte Bottom-Navigation mit Glas-Hintergrund und optionalem Badge. Die Items sitzen in der Mitte der Leiste; auf einem iPhone mit <code>viewport-fit=cover</code> bleiben sie oben, über dem Home-Indikator (seit 1.28.0; vorher saßen sie überall oben, auf Android und am Desktop mit 26&nbsp;px Leere darunter). Über einem unteren Sicherheitsbereich von mehr als 34&nbsp;px, der Tasten trägt, den drei Tasten von Android mit 48&nbsp;px, wächst die Leiste, bis Icon und Beschriftung frei stehen (seit 1.46.1; vorher lag die Beschriftung unter den Systemtasten).</p>
     <div class="docs-preview" style="position:relative;height:82px;overflow:hidden;">
       <nav class="glass-tab-bar" style="position:absolute;bottom:0;left:0;right:0;">
         <button class="glass-tab-bar__item is-active">
@@ -1183,7 +1183,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--gl-tab-bar-floating-inset</code></td><td><code>16px</code></td><td>Abstand einer schwebenden Rail an einer Kante von dieser Kante und von den Enden des Viewports (seit 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-rail-radius</code></td><td><code>--gl-radius-card</code></td><td>Ecken einer schwebenden Rail, angedockt oder nicht (seit 1.33.0)</td></tr>
         <tr><td><code>--gl-tab-bar-item-padding-x</code></td><td><code>--gl-space-sm</code></td><td>Raum an den Seiten eines schwebenden Eintrags; mit <code>var(--gl-space-xs)</code> passen fünf lange Beschriftungen auf ein Handy mit 360&nbsp;px Breite (seit 1.44.2)</td></tr>
-        <tr><td><code>--gl-tab-bar-floating-sink</code></td><td><code>29px</code> im Hochformat, <code>16px</code> im Querformat; <code>20px</code> und <code>10px</code> vor 1.46.0</td><td>Wie weit die schwebende Leiste in einen unteren Sicherheitsbereich reicht, nie näher am Rand als <code>--gl-tab-bar-floating-bottom</code>; <code>0px</code> lässt den ganzen Sicherheitsbereich unter ihr (seit 1.44.2)</td></tr>
+        <tr><td><code>--gl-tab-bar-floating-sink</code></td><td>der Sicherheitsbereich weniger <code>5px</code>, mindestens <code>16px</code>; in 1.46.0 <code>29px</code> im Hochformat und <code>16px</code> im Querformat</td><td>Wie weit die schwebende Leiste in einen unteren Sicherheitsbereich von bis zu 34&nbsp;px reicht, nie näher am Rand als <code>--gl-tab-bar-floating-bottom</code>; <code>0px</code> lässt den ganzen Sicherheitsbereich unter ihr (seit 1.44.2). Auf einem höheren, der Tasten trägt, liegt sie bei jedem Wert obenauf (seit 1.46.1)</td></tr>
       </tbody>
     </table></div>
 
@@ -1361,7 +1361,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 
     <h3 id="tab-bar-floating-phone" style="margin-top:var(--gl-space-lg);">Auf dem Handy</h3>
     <p>Seit 1.44.2 ist das Dock so breit wie das Fenster und zentriert Leiste und Accessory, mit <code>--gl-space-md</code> Abstand zu den Rändern oder zu einem Sicherheitsbereich dort; Klicks neben der Leiste erreichen die Seite. Eine Leiste, die breiter ist als dieser Platz, ragt nach beiden Seiten gleich weit hinaus, wo sie vorher rechts aus dem Bild lief. <code>--gl-tab-bar-item-padding-x</code> macht ihre Einträge schmaler: Mit <code>var(--gl-space-xs)</code> brauchen fünf Einträge mit langen deutschen Beschriftungen (&bdquo;&Uuml;bersicht&ldquo;, &bdquo;Anbindungen&ldquo;) 334&nbsp;px statt 374&nbsp;px und passen auf ein Handy mit 360&nbsp;px Breite.</p>
-    <p>Über einem unteren Sicherheitsbereich &mdash; mit <code>viewport-fit=cover</code> oder in einer Web-App auf dem Home-Bildschirm &mdash; reicht die Leiste ein Stück hinein, in den Platz des Home-Indikators: um <code>--gl-tab-bar-floating-sink</code>, ohne Wert 29&nbsp;px im Hochformat und 16&nbsp;px im Querformat, und nie näher am Rand als <code>--gl-tab-bar-floating-bottom</code>. Seit 1.46.0 steht sie auf einem iPhone dort, wo die Leisten von iOS 26 stehen, im Hochformat 21&nbsp;px über dem Rand und im Querformat 20&nbsp;px (vorher 30 und 26&nbsp;px), und <code>.glass-bg--has-tab-bar-floating</code> hält unter der Seite ebenso viel Platz frei, sodass ihr Ende nicht mehr unter der Leiste bleibt. Ohne Sicherheitsbereich ändert sich nichts: 16&nbsp;px.</p>
+    <p>Über einem unteren Sicherheitsbereich &mdash; mit <code>viewport-fit=cover</code> oder in einer Web-App auf dem Home-Bildschirm &mdash; entscheidet, was er trägt (seit 1.46.1). Einer von bis zu 34&nbsp;px trägt höchstens einen Strich, den Home-Indikator eines iPhones oder den Griff der Gesten von Android, und die Leiste reicht hinein: Sie steht 21&nbsp;px über dem Rand, oder auf dem Sicherheitsbereich, wo der niedriger ist. Auf einem iPhone ist das dort, wo die Leisten von iOS 26 stehen, im Hochformat 21&nbsp;px und im Querformat 20&nbsp;px. Ein höherer trägt Tasten, die drei von Android mit 48&nbsp;px, und die Leiste liegt obenauf; in 1.46.0 stand sie 13&nbsp;px darunter. <code>--gl-tab-bar-floating-sink</code> legt stattdessen fest, wie weit sie in den ersten reicht, nie näher am Rand als <code>--gl-tab-bar-floating-bottom</code>, und <code>.glass-bg--has-tab-bar-floating</code> hält unter der Seite ebenso viel Platz frei, sodass ihr Ende nicht unter der Leiste bleibt. Ohne Sicherheitsbereich beträgt der Abstand 16&nbsp;px.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cmt">/* Fünf lange Beschriftungen auf einem kleinen Handy */</span>
 <span class="cls">:root</span> { <span class="attr">--gl-tab-bar-item-padding-x</span>: <span class="val">var(--gl-space-xs)</span>; }
@@ -2423,7 +2423,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
       </tbody>
     </table></div>
   
-    <p>Eine Liste, die ein gezogenes Element als Ganzes nimmt &mdash; eine Spalte eines Boards, deren Reihenfolge die Seite hält &mdash;, leuchtet mit <code>.is-sort-inside</code> an der Liste selbst auf, ohne Linie zwischen den Zeilen. Seit 1.43.0 kann sie sagen, was das Ablegen bewirkt: <code>data-drop-label</code> an der Liste steht in ihrer Mitte, solange sie das Ziel ist, &bdquo;Auf Erledigt setzen&ldquo;, in der Textfarbe auf dem mittleren Hintergrund des Themes mit einem Rand in der Akzentfarbe. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
+    <p>Eine Liste, die ein gezogenes Element als Ganzes nimmt &mdash; eine Spalte eines Boards, deren Reihenfolge die Seite hält &mdash;, leuchtet mit <code>.is-sort-inside</code> an der Liste selbst auf, ohne Linie zwischen den Zeilen. Seit 1.43.0 kann sie sagen, was das Ablegen bewirkt: <code>data-drop-label</code> an der Liste steht in ihrer Mitte, solange sie das Ziel ist, &bdquo;Auf Erledigt setzen&ldquo;, in der Textfarbe auf dem mittleren Hintergrund des Themes mit einem Rand in der Akzentfarbe. Eine Liste ohne eigene Ecken &mdash; Karten, Kacheln oder <code>--bare</code> &mdash; nimmt die Ecken der Karten an, solange sie leuchtet, und um Karten und Kacheln steht der Ring 4&nbsp;px außen (seit 1.46.1); eine Spalte, die rollt, braucht 6&nbsp;px Innenabstand, damit er zu sehen ist. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
 </section>
 
   <!-- MODAL -->
