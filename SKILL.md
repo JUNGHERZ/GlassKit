@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.44.5) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.45.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.44.5) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.45.0 — what floats lies on a ground, what is chosen on smoked glass in the dark theme, the system's wish for less transparency is honoured, and the primary button draws line icons.** The tab bar's labels read over any content now, a white document in the dark theme or a dark photo in the light one: bar, accessory, popover, menu, toast, a modeless sheet and the row a drag carries lie on `--gl-color-bg-dark` at 92 %, and the inactive tabs are stronger (3.4, Over any content). `--gl-float-ground` sets the ground, `transparent` leaves the clear glass. The chosen row of a list and a tree, the active row of a sidebar and the drop of a tab bar take `--gl-selected-bg` and `--gl-selected-shadow` in the dark theme, smoked glass with a rim in place of raised glass: the accent label on the drop reads 4.5:1 or more, where it read 1.9:1, and a chosen row's second line above 7:1 (3.4, 3.24, 3.38). The muted text of list and tree rows on glass takes `--gl-color-text-muted-on-glass`. Whoever asked the system for less transparency gets the solid surfaces without the page doing anything; `data-surface="glass"` on `<html>` keeps the glass (section 1, Solid surfaces). Icons in `.glass-btn--primary` are line icons as in the other variants, and a solid one takes `glass-icon--fill` (3.7). Toggle, checkbox and radio hold their invisible input themselves, in any box that scrolls. **Where a project turned the primary button's icons into lines itself, gave the selection a darker ground only so that it could be read, put `position: relative` around controls that scroll, or a darker ground of its own under the tab bar, a popover or a menu, that can go. Set `--gl-color-bg-dark` to the page's own ground where it has one. Give solid icons in primary buttons `glass-icon--fill`.**
 
 > **New in 1.44.2 — the floating bar on a phone, and a list row at 0.** `.glass-tab-bar-dock` is as wide as the window and centres the bar, clear of the edges and the side safe areas, and lets clicks beside the bar through; a bar too wide overflows both sides alike, and `--gl-tab-bar-item-padding-x: var(--gl-space-xs)` fits five long labels on a 360px phone. Over a bottom safe area the bar reaches in by `--gl-tab-bar-floating-sink` (unset 20px in portrait, 10px in landscape): 30px above an iPhone's edge, not 50px; `.glass-bg--has-tab-bar-floating` keeps the same room. In `.glass-distribution--list` a row without its `__bar` keeps its figures in their columns. **Where a project fixed the bar's height or width from outside, or placed the list's count and share with `grid-column`, that can go; a page that moved the dock with a `translateX(-50%)` of its own drops it.**
 
@@ -145,7 +147,15 @@ Opaque surfaces without blur and gloss, for admin screens, forms on a plain back
 
 Each surface (`--gl-surface-*`, the milk surfaces, the card glow) takes the colour the glass shows over `--gl-color-bg-mid`, so the order of the surfaces stays and a re-branded background carries over. `--gl-blur*` are `0px`, the `--gl-inset-*` shine and the gloss tokens (`--gl-gloss-card`, `--gl-gloss-modal`, `--gl-gloss-progress`, `--gl-range-thumb-border`) are off. Borders, drop shadows, the tints of badges and chips and the overlay stay. A theme scope inside the page (an element with its own `data-theme`) stays solid. It is tokens only: tune it with `[data-surface='solid'] { --gl-surface-2: … }`, never by overriding a component's `background` or `backdrop-filter`. Without the attribute nothing changes; `removeAttribute('data-surface')` switches back at runtime. GlassKit Elements mirrors the attribute into its shadow roots.
 
-**Tint (since 1.25.0).** For a page with a background of its own — a brand colour, a photo, a pattern — `data-surface="tint"`: the surfaces in the flow of the page become see-through tints of the text colour (`--gl-surface-1` … `-5` at 4, 6, 9, 12, 16 %, the card glow likewise), nothing blurred. What lies over other content — modal, sheet, popover, toast, the tab bars, with the fields and rows inside them — keeps the solid values, and so do the milk surfaces (the secondary button is a light plate for dark ink). The solid values are kept as `--gl-solid-surface-1` … `-5` and `--gl-solid-card-glow-*` and follow `--gl-color-bg-mid`: a brand sets `[data-surface='tint'] { --gl-color-bg-mid: … }`. Blur and gloss are off as with solid; both presets leave `--gl-blur-overlay` alone.
+**Tint (since 1.25.0).** For a page with a background of its own — a brand colour, a photo, a pattern — `data-surface="tint"`: the surfaces in the flow of the page become see-through tints of the text colour (`--gl-surface-1` … `-5` at 4, 6, 9, 12, 16 %, the card glow likewise), nothing blurred. What lies over other content — modal, sheet, popover, menu, toast, the tab bars, with the fields and rows inside them — keeps the solid values, and so do the milk surfaces (the secondary button is a light plate for dark ink). The solid values are kept as `--gl-solid-surface-1` … `-5` and `--gl-solid-card-glow-*` and follow `--gl-color-bg-mid`: a brand sets `[data-surface='tint'] { --gl-color-bg-mid: … }`. Blur and gloss are off as with solid; both presets leave `--gl-blur-overlay` alone. With both, `--gl-ground-opacity` is `100%` (since 1.45.0): the tooltip, 80 % opaque on glass, the ground of what floats (`--gl-float-ground`), 92 %, and the sticky header and foot of a table, 94 %, let nothing through either. `--gl-droplet-saturate` is `1` there (unset 1.6), so a drop does not colour the opaque bar behind it.
+
+**Reduced transparency (since 1.45.0).** Whoever asked the system for less transparency — "Reduce transparency" on macOS, "Transparency effects" off on Windows, `prefers-reduced-transparency: reduce` in CSS — gets the solid surfaces by itself, in both themes, as animations stop under `prefers-reduced-motion`. A page with `tint` turns solid as well, and a `--gl-blur-overlay` of the page's own goes too. Nothing to set. What to know:
+
+- **It wins over the page's own values** (`!important`): a see-through surface of the page's own, left without its blur, would read worse than the glass did. Values under `[data-surface='solid']` stay, since such a page is solid already.
+- **Set `--gl-color-bg-mid` to your page's ground.** The opaque surfaces are mixed over it, so a page with a brand background of its own that never set the token gets GlassKit's teal in its cards.
+- **Opt out:** `data-surface="glass"` on `<html>`, for a page that answers the setting itself or has to keep its glass. Only there: the blur is set once, on `<html>`, so a part of the page cannot keep it.
+- **A blur of the page's own** takes the token, `backdrop-filter: blur(var(--gl-blur-soft))`, and goes with the others; a literal `blur(12px)` stays.
+- Chromium reports the setting (118 or later). Firefox has it behind a preference and Safari does not know it (as of Firefox 151 and Safari 26.6): there the glass stays.
 
 ### Printing (since 1.21.1)
 
@@ -179,7 +189,8 @@ All visual values are controlled via CSS Custom Properties. For custom theming, 
 | `--gl-color-primary-dark` | `#d4692a` | `#c96a1e` | Gradient end value |
 | `--gl-color-primary-mid` | derived → `#e07a24` | derived → `#d97826` | Gradient midpoint, mixed from primary + primary-dark |
 | `--gl-color-text` | `#ffffff` | `#1a2a36` | Default text color |
-| `--gl-color-text-muted` | `rgba(255,255,255,0.65)` | `rgba(26,42,54,0.68)` | Secondary text — 4.5:1 on the page and on glass since 1.31.0 (before 60 % / 55 %) |
+| `--gl-color-text-muted` | `rgba(255,255,255,0.65)` | `rgba(26,42,54,0.68)` | Secondary text — about 4.5:1 on the page since 1.31.0 (before 60 % / 55 %), and on glass in the light theme. On a card in the dark theme it reads 3.7:1 where the background is brightest: take `--gl-color-text-muted-on-glass` there |
+| `--gl-color-text-muted-on-glass` | `color-mix(in srgb, var(--gl-color-text-muted) 45%, var(--gl-color-text))` | unset → the muted text | Muted text on glass (since 1.45.0): the second line, the value and the end of a list row and the end of a tree row, 4.9:1 on a card where the background is brightest. For muted text of your own on a card: `color: var(--gl-color-text-muted-on-glass, var(--gl-color-text-muted))` |
 | `--gl-color-text-heading` | `#ffffff` | `#0f1f2a` | Headings |
 | `--gl-color-text-on-light` | `#0e2530` | `#1a3a4a` | Dark ink on the milk glass of `.glass-btn--secondary` (and its icons, `--gl-icon-on-secondary`) — 4.5:1 in dark mode too since 1.44.3, also over a dimmed or black ground (before `#1a3a4a` in both themes, 3.9 to 4.4:1 in dark mode). Use it for text on your own milk surfaces |
 | `--gl-color-success` | `#34c759` | `#28a745` | Success |
@@ -267,7 +278,7 @@ fully-translucent pre-1.7.0 chip.
 > }
 > ```
 
-> **AA by default since 1.31.0** for muted text (`--gl-color-text-muted` 65 % dark / 68 % light), card text (68 % light) and icons (light: muted 55 %, default 65 %, strong 80 %) — text 4.5:1, icons with a meaning 3:1, on the page and on glass. Not for `--gl-color-primary-text`: the light orange reads 2.43:1 as text, but a fixed mix would darken every brand alike. Where a light theme keeps the orange, set `[data-theme="light"] { --gl-color-primary-text: var(--gl-color-primary-on-surface); }` (5.8:1). Never lower the muted tokens again for a lighter look; the inactive tab labels (10px, `--gl-icon-muted`) stay below 4.5:1 — `--gl-tab-bar-color` raises them.
+> **AA by default since 1.31.0** for muted text (`--gl-color-text-muted` 65 % dark / 68 % light), card text (68 % light) and icons (light: muted 55 %, default 65 %, strong 80 %) — text 4.5:1, icons with a meaning 3:1, on the page and, in the light theme, on glass. On the glass of a dark card the muted text reads 3.7:1 where the background is brightest; list and tree rows take `--gl-color-text-muted-on-glass` there (since 1.45.0), other muted text keeps its tone unless you give it that token. Not for `--gl-color-primary-text`: the light orange reads 2.43:1 as text, but a fixed mix would darken every brand alike. Where a light theme keeps the orange, set `[data-theme="light"] { --gl-color-primary-text: var(--gl-color-primary-on-surface); }` (5.8:1). Never lower the muted tokens again for a lighter look; the inactive tabs, `--gl-icon-muted` before 1.45.0, take the stronger tones now: labels 4.8:1 and icons 4.2:1 or more, over any content (3.4).
 
 > **Do not put text in `--gl-color-success` / `--error` / `--primary` on a tinted
 > surface.** Those values are fills. Use the matching `-on-surface` token, which is what
@@ -291,6 +302,8 @@ fully-translucent pre-1.7.0 chip.
 | `--gl-surface-3` | `rgba(255,255,255, 0.14)` | Nav pills, badges |
 | `--gl-surface-4` | `rgba(255,255,255, 0.16)` | Hover states |
 | `--gl-surface-5` | `rgba(255,255,255, 0.22)` | Strong hover |
+| `--gl-selected-bg`, `--gl-selected-shadow` | dark theme: `linear-gradient(to bottom, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.36) 100%)` with an inner rim; unset in the light theme | What is chosen (since 1.45.0): the chosen row of a list and a tree, the active row of a sidebar, the drop of a tab bar and the ground of a floating bar's spotlight. The hooks of each part (`--gl-list-item-selected-bg`, `--gl-tree-selected-bg`, `--gl-tab-bar-active-bg`) come first. `[data-theme="dark"] { --gl-selected-bg: initial; --gl-selected-shadow: initial; }` brings the raised glass of 1.44 back |
+| `--gl-float-ground` | unset; `color-mix(in srgb, var(--gl-color-bg-dark) 92%, transparent)`, opaque with `data-surface` | What floats over the content lies on it (since 1.45.0): the tab bar and its accessory, popover, menu, toast, a modeless sheet, the row a drag carries. On the page or on one element; `transparent` leaves the clear glass, for a page with nothing but its own background under them |
 | `--gl-surface-milk` | `rgba(255,255,255, 0.55)` | Milky |
 | `--gl-surface-milk-strong` | `rgba(255,255,255, 0.75)` | Secondary button |
 | `--gl-surface-overlay` | `rgba(0,0,0, 0.50)` | Modal overlay |
@@ -316,7 +329,7 @@ fully-translucent pre-1.7.0 chip.
 | `--gl-blur-soft` | `12px` |
 | `--gl-blur-heavy` | `40px` |
 
-All four are `0px` under `data-surface="solid"`.
+All four are `0px` under `data-surface="solid"` and `"tint"`, and under `prefers-reduced-transparency: reduce` (since 1.45.0).
 
 ### Gloss (since 1.24.0)
 
@@ -326,9 +339,9 @@ All four are `0px` under `data-surface="solid"`.
 | `--gl-gloss-modal` | `linear-gradient(90deg, …)` | The same on `.glass-modal` |
 | `--gl-gloss-progress` | `linear-gradient(to bottom, …)` | Sheen on the progress fill |
 | `--gl-range-thumb-border` | `2px solid rgba(255,255,255,0.5)` | Rim of the range thumb |
-| `--gl-gloss-droplet` | `radial-gradient(…), radial-gradient(…)` | Highlight and caustic glow in the drop of `--droplet` rows (since 1.27.0) |
+| `--gl-gloss-droplet` | `radial-gradient(…), radial-gradient(…)` | Highlight and caustic glow in the drop of `--droplet` rows (since 1.27.0); fainter in the dark theme since 1.45.0, where the glow lies under a tab's label |
 
-The same in both themes; `data-surface="solid"` sets them to `none` (the thumb's rim to `2px solid transparent`). They were literals before 1.24.0.
+The same in both themes but for the drop's; `data-surface="solid"` sets them to `none` (the thumb's rim to `2px solid transparent`). They were literals before 1.24.0.
 
 ### Radii
 
@@ -581,12 +594,15 @@ Every state — inactive, hover, active, under the drop, the drag — sets `colo
 
 | Token | Unset | Effect |
 |---|---|---|
-| `--gl-tab-bar-color` | `--gl-icon-muted` | Icon and label of the inactive tabs; `var(--gl-icon-strong)` reads better on a busy background |
-| `--gl-tab-bar-hover-color` | `--gl-icon-default` | Icon and label of a hovered tab — set it too when `--gl-tab-bar-color` is lighter than `--gl-icon-default`, or hover dims the tab |
+| `--gl-tab-bar-color` | icon `--gl-icon-default`, label `--gl-color-text-muted-on-glass` (dark) or `--gl-color-text-muted` (light) | Icon and label of the inactive tabs; `var(--gl-icon-muted)` gives the paler ones of before 1.45.0 |
+| `--gl-tab-bar-hover-color` | icon `--gl-icon-strong`, label `--gl-color-text` | Icon and label of a hovered tab — set it too when `--gl-tab-bar-color` is lighter, or hover dims the tab |
+| `--gl-tab-bar-ground` | `--gl-float-ground`; none in a sidebar or rail that does not float | What the bar's glass lies on (since 1.45.0), see Over any content |
 | `--gl-tab-bar-label-size` | `10px` | Label size (Material uses 12px, Apple's HIG about 13px) |
 | `--gl-tab-bar-icon-size` | `24px` | Size of the icon box and of an SVG in it (since 1.33.0); a compact top bar takes the segmented control's 18px |
 | `--gl-tab-bar-active-weight` | `--gl-font-weight-medium` | Weight of the active tab's label (since 1.33.0), e.g. `var(--gl-font-weight-semibold)` |
 | `--gl-tab-bar-z-index` | `900` | Stacking of `.glass-tab-bar` and `.glass-tab-bar-dock`, e.g. below a side drawer |
+
+**Over any content (since 1.45.0).** What a page shows scrolls through under the bar, and glass alone is as bright as whatever lies under it: over a white document in the dark theme the labels read 1.0:1. The glass lies on a ground now, `--gl-color-bg-dark` at 92 %: over white and over black, in both themes, an inactive label reads 4.8:1 or more, its icon 4.2:1 or more. The active tab keeps the accent: in GlassKit's own orange its label reads 4.5:1 or more in the dark theme and 2.0 to 2.6:1 in the light one, where the orange reads no better anywhere — `--gl-tab-bar-active-color` or `--gl-color-primary-text`. The same ground lies under everything else that floats: `--gl-float-ground` sets it for all, on the page or on one element, `--gl-tab-bar-ground` for the bar alone, `transparent` leaves the clear glass. It follows `--gl-color-bg-dark`, so set that with a background of your own. A sidebar and a rail that do not float stand beside the content and have no ground, unless `--gl-tab-bar-ground` gives them one.
 
 Never copy the state rules onto an icon element of your own, and never override `stroke` on `.glass-tab-bar__icon svg`: since 1.28.0 such a rule reaches every state, the active one too. Set the tokens.
 
@@ -642,7 +658,7 @@ Pill-shaped, centered, floating bar (iOS 26 Liquid Glass style). Wrap it in `.gl
 - **The stylesheet draws the drop, the optional module moves it.** `glasskit-droplet.js` (no dependencies, ~4 KB minified) follows `.is-active`, which the page keeps setting its own way, and clicks the tab a drag ends on — the page's own click handler makes the choice. `attachDroplet(row)` attaches one row and returns `{ update(), destroy() }`; attaching twice returns the same handle.
 - **Without the script** the bar keeps its spotlight: everything droplet-specific hangs on `data-droplet`, which only the module sets.
 - **Never write the module's state by hand:** `data-droplet`, `data-droplet-dir`, `data-droplet-axis`, `data-droplet-lift`, `data-droplet-drag`, `--gl-droplet-left/-right/-top/-bottom` and `.is-under-droplet` belong to it. The timing tokens below are the project's.
-- The drop takes the active item's surface where it is set (`--gl-tab-bar-active-bg`, `-shadow`, below), else a light glass; its highlight is `--gl-gloss-droplet`. Solid and tint surfaces make it opaque; `prefers-reduced-motion` makes it jump instead of travel. Spotlight, dot and glow are off on a droplet bar.
+- The drop takes the active item's surface where it is set (`--gl-tab-bar-active-bg`, `-shadow`, below), else smoked glass with a rim in the dark theme (`--gl-selected-bg`, `--gl-selected-shadow`, since 1.45.0; the accent label read 1.9:1 on the light glass before, 4.6:1 or more now) and light glass in the light one; its highlight is `--gl-gloss-droplet`. On solid and tint surfaces nothing blurs behind it; `prefers-reduced-motion` makes it jump instead of travel. Spotlight, dot and glow are off on a droplet bar.
 - A transform on an ancestor — an app that zooms in on start, a popover opening from `scale(0.96)` — leaves the drop on its item, at rest, while the transform runs and during a drag (since 1.28.0; before, it landed at the scaled position and stayed there).
 - GlassKit Elements: `<glk-tab-bar floating droplet>` does all of it.
 - **Along y (since 1.32.0).** In a column — a `--vertical` tab bar, or a row laid out with `flex-direction: column` or `aria-orientation="vertical"` — the drop runs along y: the module sets `data-droplet-axis="y"` and the directions `down` and `up`, a finger drags it up and down, and the row hands sideways swipes to the page (`touch-action: pan-x`). Along y the drop runs narrower instead of flatter. Nothing to set. In a horizontal bar that is not at the bottom — `--top`, a static bar in a header — it runs as on the bottom edge.
@@ -688,7 +704,7 @@ Tokens for a capsule behind the active item, like the selected tab of iOS 26 —
 
 | Token | Unset | Effect |
 |---|---|---|
-| `--gl-tab-bar-active-bg` | `none` | Background of the active item (also the drop's surface) |
+| `--gl-tab-bar-active-bg` | dark theme: `--gl-selected-bg` on a floating bar, its drop and a sidebar's active row; else `none` | Background of the active item, also the drop's surface. `none` takes the smoked glass away from under the spotlight |
 | `--gl-tab-bar-active-shadow` | `none` | Its shadow (also the drop's at rest) |
 | `--gl-tab-bar-spotlight-opacity` | `1` | `0` turns the floating bar's spotlight off |
 | `--gl-tab-bar-active-glow` | the primary drop-shadow | `none` turns the glow on the active icon off, which reads as a blur on a light capsule |
@@ -740,7 +756,7 @@ One navigation in more places than the bottom edge. The items stay the same — 
 
 | Class | Description |
 |---|---|
-| `.glass-tab-bar--vertical` | A column for a sidebar, placed by the page's layout and as high as its container (`height: 100%`): one item per row, the icon before the label at body size, the badge at the row's end — a long label ends `--gl-tab-bar-badge-room` (32px) before it — the active row on `--gl-tab-bar-active-bg` (unset: `--gl-surface-3`) instead of the dot; scrolls when the items do not fit |
+| `.glass-tab-bar--vertical` | A column for a sidebar, placed by the page's layout and as high as its container (`height: 100%`): one item per row, the icon before the label at body size, the badge at the row's end — a long label ends `--gl-tab-bar-badge-room` (32px) before it — the active row on `--gl-tab-bar-active-bg` (unset: `--gl-selected-bg` in the dark theme since 1.45.0, `--gl-surface-3` in the light one) instead of the dot; scrolls when the items do not fit |
 | `.glass-tab-bar--start` / `--end` | With `--vertical`: fixed to that edge of the viewport, full height, clear of the edge's safe area — the side a thumb reaches on a phone held open. Start and end follow the writing direction |
 | `.glass-tab-bar--rail` | With `--vertical`: icons alone, `--gl-tab-bar-rail-width` wide (72px). The label is hidden from view but stays the item's name; the badge goes back to the icon's corner |
 | `.glass-tab-bar--top` | A horizontal bar for the top of a page: in the flow, its border at the bottom, no room for the home indicator; from 640px the icon beside the label, which keeps clear of a badge at the icon's corner |
@@ -846,7 +862,7 @@ Glassmorphism container for content. Optionally with glow effect (frosted glass 
 
 **Controls on glass (since 1.42.0).** Each glass surface adds white over what lies below it; on the brightest part of the background the labels of controls on a card fell to 2.6:1, on a card on a card to 2.0:1. In dark mode a card now gives the controls on it what a modal and a sheet give them: the segmented track and the tertiary button in `--gl-dialog-well`, the neutral badge in the well too, the tinted badges on `--gl-dialog-scrim`, no blur of their own. Glass on glass — `.glass-card .glass-card`, a card in a modal or a sheet, `.glass-card--glow`, `.glass-card--nested` — takes deeper values: `--gl-nested-well`, the chosen option on `--gl-nested-raised`, the tinted badges on `--gl-nested-scrim`, the labels in `--gl-nested-control-text` (the full text colour). Everywhere the labels of segmented options and tertiary buttons are `--gl-color-control-text`, the text at 85 % in dark mode. Light mode changes only the scrims, light ones under the dark text of the tinted badges. The values are inherited into shadow roots; GlassKit Elements' `<glk-card>` marks itself nested.
 
-**The other glass (since 1.42.1).** An accordion's item (`.glass-accordion__item`), a list (`.glass-list`) and its tiles, the rows of a table as cards (`.glass-table--list tr`), a popover, a menu and the box of a text area with actions (`.glass-textarea-wrap`) give their controls the card's values, and glass on glass the deeper ones: a list or an accordion in a card, a card in an accordion's item. Each glass surface sets `--gl-in-glass-well`, `--gl-in-glass-raised`, `--gl-in-glass-scrim` and `--gl-in-glass-control-text` on what lies in it, and the surfaces within take them; inherited, so GlassKit sees glass on glass through slots and shadow roots too. A bare list (`.glass-list--bare`) and a list of tiles have no glass of their own and take what lies around them. A modal and a sheet keep the dialog's values wherever they stand in the document. Accent text keeps its colour on the other glass. Hooks for a page's own values: `--gl-ctx-segmented-bg`, `--gl-ctx-segmented-active-bg`, `--gl-ctx-btn-tertiary-bg`, `--gl-ctx-badge-bg`, `--gl-ctx-state-scrim`, `--gl-ctx-control-text`, `--gl-ctx-control-backdrop`. Never lighten these controls by hand on a card; mark the card instead.
+**The other glass (since 1.42.1).** An accordion's item (`.glass-accordion__item`), a list (`.glass-list`) and its tiles, the rows of a table as cards (`.glass-table--list tr`), a popover, a menu and the box of a text area with actions (`.glass-textarea-wrap`) give their controls the card's values, and glass on glass the deeper ones: a list or an accordion in a card, a card in an accordion's item. Each glass surface sets `--gl-in-glass-well`, `--gl-in-glass-raised`, `--gl-in-glass-scrim` and `--gl-in-glass-control-text` on what lies in it, and the surfaces within take them; inherited, so GlassKit sees glass on glass through slots and shadow roots too. A bare list (`.glass-list--bare`) and a list of tiles have no glass of their own and take what lies around them. A modal and a sheet keep the dialog's values wherever they stand in the document. Accent text keeps its colour on the other glass. Hooks for a page's own values: `--gl-ctx-segmented-bg`, `--gl-ctx-segmented-active-bg`, `--gl-ctx-btn-tertiary-bg`, `--gl-ctx-badge-bg`, `--gl-ctx-state-scrim`, `--gl-ctx-control-text`, `--gl-ctx-text-muted` (the muted text of list and tree rows, since 1.45.0), `--gl-ctx-control-backdrop`. Never lighten these controls by hand on a card; mark the card instead.
 
 ```html
 <section class="pane">                          <!-- glass of the page's own -->
@@ -896,7 +912,7 @@ Full-width buttons (56px height) with three variants and size modifiers.
 | `.glass-btn--lg` | 64px height |
 | `.glass-btn--auto` | Width: auto instead of 100% |
 | `.glass-btn--icon` | Square, as wide as it is high, at each size and density — for an icon alone; name it with `aria-label` (since 1.42.0) |
-| `.glass-icon--fill` | On the `<svg>`: deliberately filled icon (e.g. brand logos) |
+| `.glass-icon--fill` | On the `<svg>`: a deliberately filled icon (a brand logo, a solid icon) in any variant |
 
 **Important:** Buttons default to `width: 100%`. Use `--auto` for inline/auto-width buttons.
 
@@ -908,7 +924,7 @@ Full-width buttons (56px height) with three variants and size modifiers.
 
 **Primary background (since 1.32.0):** `--gl-btn-primary-bg` replaces the whole background of `--primary` (unset: the gradient from `--gl-color-primary` over `-mid` to `-dark`), as `--gl-toggle-track-bg-checked` and `--gl-radio-bg-checked` do for toggle and radio. It is how a product keeps white text with AA: start the gradient darker (recipe in section 2, Role Colors). Never darken `--gl-color-primary` for that — it also draws focus rings, borders and the accent as text. The label and icons stay in `--gl-color-on-primary`.
 
-**Icons:** Button SVGs need **no inline `fill`/`stroke` attributes** – GlassKit styles them automatically: outline style (`fill: none; stroke: currentColor; stroke-width: 2`, round caps/joins) as the default, `--secondary`/`--tertiary` use their icon tokens, `--primary` renders icons filled. For deliberately filled icons (e.g. brand logos like the GitHub mark) add `glass-icon--fill` to the `<svg>`.
+**Icons:** Button SVGs need **no inline `fill`/`stroke` attributes** – GlassKit styles them automatically: outline style (`fill: none; stroke: currentColor; stroke-width: 2`, round caps/joins) as the default, `--secondary`/`--tertiary` use their icon tokens, `--primary` takes `--gl-icon-on-primary`. For deliberately filled icons (e.g. brand logos like the GitHub mark, a solid play triangle) add `glass-icon--fill` to the `<svg>`. Until 1.45.0 `--primary` filled its icons, so an open line vanished: a plus was not there, an arrow was a small triangle. **Check solid icons in primary buttons when you update:** one without the class now shows as an outline. An svg with a `fill` attribute of its own other than `none` on the `<svg>` itself stays solid there; a `fill` on the shapes inside stays theirs, but the stroke is drawn as well — add the class.
 
 **Links as buttons:** `.glass-btn` also works on `<a>` elements – anchors render as `inline-flex` with `text-decoration: none`, so `--auto` shrink-wraps exactly like on a real `<button>`.
 
@@ -1129,10 +1145,10 @@ dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeDialog(); })
 
 While a modal dialog is open everything outside it is inert — a toast shown then is neither clickable nor announced; give feedback inside the dialog. Wider dialogs (forms, tables): `.my-dialog { --gl-modal-max-width: 560px; }`.
 
-**Blur behind the dialog (since 1.25.0).** The dimmer of `.glass-modal-overlay` and `.glass-sheet-overlay` blurs with `--gl-blur-overlay` where set, else with `--gl-blur-soft`. The surface presets set the blur tokens to 0 but not this one, so `:root { --gl-blur-overlay: 8px; }` keeps a blurred dimmer on a page without glass.
+**Blur behind the dialog (since 1.25.0).** The dimmer of `.glass-modal-overlay` and `.glass-sheet-overlay` blurs with `--gl-blur-overlay` where set, else with `--gl-blur-soft`. The surface presets set the blur tokens to 0 but not this one, so `:root { --gl-blur-overlay: 8px; }` keeps a blurred dimmer on a page without glass. Under `prefers-reduced-transparency: reduce` it goes too (since 1.45.0).
 
 
-**The whole window (since 1.43.0).** `.glass-modal-overlay--media` and `.glass-modal--media` show a picture or a document large: the window less its safe areas, `--gl-modal-media-scrim` (black at 88 % in both themes), no card; text, surfaces, edges and icons take their dark values inside, so a page's controls read there in the light theme too. Every modal's head may hold `.glass-modal__heading` (the title and `.glass-modal__meta`, one muted line), `.glass-modal__head-actions` and `.glass-modal__close` (40px, round); in `--media` the head is a bar. The body centres its content with auto margins and fits a picture whole.
+**The whole window (since 1.43.0).** `.glass-modal-overlay--media` and `.glass-modal--media` show a picture or a document large: the window less its safe areas, `--gl-modal-media-scrim` (black at 88 % in both themes), no card; text, surfaces, edges and icons take their dark values inside, so a page's controls read there in the light theme too, and so does a menu, a popover or a tooltip opened there (since 1.45.0). Every modal's head may hold `.glass-modal__heading` (the title and `.glass-modal__meta`, one muted line), `.glass-modal__head-actions` and `.glass-modal__close` (40px, round); in `--media` the head is a bar. The body centres its content with auto margins and fits a picture whole.
 
 ```html
 <dialog class="glass-modal-overlay glass-modal-overlay--media">
@@ -1194,7 +1210,7 @@ toast.showPopover();
 toast.classList.add('is-visible');
 ```
 
-**A ground of its own (since 1.42.0).** A toast floats over whatever the page shows; its glass alone let a light picture through, and the white text read 1.3:1 there. The glass now lies on `--gl-toast-ground`, unset `--gl-color-bg-dark` at 80 %. `--gl-toast-bg` replaces the whole background, glass and ground.
+**A ground of its own (since 1.42.0).** A toast floats over whatever the page shows; its glass alone let a light picture through, and the white text read 1.3:1 there. The glass now lies on `--gl-toast-ground`, unset `--gl-float-ground`, the ground of everything that floats since 1.45.0: `--gl-color-bg-dark` at 92 % (80 % before). `--gl-toast-bg` replaces the whole background, glass and ground.
 
 ---
 
@@ -1711,7 +1727,7 @@ iOS-style grouped settings list. Items can carry a leading icon, a title with op
 | `.glass-list__value` | Muted text inside `.glass-list__trailing` (e.g. file size) |
 | `.glass-list__title-row` | Holds `.glass-list__title` and `.glass-list__title-trailing` — a badge, a mark —, which moves under the title where the row is too narrow (since 1.35.0) |
 | `.glass-list__extra` | Below the subtitle: a link ("Undo"), a line of chips (since 1.35.0) |
-| `.glass-list__item.is-selected` | The chosen row of a list beside its detail (since 1.34.0): a pill of raised glass inside the row (`--gl-list-item-selected-bg`, unset `--gl-surface-4`), the title semibold, the icon in the accent. Put `aria-current="true"` on the row (`aria-selected` in a listbox). Hover and press leave it as it is; the keyboard ring stays around the row |
+| `.glass-list__item.is-selected` | The chosen row of a list beside its detail (since 1.34.0): a pill inside the row, of smoked glass with a rim in the dark theme (since 1.45.0) and of raised glass in the light one (`--gl-list-item-selected-bg`, unset `--gl-selected-bg`, else `--gl-surface-4`), the title semibold, the icon in the accent. Put `aria-current="true"` on the row (`aria-selected` in a listbox). Hover and press leave it as it is; the keyboard ring stays around the row |
 | `.glass-list__item.is-flash` | A 1.2s flash for an item that changed elsewhere — on another device, by an undo — so the eye finds it; tinted by `--gl-flash-color` (unset: the primary at 30 %), none under `prefers-reduced-motion` (since 1.32.0). Take the class off on `animationend`; GlassKit Elements' `highlight()` sets it |
 
 **Notes:**
@@ -1814,7 +1830,7 @@ Anchored dropdown / menu container. Wrap a trigger button and a `.glass-popover`
 | Class | Description |
 |---|---|
 | `.glass-popover-anchor` | Positioning context — wraps trigger + popover; never wider than its place (since 1.42.0), so a one-line trigger with an ellipsis shrinks with it |
-| `.glass-popover` | Floating glass surface, hidden until `.is-open` |
+| `.glass-popover` | Floating glass surface, hidden until `.is-open`; its glass lies on `--gl-float-ground` (since 1.45.0), so its text reads over any content |
 | `.glass-popover.is-open` | Visible state — fade + scale animation |
 | `.glass-popover--top` | Opens upward (above the trigger) |
 | `.glass-popover--start` | Aligns left edge with trigger |
@@ -1953,7 +1969,7 @@ A plain `<table>` on glass (since 1.14.0): hairline rows, a muted header, number
 - **Sorting shows a state, it does not sort.** A click on `__sort` flips the `th`'s `aria-sort` and the page sorts the rows (often on the server); every other sortable `th` gets `aria-sort="none"`.
 - **The sticky header sticks to the wrap, not the page.** With `--sticky` the wrap is the scroller in both directions; set `--gl-table-max-height` to what the page leaves, e.g. `calc(100dvh - 160px)` below a header bar. The header cells draw their bottom line as an inset shadow, so it stays with them while the rows scroll below. Never put `position: sticky` on `th` inside a plain `.glass-table-wrap`: its `overflow-x: auto` makes it a scroll container in both directions, and the header sticks to a box that never scrolls vertically.
 - **Cards** (`--list`): toggle it below a width — measured on the table's container, not the viewport — and drop `--sticky` meanwhile. Each cell needs `data-label` (empty for the actions); the labels are generated content without a text of their own, so a screen reader does not hear the column twice. The header stays for assistive technology, hidden from view; since the cards change the table's `display`, give the parts explicit roles (`table`, `rowgroup`, `row`, `columnheader`, `cell`), or some browsers drop the table semantics.
-- **Tokens:** `--gl-table-cell-padding` (`9px 10px`), `--gl-table-header-padding` (`8px 10px`), `--gl-table-max-height` (`60vh`) and `--gl-table-header-bg`, the surface of the sticky header and of the actions while the table scrolls (unset: the theme's middle background at 94 %). Since 1.42.0 `--gl-table-sticky-bg`, `--gl-table-select-width` and `--gl-table-selected-bg`.
+- **Tokens:** `--gl-table-cell-padding` (`9px 10px`), `--gl-table-header-padding` (`8px 10px`), `--gl-table-max-height` (`60vh`) and `--gl-table-header-bg`, the surface of the sticky header and of the actions while the table scrolls (unset: the theme's middle background at 94 %, opaque on solid and tint surfaces since 1.45.0). Since 1.42.0 `--gl-table-sticky-bg`, `--gl-table-select-width` and `--gl-table-selected-bg`.
 - **A fixed first column and rows to choose (since 1.42.0).** `--sticky-first` on the table and `.glass-table-frame--sticky-first` on the frame keep the column that names the rows in view; the page sets `--scrolls` as for the actions. `.glass-table__select` cells hold a `.glass-checkbox` each, the header's one for all rows (`indeterminate` while only some are chosen), and `.is-selected` marks a chosen row. The page keeps the set of chosen rows; `<glk-table selectable>` does it, with Shift for a range.
 
 ```html
@@ -2137,7 +2153,7 @@ Show: remove `hidden`, force a reflow (`void overlay.offsetHeight`), add `.is-ac
 | `.glass-sheet__head` > `__leading`, `__heading` (`__eyebrow` + `__title` + `__subtitle`), `__trailing`, `__close` | The head (since 1.35.0): a chip or mark before the title, a short line above it, a badge after it, a round 32px glass close button (44px target) at its end; a title alone in `__head` stands as before. Since 1.36.0 `__subtitle` holds a badge or a line below the title, `--gl-sheet-close-size`, `--gl-sheet-close-icon-size` and `--gl-sheet-close-icon-stroke` (32px, 16px, 2) resize the × and its glyph, and `__head[hidden]` takes no room (it kept 8px) |
 | `.glass-sheet-overlay--start` / `--end` | The panel at that side (since 1.35.0): full height less `--gl-sheet-side-inset` (16px), `--gl-sheet-side-width` (440px), card corners, slides in from the side (mirrored in RTL), no grip, actions side by side. `--gl-sheet-side-inset-block-start` and `-block-end` (since 1.36.0) set top and bottom on their own, below a fixed bar. Since 1.42.0 the head and the actions stay at the panel's ends and the body scrolls between them |
 | `--gl-sheet-bottom-inset`, `--gl-sheet-bottom-width` | A sheet from below may float (since 1.44.0): that far from the overlay's sides and foot, its lower corners rounded as its upper ones, at most `--gl-sheet-bottom-width` (560px) wide. Unset, the sheet stays as it was. `.glass-split` sets both for its detail column |
-| `.glass-sheet-overlay--modeless` | No scrim, no blur, only the panel takes the pointer — open the dialog with `show()`; the page stays usable and later modals lie above it. `--gl-sheet-z-index` (1000) |
+| `.glass-sheet-overlay--modeless` | No scrim, no blur, only the panel takes the pointer — open the dialog with `show()`; the page stays usable and later modals lie above it. Nothing dims the page, so the panel lies on `--gl-float-ground` (since 1.45.0). `--gl-sheet-z-index` (1000) |
 | `.glass-sheet-overlay--contained` | With `show()`: placed against the nearest positioned ancestor — a pane with `position: relative` — instead of the window; the side inset measures from that box, and from below the panel rises no higher than 88 % of it (since 1.42.0). A `showModal()` dialog lies in the top layer and keeps the window |
 | `--gl-sheet-bg` | Replaces the panel's surface (since 1.35.0). In dark mode the glow starts at `--gl-dialog-glow-top`, and controls on it take the dialog values (see the tokens in section 2) |
 
@@ -2156,7 +2172,7 @@ Show: remove `hidden`, force a reflow (`void overlay.offsetHeight`), add `.is-ac
 
 **From below too (since 1.43.0):** the head and the actions of a sheet from below stay at the panel's ends and `.glass-sheet__body` scrolls between them, also with `--contained`; the grip stays at the top. Content outside a `__body` still scrolls with the panel.
 
-**The body holds what is positioned in it (since 1.44.4).** `.glass-sheet__body` and `.glass-modal__body` are `position: relative`, so absolutely positioned parts inside them — visually hidden texts (a field's name with `label-hidden`, live regions), the inputs laid over the boxes of checkbox, radio and toggle — stand against the body, not the panel. Before, far down a long form they gave the panel a scroll range of its own, and past the body's end the title scrolled out of view. A part of your own inside the body with `position: absolute` and offsets is placed against the body too. A scrolling pane of your own around a form needs the same: `position: relative` on the pane.
+**The body holds what is positioned in it (since 1.44.4).** `.glass-sheet__body` and `.glass-modal__body` are `position: relative`, so absolutely positioned parts inside them — visually hidden texts (a field's name with `label-hidden`, live regions), the inputs laid over the boxes of checkbox, radio and toggle — stand against the body, not the panel. Before, far down a long form they gave the panel a scroll range of its own, and past the body's end the title scrolled out of view. A part of your own inside the body with `position: absolute` and offsets is placed against the body too. Since 1.45.0 `.glass-table-wrap` does the same, and toggle, checkbox and radio hold their input themselves, so it scrolls with its box in any pane. A split's body has no position on purpose: a contained sheet in it stands against the pane and stays in view while the body scrolls, so do not set `position: relative` there. A scrolling pane of your own around a form still needs `position: relative` for the hidden texts.
 
 ---
 
@@ -2285,7 +2301,7 @@ A short name or hint for a control on hover and focus (since 1.32.0): an icon-on
 
 | Class | Description |
 |---|---|
-| `.glass-tooltip` | The tooltip: 13px medium text in `--gl-tooltip-color` (unset: the text colour) on `--gl-tooltip-bg` (unset: the theme's dark background at 94 %, blurred), wrapping at `--gl-tooltip-max-width` |
+| `.glass-tooltip` | The tooltip: 13px medium text in `--gl-tooltip-color` (unset: the text colour) on `--gl-tooltip-bg` (unset: the theme's middle background at 80 %, blurred; opaque on solid and tint surfaces since 1.45.0), wrapping at `--gl-tooltip-max-width` |
 | `.glass-tooltip[popover]` | In the top layer, `position: fixed` where the script puts it; fades in and out |
 
 - **The behaviour is the script's**, all of it in `<glk-tooltip>`: shown on hover after a short delay (400ms) and at once on keyboard focus; on touch only after a long press, never on a tap; hidden on blur, on a press and on Escape — the focus stays, a dialog around stays open; the pointer may move from the control onto the tooltip without it closing (WCAG 1.4.13).
@@ -2333,7 +2349,7 @@ A list of actions behind a button (since 1.32.0): the overflow menu of a header,
 
 | Class | Description |
 |---|---|
-| `.glass-menu` | The panel, `role="menu"`, named by its button; 180–320px wide, scrolls past `min(70vh, 480px)` |
+| `.glass-menu` | The panel, `role="menu"`, named by its button; 180–320px wide, scrolls past `min(70vh, 480px)`; on `--gl-float-ground` as the popover (since 1.45.0) |
 | `.glass-menu[popover]` | In the top layer, `position: fixed` where the script puts it; scales and fades in |
 | `.glass-menu__item` | An item, 40px high: tinted on hover and `:focus`, a ring on `:focus-visible` — `.is-focused` / `.is-focus-visible` for a script that marks the focus itself |
 | `.glass-menu__item--danger` | Destructive: the error colour |
@@ -2399,7 +2415,7 @@ Levels that open and close (since 1.32.0): the structure of an app, menus with s
 | `.glass-tree` | The container, `role="tree"` with a name |
 | `.glass-tree__row` | An item's row, at least `--gl-tree-row-height` (36px) high, indented by (`--gl-tree-level` − 1) × `--gl-tree-indent`; set the level per row, 1 at the top |
 | `.glass-tree__row.is-expanded` | Open: the twisty turns down |
-| `.glass-tree__row.is-selected` | Chosen: raised glass like the active row of a sidebar, semibold, its icon in the accent |
+| `.glass-tree__row.is-selected` | Chosen: the look of a chosen list row and of the active row of a sidebar, smoked glass in the dark theme (since 1.45.0), raised glass in the light one (`--gl-tree-selected-bg` for a surface of its own); semibold, its icon in the accent |
 | `.glass-tree__row.is-leaf` | Without children: the twisty keeps its room, hidden |
 | `.glass-tree__row.is-loading` | Children on their way: the twisty turns into a small spinner (`aria-busy="true"` on the item) |
 | `.glass-tree__row.is-error` | Children that could not load: a "!" in the error colour in place of the twisty (since 1.32.0). Close the item, put the reason into its description (`aria-description`) and announce it; opening the item again tries once more |
@@ -3275,7 +3291,7 @@ Key points:
 11. **Droplet needs its module** – `--droplet` on a tab bar or segmented row does nothing until `glasskit-droplet.js` attaches (`attachDroplets()`); recommend both together, and leave the `data-droplet*` attributes and the `--gl-droplet-left/-right/-top/-bottom` properties to the module. The timing tokens (`--gl-droplet-duration` and the rest, since 1.32.0) are the project's to set.
 12. **One navigation, every layout** – a sidebar, an icon rail and a top bar are the tab bar with `--vertical`, `--rail` and `--top` (since 1.32.0). Keep one set of items and switch the modifiers; mark the open view with `aria-current="page"` and name the `<nav>`.
 13. **Top-layer panels need a script** – `.glass-popover[popover]`, `.glass-tooltip` and `.glass-menu` are drawn by GlassKit and placed by script (`gkPlace()` in 3.25); the keyboard of menu and tree is script as well (since 1.32.0). GlassKit Elements brings both.
-14. **A scrolling pane of your own is `position: relative`** – an `overflow: auto` box around a form that is not GlassKit's own body (a sheet's and a modal's are since 1.44.4). Visually hidden texts and the inputs over the boxes of checkbox, radio and toggle are absolutely positioned; with a static pane they stand against the next positioned ancestor and give it a scroll range of its own past the pane's end.
+14. **A scrolling pane of your own is `position: relative`** – an `overflow: auto` box around a form that is not GlassKit's own (a sheet's and a modal's body and a table's wrap are positioned, a split's pane clips). Visually hidden texts are absolutely positioned; in a static pane they stand against the next positioned ancestor and give it a scroll range of its own past the pane's end. A bar of your own that sticks above controls takes `z-index: 2` or more: the inputs over the boxes of checkbox, radio and toggle lie at 1.
 
 ### ❌ Common Mistakes
 
@@ -3292,6 +3308,9 @@ Key points:
 | Putting `glass-list` inside `glass-popover` without `--bare` | Add `.glass-list--bare` to strip the double glass surface |
 | JS function named `togglePopover()` | Rename to `gkTogglePopover()` or similar to avoid native API clash |
 | A panel scrolls on past its scrolling body, title and all | Make the scrolling box `position: relative` (GlassKit's sheet and modal bodies are since 1.44.4) |
+| A click on a field or a row in a scrolled table or split switches a toggle or a checkbox elsewhere | Fixed in 1.45.0: the control holds its invisible input. Before, `position: relative` on the control or on the box that scrolls |
+| An icon in a primary button is missing, or a filled wedge | Since 1.45.0 icons are lines there too; an override that did this can go. Solid icons take `glass-icon--fill` |
+| A darker background of your own under the tab bar, a popover or a menu, so that they read over a picture or a document | Since 1.45.0 they lie on a ground, `--gl-color-bg-dark` at 92 %; `--gl-float-ground` or `--gl-tab-bar-ground` sets another |
 | `position: sticky` inside `.glass-bg` never sticks, the background scrolls a little on a wide, short window | Since 1.44.5 `.glass-bg` clips without scrolling; an `overflow: clip` of your own on it can go. On `<body>` the class keeps `overflow-x: hidden` — put it on a `<div>` around the content |
 | The shadow under a `--scroll` segmented row's chosen option ends at the row's edge | Set `data-fits` on the row while every option fits (GlassKit Elements does, since 1.44.5) |
 | Putting `.is-open` on the trigger button instead of `.glass-popover` | The state class belongs on the popover element |

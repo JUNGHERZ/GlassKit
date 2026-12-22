@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.44.5-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.45.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.44.5-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.45.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.45/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.45/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.44/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.45/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.44` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.45` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.44/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.45/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -267,7 +267,9 @@ The stylesheet draws the drop; `glasskit-droplet.js` is an optional module in th
 
 **Already on GlassKit?** This is the upgrade to take: one class per row and one import, the markup stays. In GlassKit Elements it is an attribute: `<glk-tab-bar floating droplet>`, `<glk-segmented droplet>`.
 
-The tab bar's active item can also stand on a capsule of its own, without the drop (since 1.27.0): `--gl-tab-bar-active-bg` and `--gl-tab-bar-active-shadow` draw it, `--gl-tab-bar-spotlight-opacity: 0` turns the spotlight off, `--gl-tab-bar-active-glow: none` the glow on the icon. Where they are set, the drop takes the same surface. The chosen segmented option has the same hooks since 1.28.0: `--gl-segmented-active-bg`, `--gl-segmented-active-shadow` and `--gl-segmented-active-color`, for the option and its drop alike.
+The tab bar's active item can also stand on a capsule of its own, without the drop (since 1.27.0): `--gl-tab-bar-active-bg` and `--gl-tab-bar-active-shadow` draw it, `--gl-tab-bar-spotlight-opacity: 0` turns the spotlight off, `--gl-tab-bar-active-glow: none` the glow on the icon. Where they are set, the drop takes the same surface; unset, the drop and the active row of a sidebar lie on smoked glass with a rim in the dark theme (`--gl-selected-bg`, `--gl-selected-shadow`, since 1.45.0), as the chosen row of a list and a tree does. The chosen segmented option has the same hooks since 1.28.0: `--gl-segmented-active-bg`, `--gl-segmented-active-shadow` and `--gl-segmented-active-color`, for the option and its drop alike.
+
+**Over any content (since 1.45.0).** A tab bar always has the page's content under it, a white document or a dark photo. Its glass lies on a ground, `--gl-color-bg-dark` at 92 %, so its labels read over any of it, and so do popover, menu, toast, a modeless sheet and a dragged row. `--gl-float-ground` sets the ground for all of them, `--gl-tab-bar-ground` for the bar alone; `transparent` leaves the clear glass.
 
 **Icons of any kind (since 1.28.0).** Tab bar, accessory and segmented control colour their icon box, and an SVG strokes in `currentColor`: an icon font such as Material Icons, an `<img>` mask or a custom element in `.glass-tab-bar__icon` or `.glass-segmented__icon` follows every state, the lens of the drop and the drag. `.glass-segmented--icons` makes a row of icons alone, a light / dark / auto switch for instance.
 
@@ -501,7 +503,7 @@ Each surface takes the colour the glass shows over the theme's middle background
 
 GlassKit Elements carries the attribute into its shadow roots, as it does with `data-theme`.
 
-A page with a background of its own — a brand colour, a photo, a pattern — takes `data-surface="tint"` instead (since **1.25.0**). The surfaces in the flow of the page become see-through tints of the text colour, nothing blurred, so a field on a card stays as see-through as the card. What lies over other content (modal, sheet, popover, toast, the tab bars) and the secondary button keep the solid values, which come from `--gl-color-bg-mid` — set it to a colour of your brand:
+A page with a background of its own — a brand colour, a photo, a pattern — takes `data-surface="tint"` instead (since **1.25.0**). The surfaces in the flow of the page become see-through tints of the text colour, nothing blurred, so a field on a card stays as see-through as the card. What lies over other content (modal, sheet, popover, menu, toast, the tab bars) and the secondary button keep the solid values, which come from `--gl-color-bg-mid` — set it to a colour of your brand:
 
 ```html
 <html data-theme="dark" data-surface="tint">
@@ -512,6 +514,14 @@ A page with a background of its own — a brand colour, a photo, a pattern — t
 ```
 
 Both presets set the blur tokens to 0 but leave `--gl-blur-overlay` alone: set it to keep a blurred dimmer behind dialogs.
+
+**Reduced transparency (since 1.45.0).** Whoever asked the system for less transparency (macOS "Reduce transparency", Windows "Transparency effects" off) gets the solid surfaces by itself, on every page and in both themes, as animations stop under `prefers-reduced-motion`. A page with `tint` turns solid as well, and a `--gl-blur-overlay` of its own goes too. Set `--gl-color-bg-mid` to your page's ground, since the opaque surfaces are mixed over it. A page that answers the setting itself, or has to keep its glass, says so on `<html>`:
+
+```html
+<html data-theme="dark" data-surface="glass">
+```
+
+Chromium reports the setting; Firefox has it behind a preference and Safari does not know it yet, so there the glass stays.
 
 ### Printing
 
@@ -557,9 +567,14 @@ All visual values are controlled via CSS Custom Properties:
 --gl-color-primary-fill   /* flat accent fills that carry text: chosen day, current step; defaults to the primary */
 --gl-color-text           /* Text color */
 --gl-color-text-muted     /* Secondary text */
+--gl-color-text-muted-on-glass   /* dark: muted text of list and tree rows on glass; unset in the light theme (since 1.45.0) */
 
 /* Glass surfaces (gradations) */
 --gl-surface-1 … --gl-surface-5
+--gl-selected-bg, --gl-selected-shadow   /* dark: smoked glass with a rim for the chosen row of a list and a tree, the active row of a sidebar, the drop of a tab bar and the ground of its spotlight; unset in the light theme (since 1.45.0) */
+--gl-float-ground         /* what floats lies on it: tab bar, accessory, popover, menu, toast, a modeless sheet, a dragged row; unset: --gl-color-bg-dark at 92 %, transparent leaves the clear glass (since 1.45.0) */
+--gl-ground-opacity       /* 100% with data-surface: tooltip, what floats, sticky head and foot of a table; unset 80, 92 and 94 % (since 1.45.0) */
+--gl-droplet-saturate     /* how much a drop saturates what lies behind it; unset 1.6, 1 with data-surface (since 1.45.0) */
 
 /* Blur */
 --gl-blur                 /* 24px – default */
@@ -584,7 +599,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-shadow-card
 --gl-inset-strong
 
-/* Gloss – off with data-surface="solid" */
+/* Gloss – off with data-surface="solid" and under prefers-reduced-transparency */
 --gl-gloss-card           /* highlight on the top edge of the glow card */
 --gl-gloss-modal          /* the same on the modal */
 --gl-gloss-progress       /* sheen on the progress fill */
@@ -604,7 +619,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-list-title-white-space     /* nowrap, or normal to wrap list titles */
 --gl-list-subtitle-white-space  /* nowrap, or normal to wrap list subtitles */
 --gl-list-subtitle-lines        /* clamp of __subtitle--wrap, 3; none = all */
---gl-blur-overlay               /* blur behind dialogs; unset: --gl-blur-soft; kept by the surface presets */
+--gl-blur-overlay               /* blur behind dialogs; unset: --gl-blur-soft; kept by the surface presets, off under prefers-reduced-transparency */
 --gl-toggle-track-bg            /* toggle track when off; unset: --gl-surface-2 (…-checked: the primary gradient) */
 --gl-radio-bg, --gl-radio-bg-checked, --gl-radio-border, --gl-radio-border-checked
 --gl-radio-dot-size             /* 10px */
@@ -612,12 +627,13 @@ All visual values are controlled via CSS Custom Properties:
 --gl-textarea-field-sizing      /* fixed; content lets text areas grow with their text */
 --gl-input-picker-icon          /* none hides Chromium's picker button of date and time fields */
 --gl-tab-bar-active-color       /* icon and label of the active tab; unset: --gl-color-primary-text */
---gl-tab-bar-active-bg          /* capsule behind the active tab; unset: none (also the drop's surface) */
+--gl-tab-bar-active-bg          /* capsule behind the active tab, the surface of the drop and of a sidebar's active row; unset: --gl-selected-bg in the dark theme, on the docked bar none */
 --gl-tab-bar-active-shadow      /* its shadow; unset: none */
 --gl-tab-bar-spotlight-opacity  /* 1; 0 turns the floating bar's spotlight off */
 --gl-tab-bar-active-glow        /* glow on the active icon; none turns it off */
---gl-tab-bar-color              /* icon and label of the inactive tabs; unset: --gl-icon-muted */
---gl-tab-bar-hover-color        /* … of a hovered tab; unset: --gl-icon-default */
+--gl-tab-bar-color              /* icon and label of the inactive tabs; unset: --gl-icon-default and the muted text (--gl-icon-muted before 1.45.0) */
+--gl-tab-bar-hover-color        /* … of a hovered tab; unset: --gl-icon-strong and the text colour */
+--gl-tab-bar-ground             /* what the bar's glass lies on; unset: --gl-float-ground (since 1.45.0) */
 --gl-tab-bar-label-size         /* 10px */
 --gl-tab-bar-z-index            /* 900; fixed bar and floating dock */
 --gl-tab-bar-rail-width         /* 72px; the icon rail */
@@ -636,14 +652,14 @@ All visual values are controlled via CSS Custom Properties:
 --gl-droplet-lift, -lift-duration, -settle-duration, -settle-easing           /* its squash and spring back */
 --gl-droplet-lens-duration, -lens-easing                                      /* the item below it growing */
 --gl-tooltip-max-width          /* 240px */
---gl-tooltip-bg, --gl-tooltip-color   /* unset: the theme's dark background, the text colour */
+--gl-tooltip-bg, --gl-tooltip-color   /* unset: the theme's middle background at 80 %, the text colour */
 --gl-tooltip-offset             /* 8px; the distance GlassKit Elements keeps from the control */
 --gl-tooltip-hint-color         /* the second line, .glass-tooltip__hint; unset muted text */
 --gl-tree-indent                /* 20px per level */
 --gl-tree-row-height            /* 36px */
 --gl-tree-icon-size             /* 18px; the icon field and its SVG — 28px for a tinted chip */
 --gl-list-item-divider-inset    /* where a list row's divider starts; unset after the icon, or at the padding */
---gl-list-item-selected-bg      /* the pill of the chosen list row; unset --gl-surface-4 */
+--gl-list-item-selected-bg      /* the pill of the chosen list row; unset --gl-selected-bg (dark), --gl-surface-4 (light) */
 --gl-list-item-selected-inset / -radius / -shadow / -color / -weight   /* the chosen row's pill and title; 0, 0, none: a flat tint */
 --gl-list-leading-width         /* 28px, 40px with --lg: the leading box, for a time and a chip */
 --gl-avatar-size / --gl-avatar-font-size   /* an avatar's size and its initials; in a list's leading box 28px, 40px with --lg */
@@ -980,7 +996,7 @@ Toast Modifiers:
   .glass-toast--success / --error / --warning
   .glass-toast__action / __close   (offer with a button)
   --gl-toast-top                   (distance from the top)
-  --gl-toast-ground / --gl-toast-bg   (what its glass lies on / its whole background; since 1.42.0)
+  --gl-toast-ground / --gl-toast-bg   (what its glass lies on, unset --gl-float-ground / its whole background; since 1.42.0)
 
 Modal:
   .glass-modal__action--primary / --danger
@@ -1141,6 +1157,7 @@ Tab Bar – Floating:
   .glass-tab-bar__accessory--accent / --success / --error
   --gl-tab-bar-active-bg / -shadow · --gl-tab-bar-spotlight-opacity · --gl-tab-bar-active-glow
   --gl-tab-bar-color / -hover-color · --gl-tab-bar-label-size · --gl-tab-bar-z-index
+  --gl-tab-bar-ground / --gl-float-ground   (what the bar / everything that floats lies on; since 1.45.0)
   --gl-tab-bar-icon-size · --gl-tab-bar-item-radius · --gl-tab-bar-active-weight
   --gl-tab-bar-item-padding-x · --gl-tab-bar-floating-sink   (narrower items; the reach into a bottom safe area)
   --gl-droplet-duration / -easing / -trail-duration / -trail-delay / -trail-easing / -lift / -lift-duration / -settle-duration / -settle-easing / -lens-duration / -lens-easing

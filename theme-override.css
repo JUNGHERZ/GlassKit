@@ -179,7 +179,13 @@
    einer Seitenschublade (z-index 101), und eine gewählte
    Segmentwahl-Option in der Markenfarbe — ihr Tropfen nimmt
    dieselbe Fläche. Wer die inaktive Farbe heller setzt als
-   --gl-icon-default, setzt die Hover-Farbe mit.
+   --gl-icon-strong, setzt die Hover-Farbe mit.
+
+   Seit 1.45.0 liegt die Leiste auf einem Grund, damit ihre Labels
+   über jedem Inhalt lesbar bleiben: --gl-color-bg-dark zu 92 %.
+   --gl-tab-bar-ground setzt einen anderen, --gl-float-ground den
+   für alles, was schwebt (Leiste, Popover, Menü, Toast,
+   nicht-modales Sheet); transparent lässt das klare Glas.
    ============================================================ */
 
 /*
@@ -188,6 +194,7 @@
   --gl-tab-bar-hover-color:      var(--gl-color-text);
   --gl-tab-bar-label-size:       12px;
   --gl-tab-bar-z-index:          100;
+  --gl-tab-bar-ground:           var(--gl-color-bg-dark);
   --gl-segmented-active-bg:      var(--gl-color-primary);
   --gl-segmented-active-color:   var(--gl-color-on-primary);
 }
@@ -338,8 +345,9 @@
    Eine sortierbare Liste der Seite, deren Griff (18px) vor dem
    Icon (28px) steht: die Trennlinien beginnen unter dem Text statt
    am Innenabstand. Die gewählte Zeile einer Liste neben ihrem
-   Editor bekommt eine kräftigere Fläche, und der Baum zeigt
-   getönte 28px-Chips statt 18px-Icons.
+   Editor bekommt im hellen Theme eine kräftigere Fläche (im dunklen
+   liegt sie seit 1.45.0 auf Rauchglas, --gl-selected-bg), und der
+   Baum zeigt getönte 28px-Chips statt 18px-Icons.
    ============================================================ */
 
 /*
@@ -347,8 +355,10 @@
   --gl-list-item-divider-inset:  90px;
 }
 :root {
-  --gl-list-item-selected-bg:    var(--gl-surface-5);
   --gl-tree-icon-size:           28px;
+}
+[data-theme="light"] {
+  --gl-list-item-selected-bg:    var(--gl-surface-5);
 }
 */
 

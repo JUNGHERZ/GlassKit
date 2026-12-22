@@ -7,6 +7,64 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.45.0] – 2026-12-22
+
+### Added
+
+- **The system's wish for less transparency is honoured.** Whoever turned on "Reduce transparency" on macOS or turned off "Transparency effects" on Windows still got every pane see-through and blurred. Under `prefers-reduced-transparency: reduce` a page now takes the look of `data-surface="solid"` by itself, in both themes and in nested ones, without setting anything. A page with `data-surface="tint"` turns solid as well, and a blur behind dialogs (`--gl-blur-overlay`) goes too. The reader's wish wins over a page's own see-through values, which without their blur would read worse than the glass did. `data-surface="glass"` on `<html>` keeps the glass, for a page that answers the setting itself. GlassKit Elements follows by inheritance. ([#43](https://github.com/JUNGHERZ/GlassKit/issues/43))
+- **Tokens for what is chosen and for muted text on glass:** `--gl-selected-bg` and `--gl-selected-shadow`, the look of a chosen row and of a tab bar's drop in the dark theme; `--gl-color-text-muted-on-glass`, the muted text of list and tree rows on glass, with the hook `--gl-ctx-text-muted`. ([#44](https://github.com/JUNGHERZ/GlassKit/issues/44))
+- **`--gl-float-ground` and `--gl-tab-bar-ground`:** what the glass of everything that floats lies on, and that of the tab bar alone, on the page or on one element. `transparent` leaves the clear glass, for a page that has nothing but its own background under them. ([#45](https://github.com/JUNGHERZ/GlassKit/issues/45))
+- **`--gl-ground-opacity` and `--gl-droplet-saturate`**, set by the solid and tint presets: the tooltip (80 % opaque on glass), the ground of what floats (92 %) and the sticky header and foot of a table (94 %) are fully opaque there, and a drop does not colour the bar behind it.
+
+### Fixed
+
+- **The tab bar and everything else that floats can be read over any content.** Their glass is a white tint over a blur, as bright as whatever lies under it. A tab bar always has foreign content under it: over a white document in the dark theme its inactive labels read 1.0:1 and the active one 1.8:1, over a dark photo in the light theme 2.2 and 1.2:1. The glass lies on a ground now, the issue's first suggestion: `--gl-color-bg-dark` at 92 %, where every label reads 4.5:1 over white in the dark theme. With the 70 % of the issue's example they read 2.4 to 4.0:1 there. The inactive tabs take stronger tones for it, on the page as well: the icon `--gl-icon-default`, the label the muted text, where both took `--gl-icon-muted`, 3.5:1 on the page. In the dark theme the spotlight of a floating bar shines on smoked glass, as the drop does. The accessory, a popover, a menu, a modeless sheet and the row a drag carries had the same fault and lie on the same ground, and so does the toast, whose ground was 80 % since 1.42.0. A sidebar and a rail that do not float stand beside the content and keep the clear glass. The tooltip and the sticky header of a table were legible over any content already. A modal and a sheet with its scrim keep their glass, since the scrim holds the content back: over white in the dark theme and over black in the light one their titles read 5.6:1 or more, but their text can fall to 3.5:1 and a modal's button to 2.7:1. ([#45](https://github.com/JUNGHERZ/GlassKit/issues/45))
+- **What is chosen can be read in the dark theme.** The chosen row of a list and a tree, the active row of a sidebar and the drop of a tab bar were raised glass, the brightest spot of the page: the accent label on the drop read 1.9:1, the second line of a chosen row 2.7 to 3.2:1. They lie on smoked glass with a rim now, and both read above 4.5:1. The second line, the value and the end of a list row and the end of a tree row take a stronger muted tone on glass, 4.9:1 where they read 3.7:1. The light in the drop is fainter in the dark theme, since it lies under the label. In the light theme the selection stays as it was. ([#44](https://github.com/JUNGHERZ/GlassKit/issues/44))
+- **Icons in the primary button are lines, as in the other variants.** `.glass-btn--primary` filled its icons and drew no stroke. An open line has no area to fill: a plus was not there, an arrow was a small triangle, a check a wedge. A solid icon takes `.glass-icon--fill`, which reaches a slotted svg as well now. An svg with a `fill` attribute of its own other than `none` stays solid. ([#42](https://github.com/JUNGHERZ/GlassKit/issues/42))
+- **The invisible input of toggle, checkbox and radio scrolls with its control.** It is laid over the box and was positioned against the next positioned box outside. In a scrolling box without a position of its own (a table that scrolls sideways, a split's body, a pane in a card) it stayed behind while the control scrolled away, invisible and taking the clicks on what had moved there. The control holds its input now, in any box that scrolls, and `.glass-table-wrap` holds what is positioned in its cells. The body of a split keeps no position of its own, which the issue suggested first: a contained sheet in it would scroll away with the content instead of staying in its pane. The columns of a table that stay while it scrolls lie at `z-index: 2`, so a control passing under them does not take their clicks. ([#41](https://github.com/JUNGHERZ/GlassKit/issues/41))
+- **Under `data-surface="tint"` a menu lets nothing through,** nor does the row a drag carries or the upper edge of a modal and a sheet in the dark theme. The page shone through them unblurred, while the other panels were opaque.
+- **A menu, a popover and a tooltip opened inside `.glass-modal--media` are dark in the light theme too.** Their text took the dark values set there and lay on the light theme's ground, white on white, since 1.43.0.
+
+### Compatibility
+
+- **What floats looks different.** In the dark theme a tab bar, a popover, a menu and a modeless sheet are smoked glass and let less of the content through; in the light theme you see it over dark content only. `--gl-float-ground: transparent` brings the clear glass back. The inactive tabs are stronger in both themes: `--gl-tab-bar-color: var(--gl-icon-muted)` with `--gl-tab-bar-hover-color: var(--gl-icon-default)` gives the paler ones, which [#19](https://github.com/JUNGHERZ/GlassKit/issues/19) had left as they were. `--gl-tab-bar-active-bg: none` takes the smoked glass away from under the spotlight, for a bar that turned the spotlight off. A darker background of your own under a bar, a popover or a menu can go.
+- **Check solid icons in primary buttons.** A closed shape without the class or a `fill` attribute on the svg shows as an outline now, a play triangle for example: add `class="glass-icon--fill"`. An svg whose shapes carry a fill of their own needs the class too, or it gets a stroke as well. A rule of your own that turned these icons into lines can go.
+- **The selection looks different in the dark theme.** `[data-theme="dark"] { --gl-selected-bg: initial; --gl-selected-shadow: initial; }` brings the raised glass back. Surfaces a page set itself (`--gl-list-item-selected-bg`, `--gl-tree-selected-bg`, `--gl-tab-bar-active-bg`) stay; look at them once more, as `--gl-selected-shadow` adds a rim to them unless their own shadow is set.
+- **Set `--gl-color-bg-dark` and `--gl-color-bg-mid` to your page's ground** if the page has a background of its own. What floats lies on the first; the opaque surfaces are mixed over the second, now also for readers with reduced transparency. A `blur()` of your own takes `var(--gl-blur-soft)` to go with the others.
+- **`position: relative` around controls that scroll,** the workaround of #41, can go. **Absolutely positioned parts of your own** in a table's wrap stand against the wrap now. A bar of your own that sticks above toggles, checkboxes or radios takes `z-index: 2` or more.
+- **Other muted text on a card keeps its tone,** 3.7:1 in the dark theme where the background is brightest; take `--gl-color-text-muted-on-glass` where it matters.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **The issue's case (#45):** the docked, the floating, the upright and the top bar, with and without the drop, the text's colour against the pixels behind its middle, before and after in all three engines:
+
+  | Text | Over | Before | After |
+  |---|---|---|---|
+  | Inactive label | white, dark theme | 1.0 | 6.7 – 7.4 |
+  | Inactive label | black, light theme | 2.1 – 2.3 | 4.8 – 4.9 |
+  | Inactive label | the page, dark theme | 2.4 – 3.6 | 8.0 – 9.1 |
+  | Inactive label | the page, light theme | 3.4 – 3.5 | 5.0 – 5.1 |
+  | Inactive icon | white, dark theme | 1.0 | 4.3 – 4.4 |
+  | Inactive icon | black, light theme | 2.2 – 2.5 | 4.4 – 4.5 |
+  | Active label, GlassKit's orange | white, dark theme | 1.8 – 2.0 | 4.5 – 7.1 |
+  | Active label, GlassKit's orange | black, light theme | 1.1 – 2.4 | 2.0 – 2.6 |
+
+  The active tab keeps your accent: GlassKit's own orange reads 2.2 to 2.6:1 in the light theme on the page as well, so a light theme sets `--gl-tab-bar-active-color` or `--gl-color-primary-text`, as [#19](https://github.com/JUNGHERZ/GlassKit/issues/19) settled. Over white in the dark theme the text of a popover, a menu, a modeless sheet and a dragged row went from 1.0:1 to 7.5:1 or more, their muted text to 4.5:1, a menu's "Delete" to 4.1:1.
+- **The issue's page (#44)** at 1440×700, the text's colour against the pixels behind its middle, before and after:
+
+  | Text | Chromium | WebKit | Firefox |
+  |---|---|---|---|
+  | Active tab's label on the drop | 1.89 → 7.14 | 2.30 → 7.18 | 2.37 → 7.18 |
+  | Chosen row, second line, on the page | 3.15 → 8.49 | 3.12 → 8.58 | 3.15 → 8.61 |
+  | Chosen row, second line, in a card | 2.74 → 7.35 | 2.69 → 7.27 | 2.74 → 7.35 |
+  | Chosen row, title, in a card | 4.20 → 8.89 | 4.15 → 8.78 | 4.21 → 8.92 |
+  | Other row, second line, in a card | 3.69 → 4.99 | 3.65 → 4.92 | 3.65 → 4.93 |
+
+- **Reduced transparency (#43):** on the docs and the showcase of GlassKit and of GlassKit Elements in both themes, shadow roots and pseudo-elements included, every element has the computed look it has under `data-surface="solid"`, a tint demo in the docs aside, which turns solid as described. Checked in Chromium and, with its preference switched on, in Firefox. WebKit does not know the media feature, and there nothing changes.
+- **The issue's case (#41):** scrolled by 150 px, the inputs of toggle, checkbox and radio stood that far from their controls in a table, a split and a pane; now 0 px in all seven cases in each engine, and 189 variants of the three controls keep every box.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every one of the 24,984 elements keeps its box in each engine, icons in primary buttons aside. In the light theme two pages with the kit's parts render pixel for pixel as before outside what floats, a drop on tint surfaces aside, which no longer deepens the colour behind it in Chromium.
+
+---
+
 ## [1.44.5] – 2026-12-17
 
 ### Fixed
@@ -1956,6 +2014,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.45.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.0
 [1.44.5]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.5
 [1.44.4]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.4
 [1.44.3]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.3
