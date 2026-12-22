@@ -14,7 +14,8 @@
 //   · when text on it reads below 4.5:1, or an icon below 3:1,
 //   · when too little of the page's colour is left, which is what happens
 //     as soon as somebody puts a ground under it,
-//   · when a part that floats no longer takes the shared glass,
+//   · when a part that floats no longer takes the shared glass, or a row of
+//     a menu is lit in a lighter surface than the glass can carry,
 //   · when the filters hold something iOS drops, or run out of the range
 //     between black and white on the way, where the engines part.
 //
@@ -306,6 +307,15 @@ for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
 for (const part of FLOATS) {
   if (!seen.has(part)) problems.push(`${part}: no rule with the glass of what floats found`);
   if (!bedded.has(part)) problems.push(`${part}: not in the rule that sets --gl-float-bed`);
+}
+
+// A lit row of a menu lies on that glass as well, and there is no ground left
+// to make it lighter on: a row in --gl-surface-2 takes its text to 3.9:1.
+// ("0 0" is what a minifier makes of none; forced colours have no glass.)
+for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  const row = split(selectors.replace(/\s+/g, ' '), ',').find((name) => /\.glass-menu__item[^\s]*$/.test(name));
+  const lit = row && last(body, 'background');
+  if (lit && !/:\s*(none|transparent|0 0|Canvas|Highlight)$/i.test(lit) && !/var\(--gl-float-/.test(lit)) problems.push(`${row}: ${lit} – a row on the glass takes --gl-float-hover, or --gl-float-well below a tint`);
 }
 
 // ---- GlassKit Elements: no element puts a ground of its own under it --------
