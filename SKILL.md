@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.45.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.45.1) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -2719,7 +2719,7 @@ A surface for wide tools (since 1.44.0): three panes of glass side by side — a
 | `__head`, `__body`, `__foot` | A pane's head and foot at its ends, each with a line; the body scrolls between them |
 | `__nav`, `__list` | The rail's navigation, in the rail or folded into the popover; its rows, which scroll |
 | `__railbutton` (`-icon`, `-label`, `-chevron`) | The folded rail's button, in a `.glass-popover-anchor` first in the head: where the user is, cut with an ellipsis; `aria-expanded="true"` turns the chevron |
-| `__sheet` | On the details' `.glass-sheet-overlay--contained`: as wide as the column, `--gl-split-sheet-inset` (12px) from the edges; from below as wide as the surface |
+| `__sheet` | On the details' `.glass-sheet-overlay--contained`: as wide as the column, `--gl-split-sheet-inset` (12px) from the edges; from below as wide as the surface. It cuts the sheet's shadow at the panes' corners (since 1.45.1) |
 | `--rail-folded` / `--aside-sheet` | The rail's column / the detail column taken away |
 | `--narrow` / `--wide` | `--gl-split-aside-width-narrow` (372px) / `--gl-split-rail-width-wide` (280px) and `--gl-split-aside-width-wide` (440px) |
 
@@ -3309,6 +3309,7 @@ Key points:
 | JS function named `togglePopover()` | Rename to `gkTogglePopover()` or similar to avoid native API clash |
 | A panel scrolls on past its scrolling body, title and all | Make the scrolling box `position: relative` (GlassKit's sheet and modal bodies are since 1.44.4) |
 | A click on a field or a row in a scrolled table or split switches a toggle or a checkbox elsewhere | Fixed in 1.45.0: the control holds its invisible input. Before, `position: relative` on the control or on the box that scrolls |
+| The dots in front of a month's items are missing in the light theme | Fixed in 1.45.1: `glasskit.min.css` had lost their colour. A `--gl-tone-lift: 0%` of your own that brought them back can go |
 | An icon in a primary button is missing, or a filled wedge | Since 1.45.0 icons are lines there too; an override that did this can go. Solid icons take `glass-icon--fill` |
 | A darker background of your own under the tab bar, a popover or a menu, so that they read over a picture or a document | Since 1.45.0 they lie on a ground, `--gl-color-bg-dark` at 92 %; `--gl-float-ground` or `--gl-tab-bar-ground` sets another |
 | `position: sticky` inside `.glass-bg` never sticks, the background scrolls a little on a wide, short window | Since 1.44.5 `.glass-bg` clips without scrolling; an `overflow: clip` of your own on it can go. On `<body>` the class keeps `overflow-x: hidden` — put it on a `<div>` around the content |

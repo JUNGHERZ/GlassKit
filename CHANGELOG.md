@@ -7,6 +7,25 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.45.1] – 2026-12-22
+
+### Fixed
+
+- **The dots in front of a month's items show in the light theme.** With `glasskit.min.css`, and so in GlassKit Elements, an item of `.glass-month` had a gap where its dot belongs, since the month came in 1.44.0. The light theme leaves `--gl-tone-lift` unset, and the minifier had written the fallback `0%` of the dot's colour as `0`, which `color-mix()` refuses: the whole colour was gone. The fallback is `calc(0%)` now, which the minifier leaves alone. The dark theme and `glasskit.css` always showed the dots.
+- **The sheet of a split surface stays within the panes' corners.** On a narrow `.glass-split` the details open as a sheet over the work area. The layer that holds the sheet cuts its shadow at the edges of the surface, and it was a rectangle: the shadow showed in the corners that the rounded panes leave free, as a faint square behind them. `.glass-split__sheet` has the corners of the panes now.
+
+### Compatibility
+
+- **A `--gl-tone-lift: 0%` of your own in the light theme,** which brought the dots back, can go.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **The dots:** the five tones, an item without a tone and one with a colour of its own, in the light theme on glass and under `data-surface="solid"` and `"tint"`: none had a dot; now each reads 3.9:1 or more against its item, the yellow one the least. In the dark theme they read 6.7:1 or more, as before.
+- **The corners:** the sheet at the end and from below, left to right, right to left and beside a rail, in both themes: outside the panes' rounded corners it changed 82 to 164 pixels by up to 9 of 255; now none.
+- **The minified file:** on the docs and the showcase in both themes, at 1280 and at 390 px, every computed property of all 12,895 boxes, pseudo-elements included, is the same with `glasskit.css` and `glasskit.min.css`. In 1.45.0 the dots were the only difference.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every element keeps its box in each engine.
+
+---
+
 ## [1.45.0] – 2026-12-22
 
 ### Added
@@ -2014,6 +2033,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.45.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.1
 [1.45.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.0
 [1.44.5]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.5
 [1.44.4]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.44.4

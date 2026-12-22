@@ -1,13 +1,13 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.45.0
+   Jungherz GmbH – v1.45.1
 
    Features:
    - Scoped Reset (box-sizing fix)
    - Dark Mode (default)
    - Light Mode via [data-theme="light"]
    - Compact density via [data-density="compact"]
-   - 34 components (incl. floating Tab-Bar variant + Accessory)
+   - 45 components (incl. floating Tab-Bar variant + Accessory)
    ============================================================ */
 
 
@@ -6877,7 +6877,10 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
   content: ""; display: inline-block;
   width: 7px; height: 7px; margin-inline-end: 6px;
   border-radius: 50%;
-  background: color-mix(in srgb, color-mix(in srgb, var(--gl-month-item-tone, var(--gl-color-text-muted)), #fff var(--gl-tone-lift, 0%)), #000 var(--gl-month-dot-shade, 0%));
+  /* calc(0%), not 0% (since 1.45.1): the minifier writes the fallback 0% of
+     a background as 0, which color-mix() refuses. The light theme leaves
+     --gl-tone-lift unset, and the dots were gone with glasskit.min.css. */
+  background: color-mix(in srgb, color-mix(in srgb, var(--gl-month-item-tone, var(--gl-color-text-muted)), #fff var(--gl-tone-lift, calc(0%))), #000 var(--gl-month-dot-shade, calc(0%)));
   vertical-align: 1px;
 }
 .glass-month__item:hover {
@@ -7145,8 +7148,11 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
    inset from the surface's edges, over the end of the work area, which
    keeps its width; from below as wide as the surface less that room on
    either side. Its z-index stays within the surface: a page's fixed bar
-   still lies above it. */
+   still lies above it. The overlay has the corners of the panes (since
+   1.45.1): it cuts the panel's shadow at the surface's edges, and as a
+   rectangle it let the shadow show in the corners the panes leave free. */
 .glass-split__sheet {
+  border-radius: var(--gl-radius-card);
   --gl-sheet-side-width: var(--gl-split-aside-width, 400px);
   --gl-sheet-side-inset: var(--gl-split-sheet-inset, var(--gl-space-sm));
   --gl-sheet-bottom-inset: var(--gl-split-sheet-inset, var(--gl-space-sm));
