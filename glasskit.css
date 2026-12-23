@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.47.0
+   Jungherz GmbH – v1.48.0
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -82,9 +82,10 @@
   --gl-color-bg-mid:         #1a3d4e;
   --gl-color-bg-light:       #1b3e50;
   --gl-color-text:           #ffffff;
-  /* Muted text keeps 4.5:1 on the page and on glass: 65 % since 1.31.0,
-     before 60 % (4.45:1 on glass). The select's chevron below follows. */
-  --gl-color-text-muted:     rgba(255, 255, 255, 0.65);
+  /* Muted text keeps 4.5:1 on the page and on glass, also where the
+     background is brightest: 80 % since 1.48.0. The 65 % before read 3.7:1
+     there on the page and 3.1:1 on a card. The select's chevron follows. */
+  --gl-color-text-muted:     rgba(255, 255, 255, 0.80);
   /* Ink on the milk glass of the secondary button. The milk is a light
      plate in both themes, but in dark mode its lower stop (55 % white) lies
      over a dark ground: #1a3a4a, the light theme's ink, read 3.9 to 4.4:1
@@ -93,7 +94,7 @@
   --gl-color-text-on-light:  #0e2530;
   --gl-color-text-heading:   #ffffff;
   /* The select's chevron, drawn in the muted text colour of each theme. */
-  --gl-select-chevron:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --gl-select-chevron:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.8)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   --gl-color-success:        #34c759;
   --gl-color-error:          #ff3b30;
   --gl-color-warning:        #ffcc00;
@@ -167,10 +168,10 @@
   /* The dot of a month's item (since 1.44.0): no shade on the dark glass,
      where --gl-tone-lift lifts it. */
   --gl-month-dot-shade:      0%;
-  /* The ground under a pane of .glass-split (since 1.44.0): a scrim below
-     the white of its glass, in dark mode only. Muted text on the panes
-     reads 4.5:1 then on the brightest part of the background. */
-  --gl-split-scrim:          rgba(0, 0, 0, 0.25);
+  /* A ground under a pane of .glass-split, for a page that wants one: unset
+     since 1.48.0. The dark theme laid 25 % black there from 1.44.0 on; the
+     glass of the pane dims by itself now, and the colours stay. */
+  --gl-split-scrim:          initial;
   /* The rim of the current page of a pager (since 1.44.0). Its fill is
      dark enough for white text, and on dark glass a fill that dark stands
      out at only about 2:1; the rim, the primary with 32 % white, marks it
@@ -188,19 +189,27 @@
   --gl-surface-overlay:      rgba(0, 0, 0, 0.50);
 
   /* Card Glow Gradient */
-  --gl-card-glow-top:        rgba(255, 255, 255, 0.32);
-  --gl-card-glow-mid:        rgba(255, 255, 255, 0.22);
-  --gl-card-glow-low:        rgba(255, 255, 255, 0.14);
+  /* Until 1.47 32, 22, 14 and 8 %: white read 3.5:1 on it. */
+  --gl-card-glow-top:        rgba(255, 255, 255, 0.18);
+  --gl-card-glow-mid:        rgba(255, 255, 255, 0.16);
+  --gl-card-glow-low:        rgba(255, 255, 255, 0.12);
   --gl-card-glow-bottom:     rgba(255, 255, 255, 0.08);
   /* Dark glass of a modal or a sheet is brighter than the page (since
-     1.35.0): its glow starts at the middle one, a segmented control on it
+     1.35.0): its glow starts at 22 %, a segmented control on it
      lies in a well with its chosen option one step darker, a tertiary
      button in the well as well (since 1.42.0; one step darker before),
      and a chosen badge says its label in the text colour. Unset in light
      mode. */
-  --gl-dialog-glow-top:      var(--gl-card-glow-mid);
+  --gl-dialog-glow-top:      rgba(255, 255, 255, 0.22);
+  /* A sheet in the flow of the page has no overlay that darkens the page
+     under it, and its glow starts lower (since 1.48.0). */
+  --gl-sheet-glow-top:       var(--gl-surface-3);
   --gl-dialog-well:          rgba(0, 0, 0, 0.10);
   --gl-dialog-raised:        var(--gl-surface-3);
+  /* Right on the page the chosen option of a segmented control is brighter:
+     3 % less white than --gl-surface-5 (since 1.48.0), with which its label
+     read 4.3:1 where the page is brightest. */
+  --gl-segmented-raised:     rgba(255, 255, 255, 0.19);
   --gl-dialog-control:       var(--gl-dialog-well);
   --gl-badge-selected-color: var(--gl-color-text);
   /* Controls on glass (since 1.42.0). Each glass surface adds white over
@@ -220,22 +229,39 @@
   --gl-nested-raised:        rgba(255, 255, 255, 0.08);
   --gl-nested-scrim:         rgba(0, 0, 0, 0.55);
   --gl-nested-control-text:  var(--gl-color-text);
+  /* Glass on glass (since 1.48.0): a pane on another pane sees none of the
+     page, so its filter has nothing to dim, and each one laid its white over
+     the page's colour once more. It is a thinner pane now: it keeps
+     --gl-nested-white of its white, under a light --gl-nested-shade, and is
+     as bright as the pane it lies on, at any depth. --gl-nested-dim is
+     its filter: Chromium draws the white of the pane below a second time
+     through it, and at 37 % that is as bright as the pane itself.
+     --gl-nested-primary-text is the accent as text there and on a glowing
+     card. All unset in light mode. */
+  --gl-nested-white:         40%;
+  --gl-nested-shade:         rgba(0, 0, 0, 0.05);
+  --gl-nested-dim:           brightness(0.37) saturate(1.38);
+  --gl-nested-primary-text:  color-mix(in srgb, var(--gl-color-primary-text) 40%, #ffffff);
   /* The label of a segmented option that is not chosen and of a tertiary
-     button (since 1.42.0): the text at 85 %. The muted text, 65 %, read
-     3.6 to 4.0:1 on the brightest part of the background. */
+     button (since 1.42.0): the text at 85 %. The muted text, then 65 %,
+     read 3.6 to 4.0:1 on the brightest part of the background. */
   --gl-color-control-text:   color-mix(in srgb, var(--gl-color-text) 85%, transparent);
-  /* The accent as text on the glass of a card, a modal or a sheet (since
-     1.35.0): the primary text lightened by 40 % white. A card is brighter
-     than the page, and the primary as a link, a range value or an accent
-     row fell to 4.2:1 on it. Light mode keeps the primary text. */
-  --gl-color-primary-on-glass: color-mix(in srgb, var(--gl-color-primary-text) 60%, #ffffff);
-  /* Muted text on glass (since 1.45.0): the second line of a list row, its
-     value and what stands at its end, and the end of a tree row. The muted
-     text read 3.7:1 in a card on the brightest part of the background.
-     This is that text moved 55 % of the way to the text colour, so a muted
-     tone of the page's own carries over. Unset in light mode, where the
-     muted text reads 5:1. */
-  --gl-color-text-muted-on-glass: color-mix(in srgb, var(--gl-color-text-muted) 45%, var(--gl-color-text));
+  /* The accent as text on glass (since 1.35.0), and since 1.48.0 on the
+     page too: the primary text with 55 % white. 40 % until 1.47 read 3.2:1
+     on the brightest card, the primary itself 3.1:1 on the page. Light mode
+     keeps the primary text. */
+  --gl-color-primary-on-glass: color-mix(in srgb, var(--gl-color-primary-text) 45%, #ffffff);
+  /* Red as text there and on the page (since 1.48.0): the words of a row that
+     deletes, an error below a field, a count past its limit, the red action
+     of a dialog. --gl-color-error itself read 1.0 to 2.7:1 as text; borders
+     and fills keep it. Unset in light mode, where the text keeps it too. */
+  --gl-color-error-on-glass: color-mix(in srgb, var(--gl-color-error-on-surface) 44%, #ffffff);
+  /* The stronger muted text on glass (since 1.45.0): the second line of a
+     list row, its value and what stands at its end, the end of a tree row,
+     and since 1.48.0 the text of a card and of an accordion. The muted text
+     moved 30 % of the way to the text colour, so a muted tone of the page's
+     own carries over. Unset in light mode, where the muted text reads 5:1. */
+  --gl-color-text-muted-on-glass: color-mix(in srgb, var(--gl-color-text-muted) 70%, var(--gl-color-text));
   /* What is chosen (since 1.45.0): the chosen row of a list and of a tree,
      the active row of a sidebar and the drop of a tab bar lie on smoked
      glass with a rim, darker than what is around them. Raised glass, as
@@ -247,6 +273,22 @@
      raised glass reads well. */
   --gl-selected-bg:          linear-gradient(to bottom, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.36) 100%);
   --gl-selected-shadow:      var(--gl-inset-strong), inset 0 0 0 1px var(--gl-border-subtle), var(--gl-shadow-btn);
+  /* ---- The glass of what rests on the page (since 1.48.0) ----
+     A card, a list, an accordion's item, a field, a sidebar: white over a
+     blurred page, and so brighter than the page. On the brightest part of
+     the background the muted text on a card read 3.1:1, white on a glowing
+     card 3.5:1. The glass dims what lies under it, as the glass of what
+     floats does, and gives the colours back: --gl-pane-dim, the filters
+     behind the blur. No scrim: black under the glass turns the colours of
+     the page grey, and this keeps as much of them as the clear glass did.
+     brightness() below 1 and then saturate(): in this order every engine
+     draws the same. --gl-pane-dim-deep is the glass of a glowing card, which
+     carries more white. Text reads 4.5:1 or more on every pane over
+     the whole of .glass-bg; check-glass.mjs works that out from the values
+     here, and how much of the page's colour comes through. Unset in light
+     mode, where the white itself makes the ground for dark text. */
+  --gl-pane-dim:             brightness(0.74) saturate(1.38);
+  --gl-pane-dim-deep:        brightness(0.62) saturate(1.62);
   /* ---- The glass of what floats (since 1.46.0) ----
      GlassKit is glass, and the glass shows: what lies under a tab bar, a
      menu, a popover, a toast or a tooltip shines through it, blurred and in
@@ -276,7 +318,7 @@
      border, --gl-float-base what lies under the sheen: nothing.
 
      --gl-color-text-muted-on-float and --gl-icon-on-float are the muted
-     text and the icons on it: 65 % and 60 % white read 3.1 and 2.9:1 there.
+     text and the icons on it: 80 % and 60 % white read 3.8 and 2.9:1 there.
      A colour does not get as light as white and needs a darker spot under
      it: --gl-float-well, below the row of a menu that deletes and below an
      icon's tile. The red of that row and of what else says no is
@@ -297,7 +339,7 @@
   --gl-float-border:         color-mix(in srgb, var(--gl-border-medium) 87%, transparent);
   --gl-float-base:           transparent;
   --gl-float-scrim:          rgba(0, 0, 0, 0.65);
-  --gl-color-text-muted-on-float: color-mix(in srgb, var(--gl-color-text-muted) 10%, var(--gl-color-text));
+  --gl-color-text-muted-on-float: color-mix(in srgb, var(--gl-color-text-muted) 17%, var(--gl-color-text));
   --gl-icon-on-float:        color-mix(in srgb, var(--gl-icon-default) 50%, var(--gl-color-text));
   --gl-color-error-on-float: color-mix(in srgb, var(--gl-color-error-on-surface) 67%, #ffffff);
   --gl-color-success-on-float: color-mix(in srgb, var(--gl-color-success-on-surface) 85%, #ffffff);
@@ -313,7 +355,7 @@
 
   /* Card Text & Icons */
   --gl-card-icon-color:      rgba(255, 255, 255, 0.8);
-  --gl-card-text-color:      rgba(255, 255, 255, 0.7);
+  --gl-card-text-color:      var(--gl-color-text-muted-on-glass);
 
   /* ---- Borders ---- */
   --gl-border-subtle:        rgba(255, 255, 255, 0.18);
@@ -480,11 +522,14 @@
   --gl-tab-bar-spotlight-color:    var(--gl-color-primary);
   --gl-tab-bar-spotlight-strength: 28%;
 
-  /* ---- Input Placeholder ---- */
-  --gl-placeholder:          rgba(255, 255, 255, 0.35);
+  /* ---- Input Placeholder ----
+     The muted text in both themes (since 1.48.0): a placeholder carries the
+     format or an example, and at 35 % white, 30 % ink in the light theme,
+     it read 1.6 to 1.9:1. */
+  --gl-placeholder:          var(--gl-color-text-muted);
 
   /* ---- Accordion ---- */
-  --gl-accordion-body-color: var(--gl-color-text-muted);
+  --gl-accordion-body-color: var(--gl-color-text-muted-on-glass);
 
   /* ---- Toggle (inactive) ---- */
   --gl-toggle-thumb-bg:      linear-gradient(to bottom,
@@ -585,11 +630,20 @@
   --gl-nested-raised:        initial;
   --gl-nested-scrim:         rgba(255, 255, 255, 0.50);
   --gl-nested-control-text:  initial;
+  --gl-nested-white:         initial;
+  --gl-nested-shade:         initial;
+  --gl-nested-dim:           initial;
+  --gl-nested-primary-text:  initial;
   --gl-color-control-text:   initial;
   --gl-color-primary-on-glass: var(--gl-color-primary-text);
+  --gl-color-error-on-glass: initial;
   --gl-color-text-muted-on-glass: initial;
   --gl-selected-bg:          initial;
   --gl-selected-shadow:      initial;
+  --gl-pane-dim:             initial;
+  --gl-pane-dim-deep:        initial;
+  --gl-segmented-raised:     initial;
+  --gl-sheet-glow-top:       initial;
   /* The glass of what floats (since 1.46.0), see the dark theme. It lifts
      what is under it instead of dimming it, for dark text: over a black
      page the pane is a light grey, the deep one a lighter one. */
@@ -656,7 +710,7 @@
   --gl-bg-light-streak-2:    rgba(160, 220, 210, 0.08);
   --gl-bg-warm-glow:         rgba(240, 180, 100, 0.08);
 
-  --gl-placeholder:          rgba(26, 42, 54, 0.30);
+  --gl-placeholder:          var(--gl-color-text-muted);
   --gl-accordion-body-color: var(--gl-color-text-muted);
   --gl-toggle-thumb-bg:      linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
   --gl-range-track-bg:       var(--gl-surface-2);
@@ -744,9 +798,9 @@
   --gl-solid-surface-3:      color-mix(in srgb, #ffffff 14%, var(--gl-color-bg-mid));
   --gl-solid-surface-4:      color-mix(in srgb, #ffffff 16%, var(--gl-color-bg-mid));
   --gl-solid-surface-5:      color-mix(in srgb, #ffffff 22%, var(--gl-color-bg-mid));
-  --gl-solid-card-glow-top:    color-mix(in srgb, #ffffff 32%, var(--gl-color-bg-mid));
-  --gl-solid-card-glow-mid:    color-mix(in srgb, #ffffff 22%, var(--gl-color-bg-mid));
-  --gl-solid-card-glow-low:    color-mix(in srgb, #ffffff 14%, var(--gl-color-bg-mid));
+  --gl-solid-card-glow-top:    color-mix(in srgb, #ffffff 18%, var(--gl-color-bg-mid));
+  --gl-solid-card-glow-mid:    color-mix(in srgb, #ffffff 16%, var(--gl-color-bg-mid));
+  --gl-solid-card-glow-low:    color-mix(in srgb, #ffffff 12%, var(--gl-color-bg-mid));
   --gl-solid-card-glow-bottom: color-mix(in srgb, #ffffff 8%,  var(--gl-color-bg-mid));
   --gl-surface-1:            var(--gl-solid-surface-1);
   --gl-surface-2:            var(--gl-solid-surface-2);
@@ -761,7 +815,7 @@
   --gl-card-glow-bottom:     var(--gl-solid-card-glow-bottom);
   /* A dialog's own glow (since 1.45.0): under tint its top edge let the
      page through. */
-  --gl-dialog-glow-top:      var(--gl-solid-card-glow-mid);
+  --gl-dialog-glow-top:      color-mix(in srgb, #ffffff 22%, var(--gl-color-bg-mid));
   --gl-toggle-thumb-bg:      linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
   --gl-shadow-glow:          0 4px 16px rgba(0, 0, 0, 0.15);
   --gl-blur:                 0px;
@@ -784,6 +838,15 @@
   /* Nor does a drop colour what lies behind it (since 1.45.0): an opaque bar
      came out bluer under the smoked drop than beside it. */
   --gl-droplet-saturate:     1;
+  /* Nor is there glass that dims (since 1.48.0): the solid surfaces hide the
+     page, and the tints are to be as light as they are. */
+  --gl-pane-dim:             initial;
+  --gl-pane-dim-deep:        initial;
+  --gl-segmented-raised:     initial;
+  --gl-sheet-glow-top:       initial;
+  --gl-nested-white:         initial;
+  --gl-nested-shade:         initial;
+  --gl-nested-dim:           initial;
   /* What floats is as opaque as the rest (since 1.46.0): no glass to look
      through, no light at its edges; unset, the rules take the surfaces. */
   --gl-float-dim:            initial;
@@ -867,6 +930,7 @@
   --gl-surface-3:            color-mix(in srgb, var(--gl-color-text) 9%,  transparent);
   --gl-surface-4:            color-mix(in srgb, var(--gl-color-text) 12%, transparent);
   --gl-surface-5:            color-mix(in srgb, var(--gl-color-text) 16%, transparent);
+  --gl-segmented-raised:     initial;
   --gl-card-glow-top:        color-mix(in srgb, var(--gl-color-text) 16%, transparent);
   --gl-card-glow-mid:        color-mix(in srgb, var(--gl-color-text) 12%, transparent);
   --gl-card-glow-low:        color-mix(in srgb, var(--gl-color-text) 9%,  transparent);
@@ -904,9 +968,9 @@
     --gl-solid-surface-3:      color-mix(in srgb, #ffffff 14%, var(--gl-color-bg-mid)) !important;
     --gl-solid-surface-4:      color-mix(in srgb, #ffffff 16%, var(--gl-color-bg-mid)) !important;
     --gl-solid-surface-5:      color-mix(in srgb, #ffffff 22%, var(--gl-color-bg-mid)) !important;
-    --gl-solid-card-glow-top:    color-mix(in srgb, #ffffff 32%, var(--gl-color-bg-mid)) !important;
-    --gl-solid-card-glow-mid:    color-mix(in srgb, #ffffff 22%, var(--gl-color-bg-mid)) !important;
-    --gl-solid-card-glow-low:    color-mix(in srgb, #ffffff 14%, var(--gl-color-bg-mid)) !important;
+    --gl-solid-card-glow-top:    color-mix(in srgb, #ffffff 18%, var(--gl-color-bg-mid)) !important;
+    --gl-solid-card-glow-mid:    color-mix(in srgb, #ffffff 16%, var(--gl-color-bg-mid)) !important;
+    --gl-solid-card-glow-low:    color-mix(in srgb, #ffffff 12%, var(--gl-color-bg-mid)) !important;
     --gl-solid-card-glow-bottom: color-mix(in srgb, #ffffff 8%,  var(--gl-color-bg-mid)) !important;
     --gl-surface-1:            var(--gl-solid-surface-1) !important;
     --gl-surface-2:            var(--gl-solid-surface-2) !important;
@@ -919,7 +983,7 @@
     --gl-card-glow-mid:        var(--gl-solid-card-glow-mid) !important;
     --gl-card-glow-low:        var(--gl-solid-card-glow-low) !important;
     --gl-card-glow-bottom:     var(--gl-solid-card-glow-bottom) !important;
-    --gl-dialog-glow-top:      var(--gl-solid-card-glow-mid) !important;
+    --gl-dialog-glow-top:      color-mix(in srgb, #ffffff 22%, var(--gl-color-bg-mid)) !important;
     --gl-toggle-thumb-bg:      linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%) !important;
     --gl-shadow-glow:          0 4px 16px rgba(0, 0, 0, 0.15) !important;
     --gl-blur:                 0px !important;
@@ -937,6 +1001,13 @@
     --gl-range-thumb-border:   2px solid transparent !important;
     --gl-ground-opacity:       100% !important;
     --gl-droplet-saturate:     1 !important;
+    --gl-pane-dim:             initial !important;
+    --gl-pane-dim-deep:        initial !important;
+    --gl-segmented-raised:     initial !important;
+    --gl-sheet-glow-top:       initial !important;
+    --gl-nested-white:         initial !important;
+    --gl-nested-shade:         initial !important;
+    --gl-nested-dim:           initial !important;
     --gl-float-dim:            initial !important;
     --gl-float-dim-deep:       initial !important;
     --gl-float-sheen:          initial !important;
@@ -1172,9 +1243,11 @@
    5. GLASS CARD
    ============================================================ */
 .glass-card {
-  background: var(--gl-surface-2);
-  backdrop-filter: blur(var(--gl-blur));
-  -webkit-backdrop-filter: blur(var(--gl-blur));
+  /* The glass at rest (since 1.48.0, section 1): it dims the page under it
+     in the dark theme, and on other glass it lies under the shade. */
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-2) var(--gl-in-glass-white, 100%), transparent);
+  backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1.5px solid var(--gl-border-medium);
   border-radius: var(--gl-radius-card);
   padding: var(--gl-space-3xl) var(--gl-space-xl) var(--gl-space-2xl);
@@ -1188,13 +1261,17 @@
 
 .glass-card--glow {
   position: relative; overflow: hidden;
-  background: linear-gradient(to bottom,
-    var(--gl-card-glow-top) 0%,
-    var(--gl-card-glow-mid) 25%,
-    var(--gl-card-glow-low) 55%,
-    var(--gl-card-glow-bottom) 100%
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0), linear-gradient(to bottom,
+    color-mix(in srgb, var(--gl-card-glow-top) var(--gl-in-glass-white, 100%), transparent) 0%,
+    color-mix(in srgb, var(--gl-card-glow-mid) var(--gl-in-glass-white, 100%), transparent) 25%,
+    color-mix(in srgb, var(--gl-card-glow-low) var(--gl-in-glass-white, 100%), transparent) 55%,
+    color-mix(in srgb, var(--gl-card-glow-bottom) var(--gl-in-glass-white, 100%), transparent) 100%
   );
+  backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim-deep, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim-deep, brightness(1)));
 }
+/* Marked by the page, on glass of another kind: as thin as on GlassKit's. */
+.glass-card--nested { --gl-in-glass-shade: var(--gl-nested-shade); --gl-in-glass-white: var(--gl-nested-white); }
 
 .glass-card--glow::before {
   content: '';
@@ -1323,8 +1400,8 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
    1.42.0); the muted text read 3.6:1 on the brightest part of the page. */
 .glass-btn--tertiary {
   background: var(--gl-ctx-btn-tertiary-bg, var(--gl-surface-2));
-  backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-light)));
-  -webkit-backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-light)));
+  backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1))));
+  -webkit-backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1))));
   border: 1px solid var(--gl-border-subtle);
   color: var(--gl-ctx-control-text, var(--gl-color-control-text, var(--gl-color-text-muted)));
   box-shadow: 0 4px 12px rgba(0,0,0,0.10), var(--gl-inset-subtle);
@@ -1411,9 +1488,9 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
    7. STATUS CARD
    ============================================================ */
 .glass-status {
-  background: var(--gl-surface-1);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent);
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1px solid var(--gl-border-subtle);
   border-radius: var(--gl-radius-btn);
   padding: var(--gl-space-md) var(--gl-space-lg);
@@ -1554,15 +1631,15 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   color: var(--gl-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.glass-input-group__counter.is-over { color: var(--gl-ctx-error-text, var(--gl-color-error)); }
+.glass-input-group__counter.is-over { color: var(--gl-ctx-error-text, var(--gl-color-error-on-glass, var(--gl-color-error))); }
 .glass-input-group__counter[hidden] { display: none; }
 
 .glass-input {
   width: 100%; height: var(--gl-control-height, 52px);
   padding: 0 var(--gl-control-padding-x, var(--gl-space-md));
-  background: var(--gl-surface-2);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: var(--gl-ctx-field-bg, var(--gl-surface-2));
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1.5px solid var(--gl-border-medium);
   border-radius: var(--gl-radius-input);
   color: var(--gl-color-text);
@@ -1603,7 +1680,7 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 
 .glass-input:focus {
   border-color: var(--gl-border-focus);
-  background: var(--gl-surface-3);
+  background: var(--gl-ctx-field-bg, var(--gl-surface-3));
   box-shadow: var(--gl-shadow-focus), var(--gl-inset-medium);
 }
 
@@ -1617,6 +1694,13 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   border-color: var(--gl-focus-ring);
   box-shadow: 0 0 0 2px var(--gl-focus-ring), var(--gl-inset-medium);
 }
+
+/* The ground of a field (since 1.48.0). On the page it is glass, as a card:
+   lighter than what is around it and, in the dark theme, dimmed. On glass
+   it lies in the well, as the other controls do (--gl-ctx-field-bg, section
+   31), with the focus too, which the ring and the edge show: lighter than
+   its card, and lighter again with the focus, the field took its
+   placeholder to 1.6:1. The same for textarea, select and chip field. */
 
 /* Input with a prefix and a suffix inside its box: an icon, a currency, a
    unit, a button. The wrapper is a one-cell grid, so the affixes lie on the
@@ -1712,15 +1796,15 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   color: var(--gl-color-text-muted);
   padding-inline-start: var(--gl-space-2xs);
 }
-.glass-hint--error { color: var(--gl-ctx-error-text, var(--gl-color-error)); }
+.glass-hint--error { color: var(--gl-ctx-error-text, var(--gl-color-error-on-glass, var(--gl-color-error))); }
 
 /* Textarea */
 .glass-textarea {
   width: 100%; min-height: var(--gl-textarea-min-height, 120px);
   padding: var(--gl-space-md) var(--gl-control-padding-x, var(--gl-space-md));
-  background: var(--gl-surface-2);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: var(--gl-ctx-field-bg, var(--gl-surface-2));
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1.5px solid var(--gl-border-medium);
   border-radius: var(--gl-radius-input);
   color: var(--gl-color-text);
@@ -1740,7 +1824,7 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-textarea::placeholder { color: var(--gl-placeholder); }
 .glass-textarea:focus {
   border-color: var(--gl-border-focus);
-  background: var(--gl-surface-3);
+  background: var(--gl-ctx-field-bg, var(--gl-surface-3));
   box-shadow: var(--gl-shadow-focus), var(--gl-inset-medium);
 }
 /* Actions inside the box (since 1.42.0): a send button at the bottom end
@@ -1807,9 +1891,9 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-select {
   width: 100%; height: var(--gl-control-height, 52px);
   padding: 0 var(--gl-space-3xl) 0 var(--gl-control-padding-x, var(--gl-space-md));
-  background: var(--gl-surface-2);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: var(--gl-ctx-field-bg, var(--gl-surface-2));
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1.5px solid var(--gl-border-medium);
   border-radius: var(--gl-radius-input);
   color: var(--gl-color-text);
@@ -1826,7 +1910,7 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
      clip on the element itself does not touch. */
   overflow: clip;
   appearance: none; -webkit-appearance: none;
-  background-image: var(--gl-select-chevron, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"));
+  background-image: var(--gl-select-chevron, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.8)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"));
   background-repeat: no-repeat;
   background-position: right 16px center;
 }
@@ -2187,7 +2271,7 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-range-value {
   font-size: var(--gl-font-size-sm);
   font-weight: var(--gl-font-weight-semibold);
-  color: var(--gl-ctx-primary-text, var(--gl-color-primary-text));
+  color: var(--gl-ctx-primary-text, var(--gl-color-primary-on-glass));
   font-variant-numeric: tabular-nums;
 }
 
@@ -2389,7 +2473,7 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 .glass-modal {
   width: 100%; max-width: var(--gl-modal-max-width, 340px);
   /* --gl-modal-bg replaces the surface (since 1.35.0); in dark mode the
-     glow starts at --gl-dialog-glow-top, the card's middle one. */
+     glow starts at --gl-dialog-glow-top. */
   background: var(--gl-modal-bg, linear-gradient(to bottom,
     var(--gl-dialog-glow-top, var(--gl-card-glow-top)) 0%, var(--gl-card-glow-bottom) 100%
   ));
@@ -2458,7 +2542,7 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
   box-shadow: 0 -1px var(--gl-border-subtle);
 }
 .glass-modal__action--primary { color: var(--gl-ctx-primary-text, var(--gl-color-primary-text)); font-weight: var(--gl-font-weight-semibold); }
-.glass-modal__action--danger { color: var(--gl-color-error); font-weight: var(--gl-font-weight-semibold); }
+.glass-modal__action--danger { color: var(--gl-color-error-on-glass, var(--gl-color-error)); font-weight: var(--gl-font-weight-semibold); }
 
 /* A head of its own (since 1.43.0): __heading holds the title and __meta,
    one muted line below it; __head-actions and __close stand at the end.
@@ -2597,8 +2681,8 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
    menu, the row a drag carries and a sheet without a dimmer. The tokens of
    it, --gl-float-*, and what they do stand in section 1; each part below
    takes them for its background, its filter, its border and its light.
-   A sidebar or a rail that does not float stands beside the content and
-   keeps the clear glass.
+   A sidebar or a rail that does not float stands beside the content and is
+   the glass of what rests there, as a card.
 
    --gl-float-bed is what lies under the sheen, unset nothing, so that the
    page shows. --gl-float-ground puts a ground there, for all of them on
@@ -3242,7 +3326,7 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 .glass-segmented.glass-segmented--droplet[data-droplet]::before {
   background:
     var(--gl-gloss-droplet, none),
-    var(--gl-segmented-active-bg, var(--gl-ctx-segmented-active-bg, linear-gradient(to bottom, var(--gl-surface-5) 0%, var(--gl-surface-3) 100%)));
+    var(--gl-segmented-active-bg, var(--gl-ctx-segmented-active-bg, linear-gradient(to bottom, var(--gl-segmented-raised, var(--gl-surface-5)) 0%, var(--gl-surface-3) 100%)));
   box-shadow:
     var(--gl-segmented-active-shadow, 0 4px 14px rgba(0,0,0,0.18), 0 1px 3px rgba(0,0,0,0.12)),
     inset 0 0 0 1px var(--gl-border-subtle),
@@ -3390,14 +3474,16 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 
 /* ---- Sidebar ---- */
 /* A sidebar or rail that does not float stands beside the content, not over
-   it, and keeps the clear glass, which neither dims nor has a ground, unless
-   --gl-tab-bar-ground gives it one. */
+   it: the glass of what rests on the page, as a card, without a ground
+   unless --gl-tab-bar-ground gives it one. */
 .glass-tab-bar.glass-tab-bar--vertical:not(.glass-tab-bar--floating) {
   --gl-bar-ground: var(--gl-tab-bar-ground, transparent);
   --gl-tab-bar-selected-bg: initial;
-  background: linear-gradient(to bottom, var(--gl-surface-3) 0%, var(--gl-surface-1) 100%), var(--gl-bar-ground);
-  backdrop-filter: blur(var(--gl-blur));
-  -webkit-backdrop-filter: blur(var(--gl-blur));
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--gl-surface-3) var(--gl-in-glass-white, 100%), transparent) 0%, color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent) 100%),
+    linear-gradient(var(--gl-in-glass-shade, transparent) 0 0), var(--gl-bar-ground);
+  backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
 }
 .glass-tab-bar.glass-tab-bar--vertical {
   position: relative; inset: auto;
@@ -3647,9 +3733,9 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-accordion { display: flex; flex-direction: column; gap: var(--gl-space-xs); }
 
 .glass-accordion__item {
-  background: var(--gl-surface-2);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-2) var(--gl-in-glass-white, 100%), transparent);
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1px solid var(--gl-border-subtle);
   border-radius: var(--gl-radius-btn);
   overflow: hidden;
@@ -3658,7 +3744,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 }
 
 .glass-accordion__item.is-open {
-  background: var(--gl-surface-3);
+  background-color: color-mix(in srgb, var(--gl-surface-3) var(--gl-in-glass-white, 100%), transparent);
   border-color: var(--gl-border-medium);
   box-shadow: 0 4px 16px rgba(0,0,0,0.10), var(--gl-inset-medium);
 }
@@ -3750,8 +3836,8 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   /* No blur of its own on the glass of a modal or a sheet (since 1.35.0):
      the dialog blurs already, and Chromium counted its glow twice beneath
      a nested backdrop filter — a chip there came out 2.9:1 for white. */
-  backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-soft)));
-  -webkit-backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-soft)));
+  backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-soft)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1))));
+  -webkit-backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-soft)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1))));
   border: 1px solid var(--gl-border-subtle);
   border-radius: var(--gl-radius-full);
   font-size: var(--gl-font-size-xs);
@@ -4260,9 +4346,9 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
    25. LIST
    ============================================================ */
 .glass-list {
-  background: var(--gl-surface-1);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent);
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1px solid var(--gl-border-subtle);
   border-radius: var(--gl-radius-btn);
   box-shadow: 0 4px 12px rgba(0,0,0,0.08), var(--gl-inset-subtle);
@@ -4418,9 +4504,10 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   cursor: pointer;
   transition: background .15s ease;
 }
+/* The colour alone: a tile and a card on other glass keep their shade. */
 .glass-list__item--interactive:hover,
 .glass-list__item--interactive:focus-visible {
-  background: var(--gl-surface-2);
+  background-color: var(--gl-surface-2);
   outline: none;
 }
 /* A ring for the keyboard (since 1.32.0), inside the row: the list clips
@@ -4432,7 +4519,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   box-shadow: inset 0 0 0 2px var(--gl-border-focus);
 }
 .glass-list__item--interactive:active {
-  background: var(--gl-surface-3);
+  background-color: var(--gl-surface-3);
 }
 /* A row that is a disabled <button>, or carries aria-disabled="true". */
 .glass-list__item--interactive:disabled,
@@ -4492,11 +4579,11 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 :where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:active:not(.is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused, :disabled, [aria-disabled="true"])::before { background: var(--gl-surface-3); }
 :where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:focus-visible:not(.is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before { outline: 2px solid var(--gl-border-focus); outline-offset: -2px; }
 
-.glass-list__item--danger { color: var(--gl-ctx-error-text, var(--gl-color-error)); }
+.glass-list__item--danger { color: var(--gl-ctx-error-text, var(--gl-color-error-on-glass, var(--gl-color-error))); }
 .glass-list__item--danger .glass-list__title,
 .glass-list__item--danger .glass-list__leading { color: inherit; }
 
-.glass-list__item--accent { color: var(--gl-ctx-primary-text, var(--gl-color-primary-text)); }
+.glass-list__item--accent { color: var(--gl-ctx-primary-text, var(--gl-color-primary-on-glass)); }
 .glass-list__item--accent .glass-list__title,
 .glass-list__item--accent .glass-list__leading { color: inherit; }
 
@@ -4691,9 +4778,9 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   min-height: var(--gl-list-tile-min-height, 112px);
   padding: var(--gl-space-md);
   border-radius: var(--gl-radius-btn);
-  background: var(--gl-surface-1);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent);
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1px solid var(--gl-border-subtle);
   box-shadow: 0 4px 12px rgba(0,0,0,0.08), var(--gl-inset-subtle);
 }
@@ -4740,9 +4827,9 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 :where(.glass-list--cards) > .glass-list__item,
 .glass-list__item--card {
   border-radius: var(--gl-radius-btn);
-  background: var(--gl-surface-1);
-  backdrop-filter: blur(var(--gl-blur-light));
-  -webkit-backdrop-filter: blur(var(--gl-blur-light));
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent);
+  backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1px solid var(--gl-border-subtle);
   box-shadow: 0 4px 12px rgba(0,0,0,0.08), var(--gl-inset-subtle);
 }
@@ -5378,8 +5465,19 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   border: 1px solid var(--gl-border-subtle);
   /* Glass like the list's and the accordion's items. */
   border-radius: var(--gl-radius-btn);
-  background: var(--gl-surface-1);
+  background: linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent);
   box-shadow: var(--gl-inset-subtle);
+}
+/* The glass of the row on a layer of its own (since 1.48.0): on the row
+   itself it would close each off as a stacking context, and a menu that
+   opens out of one would lie under the next. On other glass there is none:
+   the hook of the controls says so, read where the table stands. */
+.glass-table--list { --gl-table-row-dim: var(--gl-ctx-control-backdrop, var(--gl-pane-dim, none)); }
+.glass-table--list tr::before {
+  content: ''; position: absolute; inset: -1px; z-index: -1;
+  border-radius: inherit; pointer-events: none;
+  backdrop-filter: var(--gl-table-row-dim, none);
+  -webkit-backdrop-filter: var(--gl-table-row-dim, none);
 }
 .glass-table--list td {
   display: flex; justify-content: space-between; align-items: baseline; gap: var(--gl-space-md);
@@ -5405,7 +5503,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-table--list td.glass-table__select { justify-content: flex-start; width: auto; min-width: 0; max-width: none; padding: 4px 0; }
 /* A chosen card is tinted as a whole, its cells clear. */
 .glass-table--list tbody tr.is-selected {
-  background: linear-gradient(var(--gl-table-selected-bg, color-mix(in srgb, var(--gl-color-primary) 12%, transparent)), var(--gl-table-selected-bg, color-mix(in srgb, var(--gl-color-primary) 12%, transparent))), var(--gl-surface-1);
+  background: linear-gradient(var(--gl-table-selected-bg, color-mix(in srgb, var(--gl-color-primary) 12%, transparent)), var(--gl-table-selected-bg, color-mix(in srgb, var(--gl-color-primary) 12%, transparent))), linear-gradient(var(--gl-in-glass-shade, transparent) 0 0) color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent);
   border-color: color-mix(in srgb, var(--gl-color-primary) 35%, transparent);
 }
 .glass-table--list tbody tr.is-selected td,
@@ -5440,7 +5538,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-prose ul, .glass-prose ol { padding-inline-start: 1.3em; }
 .glass-prose strong { color: var(--gl-color-text-heading); }
 /* Links in running text are underlined: colour alone does not mark them. */
-.glass-prose a { color: var(--gl-ctx-primary-text, var(--gl-color-primary-text)); text-decoration: underline; text-underline-offset: 2px; }
+.glass-prose a { color: var(--gl-ctx-primary-text, var(--gl-color-primary-on-glass)); text-decoration: underline; text-underline-offset: 2px; }
 .glass-prose code {
   font-family: var(--gl-font-family-mono); font-size: 0.9em;
   background: var(--gl-surface-2); padding: 1px 5px; border-radius: 4px;
@@ -5587,7 +5685,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
    values; the drop of --droplet takes the same surface (18c). The shadow
    sits in shadow lists: switch it off with a zero shadow, not none. */
 .glass-segmented__item[aria-pressed="true"] {
-  background: var(--gl-segmented-active-bg, var(--gl-ctx-segmented-active-bg, var(--gl-surface-5)));
+  background: var(--gl-segmented-active-bg, var(--gl-ctx-segmented-active-bg, var(--gl-segmented-raised, var(--gl-surface-5))));
   color: var(--gl-segmented-active-color, var(--gl-color-text-heading));
   box-shadow: var(--gl-segmented-active-shadow, var(--gl-shadow-btn));
 }
@@ -5856,7 +5954,19 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   transition: var(--gl-transition-modal); transition-property: transform;
 }
 .glass-sheet-overlay.is-active .glass-sheet { transform: translateY(0); }
-.glass-sheet--inline { border-radius: var(--gl-radius-card); box-shadow: var(--gl-shadow-card); }
+/* In the flow (since 1.48.0) it rests on the page, without an overlay that
+   darkens it, and takes the glass of a card: it dims the page, its glow
+   starts at --gl-sheet-glow-top, and on other glass it is a thin pane. In
+   the dialog's glass its title read 4.1:1 in the dark theme. */
+.glass-sheet--inline {
+  border-radius: var(--gl-radius-card); box-shadow: var(--gl-shadow-card);
+  background: var(--gl-sheet-bg, linear-gradient(var(--gl-in-glass-shade, transparent) 0 0), linear-gradient(to bottom,
+    color-mix(in srgb, var(--gl-sheet-glow-top, var(--gl-dialog-glow-top, var(--gl-card-glow-top))) var(--gl-in-glass-white, 100%), transparent) 0%,
+    color-mix(in srgb, var(--gl-card-glow-bottom) var(--gl-in-glass-white, 100%), transparent) 100%
+  ));
+  backdrop-filter: blur(var(--gl-blur-heavy)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur-heavy)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+}
 
 /* Controls on the glass of a modal or a sheet (since 1.35.0), and of a
    card (since 1.42.0), take the theme's dialog values where the page set
@@ -5885,19 +5995,24 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
    The other glass (since 1.42.1): an accordion's item, a list and its
    tiles, the rows of a table laid out as a list, a popover, a menu and the
    box of a text area with actions give their controls the card's values,
-   and the deeper ones on other glass; accent text keeps its colour on
-   them, but in a popover takes the card's (since 1.46.0). A bare list and a list of tiles have no glass of their own and
-   take what lies around them. Each glass surface sets --gl-in-glass-well,
-   --gl-in-glass-raised, --gl-in-glass-scrim and --gl-in-glass-control-text
-   on what lies in it, and the surfaces within take them: inherited, so
-   through slots and shadow roots too. A modal and a sheet lie in the top
-   layer over a scrim and keep the dialog's values wherever they stand in
-   the document. */
+   and the deeper ones on other glass. A bare list and a list of tiles have
+   no glass of their own and take what lies around them. Each glass surface
+   sets --gl-in-glass-well, --gl-in-glass-raised, --gl-in-glass-scrim and
+   --gl-in-glass-control-text on what lies in it, and the surfaces within
+   take them: inherited, so through slots and shadow roots too. A modal and
+   a sheet lie in the top layer over a scrim and keep the dialog's values
+   wherever they stand in the document.
+
+   Glass on glass (since 1.48.0): in the same way what lies in glass gets
+   --gl-in-glass-white, the share of its white a pane keeps there,
+   --gl-in-glass-shade and --gl-in-glass-dim, its filter, all from
+   --gl-nested-* and unset in light mode. */
 .glass-modal, .glass-sheet {
   --gl-ctx-segmented-bg: var(--gl-dialog-well);
   --gl-ctx-segmented-active-bg: var(--gl-dialog-raised);
   --gl-ctx-btn-tertiary-bg: var(--gl-dialog-control);
   --gl-ctx-badge-bg: var(--gl-dialog-well);
+  --gl-ctx-field-bg: var(--gl-dialog-well);
   --gl-ctx-state-scrim: var(--gl-dialog-scrim);
   --gl-ctx-text-muted: var(--gl-color-text-muted-on-glass);
   --gl-ctx-control-backdrop: none;
@@ -5924,15 +6039,38 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   --gl-ctx-text-muted: var(--gl-in-glass-control-text, var(--gl-color-text-muted-on-glass));
   --gl-ctx-control-backdrop: none;
 }
+/* A field on glass lies in the well, --gl-ctx-field-bg (since 1.48.0), and
+   the accent as text takes its tone for glass, --gl-ctx-primary-text: on a
+   card since 1.35.0, on a popover since 1.46.0, and since 1.48.0 on a list,
+   an accordion and a menu too, with a lighter one on glass on glass. The box
+   of a text area with actions is the field itself and sets neither. */
 .glass-card,
+.glass-accordion__item,
+.glass-list:not(.glass-list--bare, .glass-list--grid, .glass-list--cards),
+.glass-list__item--tile,
+:where(.glass-list--grid) > .glass-list__item,
+.glass-list__item--card,
+:where(.glass-list--cards) > .glass-list__item,
+.glass-table--list tr,
 .glass-popover,
-.glass-split__pane { --gl-ctx-primary-text: var(--gl-color-primary-on-glass); }
+.glass-menu,
+.glass-split__pane {
+  --gl-ctx-field-bg: var(--gl-in-glass-well, var(--gl-dialog-well));
+  --gl-ctx-primary-text: var(--gl-in-glass-primary-text, var(--gl-color-primary-on-glass));
+}
+/* An open item and a sheet in the flow have more white than a card. */
+.glass-accordion__item.is-open,
+.glass-sheet.glass-sheet--inline { --gl-ctx-primary-text: var(--gl-nested-primary-text, var(--gl-color-primary-on-glass)); }
 :is(.glass-card, .glass-modal, .glass-sheet, .glass-accordion__item,
     .glass-list:not(.glass-list--bare, .glass-list--grid, .glass-list--cards), .glass-list__item--tile,
     :where(.glass-list--grid) > .glass-list__item, .glass-list__item--card,
     :where(.glass-list--cards) > .glass-list__item, .glass-table--list tr,
     .glass-popover, .glass-menu, .glass-split__pane) > * {
   --gl-in-glass-ground: var(--gl-float-scrim);
+  --gl-in-glass-shade: var(--gl-nested-shade);
+  --gl-in-glass-white: var(--gl-nested-white);
+  --gl-in-glass-dim: var(--gl-nested-dim);
+  --gl-in-glass-primary-text: var(--gl-nested-primary-text);
   --gl-in-glass-well: var(--gl-nested-well);
   --gl-in-glass-raised: var(--gl-nested-raised);
   --gl-in-glass-scrim: var(--gl-nested-scrim);
@@ -5946,10 +6084,19 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   --gl-ctx-segmented-active-bg: var(--gl-nested-raised);
   --gl-ctx-btn-tertiary-bg: var(--gl-nested-well);
   --gl-ctx-badge-bg: var(--gl-nested-well);
+  --gl-ctx-field-bg: var(--gl-nested-well);
   --gl-ctx-state-scrim: var(--gl-nested-scrim);
   --gl-ctx-control-text: var(--gl-nested-control-text);
   --gl-ctx-text-muted: var(--gl-nested-control-text);
+  --gl-ctx-primary-text: var(--gl-nested-primary-text, var(--gl-color-primary-on-glass));
 }
+/* What floats is glass over anything, and as bright as a white page leaves
+   it: a field in it lies in the deeper well, its placeholder in the muted
+   text of that glass (since 1.48.0). */
+.glass-popover,
+.glass-menu,
+.glass-sort__ghost,
+.glass-sheet-overlay--modeless .glass-sheet { --gl-ctx-field-bg: var(--gl-nested-well); }
 
 /* At a side (since 1.35.0): --start or --end on the overlay puts the panel
    at that edge, as high as the window less --gl-sheet-side-inset (16px) at
@@ -6696,7 +6843,7 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   outline: none;
   transition: var(--gl-transition-fast);
 }
-.glass-pager__field:focus { border-color: var(--gl-border-focus); background: var(--gl-surface-3); box-shadow: var(--gl-shadow-focus); }
+.glass-pager__field:focus { border-color: var(--gl-border-focus); background: var(--gl-ctx-field-bg, var(--gl-surface-3)); box-shadow: var(--gl-shadow-focus); }
 /* The size: a middle dot after the jump, then "50 per page" and a chevron. */
 .glass-pager__sizes { display: inline-flex; align-items: center; gap: var(--gl-space-xs); }
 .glass-pager__jump:not([hidden]) + .glass-pager__sizes::before { content: "\00B7"; content: "\00B7" / ""; }
@@ -7137,11 +7284,16 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
   --gl-ctx-segmented-active-bg: var(--gl-in-glass-raised, var(--gl-dialog-raised));
   --gl-ctx-btn-tertiary-bg: var(--gl-in-glass-well, var(--gl-dialog-control));
   --gl-ctx-badge-bg: var(--gl-in-glass-well, var(--gl-dialog-well));
+  --gl-ctx-field-bg: var(--gl-in-glass-well, var(--gl-dialog-well));
   --gl-ctx-state-scrim: var(--gl-in-glass-scrim, var(--gl-dialog-scrim));
   --gl-ctx-control-text: var(--gl-in-glass-control-text);
   --gl-ctx-control-backdrop: none;
 }
 .glass-month > * {
+  --gl-in-glass-shade: var(--gl-nested-shade);
+  --gl-in-glass-white: var(--gl-nested-white);
+  --gl-in-glass-dim: var(--gl-nested-dim);
+  --gl-in-glass-primary-text: var(--gl-nested-primary-text);
   --gl-in-glass-well: var(--gl-nested-well);
   --gl-in-glass-raised: var(--gl-nested-raised);
   --gl-in-glass-scrim: var(--gl-nested-scrim);
@@ -7433,23 +7585,21 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
 /* A pane: the tab bar's glass, a gradient from --gl-surface-2 to
    --gl-surface-1 under --gl-blur, with a card's corners and shadow and a
    fine edge. Three panes side by side carry less edge than one card.
-   Under the gradient lies --gl-split-scrim (dark mode only): the panes
-   hold the page's working text, and on the brightest part of the
-   background muted text read 3.7:1 on the white of the glass alone, as on
-   a card (3.8:1); with the scrim 4.6:1 or more. On other glass the
-   scrim of what lies in glass (--gl-in-glass-scrim, section 31) lies over
-   it as well: in a card, and in a card on a card, muted text reads 5.2:1
-   or more. In light mode only that one is set, white: a pane on glass is
-   brighter, as glass on glass is. */
+   The glass dims the page in the dark theme, as a card's (since 1.48.0; a
+   scrim of 25 % black did it before, and took colour with it), and on other
+   glass a pane is as thin as a card there; --gl-split-scrim, unset, lays a
+   ground of the page's own under it. In light mode the scrim of what lies
+   in glass (--gl-in-glass-scrim, section 31) lies under the gradient there,
+   white: a pane on glass is brighter, as glass on glass is. */
 .glass-split__pane {
   display: flex; flex-direction: column;
   min-width: 0; min-height: 0;
   background:
-    linear-gradient(to bottom, var(--gl-surface-2) 0%, var(--gl-surface-1) 100%),
-    linear-gradient(var(--gl-in-glass-scrim, transparent) 0 0),
+    linear-gradient(to bottom, color-mix(in srgb, var(--gl-surface-2) var(--gl-in-glass-white, 100%), transparent) 0%, color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent) 100%),
+    linear-gradient(var(--gl-in-glass-shade, var(--gl-in-glass-scrim, transparent)) 0 0),
     var(--gl-split-scrim, transparent);
-  backdrop-filter: blur(var(--gl-blur));
-  -webkit-backdrop-filter: blur(var(--gl-blur));
+  backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
+  -webkit-backdrop-filter: blur(var(--gl-blur)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1)));
   border: 1px solid var(--gl-border-subtle);
   border-radius: var(--gl-radius-card);
   box-shadow: var(--gl-shadow-card), var(--gl-inset-subtle);
@@ -7610,7 +7760,7 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
 }
 .glass-chip-field:is(:focus-within, .is-focused) {
   border-color: var(--gl-border-focus);
-  background: var(--gl-surface-3);
+  background: var(--gl-ctx-field-bg, var(--gl-surface-3));
   box-shadow: var(--gl-shadow-focus), var(--gl-inset-medium);
 }
 /* The error ring of .glass-input--error, for the field's box. */

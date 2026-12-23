@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.47.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.48.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.47.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.48.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 423 KB raw / 244 KB minified / 35 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 436 KB raw / 251 KB minified / 35 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.47/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.48/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.47` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.48` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -425,9 +425,15 @@ a later declaration if you want to bend one.
 
 `--gl-tab-bar-active-color` colours the icon and label of the active tab alone, for a spotlight that needs a lighter tone still; unset, they take `--gl-color-primary-text`.
 
-**Contrast (since 1.31.0).** Muted text, card text and icons reach WCAG AA by default in both themes — text 4.5:1, icons with a meaning 3:1, on the page and on glass. The primary as text keeps the primary: GlassKit's light orange reads 2.43:1 as text, but a fixed mix would darken every brand alike, so a light theme that keeps the orange sets `[data-theme="light"] { --gl-color-primary-text: var(--gl-color-primary-on-surface); }` (5.8:1). White on the primary button stays part of the look; `--gl-color-on-primary: color-mix(in srgb, var(--gl-color-primary) 17%, #000)` switches it to a dark ink with 4.6:1 or more.
+**Contrast (since 1.31.0).** Muted text, card text, placeholders and icons reach WCAG AA by default in both themes — text 4.5:1, icons with a meaning 3:1, on the page and on glass, wherever they stand on `.glass-bg`. In the dark theme the accent and red as text take lighter tones for that, `--gl-color-primary-on-glass` and `--gl-color-error-on-glass` (since 1.48.0). In the light theme both keep their colour: GlassKit's light orange reads 2.43:1 as text, but a fixed mix would darken every brand alike, so a light theme that keeps the orange sets `[data-theme="light"] { --gl-color-primary-text: var(--gl-color-primary-on-surface); }` (5.8:1). Red reads 3.2 to 4.5:1 as text there, and `[data-theme="light"] { --gl-color-error-on-glass: var(--gl-color-error-on-surface); }` darkens it. White on the primary button stays part of the look; `--gl-color-on-primary: color-mix(in srgb, var(--gl-color-primary) 17%, #000)` switches it to a dark ink with 4.6:1 or more.
 
-**Focus marks (since 1.40.0).** Every control shows where the keyboard is, in one solid colour, `--gl-focus-ring`: in dark mode the primary with 85 % white, in the light theme `--gl-color-primary-on-surface`. It follows the brand, and GlassKit's orange reads 3:1 or more on the page and on glass. `--gl-border-focus` and `--gl-shadow-focus` take it, and the ring is 2px wide. `.glass-btn`, `.glass-pill` and `.glass-theme-toggle` show it as an outline 2px clear of the control, `.glass-modal__action` inside the action. In forced colors, where the browser drops `box-shadow`, every part shows an outline in the text colour. A project that set `--gl-border-focus` or `--gl-shadow-focus` itself keeps its own ring until it drops them; a colour of your own goes into `--gl-focus-ring`, solid. What lies behind the glass decides how bright it gets: a darker brand can fall short on the brightest spot, glass on a glow card in the middle of the page in dark mode, so measure it there.
+**Glass at rest (since 1.48.0).** A card, a list, an accordion or a field is white over a blurred page, and so brighter than the page: on the brightest part of the background muted text read 3.1:1 on a card of the dark theme, white 3.5:1 on a glowing one. There the glass dims what lies under it now, as the glass of menus and tab bars does: `--gl-pane-dim`, `brightness()` and `saturate()` behind the blur, and `--gl-pane-dim-deep` for a glowing card. Nothing dark lies under it, so the page's colours come through as before, and text reads 4.5:1 or more over the whole of `.glass-bg`. A pane on other glass, a list in a card, is thinner (`--gl-nested-white`, `--gl-nested-shade`, `--gl-nested-dim`), and a field on glass lies in a well. In the light theme the white itself is the ground for dark text, and the glass stays as it was. A page that may be bright anywhere, a photo of your own, gives its cards the glass of what floats, and text reads 5.7:1 or more over white:
+
+```css
+[data-theme="dark"] { --gl-pane-dim: var(--gl-float-dim-deep); --gl-pane-dim-deep: var(--gl-float-dim-deep); }
+```
+
+**Focus marks (since 1.40.0).** Every control shows where the keyboard is, in one solid colour, `--gl-focus-ring`: in dark mode the primary with 85 % white, in the light theme `--gl-color-primary-on-surface`. It follows the brand, and GlassKit's orange reads 3:1 or more on the page and on glass. `--gl-border-focus` and `--gl-shadow-focus` take it, and the ring is 2px wide. `.glass-btn`, `.glass-pill` and `.glass-theme-toggle` show it as an outline 2px clear of the control, `.glass-modal__action` inside the action. In forced colors, where the browser drops `box-shadow`, every part shows an outline in the text colour. A project that set `--gl-border-focus` or `--gl-shadow-focus` itself keeps its own ring until it drops them; a colour of your own goes into `--gl-focus-ring`, solid. What lies behind the glass decides how bright it gets: a darker brand can fall short where the page is brightest, so measure it there.
 
 **Accent fills with white text (since 1.32.0).** To keep white on the primary button, the chosen day and the current step, darken the fills alone — not `--gl-color-primary`, which also draws focus rings, borders and the accent as text. `--gl-btn-primary-bg` replaces the button's background, `--gl-color-primary-fill` colours the flat fills; both are unset. On GlassKit's orange white reaches 4.5:1 from 75 % of the primary mixed with black in the light theme and from 65 % in the dark one:
 
@@ -551,10 +557,14 @@ All visual values are controlled via CSS Custom Properties:
 /* Colors */
 --gl-color-primary        /* Primary color */
 --gl-color-primary-text   /* text and line icons in the primary; defaults to it */
---gl-color-primary-on-glass /* the primary as text on cards, modals and sheets; dark: 60 % primary text in white */
+--gl-color-primary-on-glass /* the primary as text on glass, since 1.48.0 on the page too; dark: 45 % primary text in white */
+--gl-color-error-on-glass /* dark: red as text on the page and on glass, a light red; unset in the light theme (since 1.48.0) */
+--gl-placeholder          /* placeholders; the muted text (since 1.48.0) */
 --gl-dialog-glow-top / --gl-dialog-well / --gl-dialog-raised / --gl-dialog-control   /* dark glass of modal and sheet: glow start, segmented well, its chosen option, tertiary button */
+--gl-sheet-glow-top, --gl-segmented-raised   /* dark: where the glow of a sheet in the flow of the page starts, and the chosen option of a segmented control right on the page; unset in the light theme (since 1.48.0) */
 --gl-dialog-scrim / --gl-nested-well / --gl-nested-raised / --gl-nested-scrim / --gl-nested-control-text   /* controls on a card, and on glass on glass (since 1.42.0) */
---gl-in-glass-well / -raised / -scrim / -control-text   /* set by GlassKit on what lies in glass: lists, accordions, popovers, menus in it take the deeper values (since 1.42.1) */
+--gl-nested-white / -shade / -dim / -primary-text   /* dark: a pane on other glass, the share of its white it keeps, the shade under it, its filter, the accent as text on it (since 1.48.0) */
+--gl-in-glass-well / -raised / -scrim / -control-text / -white / -shade / -dim / -primary-text   /* set by GlassKit on what lies in glass: lists, accordions, popovers, menus in it take the deeper values (since 1.42.1) */
 --gl-color-control-text   /* labels of segmented options and tertiary buttons; dark: the text at 85 % (since 1.42.0) */
 --gl-tone-lift            /* the white a page's own tone takes for a glyph on dark glass, 50 % (since 1.42.0) */
 --gl-color-info / -surface / -border / -on-surface   /* the info tone of a status; blue in both themes (since 1.43.0) */
@@ -567,11 +577,12 @@ All visual values are controlled via CSS Custom Properties:
 --gl-color-primary-fill   /* flat accent fills that carry text: chosen day, current step; defaults to the primary */
 --gl-color-text           /* Text color */
 --gl-color-text-muted     /* Secondary text */
---gl-color-text-muted-on-glass   /* dark: muted text of list and tree rows on glass; unset in the light theme (since 1.45.0) */
+--gl-color-text-muted-on-glass   /* dark: the stronger muted text on glass, in list and tree rows, since 1.48.0 in cards and accordions; unset in the light theme (since 1.45.0) */
 
 /* Glass surfaces (gradations) */
 --gl-surface-1 … --gl-surface-5
 --gl-selected-bg, --gl-selected-shadow   /* dark: smoked glass with a rim for the chosen row of a list and a tree, the active row of a sidebar, the drop of a tab bar and the ground of its spotlight; unset in the light theme (since 1.45.0) */
+--gl-pane-dim, --gl-pane-dim-deep         /* dark: what the glass of what rests on the page does to it, after the blur: brightness() saturate(). Card, list, accordion, table rows as cards, status, fields, split panes, a sidebar that does not float, a sheet in the flow of the page; the deeper one on a glowing card; unset in the light theme (since 1.48.0) */
 --gl-float-dim, --gl-float-dim-deep       /* what the glass of all that floats does to the page behind it, after the blur: contrast() brightness() saturate(). Menu, toast, tooltip, floating bar, accessory and a dragged row take the first, popover, modeless sheet and the bar at the window's edge the deeper one (since 1.46.0) */
 --gl-float-sheen, --gl-float-sheen-deep   /* the white on that glass, mixed from --gl-surface-1 to -3 (since 1.46.0) */
 --gl-float-rim, --gl-float-rim-flat, --gl-float-border   /* the light at its edges, and its border (since 1.46.0) */
@@ -685,7 +696,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-table-header-padding       /* 8px 10px */
 --gl-table-max-height           /* 60vh; the wrap with a sticky header */
 --gl-table-header-bg            /* the sticky header's surface */
---gl-segmented-active-bg        /* chosen option and its drop; unset: --gl-surface-5 */
+--gl-segmented-active-bg        /* chosen option and its drop; unset: --gl-surface-5, in the dark theme --gl-segmented-raised */
 --gl-segmented-active-shadow    /* their shadow; unset: --gl-shadow-btn */
 --gl-segmented-active-color     /* label and icon of the chosen option; unset: --gl-color-text-heading */
 --gl-segmented-badge-bg         /* tint of a neutral count over the state scrim; unset: 12 % of the text colour */
@@ -983,6 +994,7 @@ Card Modifiers:
   .glass-card--nested              (glass on glass the markup does not show; since 1.42.0)
   (accordion items, lists, tiles, table rows as cards, popovers, menus and text areas with actions give their controls the card's values; since 1.42.1)
   --gl-dialog-well / -raised / -control / -scrim · --gl-nested-well / -raised / -scrim / -control-text
+  --gl-pane-dim / -deep · --gl-nested-white / -shade / -dim   (the glass itself, in the dark theme; since 1.48.0)
   --gl-color-control-text          (labels of segmented options and tertiary buttons)
 
 Progress Modifiers:
@@ -1102,7 +1114,7 @@ Split surface (since 1.44.0):
   .glass-split · __pane · __rail / __main / __aside · __head / __body / __foot · __nav > __list + __foot
   .glass-split--rail-folded / --aside-sheet / --narrow / --wide
   __railbutton (-icon / -label / -chevron) in a .glass-popover-anchor · __sheet on the details' .glass-sheet-overlay--contained
-  --gl-split-rail-width / -rail-width-wide / -aside-width / -aside-width-narrow / -aside-width-wide · --gl-split-gap / -sheet-inset / -cap · --gl-split-scrim
+  --gl-split-rail-width / -rail-width-wide / -aside-width / -aside-width-narrow / -aside-width-wide · --gl-split-gap / -sheet-inset / -cap · --gl-split-scrim (a ground of your own under the panes; unset since 1.48.0)
 
 Empty state:
   .glass-empty__icon / __title / __text / __action
@@ -1199,7 +1211,7 @@ Contributions are welcome! Here's how you can help:
 
 ### Guidelines
 
-- **The glass has to show.** What lies under a menu, a popover, a toast, a tooltip or a tab bar shines through it, blurred and in its own colours. Text on it reads because the glass dims what lies under it (`--gl-float-dim`), never because something covers it up. `npm run check:glass` works out both, the contrast and how much of the page's colour is left, and fails when either slips
+- **The glass has to show.** What lies under a menu, a popover, a toast, a tooltip or a tab bar, a card, a list or a field shines through it, blurred and in its own colours. Text on it reads because the glass dims what lies under it (`--gl-float-dim`, in the dark theme `--gl-pane-dim` for what rests on the page), never because something covers it up. `npm run check:glass` works out both, the contrast and how much of the page's colour is left, and fails when either slips
 - Follow the **BEM-like naming convention** (`glass-*` prefix)
 - Use existing **Design Tokens** instead of hard-coded values
 - Make sure new components work in **both Dark and Light Mode**

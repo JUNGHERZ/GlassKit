@@ -7,6 +7,49 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.48.0] – 2026-12-23
+
+### Added
+
+- **The glass of what rests on the page dims it, in the dark theme.** `--gl-pane-dim` is that dimming, `brightness(0.74) saturate(1.38)` behind the blur, and `--gl-pane-dim-deep` the one of a glowing card. The card, the list with its tiles and cards, the accordion, the rows of a table as cards, the status, the fields, the panes of a split surface, a sidebar and a rail that do not float, a sheet in the flow of the page, and a neutral button and badge right on the page take it. They were white over a blurred page, so brighter than the page, and where `.glass-bg` is brightest the text on them fell far below 4.5:1. It reads 4.5:1 or more now over the whole of `.glass-bg`, in 1440, 834 and 390px of width, and nothing dark lies under the glass, so the page's colours stay: 92 % of them come through a card and 82 % a glowing one, where it was 90 and 73 %. ([#54](https://github.com/JUNGHERZ/GlassKit/issues/54))
+
+  | The lowest contrast on `.glass-bg`, dark theme | `.glass-card` | `.glass-card--glow` | list | accordion |
+  |---|---|---|---|---|
+  | title | 5.0 → 6.8 | 3.5 → 6.5 | 5.3 → 7.3 | 4.5 → 6.1 |
+  | `--gl-color-text-muted` | 3.1 → 5.1 | 2.5 → 4.9 | 3.2 → 5.3 | 2.9 → 4.6 |
+  | text of the card, second line, answer | 3.4 → 5.5 | 2.8 → 5.5 | 4.2 → 5.8 | 2.9 → 5.0 |
+  | the accent as text | 3.3 → 5.0 | 2.7 → 5.3 | 2.6 → 5.3 | 2.3 → 4.7 |
+  | red as text | 1.4 → 5.0 | 1.3 → 5.5 | 1.5 → 5.4 | 1.3 → 4.6 |
+
+- **`--gl-color-error-on-glass`, red as text in the dark theme:** the words of a row that deletes, an error below a field, a counter past its limit and the red action of a dialog take a light red, as the rows of a menu have since 1.46.0. `--gl-color-error` itself read 1.0 to 2.7:1 there, and keeps borders and fills. The token is unset in the light theme, where red as text stays as it is, at 3.2 to 4.5:1; `[data-theme="light"] { --gl-color-error-on-glass: var(--gl-color-error-on-surface); }` darkens it.
+- **`--gl-ctx-field-bg`,** a hook for the ground of the fields on a surface of your own, beside the other `--gl-ctx-*`.
+- **`npm run check:glass` covers what rests on the page as well:** it works out the contrast of text, muted text, accent, red, icons and placeholders on each of these panes, alone and on each other, over the whole of `.glass-bg`, and how much of the page's colour comes through. That may not be less than in 1.47.
+
+### Changed
+
+- **Muted text is white at 80 % in the dark theme,** where it was 65 %, and the chevron of a select with it. On the page itself it read 3.7:1 where that is brightest, 4.8:1 now. The stronger muted text on glass (`--gl-color-text-muted-on-glass`) went from 84 to 86 %, and the text of a card and of an accordion take it.
+- **The accent as text has 55 % white in the dark theme,** where it had 40 %, and takes that tone on the page too: the value of a range, an accent row in a bare list, a link in `.glass-prose`. The primary itself read 3.1:1 there. Icons and lines keep the primary.
+- **A glowing card shines less in the dark theme:** its gradient runs from 18 % white at the top over 16 and 12 to 8 %, where it was 32, 22, 14 and 8. Modals and sheets keep their light: `--gl-dialog-glow-top` is a value of its own now, no longer the card's middle one.
+- **Glass on glass is a thinner pane in the dark theme.** A list in a card, a card in a card each laid their white over the page's colour once more, and white read 3.4:1 on a card in a card, muted text 1.8:1 on a card in a glowing one; now it is 6.7 and 4.9:1. A pane on other glass keeps 40 % of its white now, under 5 % black, and is as bright as the one it lies on, at any depth. `--gl-nested-white`, `--gl-nested-shade` and `--gl-nested-dim` hold it, `--gl-nested-primary-text` the accent on it.
+- **A sheet in the flow of the page (`.glass-sheet--inline`) takes a card's glass in the dark theme.** It had the glass of a dialog, without the overlay that darkens the page under one, and its title read 4.1:1; 6.4:1 now. Its glow starts at 14 % white instead of 22 (`--gl-sheet-glow-top`).
+- **Two more labels read in the dark theme:** the chosen option of a segmented control right on the page, 4.3 → 4.7:1, with 19 % white instead of 22 (`--gl-segmented-raised`), and the active row of a sidebar in a card, 2.6 → 4.7:1, since the sidebar is a thinner pane there.
+- **`--gl-split-scrim` is unset.** The panes of a split surface lay on 25 % black in the dark theme, and 67 % of the page's colour came through. Their glass dims by itself now, and it is 92 %. The hook stays, for a ground of your own.
+
+### Fixed
+
+- **Placeholders can be read.** `--gl-placeholder` is the muted text in both themes. A placeholder carries the format or an example, and at 35 % white and 30 % ink it read 1.6 to 1.9:1; now it is 4.5:1 or more. ([#55](https://github.com/JUNGHERZ/GlassKit/issues/55))
+- **A field on a card is no longer the brightest spot of it.** In the dark theme it was lighter than its card, and lighter again with the focus, just when somebody reads its placeholder. It lies in a well now, as the other controls on glass do since 1.42.0, with the focus too, which the ring and the edge show. The same for text area, select and chip field, and for the page field of a pager. ([#55](https://github.com/JUNGHERZ/GlassKit/issues/55))
+
+### Compatibility
+
+- **The dark theme looks different** wherever cards, lists, accordions, fields, status notes, tables as cards, split surfaces, fixed sidebars and sheets in the page stand: darker panes, the page's colours as strong as before, brighter muted text. No box moves. In the light theme the placeholders are all that changes.
+- **What a project did against pale text on cards can go:** a scrim or a ground under them, `--gl-split-scrim`, muted text, placeholders and error texts in tones of its own.
+- **A `backdrop-filter` of your own on `.glass-card`** or another of these panes takes the place of the dimming. `--gl-blur` and `--gl-blur-light` set the strength of the blur.
+- **`--gl-surface-1` to `-3` have to be colours.** They are mixed now, and a gradient in one of them leaves the pane without a ground.
+- **A page that may be bright anywhere in the dark theme,** a photo of your own, was never dark enough for cards. `[data-theme="dark"] { --gl-pane-dim: var(--gl-float-dim-deep); --gl-pane-dim-deep: var(--gl-float-dim-deep); }` gives them the glass of what floats, and text reads 5.7:1 or more over white. A bright yellow or orange page loses a little of its colour under every glass that dims: it has no more to give than its brightness.
+- **`data-surface="tint"` has no glass, and nothing dims there.** Muted text on its cards gained with the lighter tones, 3.3 → 4.1:1 on the brightest part of `.glass-bg`; a tint is meant for a page's own, darker ground.
+- **The glass of 1.47:** `[data-theme="dark"] { --gl-pane-dim: initial; --gl-pane-dim-deep: initial; --gl-nested-white: initial; --gl-nested-shade: initial; --gl-nested-dim: initial; --gl-sheet-glow-top: initial; --gl-segmented-raised: initial; }`.
+
 ## [1.47.0] – 2026-12-23
 
 ### Added
@@ -2150,6 +2193,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.48.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.0
 [1.47.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.47.0
 [1.46.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.1
 [1.46.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.0
