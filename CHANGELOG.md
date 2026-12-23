@@ -7,6 +7,42 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.47.0] – 2026-12-23
+
+### Added
+
+- **A button says that it works:** `aria-busy="true"` on a `.glass-btn` and on a `.glass-modal__action`, with `aria-disabled="true"`. A ring turns beside the label, or in place of a `<svg>`, in the colour of the label, and the button keeps its width, its colours and the focus. Until now there was `disabled` alone: dimmed, as if it could not be done, and the browser takes the focus from such a button for good. Under `prefers-reduced-motion` the ring stands still. ([GlassKit Elements #125](https://github.com/JUNGHERZ/GlassKit-Elements/issues/125))
+- **Words that stay in sight while a list is a drop target:** `.glass-list__drop` as the list's first child, with `.glass-list__drop-label` in it. While the list carries `.is-sort-inside`, the words stand at the top edge of what is in sight of it, right under its header, and stay there while the column scrolls. `--gl-list-drop-label-top` (8px) is their distance from the top of what scrolls, more of it where a bar lies over the list there. `<glk-list drop="list">` of GlassKit Elements brings the element along. ([#53](https://github.com/JUNGHERZ/GlassKit/issues/53))
+
+### Fixed
+
+- **What a drop onto a whole list does can be read.** `data-drop-label` stood in the middle of the list, on one line: out of sight in a column longer than the screen, under the dragged item in a short one, cut off in a narrow one. It stands at the list's top now, and a longer text takes a second line. Where a list may be higher than the screen, `.glass-list__drop` keeps the words in sight; in one hardly higher than they are, an empty column, they stand in its middle. ([#53](https://github.com/JUNGHERZ/GlassKit/issues/53))
+- **Beside a chosen row, hover, press and the keyboard's ring have its shape.** The chosen row is a pill inside the row, the one under the pointer was a square bar across it, and a click made it jump from one to the other. In a list with a chosen row all of them take the pill's place and its corners, and `--gl-list-item-selected-inset` and `-radius` shape them too. The ring runs along the pill, on the chosen row as well, which keeps its light and its shadow under it. A list without a chosen row keeps the bar, tiles and cards keep their own. ([#49](https://github.com/JUNGHERZ/GlassKit/issues/49))
+- **A long word breaks in a dialog and in a sheet.** The name of a file, an address or a German compound ran out of the panel, in a sheet under the close button, and the panel scrolled sideways. The title breaks where it has to now, with the lines above and below it, and so does a text in the body, while a table or a row of controls there keeps the width its words need. Where a badge leaves the title of a sheet next to nothing, its words stay whole up to 12rem and run under the badge, as before, so that it does not stand there letter by letter. ([#50](https://github.com/JUNGHERZ/GlassKit/issues/50))
+- **The actions of a dialog grow with their label.** They had a fixed height, and the card cut off the third line of a label, from the fourth on whole lines. `--gl-modal-action-height` is the least height now, and a label keeps 4px above and below it and 8px at its sides. Actions whose longest words do not fit side by side, two names of files, stand below each other with a line between them, where the second one was pushed out of the card. ([#56](https://github.com/JUNGHERZ/GlassKit/issues/56))
+- **A select with an option longer than the field** no longer makes the sheet or the page around it scroll sideways in Safari. ([#51](https://github.com/JUNGHERZ/GlassKit/issues/51))
+- **The target of a code block's copy button** lies within the block. It reached 5px past its end, and a box around the block scrolled sideways for it. It is 44px wide and high now, where it was 42px. ([#52](https://github.com/JUNGHERZ/GlassKit/issues/52))
+- **The drop of a `--droplet` row stays on its item** when the row changes its order. It stood at the old place until the next choice, beside the tab or the option it belongs to.
+
+### Compatibility
+
+- **`data-drop-label` stands at the top of its list,** not in the middle. A `top`, a `transform` or a `white-space` of your own on the list's `::after` belongs to the old place.
+- **A colour of your own for the row under the pointer** paints the whole row as before, under the pill. Beside a chosen row it belongs on the row's `::before`.
+- **A list that is lit as a drop target** cuts with `overflow: clip` instead of `hidden` for that time. It looks the same and is no scroll container, so what sticks in it holds to the box that scrolls.
+- **A label in a dialog that just filled its action,** 154 to 170px wide beside another one, stands on two lines now, in the same height.
+- **What can go:** an `overflow-wrap` of your own on the title or the body of a sheet or a dialog, `overflow: hidden` on a select or on the box around it, `height: auto` on a dialog's actions, a pill of your own under the pointer, and a spinner of your own in a button.
+
+Measured in Chromium 153, WebKit 26.6 and Firefox 151:
+- **Long words:** a title of 83 letters without a space in a sheet and in a dialog, at 390 and at 900 px: the panel's content was 829 and 833px wide and is as wide as the panel now, 388, 558 and 338px.
+- **The actions:** nine sets of labels, of one to ten lines, in both densities. Three lines were cut off by 2 to 8px, in the compact density by 10 to 16px, ten lines by up to 156px. Nothing is cut off now. One and two lines keep 52 and 44px; in Firefox two lines in the compact density take 48px.
+- **Sideways:** around the select of the issue 693px of content in a box of 370px in WebKit, 370px now; around a code block 305 in 300px, 300px now, in both writing directions.
+- **The words of a drop:** a list, cards, tiles, a bare and an empty list, at rest, lit and refused: every item keeps its box with the new element in the list as without it.
+- **The drop:** 36 segmented rows, tab bars and rails whose items changed places. Where the order changed, it stood up to 623px beside its option; it is on it now, without a journey. A tap still sends it on its way as before.
+- **Busy buttons:** 80 of them, in every variant and size, in both themes, both densities and both writing directions: each is as wide and as high with the ring as without it.
+- **Unchanged:** on the docs, the showcase and the landing pages in both languages, at 1440×900 and at 390×844, every element keeps its box, but for two lines of a sheet's head in the docs at 390px. A badge leaves them 20px there, and they are as wide as their longest word now, not as those 20px; the words stand where they stood.
+
+---
+
 ## [1.46.1] – 2026-12-22
 
 ### Fixed
@@ -2114,6 +2150,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.47.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.47.0
 [1.46.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.1
 [1.46.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.0
 [1.45.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.45.1

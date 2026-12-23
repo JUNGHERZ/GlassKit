@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.46.1
+   Jungherz GmbH – v1.47.0
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -1355,6 +1355,43 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   background: var(--gl-ctx-btn-tertiary-bg, var(--gl-surface-2)); color: var(--gl-ctx-control-text, var(--gl-color-control-text, var(--gl-color-text-muted)));
 }
 
+/* Busy (since 1.47.0): what the click started is under way. A disabled
+   button says "you cannot do this", and the browser takes the focus from it
+   for good. aria-busy="true" turns a ring beside the label, or in place of
+   an svg, and the button keeps its colours, its focus and its width: the
+   ring takes no room, the label makes way for it by half of it.
+   aria-disabled="true" goes with it. It says that a press does nothing, and
+   the page sees to that. disabled wins where both are set. An action of a
+   dialog has the ring in the line of its label. */
+.glass-btn[aria-busy="true"]:where(:not(:disabled)),
+.glass-modal__action[aria-busy="true"]:where(:not(:disabled)) { opacity: 1; cursor: progress; }
+.glass-btn[aria-busy="true"]:where(:not(:disabled))::before,
+.glass-btn[aria-busy="true"]:where(:not(:disabled)) > svg:first-of-type,
+.glass-modal__action[aria-busy="true"]:where(:not(:disabled))::before {
+  content: ''; box-sizing: border-box; flex: none;
+  /* The colour on its own: clean-css drops one with currentColor from the
+     shorthand, and the ring had no gap. */
+  border: 2px solid; border-color: currentColor color-mix(in srgb, currentColor 30%, transparent) color-mix(in srgb, currentColor 30%, transparent); border-radius: 50%;
+  animation: glass-spin .8s linear infinite;
+}
+/* 10px is the gap of the button's row. */
+.glass-btn[aria-busy="true"]:where(:not(:disabled))::before { width: 1em; height: 1em; margin-inline: -.75em calc(.5em - 10px); }
+.glass-btn[aria-busy="true"]:where(:not(:disabled))::after { content: ''; flex: none; margin-inline-start: calc(-.75em - 10px); }
+.glass-btn[aria-busy="true"]:has(> svg)::before,
+.glass-btn[aria-busy="true"]:has(> svg)::after { content: none; }
+.glass-btn[aria-busy="true"]:where(:not(:disabled)) > svg:first-of-type > * { display: none; }
+.glass-modal__action[aria-busy="true"]:where(:not(:disabled))::before {
+  display: inline-block; width: 1em; height: 1em;
+  margin-inline-end: .5em; vertical-align: -.125em;
+}
+.glass-modal__action[aria-busy="true"]:hover { background: transparent; }
+@keyframes glass-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn[aria-busy="true"]::before,
+  .glass-btn[aria-busy="true"] > svg:first-of-type,
+  .glass-modal__action[aria-busy="true"]::before { animation: none; }
+}
+
 /* Sizes */
 .glass-btn--sm {
   height: var(--gl-btn-height-sm, 44px); font-size: var(--gl-font-size-sm);
@@ -1782,6 +1819,12 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   outline: none;
   box-shadow: var(--gl-inset-subtle);
   cursor: pointer;
+  /* An option longer than the field is cut off here (since 1.47.0, #51), as
+     Chromium does by itself. Safari leaves a select's overflow visible: the
+     cut text still counted, and the sheet or the page around the field
+     scrolled sideways. The focus ring is a shadow outside the box, which
+     clip on the element itself does not touch. */
+  overflow: clip;
   appearance: none; -webkit-appearance: none;
   background-image: var(--gl-select-chevron, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"));
   background-repeat: no-repeat;
@@ -2369,13 +2412,27 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 }
 
 .glass-modal__header { padding: var(--gl-space-xl) var(--gl-space-xl) var(--gl-space-sm); text-align: center; }
-.glass-modal__title { font-size: var(--gl-font-size-modal); font-weight: var(--gl-font-weight-semibold); color: var(--gl-color-text); }
-.glass-modal__body { padding: var(--gl-space-sm) var(--gl-space-xl) var(--gl-space-xl); text-align: center; --gl-list-flush-inset: var(--gl-space-xl); }
+/* A word wider than the panel, a file's name or an address, breaks where it
+   has to (since 1.47.0, #50): it ran out of the panel, under the close
+   button of a sheet, and the panel scrolled sideways. In the body it breaks
+   too, but a table or a row of controls there keeps the width its words
+   need. hyphens is left to inheritance, as in a list: with hyphens: auto on
+   the panel, and a lang, a long word breaks at its syllables. */
+.glass-modal__title { font-size: var(--gl-font-size-modal); font-weight: var(--gl-font-weight-semibold); color: var(--gl-color-text); overflow-wrap: anywhere; }
+.glass-modal__body { padding: var(--gl-space-sm) var(--gl-space-xl) var(--gl-space-xl); text-align: center; overflow-wrap: break-word; --gl-list-flush-inset: var(--gl-space-xl); }
 .glass-modal__body p { color: var(--gl-color-text-muted); font-size: var(--gl-font-size-base); line-height: 1.55; }
 .glass-modal__footer { display: flex; border-top: 1px solid var(--gl-border-subtle); }
+.glass-modal__footer:where(:has(> .glass-modal__action)) { flex-wrap: wrap; overflow: clip; }
 
+/* The token is the least height (since 1.47.0, #56): as a fixed one it cut
+   off a label of three lines, which the card clips. One or two lines stand
+   in it as before, more make the row higher. Actions whose longest words do
+   not fit side by side, two names of files, stand below each other, and a
+   word wider than the card breaks. */
 .glass-modal__action {
-  flex: 1; height: var(--gl-modal-action-height, 52px);
+  flex: 1; max-width: 100%; min-height: var(--gl-modal-action-height, 52px);
+  padding: var(--gl-space-2xs) var(--gl-space-xs);
+  overflow-wrap: break-word;
   background: transparent; border: none;
   font-family: var(--gl-font-family);
   font-size: var(--gl-font-size-btn);
@@ -2392,14 +2449,21 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 }
 .glass-modal__action:disabled { opacity: 0.45; cursor: not-allowed; }
 .glass-modal__action:disabled:hover { background: transparent; }
-.glass-modal__action + .glass-modal__action { border-inline-start: 1px solid var(--gl-border-subtle); }
+/* The line between two actions. Whichever does not belong lies outside the
+   footer, which clips it: the upper one while they stand side by side, the
+   one at the side while they stand below each other. */
+.glass-modal__action + .glass-modal__action {
+  max-width: calc(100% + 1px); margin-inline-start: -1px;
+  border-inline-start: 1px solid var(--gl-border-subtle);
+  box-shadow: 0 -1px var(--gl-border-subtle);
+}
 .glass-modal__action--primary { color: var(--gl-ctx-primary-text, var(--gl-color-primary-text)); font-weight: var(--gl-font-weight-semibold); }
 .glass-modal__action--danger { color: var(--gl-color-error); font-weight: var(--gl-font-weight-semibold); }
 
 /* A head of its own (since 1.43.0): __heading holds the title and __meta,
    one muted line below it; __head-actions and __close stand at the end.
    The card keeps its centred title; the head shows as a bar in --media. */
-.glass-modal__meta { margin-top: 2px; font-size: var(--gl-font-size-sm); color: var(--gl-color-text-muted); }
+.glass-modal__meta { margin-top: 2px; font-size: var(--gl-font-size-sm); color: var(--gl-color-text-muted); overflow-wrap: anywhere; }
 .glass-modal__meta[hidden],
 .glass-modal__head-actions[hidden],
 .glass-modal__close[hidden] { display: none; }
@@ -4385,9 +4449,9 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
    and only the row took the heading colour) and the icon in the accent.
    The state is .is-selected;
    aria-current="true" (or aria-selected in a listbox) tells assistive
-   technology. Hover and press leave it as it is; the keyboard ring stays
-   around the row. While the row is a drop target of a drag, the pill makes
-   way for the line or the tint. */
+   technology. Hover and press leave it as it is; the keyboard ring runs
+   along the pill (since 1.47.0; before, around the row). While the row is a
+   drop target of a drag, the pill makes way for the line or the tint. */
 /* Tokens since 1.35.0 shape it otherwise: --gl-list-item-selected-inset
    (3px --gl-space-xs), -radius (--gl-radius-sm), -shadow (edge light and a
    button's shadow, in the dark theme a rim as well), -color (the heading
@@ -4402,9 +4466,31 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   box-shadow: var(--gl-list-item-selected-shadow, var(--gl-selected-shadow, var(--gl-inset-strong), var(--gl-shadow-btn)));
   pointer-events: none;
 }
-.glass-list__item--interactive.is-selected:is(:hover, :active, :focus-visible) { background: transparent; }
+.glass-list__item--interactive:where(.is-selected):is(:hover, :active, :focus-visible) { background: transparent; }
 .glass-list__item.is-selected .glass-list__title { color: inherit; font-weight: var(--gl-list-item-selected-weight, var(--gl-font-weight-semibold)); }
 .glass-list__item.is-selected .glass-list__leading { color: var(--gl-color-primary-text); }
+
+/* Beside a chosen row (since 1.47.0, #49) hover, press and the keyboard's
+   ring of every row take the pill's place and its corners, and
+   --gl-list-item-selected-inset and -radius shape them too. A bar across
+   the whole row was another shape next to the pill, and a click made it
+   jump. A list without a chosen row keeps the bar, tiles and cards keep
+   their own. In plain markup the list sees its chosen row; the rows of
+   GlassKit Elements lie in shadow roots of their own, and <glk-list> puts
+   .glass-list__item--pill on them. The ring is an outline: the chosen pill
+   keeps its light and its shadow under it. */
+:where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive { isolation: isolate; }
+:where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:is(:hover, :active, :focus-visible) { background: transparent; box-shadow: none; }
+:where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:not(.is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before {
+  content: ''; position: absolute; z-index: -1;
+  inset: var(--gl-list-item-selected-inset, 3px var(--gl-space-xs));
+  border-radius: var(--gl-list-item-selected-radius, var(--gl-radius-sm));
+  transition: background .15s ease;
+  pointer-events: none;
+}
+:where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:is(:hover, :focus-visible):not(.is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused, :disabled, [aria-disabled="true"])::before { background: var(--gl-surface-2); }
+:where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:active:not(.is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused, :disabled, [aria-disabled="true"])::before { background: var(--gl-surface-3); }
+:where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:focus-visible:not(.is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before { outline: 2px solid var(--gl-border-focus); outline-offset: -2px; }
 
 .glass-list__item--danger { color: var(--gl-ctx-error-text, var(--gl-color-error)); }
 .glass-list__item--danger .glass-list__title,
@@ -4749,9 +4835,8 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   content: ''; width: 12px; height: 12px;
   border: 2px solid var(--gl-border-medium); border-top-color: var(--gl-color-primary);
   border-radius: 50%;
-  animation: glass-tree-spin .8s linear infinite;
+  animation: glass-spin .8s linear infinite;
 }
-@keyframes glass-tree-spin { to { transform: rotate(360deg); } }
 /* The icon field is --gl-tree-icon-size square (since 1.34.0; 18px), and
    so is its SVG: a larger mark — a tinted 28px chip with a symbol, as list
    rows show — gets a field of its size instead of being squeezed into 18px. */
@@ -4929,23 +5014,57 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   outline: 1.5px solid var(--gl-color-error-border);
 }
 /* A list that takes a dragged item as a whole — a column of a board whose
-   order the page keeps — may say what the drop does (since 1.43.0):
-   data-drop-label on the list shows in its middle while it is the
-   target, "Set to Done". */
-.glass-list.is-sort-inside[data-drop-label] { position: relative; }
+   order the page keeps — may say what the drop does while it is the target
+   (since 1.43.0): "Set to Done". The words stand at the top edge of what is
+   in sight of the list, right under its header, and a longer text takes a
+   second line (since 1.47.0, #53); in the list's middle, on one line, they
+   were out of sight in a long list, under the dragged item in a short one
+   and cut off in a narrow one. __drop, the list's first child, is a layer
+   over the list, and __drop-label the words in it: it sticks to the top of
+   what scrolls around the list, --gl-list-drop-label-top (8px) below its
+   edge — more under a bar that lies over the list there. data-drop-label on
+   the list is the short way, for a list no higher than the screen: the
+   words at the list's top, without the layer. */
+.glass-list:where(.is-sort-inside) { position: relative; }
+/* A list that hides its overflow is itself what a sticky child holds to.
+   clip cuts the same and is no such box; the zeros keep the size hidden
+   gave the list in a flex box. */
+.glass-list:where(.is-sort-inside:not(.glass-list--cards, .glass-list--grid)) { overflow: clip; min-width: 0; min-height: 0; }
+.glass-list__drop { display: none; }
+.glass-list.is-sort-inside:not(.is-sort-refused) > .glass-list__drop {
+  display: block; position: absolute; inset: 0; z-index: 3;
+  padding: 0; pointer-events: none;
+  container-type: size;
+}
+.glass-list__drop-label,
 .glass-list.is-sort-inside[data-drop-label]::after {
-  content: attr(data-drop-label);
-  position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  max-width: calc(100% - 2 * var(--gl-space-md));
-  padding: 6px 14px;
+  display: block; box-sizing: border-box;
+  width: fit-content; max-width: calc(100% - 2 * var(--gl-space-xs));
+  margin: var(--gl-space-2xs) auto;
+  padding: 5px clamp(8px, 6%, 14px);
   border: 1.5px solid var(--gl-color-primary);
-  border-radius: var(--gl-radius-full);
+  border-radius: var(--gl-radius-btn);
   background: var(--gl-color-bg-mid);
   color: var(--gl-color-text);
-  font-size: var(--gl-font-size-sm); font-weight: var(--gl-font-weight-semibold);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--gl-font-family);
+  font-size: var(--gl-font-size-sm); font-weight: var(--gl-font-weight-semibold); line-height: 1.25;
+  text-align: center; text-wrap: balance; overflow-wrap: anywhere;
   box-shadow: var(--gl-shadow-btn);
   pointer-events: none;
+}
+.glass-list__drop-label { position: sticky; top: var(--gl-list-drop-label-top, var(--gl-space-xs)); }
+/* In a list hardly higher than the words, an empty column, they stand in its
+   middle, on two lines at most. */
+@container (max-height: 72px) {
+  .glass-list__drop-label {
+    position: relative; top: 50%; translate: 0 -50%;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    margin-block: 0;
+  }
+}
+.glass-list.is-sort-inside[data-drop-label]::after {
+  content: attr(data-drop-label);
+  position: absolute; z-index: 3; inset: 0 0 auto;
 }
 .glass-list.is-sort-refused[data-drop-label]::after { content: none; }
 .glass-sort__ghost {
@@ -5917,10 +6036,12 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 .glass-sheet:focus { outline: none; }
 
 .glass-sheet__grip { width: 40px; height: 4px; margin: 4px auto 12px; border-radius: 2px; background: var(--gl-border-strong); }
+/* A word wider than the panel breaks (since 1.47.0), see .glass-modal__title. */
 .glass-sheet__title {
   margin: 0 0 8px;
   font-size: var(--gl-font-size-modal); font-weight: var(--gl-font-weight-semibold);
   color: var(--gl-color-text-heading);
+  overflow-wrap: break-word;
 }
 /* The head (since 1.35.0): the title with a short line above it
    (__eyebrow), something before it (__leading, a mark or an icon chip),
@@ -5931,17 +6052,28 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
    width, where __trailing beside it squeezed it in a narrow sheet. */
 .glass-sheet__head { display: flex; align-items: center; gap: var(--gl-space-sm); margin: 0 0 8px; }
 .glass-sheet__heading { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* The lines are as wide as the heading, and a longer word breaks before the
+   close button. Only a badge at the end may leave the heading next to
+   nothing: there they are as wide as their longest word and run under the
+   badge, as they always did, up to 12rem, so no title stands there letter
+   by letter. The subtitle, a flex row, knows no longest word once its words
+   may break: it keeps 8rem. */
+:where(.glass-sheet__head:has(> .glass-sheet__trailing:not([hidden])) > .glass-sheet__heading) > .glass-sheet__title,
+:where(.glass-sheet__head:has(> .glass-sheet__trailing:not([hidden])) > .glass-sheet__heading) > .glass-sheet__eyebrow { width: min-content; min-width: 100%; max-width: max(100%, 12rem); }
+:where(.glass-sheet__head:has(> .glass-sheet__trailing:not([hidden])) > .glass-sheet__heading) > .glass-sheet__subtitle { min-width: max(100%, 8rem); }
 .glass-sheet__head .glass-sheet__title { margin: 0; }
 .glass-sheet__eyebrow {
   font-size: var(--gl-font-size-xs); font-weight: var(--gl-font-weight-semibold);
   letter-spacing: 0.3px; text-transform: uppercase;
   color: var(--gl-color-text-muted);
+  overflow-wrap: break-word;
 }
 .glass-sheet__subtitle {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--gl-space-xs);
   margin-top: 2px;
   font-size: var(--gl-font-size-sm);
   color: var(--gl-color-text-muted);
+  overflow-wrap: anywhere;
 }
 .glass-sheet__leading,
 .glass-sheet__trailing { flex: none; display: flex; align-items: center; gap: var(--gl-space-xs); }
@@ -5978,7 +6110,7 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   fill: none; stroke: currentColor;
   stroke-width: var(--gl-sheet-close-icon-stroke, 2); stroke-linecap: round;
 }
-.glass-sheet__body { font-size: var(--gl-font-size-base); line-height: 1.55; }
+.glass-sheet__body { font-size: var(--gl-font-size-base); line-height: 1.55; overflow-wrap: break-word; }
 .glass-sheet__actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .glass-sheet-overlay, .glass-sheet-overlay .glass-sheet { transition: none; }
@@ -6451,7 +6583,10 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   transition: var(--gl-transition-fast);
   outline: none; -webkit-tap-highlight-color: transparent;
 }
-.glass-code__copy::after { content: ""; position: absolute; inset: -6px; }
+/* The target grows to the inside, over the caption's row (since 1.47.0,
+   #52): at the block's end there is no room, and 5px past it gave the box
+   around the block something to scroll. */
+.glass-code__copy::after { content: ""; position: absolute; inset-block: -8px -6px; inset-inline: -13px -1px; }
 .glass-code__copy:hover { background: var(--gl-surface-3); color: var(--gl-color-text); }
 .glass-code__copy:focus-visible { box-shadow: var(--gl-shadow-focus); }
 /* Nothing to copy: an empty block. */
@@ -7817,6 +7952,9 @@ svg.glass-icon--fill,
   .glass-tree__row:focus-visible,
   .glass-tree__row.is-focus-visible,
   .glass-tree [role="treeitem"]:focus-visible > .glass-tree__row { outline: 2px solid; outline-offset: -2px; }
+  /* Beside a chosen row the pill carries the ring (since 1.47.0), as an
+     outline already: one ring, not two. */
+  :where(.glass-list:not(.glass-list--grid, .glass-list--cards):has(> .is-selected) > *, .glass-list__item--pill).glass-list__item--interactive:focus-visible:not(.is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused) { outline: none; }
   /* What a fill alone would say (since 1.43.0): the cross of a denied box
      and the ends of a span of days keep a system colour, the days between
      take an edge in it. */
@@ -7824,6 +7962,10 @@ svg.glass-icon--fill,
   .glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end) { forced-color-adjust: none; color: HighlightText; }
   .glass-calendar__day:is(.glass-calendar__day--range-start, .glass-calendar__day--range-end)::before { forced-color-adjust: none; background: Highlight; }
   .glass-calendar__day--in-range { border-color: Highlight; }
+  /* The gap in the ring of a busy button (since 1.47.0). */
+  .glass-btn[aria-busy="true"]::before,
+  .glass-btn[aria-busy="true"] > svg:first-of-type,
+  .glass-modal__action[aria-busy="true"]::before { forced-color-adjust: none; border-color: GrayText; border-top-color: ButtonText; }
   /* The ticked box, its dash, the radio's dot and the chosen segmented
      option (since 1.43.0): drawn in the theme's colours, they went with
      the forced ground — a ticked box looked as an empty one. */

@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.46.1 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.47.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.46.1</span>
+      <span class="docs-hero__badge">v1.47.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -606,7 +606,7 @@
         <tr><td><code>--gl-toggle-width</code> &times; <code>-height</code></td><td>52 &times; 30px</td><td>44 &times; 26px</td><td>Toggle-Spur</td></tr>
         <tr><td><code>--gl-toggle-thumb-size</code></td><td>22px</td><td>18px</td><td>Toggle-Knopf</td></tr>
         <tr><td><code>--gl-check-size</code></td><td>24px</td><td>20px</td><td>Checkbox, Radio</td></tr>
-        <tr><td><code>--gl-modal-action-height</code></td><td>52px</td><td>44px</td><td>Modal-Aktionen</td></tr>
+        <tr><td><code>--gl-modal-action-height</code></td><td>52px</td><td>44px</td><td>Modal-Aktionen; die Mindesthöhe (seit 1.47.0), eine längere Beschriftung macht die Zeile höher</td></tr>
         <tr><td><code>--gl-pill-size</code></td><td>nicht gesetzt &rarr; 46px</td><td>40px</td><td>Pill und Theme-Toggle (seit 1.42.0)</td></tr>
         <tr><td><code>--gl-segmented-padding</code></td><td>nicht gesetzt &rarr; 4px</td><td>2px</td><td>Segmentwahl, um ihre Optionen herum (seit 1.42.0)</td></tr>
         <tr><td><code>--gl-segmented-item-padding</code></td><td>nicht gesetzt &rarr; 8px 14px</td><td>4px 10px</td><td>Option der Segmentwahl mit Beschriftung (seit 1.42.0)</td></tr>
@@ -1470,7 +1470,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.46/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// jede --droplet-Zeile der Seite; attachDroplet(row) für eine</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -1760,6 +1760,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--auto</code></td><td>Auto-Breite</td></tr>
         <tr><td><code>--icon</code></td><td>Quadratisch, für ein Icon allein: so breit wie hoch, in jeder Größe und Dichte (seit 1.42.0). <code>aria-label</code> gibt ihm den Namen</td></tr>
         <tr><td><code>:disabled</code>, <code>[aria-disabled="true"]</code></td><td>Gedimmt auf 0,45, Cursor not-allowed, kein Hover (seit 1.21.2)</td></tr>
+        <tr><td><code>[aria-busy="true"]</code></td><td>Arbeitet gerade: Ein Ring dreht sich neben der Beschriftung oder an der Stelle des <code>&lt;svg&gt;</code>; Farben, Breite und Fokus bleiben (seit 1.47.0)</td></tr>
         <tr><td><code>svg.glass-icon--fill</code></td><td>Ein bewusst gefülltes Icon (ein Marken-Logo, ein Icon als Fläche), in jeder Variante. Ohne die Klasse werden Icons als Linien gezeichnet &mdash; seit 1.45.0 auch in <code>--primary</code>, wo sie gefüllt wurden und eine offene Linie, ein Plus oder ein Pfeil, fehlte. Ein svg mit eigenem <code>fill</code>-Attribut bleibt dort eine Fläche</td></tr>
       </tbody>
     </table></div>
@@ -1775,6 +1776,15 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
     <p>Auf dem Glas eines Modals oder eines Sheets nimmt ein tertiärer Button keinen eigenen Blur (seit 1.35.0), und im dunklen Modus liegt er in der Mulde, <code>--gl-dialog-control</code>, auch auf einer Karte (seit 1.42.0). Seine Beschriftung ist <code>--gl-color-control-text</code>, im dunklen Modus der Text zu 85&nbsp;% (seit 1.42.0): Der gedämpfte Text las auf der hellsten Stelle der Seite 3,6:1. Siehe <a href="#glass-on-glass">Bedienelemente auf Glas</a>.</p>
     <p>Ein deaktivierter Button &mdash; <code>disabled</code>, oder <code>aria-disabled="true"</code> an einem <code>a.glass-btn</code>, der sich nicht deaktivieren lässt &mdash; ist gedimmt, zeigt den Cursor not-allowed und hebt sich beim Hover nicht mehr an (seit 1.21.2; vorher sah er genau aus wie ein aktiver). Der Link selbst navigiert weiter, wenn die Seite ihn nicht abfängt. Dasselbe gilt für Pill, Tab-Bar-Accessory, Modal-Aktionen, interaktive Listenzeilen und die Monatspfeile des Kalenders; Toggle, Checkbox und Radio dimmen Bedienelement und Label, Select, Textarea und Range dimmen wie das Input.</p>
+    <p id="button-busy"><strong>Beschäftigt (seit 1.47.0).</strong> Ein Button, der speichert, sendet oder lädt, trägt so lange <code>aria-busy="true"</code> und dazu <code>aria-disabled="true"</code>. Ein Ring dreht sich neben seiner Beschriftung oder an der Stelle seines <code>&lt;svg&gt;</code>, und der Button bleibt so breit wie vorher. Auch den Fokus behält er, den der Browser einem mit <code>disabled</code> endgültig nimmt, und er wird nicht gedimmt: Das hieße &bdquo;das geht nicht&ldquo;. Die Seite lässt einen Klick in dieser Zeit ohne Wirkung. Sind beide gesetzt, gewinnt <code>disabled</code>, und unter <code>prefers-reduced-motion</code> steht der Ring still. Die Aktionen eines <a href="#modal">Modals</a> haben denselben Zustand.</p>
+    <div class="docs-preview docs-preview--row docs-preview--compact">
+      <button class="glass-btn glass-btn--primary glass-btn--sm glass-btn--auto" aria-busy="true" aria-disabled="true">Speichern</button>
+      <button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" aria-busy="true" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="8 8 12 4 16 8"/><path d="M20 17v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/></svg>Hochladen</button>
+      <button class="glass-btn glass-btn--tertiary glass-btn--sm glass-btn--icon" aria-label="Aktualisieren" aria-busy="true" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;button</span> <span class="attr">class=</span><span class="val">"glass-btn glass-btn--primary glass-btn--auto"</span> <span class="attr">aria-busy=</span><span class="val">"true"</span> <span class="attr">aria-disabled=</span><span class="val">"true"</span><span class="tag">&gt;</span>Speichern<span class="tag">&lt;/button&gt;</span></div>
+    </div>
     <p>Buttons haben seit 1.31.0 eigene Haken. <code>--gl-btn-radius</code> rundet sie, ungesetzt <code>--gl-radius-btn</code>, das sich Listen, Statuskarte, Toasts, Akkordeon und Segmentwahl teilen: <code>--gl-btn-radius: 9999px</code> auf <code>:root</code> ergibt Buttons in Pillenform und lässt die anderen, wie sie sind. <code>--gl-btn-padding-x</code> ist der Raum neben der Beschriftung, ungesetzt 24&nbsp;px, der Innenabstand, den bisher nur <code>--auto</code> hatte; jeder andere Button hatte die 6&nbsp;px des Browsers, sodass ein kleiner, der seine Breite aus dem Text nahm, in einer Reihe von Aktionen den Text mit seinen Kanten berührte. <code>--sm</code> liest zuerst <code>--gl-btn-radius-sm</code> und <code>--gl-btn-padding-x-sm</code>, dann die Haken darüber, und behält seinen Radius von 12&nbsp;px, solange keiner gesetzt ist; so formt ein Wert jede Größe.</p>
     <p>Seit 1.32.0 ersetzt <code>--gl-btn-primary-bg</code> den ganzen Hintergrund von <code>--primary</code>, so wie Schalter und Radio ihre eigenen haben; ungesetzt ist es der Verlauf von <code>--gl-color-primary</code> über <code>-mid</code> zu <code>-dark</code>. Ein Produkt, das bei weißer Schrift bleibt, lässt den Verlauf so dunkler beginnen und die Markenfarbe in Ruhe; das Rezept steht unter <a href="#primary-text">Primärfarbe als Text</a>.</p>
   </section>
@@ -2182,7 +2192,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
 
     <h3 id="list-selected">Die gew&auml;hlte Zeile</h3>
-    <p>Eine kompakte Liste neben einem Editor markiert den Eintrag, der offen ist (seit 1.34.0): <code>.is-selected</code> an der Zeile legt eine Pille hinein, wie sie die gew&auml;hlte <a href="#tree">Baumzeile</a> und die aktive Zeile einer Seitenleiste haben, mit halbfettem Titel und dem Icon im Akzent. <code>aria-current="true"</code> sagt Hilfstechnik, welcher Eintrag es ist &mdash; <code>aria-selected</code> stattdessen, wo die Liste eine Listbox ist. Hover und Druck lassen die gew&auml;hlte Zeile, wie sie ist, und der Tastaturring bleibt um sie herum. <code>--gl-list-item-selected-bg</code> setzt die Fl&auml;che der Pille.</p>
+    <p>Eine kompakte Liste neben einem Editor markiert den Eintrag, der offen ist (seit 1.34.0): <code>.is-selected</code> an der Zeile legt eine Pille hinein, wie sie die gew&auml;hlte <a href="#tree">Baumzeile</a> und die aktive Zeile einer Seitenleiste haben, mit halbfettem Titel und dem Icon im Akzent. <code>aria-current="true"</code> sagt Hilfstechnik, welcher Eintrag es ist &mdash; <code>aria-selected</code> stattdessen, wo die Liste eine Listbox ist. Hover und Druck lassen die gew&auml;hlte Zeile, wie sie ist, und der Tastaturring l&auml;uft an der Pille entlang. Die Zeilen daneben nehmen f&uuml;r Hover, Druck und Ring Platz und Ecken der Pille an (seit 1.47.0): Ein Balken &uuml;ber die ganze Zeile war eine andere Form daneben, und beim Klick sprang er um. Eine Liste ohne gew&auml;hlte Zeile beh&auml;lt den Balken, Kacheln und Karten ihre eigene Form. <code>--gl-list-item-selected-bg</code> setzt die Fl&auml;che der Pille.</p>
     <p>Im dunklen Theme ist die Pille seit 1.45.0 Rauchglas mit Rand, <code>--gl-selected-bg</code> und <code>--gl-selected-shadow</code>: Das erhabene Glas von vorher war die hellste Stelle der Seite, und die gedämpfte zweite Zeile las darauf 2,7 bis 3,2:1, jetzt mehr als 7:1. Im hellen Theme bleibt sie erhabenes Glas, <code>--gl-surface-4</code>. Die gewählte Zeile eines Baums, die aktive Zeile einer Seitenleiste und der <a href="#droplet">Tropfen</a> einer Tab-Bar nehmen dieselben zwei Tokens; im dunklen Theme zurückgenommen, bringen sie das erhabene Glas wieder:</p>
     <div class="docs-code-wrapper">
       <div class="docs-code">[data-theme=<span class="val">"dark"</span>] { <span class="attr">--gl-selected-bg</span>: <span class="val">initial</span>; <span class="attr">--gl-selected-shadow</span>: <span class="val">initial</span>; }</div>
@@ -2418,12 +2428,19 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>.is-sort-inside</code></td><td>Das Element nimmt das gezogene auf: getönt, mit Ring &mdash; seit 1.34.0 auch &uuml;ber dem Hover einer interaktiven Zeile und &uuml;ber dem gew&auml;hlten Zustand</td></tr>
         <tr><td><code>.is-sort-refused</code></td><td>Das Element nimmt es nicht: Fehlerfläche und -ring; eine Linie wird rot</td></tr>
         <tr><td><code>.glass-list.is-sort-empty</code></td><td>Eine leere Liste beim Sortieren, solange ein Element gezogen wird: so hoch wie <code>--gl-sort-empty-min-height</code> (56&nbsp;px), damit sie ein Element aufnehmen kann; <code>.is-sort-inside</code> an ihr markiert sie als Ziel, ebenso am <a href="#list-fold"><code>.glass-list__fold</code></a> einer eingeklappten Liste (seit 1.42.0)</td></tr>
+        <tr><td><code>.glass-list__drop</code>, <code>__drop-label</code></td><td>Was das Ablegen auf einer ganzen Liste bewirkt, am oberen Rand dessen, was von der Liste zu sehen ist, solange sie <code>.is-sort-inside</code> trägt (seit 1.47.0)</td></tr>
         <tr><td><code>.glass-sort__ghost</code></td><td>Die angehobene Kopie, die dem Zeiger folgt; <code>[popover]</code> im Top Layer</td></tr>
         <tr><td><code>.glass-sort__handle</code></td><td>Der Griff: Nur er startet ein Ziehen, und ein Finger darauf zieht sofort</td></tr>
       </tbody>
     </table></div>
   
-    <p>Eine Liste, die ein gezogenes Element als Ganzes nimmt &mdash; eine Spalte eines Boards, deren Reihenfolge die Seite hält &mdash;, leuchtet mit <code>.is-sort-inside</code> an der Liste selbst auf, ohne Linie zwischen den Zeilen. Seit 1.43.0 kann sie sagen, was das Ablegen bewirkt: <code>data-drop-label</code> an der Liste steht in ihrer Mitte, solange sie das Ziel ist, &bdquo;Auf Erledigt setzen&ldquo;, in der Textfarbe auf dem mittleren Hintergrund des Themes mit einem Rand in der Akzentfarbe. Eine Liste ohne eigene Ecken &mdash; Karten, Kacheln oder <code>--bare</code> &mdash; nimmt die Ecken der Karten an, solange sie leuchtet, und um Karten und Kacheln steht der Ring 4&nbsp;px außen (seit 1.46.1); eine Spalte, die rollt, braucht 6&nbsp;px Innenabstand, damit er zu sehen ist. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
+    <p>Eine Liste, die ein gezogenes Element als Ganzes nimmt &mdash; eine Spalte eines Boards, deren Reihenfolge die Seite hält &mdash;, leuchtet mit <code>.is-sort-inside</code> an der Liste selbst auf, ohne Linie zwischen den Zeilen. Sie kann sagen, was das Ablegen bewirkt, &bdquo;Auf Erledigt setzen&ldquo;, in der Textfarbe auf dem mittleren Hintergrund des Themes mit einem Rand in der Akzentfarbe: <code>.glass-list__drop</code> als erstes Kind der Liste mit <code>__drop-label</code> darin (seit 1.47.0). Die Worte stehen direkt unter der Überschrift, solange die Liste das Ziel ist; sie bleiben am oberen Rand des sichtbaren Teils, wenn eine lange Liste rollt, nehmen bei Bedarf eine zweite Zeile und stehen in der Mitte einer leeren Liste. <code>--gl-list-drop-label-top</code> (8&nbsp;px) hält sie von einer Leiste frei, die über dem oberen Rand der Liste liegt. <code>data-drop-label</code> an der Liste ist der kurze Weg (seit 1.43.0), für eine Liste, die nicht höher ist als der Bildschirm. Eine Liste ohne eigene Ecken &mdash; Karten, Kacheln oder <code>--bare</code> &mdash; nimmt die Ecken der Karten an, solange sie leuchtet, und um Karten und Kacheln steht der Ring 4&nbsp;px außen (seit 1.46.1); eine Spalte, die rollt, braucht 6&nbsp;px Innenabstand, damit er zu sehen ist. <code>&lt;glk-list drop="list" drop-label="&hellip;"&gt;</code> in GlassKit Elements.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;ul</span> <span class="attr">class=</span><span class="val">"glass-list is-sort-inside"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-list__drop"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;&lt;span</span> <span class="attr">class=</span><span class="val">"glass-list__drop-label"</span><span class="tag">&gt;</span>Auf Erledigt setzen<span class="tag">&lt;/span&gt;&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-list__item"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></div>
+    </div>
 </section>
 
   <!-- MODAL -->
@@ -2479,7 +2496,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>.glass-modal</code></td><td>Dialog-Container, höchstens <code>--gl-modal-max-width</code> breit (340px, wenn nicht gesetzt)</td></tr>
         <tr><td><code>__header / __title</code></td><td>Titel-Bereich</td></tr>
         <tr><td><code>__body</code></td><td>Inhaltsbereich</td></tr>
-        <tr><td><code>__footer / __action</code></td><td>Aktionsleiste</td></tr>
+        <tr><td><code>__footer / __action</code></td><td>Aktionsleiste. Die Aktionen teilen sich die Breite und sind mindestens <code>--gl-modal-action-height</code> hoch. Seit 1.47.0 macht eine Beschriftung von drei Zeilen und mehr die Zeile höher, wo sie abgeschnitten war, und Aktionen, deren längste Wörter nicht nebeneinander passen, stehen untereinander</td></tr>
         <tr><td><code>__action--primary</code></td><td>Primäre Aktion</td></tr>
         <tr><td><code>__action--danger</code></td><td>Gefährliche Aktion</td></tr>
       </tbody>
@@ -3660,7 +3677,7 @@ toast.classList.add('is-visible');</div>
 <span class="tag">&lt;/button&gt;</span></div>
     </div>
     <h3>Droplet</h3>
-    <p>Seit 1.27.0 gibt <code>.glass-segmented--droplet</code> der gewählten Option den Tropfen der <a href="#droplet">Tab-Bar</a>: Er läuft zur neuen Option, dehnt sich unterwegs und kommt zur Ruhe, die Schrift, über die er läuft, leuchtet auf, und ein Finger kann ihn ziehen. Deaktivierte Optionen werden übersprungen. In einer scrollenden Zeile (<code>--scroll</code>) scrollt ein Wischen weiterhin; gezogen wird nur der Tropfen selbst, und an den Rändern scrollt die Zeile mit. Der Tropfen folgt <code>aria-pressed</code>; <code>attachDroplets()</code> aus <code>glasskit-droplet.js</code> startet ihn, wie oben.</p>
+    <p>Seit 1.27.0 gibt <code>.glass-segmented--droplet</code> der gewählten Option den Tropfen der <a href="#droplet">Tab-Bar</a>: Er läuft zur neuen Option, dehnt sich unterwegs und kommt zur Ruhe, die Schrift, über die er läuft, leuchtet auf, und ein Finger kann ihn ziehen. Deaktivierte Optionen werden übersprungen. In einer scrollenden Zeile (<code>--scroll</code>) scrollt ein Wischen weiterhin; gezogen wird nur der Tropfen selbst, und an den Rändern scrollt die Zeile mit. Der Tropfen folgt <code>aria-pressed</code> und seit 1.47.0 auch seiner Option an einen anderen Platz, wenn die Zeile ihre Reihenfolge ändert; <code>attachDroplets()</code> aus <code>glasskit-droplet.js</code> startet ihn, wie oben.</p>
     <div class="docs-preview docs-preview--compact" style="display:flex;flex-direction:column;gap:10px">
       <div class="glass-segmented glass-segmented--droplet" role="group" aria-label="Modus" data-docs-segmented style="align-self:flex-start">
         <button class="glass-segmented__item" aria-pressed="true">Kontextuell</button>
@@ -3790,7 +3807,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>.is-active</code></td><td>Overlay sichtbar, Panel hochgefahren &mdash; per Skript geschaltet</td></tr>
         <tr><td><code>.glass-sheet</code></td><td>Das Panel: Milchglas, oben gerundet, unten Safe-Area-Abstand</td></tr>
         <tr><td><code>--inline</code></td><td>Im Fluss, ohne Overlay, rundum gerundet</td></tr>
-        <tr><td><code>__grip</code>, <code>__title</code>, <code>__body</code>, <code>__actions</code></td><td>Griff, &Uuml;berschrift, Inhalt, Aktionsspalte</td></tr>
+        <tr><td><code>__grip</code>, <code>__title</code>, <code>__body</code>, <code>__actions</code></td><td>Griff, &Uuml;berschrift, Inhalt, Aktionsspalte. Ein Wort, das breiter ist als das Panel, ein Dateiname oder eine Adresse, bricht um (seit 1.47.0, auch im <a href="#modal">Modal</a>); mit <code>hyphens: auto</code> am Panel und einem <code>lang</code> an seinen Silben</td></tr>
         <tr><td><code>__head</code>, <code>__heading</code></td><td>Der Kopf: nimmt Platz und Abstand des Titels ein; <code>__heading</code> hält <code>__eyebrow</code>, den Titel und <code>__subtitle</code> (seit 1.35.0). Mit <code>hidden</code> nimmt er keinen Platz ein (seit 1.36.0)</td></tr>
         <tr><td><code>__eyebrow</code></td><td>Eine kurze Zeile über dem Titel, kleine Versalien in der gedämpften Farbe</td></tr>
         <tr><td><code>__subtitle</code></td><td>Unter dem Titel: ein Badge, eine Zeile Text, klein in der gedämpften Farbe (seit 1.36.0)</td></tr>
@@ -4604,7 +4621,7 @@ toast.classList.add('is-visible');</div>
         <tr><td>Avatar</td><td><code>.glass-avatar</code></td><td><code>--sm</code>, <code>--lg</code>; <code>--gl-avatar-size</code> (seit 1.37.0)</td></tr>
         <tr><td>Divider</td><td><code>.glass-divider</code></td><td>–</td></tr>
         <tr><td>Status</td><td><code>.glass-status</code></td><td>–</td></tr>
-        <tr><td>Liste</td><td><code>.glass-list</code></td><td><code>--flush</code>, <code>--bare</code>, <code>__item--interactive</code>, <code>__item--center</code>, <code>__item--danger</code>, <code>__item--accent</code>, <code>__leading--lg</code>, <code>__subtitle--wrap</code>, <code>__value</code>, <code>__section-header</code>, <code>__fold</code> und <code>__count</code> (seit 1.42.0), <code>.is-flash</code></td></tr>
+        <tr><td>Liste</td><td><code>.glass-list</code></td><td><code>--flush</code>, <code>--bare</code>, <code>__item--interactive</code>, <code>__item--center</code>, <code>__item--danger</code>, <code>__item--accent</code>, <code>__leading--lg</code>, <code>__subtitle--wrap</code>, <code>__value</code>, <code>__section-header</code>, <code>__fold</code> und <code>__count</code> (seit 1.42.0), <code>__drop</code>, <code>__drop-label</code> und <code>__item--pill</code> (seit 1.47.0), <code>.is-flash</code></td></tr>
         <tr><td>Baum</td><td><code>.glass-tree</code></td><td><code>__row</code>, <code>__twisty</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__group</code>, <code>.is-expanded</code>, <code>.is-leaf</code>, <code>.is-selected</code>, <code>.is-loading</code>, <code>.is-error</code>, <code>.is-flash</code>, <code>.is-disabled</code>, <code>.is-focus-visible</code>, <code>--gl-tree-level</code></td></tr>
         <tr><td>Sortieren</td><td><code>.glass-sort__<wbr>ghost</code>, <code>.glass-sort__<wbr>handle</code></td><td><code>.is-sort-source</code>, <code>.is-sort-before</code>, <code>.is-sort-after</code>, <code>.is-sort-inside</code>, <code>.is-sort-refused</code>, <code>.glass-list.is-sort-empty</code> (seit 1.42.0)</td></tr>
         <tr><td>Skeleton</td><td><code>.glass-skeleton</code></td><td><code>__line</code>, <code>__line--title</code></td></tr>

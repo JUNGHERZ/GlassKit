@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.46.1-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.47.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.46.1-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.47.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 413 KB raw / 239 KB minified / 34 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 423 KB raw / 244 KB minified / 35 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.46/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.46/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.46/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.47/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.46` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.47` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.46/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.47/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -263,7 +263,7 @@ Since **1.27.0** the tab bar and the segmented control can make their selection 
 </script>
 ```
 
-The stylesheet draws the drop; `glasskit-droplet.js` is an optional module in the package, without dependencies, about 6 KB minified. It follows `.is-active` and `aria-pressed="true"`, which the page keeps setting its own way, and clicks the item a drag ends on, so the page's own click handler makes the choice. Where the script does not run, the row keeps its usual look. `data-surface="solid"` and `"tint"` make the drop opaque, and with `prefers-reduced-motion` it moves without travelling. Since 1.28.0 a transform on an ancestor — a zoom on start, a popover that opens from `scale(0.96)` — no longer moves the drop beside its item.
+The stylesheet draws the drop; `glasskit-droplet.js` is an optional module in the package, without dependencies, about 6 KB minified. It follows `.is-active` and `aria-pressed="true"`, which the page keeps setting its own way, and clicks the item a drag ends on, so the page's own click handler makes the choice. Where the script does not run, the row keeps its usual look. `data-surface="solid"` and `"tint"` make the drop opaque, and with `prefers-reduced-motion` it moves without travelling. Since 1.28.0 a transform on an ancestor — a zoom on start, a popover that opens from `scale(0.96)` — no longer moves the drop beside its item, and since 1.47.0 the drop stays on its item when the row changes its order: it stood at the old place until the next choice.
 
 **Already on GlassKit?** This is the upgrade to take: one class per row and one import, the markup stays. In GlassKit Elements it is an attribute: `<glk-tab-bar floating droplet>`, `<glk-segmented droplet>`.
 
@@ -474,7 +474,7 @@ Since **1.21.0** the control sizes are tokens, and the attribute swaps in a dens
 | `--gl-toggle-width` × `--gl-toggle-height` | `52px` × `30px` | `44px` × `26px` |
 | `--gl-toggle-thumb-size` | `22px` | `18px` |
 | `--gl-check-size` (checkbox, radio) | `24px` | `20px` |
-| `--gl-modal-action-height` | `52px` | `44px` |
+| `--gl-modal-action-height` (the least height; a longer label makes the row higher, since 1.47.0) | `52px` | `44px` |
 | `--gl-pill-size` (pill, theme toggle; since 1.42.0) | unset → `46px` | `40px` |
 | `--gl-segmented-padding` / `-item-padding` / `-icon-item-size` (since 1.42.0) | unset → `4px` / `8px 14px` / `34px` | `2px` / `4px 10px` / `26px` |
 
@@ -667,7 +667,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-tree-icon-size             /* 18px; the icon field and its SVG — 28px for a tinted chip */
 --gl-list-item-divider-inset    /* where a list row's divider starts; unset after the icon, or at the padding */
 --gl-list-item-selected-bg      /* the pill of the chosen list row; unset --gl-selected-bg (dark), --gl-surface-4 (light) */
---gl-list-item-selected-inset / -radius / -shadow / -color / -weight   /* the chosen row's pill and title; 0, 0, none: a flat tint */
+--gl-list-item-selected-inset / -radius / -shadow / -color / -weight   /* the chosen row's pill and title; 0, 0, none: a flat tint; inset and radius also shape hover, press and ring of the rows beside it (since 1.47.0) */
 --gl-list-leading-width         /* 28px, 40px with --lg: the leading box, for a time and a chip */
 --gl-avatar-size / --gl-avatar-font-size   /* an avatar's size and its initials; in a list's leading box 28px, 40px with --lg */
 --gl-tab-bar-badge-size / -top / -end / -ring-width / -ring-color   /* the tab bar's count and its dot (--dot): 16px/10px, place, ring */
@@ -693,6 +693,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-segmented-badge-height     /* 16px, also its least width */
 --gl-segmented-badge-font-size  /* 11px */
 --gl-segmented-badge-border     /* hairline inside a neutral count; unset: none */
+--gl-list-drop-label-top        /* 8px: how far below the top of what scrolls the words of a lit list stand (since 1.47.0) */
 --gl-list-flush-inset           /* how far a --flush list reaches out; set by the card and the modal body, else 20px */
 --gl-gloss-droplet              /* highlight in the drop of --droplet rows; off with data-surface */
 --gl-font-family-mono     /* the fixed-width font: the code block, prose code; ui-monospace, 'SF Mono', Menlo, monospace (since 1.44.0) */
@@ -1006,7 +1007,7 @@ Toast Modifiers:
   --gl-toast-ground / --gl-toast-bg   (what its glass lies on, unset --gl-float-ground / its whole background; since 1.42.0)
 
 Modal:
-  .glass-modal__action--primary / --danger
+  .glass-modal__action--primary / --danger   (a label of three lines and more makes the row higher; labels that do not fit side by side stand below each other; since 1.47.0)
   dialog.glass-modal-overlay       (native <dialog>, opened with showModal())
   --gl-modal-max-width             (panel width, 340px unless set)
   .glass-modal__heading > __title + __meta · __head-actions · __close   (a head of its own; since 1.43.0)
@@ -1025,7 +1026,7 @@ List Modifiers:
   .glass-list--flush / --bare
   .glass-list__item--interactive / --center
   .glass-list__item.is-flash       (a changed item flashes; --gl-flash-color)
-  .glass-list__item.is-selected    (the chosen row beside its detail, with aria-current; --gl-list-item-selected-bg)
+  .glass-list__item.is-selected    (the chosen row beside its detail, with aria-current; --gl-list-item-selected-bg; hover, press and ring of the other rows take its shape, since 1.47.0)
   .glass-list__title-row > __title + __title-trailing · __extra   (beside the title, below the subtitle)
   .glass-list__section-header > .glass-list__fold[aria-expanded] > __count   (a header that folds its list; since 1.42.0)
   --gl-list-item-divider-inset     (where the dividers start; a row with its grip first runs them from its padding)
@@ -1060,7 +1061,8 @@ Sorting:
   .is-sort-source / -before / -after / -inline / -inside / -refused · .glass-sort__ghost · .glass-sort__handle
   --gl-sort-duration / --gl-sort-easing
   .glass-list.is-sort-empty        (an empty list takes an item; --gl-sort-empty-min-height; since 1.42.0)
-  .glass-list.is-sort-inside[data-drop-label]   (what a drop onto a whole list does; since 1.43.0)
+  .glass-list > .glass-list__drop > __drop-label   (what a drop onto a whole list does, at the top of what is in sight of it; since 1.47.0; --gl-list-drop-label-top)
+  .glass-list.is-sort-inside[data-drop-label]   (the short way, for a list no higher than the screen; since 1.43.0)
 
 Skeleton:
   .glass-skeleton__line / __line--title · __block   (--gl-skeleton-tone, --gl-skeleton-block-ratio; since 1.43.0)

@@ -162,9 +162,17 @@ export function attachDroplet(row, options = {}) {
     chosen = it;
   };
 
+  // The chosen item has another size or place in the row: the drop is there
+  // too, without a journey.
+  const settle = () => {
+    if (!chosen || drag?.moved) return;
+    const b = { ...boxOf(chosen), rowWidth: row.clientWidth, rowHeight: row.clientHeight };
+    if (!placed || Object.keys(b).some(k => Math.abs(b[k] - placed[k]) > 0.5)) place(chosen, false);
+  };
   // Follow the choice. Nothing chosen, no drop. A new item is watched for
-  // its size too; a size that changed moves the drop without a journey.
-  const update = () => {
+  // its size too. moved: items came, went or changed places, and the chosen
+  // one may stand elsewhere at the same size (since 1.47.0).
+  const update = moved => {
     for (const it of items()) if (!watched.has(it)) { watched.add(it); ro.observe(it); }
     const it = items().find(isChosen);
     if (!it) {
@@ -172,15 +180,12 @@ export function attachDroplet(row, options = {}) {
       return;
     }
     if (it !== chosen) place(it, chosen !== null && row.dataset.droplet !== undefined);
+    else if (moved) settle();
   };
-  const ro = new ResizeObserver(() => {
-    if (!chosen || drag?.moved) return;
-    const b = { ...boxOf(chosen), rowWidth: row.clientWidth, rowHeight: row.clientHeight };
-    if (!placed || Object.keys(b).some(k => Math.abs(b[k] - placed[k]) > 0.5)) place(chosen, false);
-  });
+  const ro = new ResizeObserver(settle);
   const watched = new Set();
   ro.observe(row);
-  const mo = new MutationObserver(update);
+  const mo = new MutationObserver(records => update(records.some(r => r.type === 'childList')));
   mo.observe(row, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
 
   // Dragging: past 8px the drop slides under the finger and grows into a
@@ -254,7 +259,7 @@ export function attachDroplet(row, options = {}) {
   update();
 
   const handle = {
-    update,
+    update() { update(true); },
     destroy() {
       mo.disconnect(); ro.disconnect();
       clearTimeout(liftTimer); cancelAnimationFrame(lensFrame); cancelAnimationFrame(edgeFrame);
