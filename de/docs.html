@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.48.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.48.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.48.0</span>
+      <span class="docs-hero__badge">v1.48.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -555,7 +555,9 @@
         <tr><td><code>--gl-surface-4</code></td><td>rgba(…, 0.16)</td><td>Hover-States</td></tr>
         <tr><td><code>--gl-surface-5</code></td><td>rgba(…, 0.22)</td><td>Starker Hover</td></tr>
         <tr><td><code>--gl-selected-bg</code>, <code>--gl-selected-shadow</code></td><td>linear-gradient(to bottom, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.36) 100%) und ein innerer Rand</td><td>Was gewählt ist (seit 1.45.0): die gewählte Zeile einer <a href="#list-selected">Liste</a> und eines <a href="#tree">Baums</a>, die aktive Zeile einer <a href="#tab-bar-layouts">Seitenleiste</a>, der <a href="#droplet">Tropfen</a> einer Tab-Bar und der Grund ihres Spotlights. Im hellen Modus nicht gesetzt, dort hebt erhabenes Glas sie hervor</td></tr>
-        <tr><td><code>--gl-pane-dim</code>, <code>--gl-pane-dim-deep</code></td><td>brightness(0.74) saturate(1.38); tief brightness(0.62) saturate(1.62)</td><td>Was <a href="#glass-at-rest">das ruhende Glas</a> nach der Unschärfe mit der Seite dahinter macht (seit 1.48.0): Karte, Liste, Akkordeon, Status, Felder, die Flächen einer geteilten Ansicht, eine Seitenleiste, die nicht schwebt, ein Sheet im Fluss der Seite; eine Glow-Card nimmt das tiefere. Im hellen Modus nicht gesetzt</td></tr>
+        <tr><td><code>--gl-pane-dim</code>, <code>--gl-pane-dim-deep</code></td><td>contrast(0.75) brightness(0.72) saturate(2.1); tief contrast(0.8) brightness(0.67) saturate(2.15)</td><td>Was <a href="#glass-at-rest">das ruhende Glas</a> nach der Unschärfe mit der Seite dahinter macht (seit 1.48.0): Karte, Liste, Akkordeon, Status, Felder, die Flächen einer geteilten Ansicht. Was mehr Weiß trägt, nimmt das tiefere: eine Glow-Card, der offene Eintrag eines Akkordeons, ein Feld mit dem Fokus, eine Seitenleiste, die nicht schwebt, ein Sheet im Fluss der Seite. Im hellen Modus nicht gesetzt</td></tr>
+        <tr><td><code>--gl-pane-edge</code></td><td>0 4px 22px rgba(0, 0, 0, 0.18), inset 0 0 22px rgba(255, 255, 255, 0.10)</td><td>Die Kante dieses Glases (seit 1.48.1): das Licht, das es am Rand fängt, und ein Schatten darum, zwei Lagen im <code>box-shadow</code> jeder ruhenden Fläche. Im hellen Modus nicht gesetzt</td></tr>
+        <tr><td><code>--gl-card-glow-edge</code></td><td>inset 0 30px 32px -24px rgba(255, 255, 255, 0.32)</td><td>Das Licht an der oberen Kante einer Glow-Card (seit 1.48.1). Im hellen Modus nicht gesetzt</td></tr>
         <tr><td><code>--gl-float-dim</code>, <code>--gl-float-dim-deep</code></td><td>contrast(0.32) brightness(0.55) saturate(4.4); tief contrast(0.26) brightness(0.315) saturate(6.7)</td><td>Was das Glas von allem, was <a href="#tab-bar-ground">schwebt</a>, nach der Unschärfe mit der Seite dahinter macht (seit 1.46.0): Menü, Toast, Tooltip, schwebende Tab-Bar, die Kapsel daneben und die Zeile, die ein Ziehen mitnimmt, nehmen das erste, Popover, nicht-modales Sheet und die Leiste am Fensterrand das tiefere. Behalte die Reihenfolge und diese drei Filter: Steht ein <code>drop-shadow()</code> darin, lässt iOS den ganzen Effekt weg</td></tr>
         <tr><td><code>--gl-float-sheen</code>, <code>--gl-float-sheen-deep</code></td><td>linear-gradient(150deg, &hellip;)</td><td>Das Weiß auf diesem Glas, gemischt aus <code>--gl-surface-2</code> und <code>-3</code>, im hellen Modus aus <code>-1</code> (seit 1.46.0)</td></tr>
         <tr><td><code>--gl-float-rim</code>, <code>--gl-float-rim-flat</code>, <code>--gl-float-border</code></td><td>inset &hellip;; <code>--gl-border-medium</code> zu 87&nbsp;%</td><td>Das Licht, das es an den Kanten fängt, dasselbe für Niedriges, und sein Rand (seit 1.46.0)</td></tr>
@@ -1714,14 +1716,25 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </table></div>
 
     <h3 id="glass-at-rest">Das ruhende Glas</h3>
-    <p>Eine Karte ist Weiß über einer unscharfen Seite und damit heller als die Seite. Auf der hellsten Stelle des Hintergrunds las sich gedämpfter Text auf einer Karte im dunklen Modus mit 3,1:1, Weiß auf einer Glow-Card mit 3,5:1. Seit 1.48.0 dunkelt das Glas ab, was unter ihm liegt, wie das Glas dessen, was <a href="#tab-bar-ground">schwebt</a>: <code>--gl-pane-dim</code> nach der Unschärfe, auf einer Glow-Card <code>--gl-pane-dim-deep</code>. Text liest sich überall auf <code>.glass-bg</code> mit mindestens 4,5:1, Icons mit mindestens 3:1, und von der Farbe der Seite kommt so viel hindurch wie zuvor: 92&nbsp;% unter einer Karte, 82&nbsp;% unter einer Glow-Card, in 1.47 waren es 90 und 73&nbsp;%. Ein dunkler Grund unter der Karte täte es für den Text auch, machte die Farben aber grau. Im hellen Modus ist das Weiß selbst der Grund für dunkle Schrift, und das Glas ist, wie es war.</p>
-    <p>Dasselbe Glas hat alles, was auf der Seite ruht: eine Karte, eine Liste mit ihren Kacheln und Karten, der Eintrag eines Akkordeons, die Zeilen einer Tabelle als Karten, ein Status, die Felder, die Flächen einer <a href="#split">geteilten Ansicht</a>, eine Seitenleiste und eine Rail, die nicht schweben, ein <a href="#sheet">Sheet</a> im Fluss der Seite und ein neutraler Button und ein neutrales Badge direkt auf der Seite. Eine Fläche auf anderem Glas, etwa eine Liste in einer Karte, sieht von der Seite nichts: Sie behält 40&nbsp;% ihres Weiß, <code>--gl-nested-white</code>, unter 5&nbsp;% Schwarz, <code>--gl-nested-shade</code>, und ist so hell wie die Fläche, auf der sie liegt, in jeder Tiefe. Ein Feld auf Glas liegt in einer Mulde, auch mit dem Fokus, den der Ring zeigt. Die Stärke der Unschärfe ist <code>--gl-blur</code>; ein eigener <code>backdrop-filter</code> auf einer Karte nähme mit ihr auch das Abdunkeln weg.</p>
+    <p>Eine Karte ist Weiß über einer unscharfen Seite. Durch klares Glas war das überall heller als die Seite, und auf der hellsten Stelle des Hintergrunds las sich gedämpfter Text auf einer Karte im dunklen Modus mit 3,1:1, Weiß auf einer Glow-Card mit 3,5:1. Seit 1.48.0 dunkelt das Glas ab, was unter ihm liegt, wie das Glas dessen, was <a href="#tab-bar-ground">schwebt</a>: <code>--gl-pane-dim</code> nach der Unschärfe, unter mehr Weiß <code>--gl-pane-dim-deep</code>. Drei Dinge gelten zugleich, überall auf <code>.glass-bg</code>: Text liest sich mit mindestens 4,5:1, Icons mit mindestens 3:1; die Farben der Seite kommen in voller Stärke hindurch, 100&nbsp;% unter einer Karte und 97&nbsp;% unter einer Glow-Card, in 1.47 waren es 90 und 73&nbsp;%; und die Fläche hebt sich von der Seite ab. Ein dunkler Grund unter der Karte täte es für den Text auch, machte die Farben aber grau. Im hellen Modus ist das Weiß selbst der Grund für dunkle Schrift, und das Glas ist, wie es war.</p>
+    <p>Der Filter ist eine Kurve (seit 1.48.1): <code>contrast()</code> hebt die dunklen Stellen der Seite an, <code>brightness()</code> hält die hellen unten, <code>saturate()</code> gibt die Farben zurück. So ist eine Fläche überall dort heller als die Seite, wo ihr Text dafür Platz lässt. Auf den hellsten Stellen der Seite ist keiner, und dort zeigt die Kante die Fläche: <code>--gl-pane-edge</code> ist das Licht, das das Glas an seinem Rand fängt und das verblasst ist, wo der Text beginnt, dazu ein Schatten darum. In 1.48.0 hoben sich das Abdunkeln und das Weiß einer Fläche gegenseitig auf, und von ihr blieb nur der Umriss.</p>
+    <p>Dasselbe Glas hat alles, was auf der Seite ruht: eine Karte, eine Liste mit ihren Kacheln und Karten, der Eintrag eines Akkordeons, die Zeilen einer Tabelle als Karten, ein Status, die Felder, die Flächen einer <a href="#split">geteilten Ansicht</a>, eine Seitenleiste und eine Rail, die nicht schweben, ein <a href="#sheet">Sheet</a> im Fluss der Seite und ein neutraler Button und ein neutrales Badge direkt auf der Seite. Eine Fläche auf anderem Glas, etwa eine Liste in einer Karte, sieht von der Seite nichts. Heller als die Fläche darunter kann sie nicht sein, die ist so hell, wie es ihr Text erlaubt. Darum ist sie eine Schale darin (seit 1.48.1), um 16&nbsp;% Schwarz dunkler, <code>--gl-nested-shade</code>, mit einem Zehntel ihres eigenen Weiß, <code>--gl-nested-white</code>, und ohne Schatten. Ein Feld auf Glas liegt in einer Mulde, auch mit dem Fokus, den der Ring zeigt. Die Stärke der Unschärfe ist <code>--gl-blur</code>; ein eigener <code>backdrop-filter</code> auf einer Karte nähme mit ihr auch das Abdunkeln weg.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cmt">/* Eine Seite, die im dunklen Modus überall hell sein kann, ein eigenes Foto:
    Ihre Karten nehmen das Glas dessen, was schwebt */</span>
 [data-theme="dark"] {
   --gl-pane-dim: <span class="val">var(--gl-float-dim-deep)</span>;
   --gl-pane-dim-deep: <span class="val">var(--gl-float-dim-deep)</span>;
+}
+
+<span class="cmt">/* Eine eigene Fläche aus demselben Glas. Die Tokens sind im hellen Modus
+   nicht gesetzt, darum hat jedes var() seinen Ersatzwert. */</span>
+.my-pane {
+  background: <span class="val">var(--gl-surface-2)</span>;
+  -webkit-backdrop-filter: <span class="val">blur(var(--gl-blur)) var(--gl-pane-dim, brightness(1))</span>;
+  backdrop-filter: <span class="val">blur(var(--gl-blur)) var(--gl-pane-dim, brightness(1))</span>;
+  border: <span class="val">1.5px solid var(--gl-border-medium)</span>;
+  box-shadow: <span class="val">var(--gl-shadow-card), var(--gl-pane-edge, 0 0 transparent), var(--gl-inset-strong)</span>;
 }</div>
     </div>
 
@@ -3914,7 +3927,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-dialog-glow-top</code></td><td>rgba(255, 255, 255, 0.22)</td><td>Wo der Schimmer eines Modals und eines Sheets beginnt; bis 1.47 beim mittleren der Karte</td></tr>
         <tr><td><code>--gl-sheet-glow-top</code></td><td>var(--gl-surface-3)</td><td>Dasselbe für ein Sheet im Fluss der Seite, das kein Overlay abdunkelt (seit 1.48.0)</td></tr>
         <tr><td><code>--gl-segmented-raised</code></td><td>rgba(255, 255, 255, 0.19)</td><td>Die gewählte Option einer Segmentwahl direkt auf der Seite (seit 1.48.0)</td></tr>
-        <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.10)</td><td>Die Spur eines Segmented Controls auf Dialogglas</td></tr>
+        <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.13)</td><td>Die Spur eines Segmented Controls auf Dialogglas</td></tr>
         <tr><td><code>--gl-dialog-raised</code></td><td>var(--gl-surface-3)</td><td>Seine gewählte Option</td></tr>
         <tr><td><code>--gl-dialog-control</code></td><td>var(--gl-dialog-well)</td><td>Ein tertiärer Button auf Dialogglas (seit 1.42.0; vorher <code>var(--gl-surface-1)</code>)</td></tr>
         <tr><td><code>--gl-badge-selected-color</code></td><td>var(--gl-color-text)</td><td>Die Beschriftung eines gewählten Badges, überall</td></tr>
@@ -3923,8 +3936,8 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-nested-raised</code></td><td>rgba(255, 255, 255, 0.08)</td><td>Glas auf Glas: die gewählte Option der Segmentwahl (seit 1.42.0)</td></tr>
         <tr><td><code>--gl-nested-scrim</code></td><td>rgba(0, 0, 0, 0.55)</td><td>Glas auf Glas: der Grund der getönten Badges (seit 1.42.0); im hellen Modus rgba(255, 255, 255, 0.50)</td></tr>
         <tr><td><code>--gl-nested-control-text</code></td><td>var(--gl-color-text)</td><td>Glas auf Glas: die Beschriftungen der Optionen einer Segmentwahl und tertiärer Buttons (seit 1.42.0)</td></tr>
-        <tr><td><code>--gl-nested-white</code>, <code>--gl-nested-shade</code></td><td>40%; rgba(0, 0, 0, 0.05)</td><td>Glas auf Glas: der Anteil ihres Weiß, den eine Fläche behält, und der Schatten darunter (seit 1.48.0)</td></tr>
-        <tr><td><code>--gl-nested-dim</code></td><td>brightness(0.37) saturate(1.38)</td><td>Glas auf Glas: ihr Filter (seit 1.48.0)</td></tr>
+        <tr><td><code>--gl-nested-white</code>, <code>--gl-nested-shade</code></td><td>10%; rgba(0, 0, 0, 0.16)</td><td>Glas auf Glas: der Anteil ihres Weiß, den eine Fläche behält, und das Schwarz darunter (seit 1.48.0; dort 40% und 0.05)</td></tr>
+        <tr><td><code>--gl-nested-dim</code>, <code>--gl-nested-shadow</code></td><td>opacity(0); 0 0 transparent</td><td>Glas auf Glas: kein Filter, weil sie von der Seite nichts sieht, und kein Schatten (seit 1.48.1)</td></tr>
         <tr><td><code>--gl-nested-primary-text</code></td><td>color-mix(in srgb, var(--gl-color-primary-text) 40%, #ffffff)</td><td>Glas auf Glas und eine Glow-Card: der Akzent als Text (seit 1.48.0)</td></tr>
       </tbody>
     </table></div>

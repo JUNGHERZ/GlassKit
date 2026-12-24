@@ -7,6 +7,47 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.48.1] – 2026-12-24
+
+### Fixed
+
+- **What rests on the page stands out from it again in the dark theme.** 1.48.0 dimmed the page under a card, a list or a field and laid white over it, and the two cancelled each other out: a list came out as bright as the page beside it, darker than the page here and lighter there, and of a card an outline was left. The glass is a curve now, as the one of what floats: `--gl-pane-dim` is `contrast(0.75) brightness(0.72) saturate(2.1)`, `--gl-pane-dim-deep` `contrast(0.8) brightness(0.67) saturate(2.15)`. It lifts the dark parts of the page and holds the bright ones down, so a pane is lighter than the page wherever its text leaves room for that. Where `.glass-bg` is brightest there is none: white at 80 % allows a pane there to be 4 % brighter than the page and no more. There the edge shows the pane, `--gl-pane-edge`: the light that the glass catches along its edge, which has faded where the text begins, and a shade around it. ([#57](https://github.com/JUNGHERZ/GlassKit/issues/57))
+
+  | How far it stands out, on average over `.glass-bg` (at its worst place), CIEDE2000 | 1.47 | 1.48.0 | 1.48.1 |
+  |---|---|---|---|
+  | `.glass-card` | 8.4 (7.8) | 2.8 (1.7) | 8.6 (6.9) |
+  | `.glass-card--glow` | 13.9 (13.5) | 2.3 (0.4) | 11.1 (9.0) |
+  | `.glass-list` | 5.3 (4.8) | 1.0 (0.3) | 6.0 (3.6) |
+  | an item of an accordion, closed | 6.4 (6.1) | 1.4 (0.6) | 7.1 (4.7) |
+  | the same, open | 9.5 (9.1) | 4.1 (2.4) | 7.9 (5.6) |
+  | a status | 5.2 (4.9) | 0.9 (0.3) | 5.8 (3.5) |
+  | a field | 6.4 (6.1) | 1.4 (0.6) | 7.1 (4.7) |
+  | a pane of a split surface | 2.9 (2.2) | 2.0 (1.0) | 7.8 (6.2) |
+  | a sheet in the flow of the page | 11.3 (10.8) | 3.3 (2.1) | 7.3 (5.5) |
+  | a card in a card | 14.0 (13.8) | 3.2 (2.7) | 4.0 (2.9) |
+  | a list in a card | 11.0 (10.5) | 2.0 (1.5) | 4.1 (3.2) |
+
+  Measured by pixels in Chromium, twelve of each in windows of 1440, 834 and 390px, between a strip 4 to 9px inside the edge and one as wide outside. About 1 is the least an eye sees side by side.
+
+- **Text reads as in 1.48.0, 4.5:1 or more over the whole of `.glass-bg`, and the page's colours come through stronger than in 1.47:** 100 % of them under a card and 97 % under a glowing one, where 1.47 let 90 and 73 % through and 1.48.0 let 92 and 82.
+- **Glass on glass is a tray in the dark theme.** A list in a card and a card in a card were as bright as the card they lay on. Lighter they cannot be, that card is as bright as its text allows, so they are darker: 16 % black (`--gl-nested-shade`, it was 5) and a tenth of their own white (`--gl-nested-white`, it was 40 %), without a shadow of their own (`--gl-nested-shadow`, new). Text on them reads 5.7:1 or more. `--gl-nested-dim` is `opacity(0)`, no filter: a pane on a pane sees nothing of the page, and Chromium drew the white of the pane below a second time through it, which took a tenth of the page's colour.
+- **A glowing card glows again in the dark theme,** by a light along its upper edge, `--gl-card-glow-edge` (new), which has faded where the text begins. The white over the whole card runs from 14 % at the top over 13 and 11 to 8; it was 18, 16, 12 and 8 in 1.48.0.
+- **Under forced colors the glass does not dim.** 1.48.0 turned the system's white grey under a card, a list or a field of the dark theme, 196 of 255.
+
+### Changed
+
+- **`--gl-pane-dim-deep` is the glass of everything that carries 14 % white or more:** an open item of an accordion, a field with the focus, a sidebar and a rail that do not float, and a sheet in the flow of the page, beside the glowing card.
+- **The well of the controls is 13 % black in the dark theme,** `--gl-dialog-well`, where it was 10: a field on a card, the track of a segmented control, a month. They stand out better from what they lie on.
+- **`npm run check:glass` has a third limit, how far a pane at rest stands out** from the page or from the glass it lies on, on average over `.glass-bg` and at its worst place, the light and the shade at its edge included. With 1.48.0 it fails for cards, lists, accordions, fields, sheets and glass on glass. It covers the sidebar now, and counts the light at the edge where it measures text.
+
+### Compatibility
+
+- **All of it is the dark theme.** The light theme looks as it did, and so do the solid and the tinted surfaces, but for the well, which is 3 % darker on them in the dark theme. No box moves.
+- **A pane of a page's own,** built from `--gl-surface-1` or `-2` and `var(--gl-pane-dim)`, comes along by itself. For the light at the edge it takes one more layer: `box-shadow: var(--gl-shadow-card), var(--gl-pane-edge, 0 0 transparent), var(--gl-inset-strong)`.
+- **On a page darker than `.glass-bg` the panes are lighter than ever before:** the curve lifts the dark parts. On black a card comes out at 47 of 255, where it was 26. `[data-theme="dark"] { --gl-pane-dim: brightness(0.74) saturate(1.38); }` takes the lift out.
+- **Over strong colours of a page's own,** brighter than `.glass-bg` is anywhere, text on a pane reads a little less than in 1.48.0 on red, blue and violet, white on a card 4.2:1 where it was 4.8 on `#e8362d`, and a little more on yellow and white, 2.6:1 where it was 2.2 on `#ffd400`; on each of them more than in 1.47. Such a page gives its cards the glass of what floats, as before: `[data-theme="dark"] { --gl-pane-dim: var(--gl-float-dim-deep); --gl-pane-dim-deep: var(--gl-float-dim-deep); }`. Muted text reads 6.2:1 or more there on all of them.
+- **The glass of 1.47:** `[data-theme="dark"] { --gl-pane-dim: initial; --gl-pane-dim-deep: initial; --gl-pane-edge: initial; --gl-card-glow-edge: initial; --gl-nested-white: initial; --gl-nested-shade: initial; --gl-nested-dim: initial; --gl-nested-shadow: initial; --gl-sheet-glow-top: initial; --gl-segmented-raised: initial; }`. The one line in the notes of 1.48.0 lacks the three that are new here.
+
 ## [1.48.0] – 2026-12-23
 
 ### Added
@@ -2193,6 +2234,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.48.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.1
 [1.48.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.0
 [1.47.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.47.0
 [1.46.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.46.1

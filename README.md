@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.48.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.48.1-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.48.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.48.1-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 436 KB raw / 251 KB minified / 35 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 441 KB raw / 255 KB minified / 36 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -427,7 +427,18 @@ a later declaration if you want to bend one.
 
 **Contrast (since 1.31.0).** Muted text, card text, placeholders and icons reach WCAG AA by default in both themes — text 4.5:1, icons with a meaning 3:1, on the page and on glass, wherever they stand on `.glass-bg`. In the dark theme the accent and red as text take lighter tones for that, `--gl-color-primary-on-glass` and `--gl-color-error-on-glass` (since 1.48.0). In the light theme both keep their colour: GlassKit's light orange reads 2.43:1 as text, but a fixed mix would darken every brand alike, so a light theme that keeps the orange sets `[data-theme="light"] { --gl-color-primary-text: var(--gl-color-primary-on-surface); }` (5.8:1). Red reads 3.2 to 4.5:1 as text there, and `[data-theme="light"] { --gl-color-error-on-glass: var(--gl-color-error-on-surface); }` darkens it. White on the primary button stays part of the look; `--gl-color-on-primary: color-mix(in srgb, var(--gl-color-primary) 17%, #000)` switches it to a dark ink with 4.6:1 or more.
 
-**Glass at rest (since 1.48.0).** A card, a list, an accordion or a field is white over a blurred page, and so brighter than the page: on the brightest part of the background muted text read 3.1:1 on a card of the dark theme, white 3.5:1 on a glowing one. There the glass dims what lies under it now, as the glass of menus and tab bars does: `--gl-pane-dim`, `brightness()` and `saturate()` behind the blur, and `--gl-pane-dim-deep` for a glowing card. Nothing dark lies under it, so the page's colours come through as before, and text reads 4.5:1 or more over the whole of `.glass-bg`. A pane on other glass, a list in a card, is thinner (`--gl-nested-white`, `--gl-nested-shade`, `--gl-nested-dim`), and a field on glass lies in a well. In the light theme the white itself is the ground for dark text, and the glass stays as it was. A page that may be bright anywhere, a photo of your own, gives its cards the glass of what floats, and text reads 5.7:1 or more over white:
+**Glass at rest (since 1.48.0).** A card, a list, an accordion or a field is white over a blurred page. Clear glass made that brighter than the page everywhere, and on the brightest part of the background muted text read 3.1:1 on a card of the dark theme, white 3.5:1 on a glowing one. There the glass dims what lies under it now, as the glass of menus and tab bars does: `--gl-pane-dim`, `contrast()`, `brightness()` and `saturate()` behind the blur, and `--gl-pane-dim-deep` under more white, on a glowing card, an open item of an accordion, a field with the focus, a sidebar. Three things hold at once over the whole of `.glass-bg`: text reads 4.5:1 or more, the page's colours come through at full strength, and the pane stands out from the page. Where the page is brightest, the text leaves a pane no room to be lighter than the page, and there its edge shows it: `--gl-pane-edge`, the light that the glass catches along its edge and a shade around it (since 1.48.1). Nothing dark lies under the glass, that would turn the page's colours grey. A pane on other glass, a list in a card, is a tray in it, a little darker (`--gl-nested-white`, `--gl-nested-shade`, `--gl-nested-dim`, `--gl-nested-shadow`), and a field on glass lies in a well. In the light theme the white itself is the ground for dark text, and the glass stays as it was. A pane of your own is made of the same:
+
+```css
+.my-pane {
+  background: var(--gl-surface-2);   /* or --gl-surface-1 */
+  backdrop-filter: blur(var(--gl-blur)) var(--gl-pane-dim, brightness(1));
+  border: 1.5px solid var(--gl-border-medium);
+  box-shadow: var(--gl-shadow-card), var(--gl-pane-edge, 0 0 transparent), var(--gl-inset-strong);
+}
+```
+
+A page that may be bright anywhere, a photo of your own, gives its cards the glass of what floats, and text reads 5.7:1 or more over white:
 
 ```css
 [data-theme="dark"] { --gl-pane-dim: var(--gl-float-dim-deep); --gl-pane-dim-deep: var(--gl-float-dim-deep); }
@@ -563,7 +574,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-dialog-glow-top / --gl-dialog-well / --gl-dialog-raised / --gl-dialog-control   /* dark glass of modal and sheet: glow start, segmented well, its chosen option, tertiary button */
 --gl-sheet-glow-top, --gl-segmented-raised   /* dark: where the glow of a sheet in the flow of the page starts, and the chosen option of a segmented control right on the page; unset in the light theme (since 1.48.0) */
 --gl-dialog-scrim / --gl-nested-well / --gl-nested-raised / --gl-nested-scrim / --gl-nested-control-text   /* controls on a card, and on glass on glass (since 1.42.0) */
---gl-nested-white / -shade / -dim / -primary-text   /* dark: a pane on other glass, the share of its white it keeps, the shade under it, its filter, the accent as text on it (since 1.48.0) */
+--gl-nested-white / -shade / -dim / -shadow / -primary-text   /* dark: a pane on other glass, the share of its white it keeps, the shade under it, its filter, its shadow, the accent as text on it (since 1.48.0, -shadow since 1.48.1) */
 --gl-in-glass-well / -raised / -scrim / -control-text / -white / -shade / -dim / -primary-text   /* set by GlassKit on what lies in glass: lists, accordions, popovers, menus in it take the deeper values (since 1.42.1) */
 --gl-color-control-text   /* labels of segmented options and tertiary buttons; dark: the text at 85 % (since 1.42.0) */
 --gl-tone-lift            /* the white a page's own tone takes for a glyph on dark glass, 50 % (since 1.42.0) */
@@ -582,7 +593,8 @@ All visual values are controlled via CSS Custom Properties:
 /* Glass surfaces (gradations) */
 --gl-surface-1 … --gl-surface-5
 --gl-selected-bg, --gl-selected-shadow   /* dark: smoked glass with a rim for the chosen row of a list and a tree, the active row of a sidebar, the drop of a tab bar and the ground of its spotlight; unset in the light theme (since 1.45.0) */
---gl-pane-dim, --gl-pane-dim-deep         /* dark: what the glass of what rests on the page does to it, after the blur: brightness() saturate(). Card, list, accordion, table rows as cards, status, fields, split panes, a sidebar that does not float, a sheet in the flow of the page; the deeper one on a glowing card; unset in the light theme (since 1.48.0) */
+--gl-pane-dim, --gl-pane-dim-deep         /* dark: what the glass of what rests on the page does to it, after the blur: contrast() brightness() saturate(). Card, list, accordion, table rows as cards, status, fields, split panes; the deeper one on what carries more white: a glowing card, an open item of an accordion, a field with the focus, a sidebar that does not float, a sheet in the flow of the page; unset in the light theme (since 1.48.0) */
+--gl-pane-edge, --gl-card-glow-edge       /* dark: the light that this glass catches along its edge and the shade around it, two layers of its box-shadow, and the light along the upper edge of a glowing card; unset in the light theme (since 1.48.1) */
 --gl-float-dim, --gl-float-dim-deep       /* what the glass of all that floats does to the page behind it, after the blur: contrast() brightness() saturate(). Menu, toast, tooltip, floating bar, accessory and a dragged row take the first, popover, modeless sheet and the bar at the window's edge the deeper one (since 1.46.0) */
 --gl-float-sheen, --gl-float-sheen-deep   /* the white on that glass, mixed from --gl-surface-1 to -3 (since 1.46.0) */
 --gl-float-rim, --gl-float-rim-flat, --gl-float-border   /* the light at its edges, and its border (since 1.46.0) */
@@ -994,7 +1006,7 @@ Card Modifiers:
   .glass-card--nested              (glass on glass the markup does not show; since 1.42.0)
   (accordion items, lists, tiles, table rows as cards, popovers, menus and text areas with actions give their controls the card's values; since 1.42.1)
   --gl-dialog-well / -raised / -control / -scrim · --gl-nested-well / -raised / -scrim / -control-text
-  --gl-pane-dim / -deep · --gl-nested-white / -shade / -dim   (the glass itself, in the dark theme; since 1.48.0)
+  --gl-pane-dim / -deep / --gl-pane-edge · --gl-nested-white / -shade / -dim / -shadow   (the glass itself, in the dark theme; since 1.48.0)
   --gl-color-control-text          (labels of segmented options and tertiary buttons)
 
 Progress Modifiers:
@@ -1211,7 +1223,7 @@ Contributions are welcome! Here's how you can help:
 
 ### Guidelines
 
-- **The glass has to show.** What lies under a menu, a popover, a toast, a tooltip or a tab bar, a card, a list or a field shines through it, blurred and in its own colours. Text on it reads because the glass dims what lies under it (`--gl-float-dim`, in the dark theme `--gl-pane-dim` for what rests on the page), never because something covers it up. `npm run check:glass` works out both, the contrast and how much of the page's colour is left, and fails when either slips
+- **The glass has to show.** What lies under a menu, a popover, a toast, a tooltip or a tab bar, a card, a list or a field shines through it, blurred and in its own colours. Text on it reads because the glass dims what lies under it (`--gl-float-dim`, in the dark theme `--gl-pane-dim` for what rests on the page), never because something covers it up. And a pane stands out from what it lies on. `npm run check:glass` works out all three, the contrast, how much of the page's colour is left and how far each pane stands out, and fails when one slips
 - Follow the **BEM-like naming convention** (`glass-*` prefix)
 - Use existing **Design Tokens** instead of hard-coded values
 - Make sure new components work in **both Dark and Light Mode**

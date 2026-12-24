@@ -1,13 +1,15 @@
 // ============================================================
-// GlassKit – The Glass Has To Show, And To Be Read
+// GlassKit – The Glass Has To Show, To Be Read, And To Stand Out
 //
 // GlassKit is glass: what lies under a menu, a popover, a toast, a tooltip
 // or a tab bar shines through it, blurred and in its own colours. The rule
-// has two halves, and each was broken once. Up to 1.44 the glass showed and
+// has three parts, and each was broken once. Up to 1.44 the glass showed and
 // the labels were lost over a white page; 1.45 put a ground of 92 % under
 // it, the labels read, and the glass was gone. Since 1.46.0 the glass dims
 // what lies under it instead, and since 1.48.0 so does the glass that rests
-// on the page, a card, a list, a field, in the dark theme.
+// on the page, a card, a list, a field, in the dark theme. There 1.48.0
+// broke the third part: the dimming and the white of a pane cancelled each
+// other out, and of a card an outline was left.
 //
 // This works out, from the shipped values alone, what the glass makes of a
 // page — white, black, grey, strong colours, the tones of a photo under what
@@ -15,6 +17,8 @@
 //   · when text on it reads below 4.5:1, or an icon below 3:1,
 //   · when too little of the page's colour is left, which is what happens
 //     as soon as somebody puts a ground under it,
+//   · when a pane at rest does not stand out from the page, or from the
+//     glass it lies on,
 //   · when a part that floats no longer takes the shared glass, a pane at
 //     rest not the one that dims, or a row of a menu is lit in a lighter
 //     surface than the glass can carry,
@@ -49,6 +53,17 @@ const REST = {
   dark: { card: 0.9, 'glowing card': 0.8, list: 0.92, accordion: 0.9, 'open accordion': 0.86, field: 0.88, 'field on a card': 0.77, 'sheet in the page': 0.84, 'chosen option': 0.7, 'chosen option on a card': 0.69, 'glass on a card': 0.78, 'glass on a glowing card': 0.66, 'glass on glass on a card': 0.66 },
   light: { card: 0.4, 'glowing card': 0.29, list: 0.5, accordion: 0.4, 'open accordion': 0.3, field: 0.35, 'sheet in the page': 0.28 },
 };
+// How far a pane at rest has to stand out from what it lies on: CIEDE2000
+// between a strip 6 px inside its edge and one 6 px outside, with the light
+// that the edge catches and the shade around it, on average over .glass-bg
+// and at its worst spot. About 1 is the least an eye sees side by side. In
+// 1.48.0 a card came to 2.5 and 0.2, an accordion to 1.7 and 0.6, a list in a
+// card to 2.0 and 1.4. In the light theme it is what 1.47 had.
+const STANDS = {
+  dark: { page: { mean: 5, worst: 2 }, glass: { mean: 3, worst: 2.5 } },
+  light: { page: { mean: 3, worst: 1.4 }, glass: { mean: 1, worst: 0.4 } },
+};
+const STRIP = 6;
 
 // What floats over the content: every rule of these that filters has to do
 // it with the shared glass, and to lay nothing under it but the shared bed.
@@ -60,10 +75,11 @@ const FLOATS = [
 
 // What rests on the page: every one of these takes the glass that dims, and
 // has no colour of its own under it but the surfaces and the hooks.
+const SIDEBAR = '.glass-tab-bar.glass-tab-bar--vertical:not(.glass-tab-bar--floating)';
 const RESTS = [
   '.glass-card', '.glass-card--glow', '.glass-status', '.glass-input', '.glass-textarea', '.glass-select',
   '.glass-accordion__item', '.glass-list', '.glass-list__item--tile', '.glass-list__item--card', '.glass-split__pane',
-  '.glass-tab-bar.glass-tab-bar--vertical:not(.glass-tab-bar--floating)', '.glass-sheet--inline',
+  SIDEBAR, '.glass-sheet--inline',
 ];
 
 // Hooks for a page of its own. The kit leaves them unset: a value here would
@@ -344,6 +360,66 @@ function backdrop(tokens, [w, h]) {
   return spots;
 }
 
+// ---- How far a pane stands out ---------------------------------------------
+
+/** The share of a normal distribution below z: how a blurred edge fades. */
+function below(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const rest = 0.3989423 * Math.exp((-z * z) / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - rest : rest;
+}
+
+/** What a box-shadow lays on a spot at a distance from each of the four sides
+    of a pane (top, right, bottom, left): inside the light of its edge, outside
+    its shade. The first layer lies on top. */
+function shadows(value, inside, distances) {
+  const list = split(value, ',').map((shadow) => {
+    const parts = split(shadow, ' ');
+    const lengths = parts.filter((part) => /^-?[\d.]+(px)?$/.test(part)).map(parseFloat);
+    const own = parts.find((part) => part !== 'inset' && !/^-?[\d.]+(px)?$/.test(part));
+    return { inset: parts.includes('inset'), x: lengths[0], y: lengths[1], blur: lengths[2] ?? 0, spread: lengths[3] ?? 0, c: colour(own) };
+  }).filter((shadow) => shadow.inset === inside && shadow.c[3] > 0);
+  return [[0, 1], [-1, 0], [0, -1], [1, 0]].map(([dx, dy], side) => list.map(({ x, y, blur, spread, c }) => {
+    const shift = dx * x + dy * y;
+    const depth = inside ? shift + spread - distances[side] : spread - shift - distances[side];
+    return [...c.slice(0, 3), c[3] * (blur ? below(depth / (blur / 2)) : Number(depth > 0))];
+  }));
+}
+
+/** CIE Lab of an sRGB colour, for D65. */
+function lab(c) {
+  const [r, g, b] = c.map(linear);
+  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116);
+  const [x, y, z] = [(0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047, 0.2126729 * r + 0.7151522 * g + 0.072175 * b, (0.0193339 * r + 0.119192 * g + 0.9503041 * b) / 1.08883].map(f);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+
+/** How far two colours lie apart for an eye, CIEDE2000. */
+function apart(one, two) {
+  const [[l1, a1, b1], [l2, a2, b2]] = [lab(one), lab(two)];
+  const rad = Math.PI / 180;
+  const far = (c) => c ** 7 / (c ** 7 + 25 ** 7);
+  const g = 1.5 - 0.5 * Math.sqrt(far((Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2));
+  const [c1, c2] = [Math.hypot(g * a1, b1), Math.hypot(g * a2, b2)];
+  const hue = (a, b) => (a || b ? (Math.atan2(b, a) / rad + 360) % 360 : 0);
+  const [h1, h2] = [hue(g * a1, b1), hue(g * a2, b2)];
+  const turn = c1 * c2 ? ((h2 - h1 + 540) % 360) - 180 : 0;
+  const [l, c] = [(l1 + l2) / 2, (c1 + c2) / 2];
+  const h = c1 * c2 ? (h1 + turn / 2 + 360) % 360 : h1 + h2;
+  const t = 1 - 0.17 * Math.cos((h - 30) * rad) + 0.24 * Math.cos(2 * h * rad) + 0.32 * Math.cos((3 * h + 6) * rad) - 0.2 * Math.cos((4 * h - 63) * rad);
+  const dl = (l2 - l1) / (1 + (0.015 * (l - 50) ** 2) / Math.sqrt(20 + (l - 50) ** 2));
+  const dc = (c2 - c1) / (1 + 0.045 * c);
+  const dh = (2 * Math.sqrt(c1 * c2) * Math.sin((turn / 2) * rad)) / (1 + 0.015 * c * t);
+  const twist = -Math.sin(60 * Math.exp(-(((h - 275) / 25) ** 2)) * rad) * 2 * Math.sqrt(far(c));
+  return Math.sqrt(dl ** 2 + dc ** 2 + dh ** 2 + twist * dc * dh);
+}
+
+const mean = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
+const mixed = (colours) => [0, 1, 2].map((i) => mean(colours.map((c) => c[i])));
+/** The last declaration of a property over all rules of a part, or of the
+    part and what refines it: [".glass-card", ".glass-card--glow"]. */
+const declared = (parts, name) => rules.filter((rule) => rule.names.some((own) => parts.includes(own))).map((rule) => last(rule.body, name)).filter(Boolean).at(-1)?.replace(/^[^:]+:\s*/, '');
+
 for (const [theme, tokens] of Object.entries(THEMES)) {
   const get = (name, or) => resolve(tokens[name], tokens) ?? (or && resolve(tokens[or], tokens));
   const dim = (name) => filtersOf(get(name) ?? '');
@@ -351,13 +427,24 @@ for (const [theme, tokens] of Object.entries(THEMES)) {
   const glow = (height) => layersAt(`linear-gradient(to bottom, ${[['top', 0], ['mid', 25], ['low', 55], ['bottom', 100]].map(([part, at]) => `${get(`--gl-card-glow-${part}`)} ${at}%`).join(', ')})`, height);
   const lay = (layers, under) => layers.reduce((ground, layer) => over(layer, ground), under);
   const page = (c) => c;
-  const pane = (layers, filter = '--gl-pane-dim') => (c) => lay(layers, filtered(c, dim(filter)).c);
+  // The glass of a part, from its own rule: --gl-pane-dim, or -deep under
+  // more white.
+  const pane = (parts, layers) => {
+    const filters = dim(/var\((--gl-pane-dim(?:-deep)?)\b/.exec(declared(parts, 'backdrop-filter') ?? '')?.[1]);
+    return (c) => lay(layers, filtered(c, filters).c);
+  };
+  for (const name of ['--gl-pane-dim', '--gl-pane-dim-deep']) {
+    const filters = dim(name);
+    if (filters.some(([filter]) => !['contrast', 'brightness', 'saturate'].includes(filter))) problems.push(`${theme}: ${name} holds more than contrast(), brightness() and saturate() – iOS drops the whole filter with a drop-shadow(), and the others are not worked out here`);
+    if (Object.values(PAGES).some((c) => filtered(c.map((v) => v / 255), filters).strayed)) problems.push(`${theme}: a filter of ${name} leaves the range between black and white before the last – Safari, Chrome and Firefox clip there at different steps`);
+  }
   // Glass on glass: Chromium draws the white of the pane below once more,
   // through the filter of the one above; Safari and Firefox do not.
   const shade = get('--gl-nested-shade') ? [colour(get('--gl-nested-shade'))] : [];
   const kept = parseFloat(get('--gl-nested-white') ?? '100%') / 100;
   const thin = (layers) => [...shade, ...layers.map((c) => [...c.slice(0, 3), c[3] * kept])];
-  const inside = (below, own, layers, twice) => (c) => lay([...(twice ? own.map((o) => [...filtered(o.slice(0, 3), dim('--gl-nested-dim')).c, o[3]]) : []), ...layers], below(c));
+  const drawn = dim('--gl-nested-dim').filter(([name]) => name === 'opacity').reduce((all, [, n]) => all * n, 1);
+  const inside = (under, own, layers, twice) => (c) => lay([...(twice ? own.map((o) => [...filtered(o.slice(0, 3), dim('--gl-nested-dim')).c, o[3] * drawn]) : []), ...layers], under(c));
   const well = (name, or) => (get(name) ? [colour(get(name))] : white(or));
 
   const inks = { text: '--gl-color-text', 'muted text': '--gl-color-text-muted', red: ['--gl-color-error-on-glass', '--gl-color-error'], icons: '--gl-icon-default' };
@@ -365,29 +452,38 @@ for (const [theme, tokens] of Object.entries(THEMES)) {
   const onGlass = { ...quiet, accent: '--gl-color-primary-on-glass' };
   const deep = { ...quiet, accent: ['--gl-nested-primary-text', '--gl-color-primary-on-glass'] };
   const field = { text: '--gl-color-text', placeholder: '--gl-placeholder' };
-  const card = pane(white(2));
-  const glowing = (height) => pane(glow(height), get('--gl-pane-dim-deep') ? '--gl-pane-dim-deep' : '--gl-pane-dim');
+  const [CARD, LIST, ITEM, FIELD, SHEET, SIDE] = [['.glass-card'], ['.glass-list'], ['.glass-accordion__item'], ['.glass-input'], ['.glass-sheet--inline'], [SIDEBAR]];
+  const [GLOWING, OPEN] = [[...CARD, '.glass-card--glow'], [...ITEM, '.glass-accordion__item.is-open']];
+  const card = pane(CARD, white(2));
+  const glowing = (height) => pane(GLOWING, glow(height));
   // A sheet in the flow of the page: from its own glow to the end of a card's.
-  const sheet = (height) => pane(layersAt(`linear-gradient(to bottom, ${get('--gl-sheet-glow-top') ?? get('--gl-dialog-glow-top', '--gl-card-glow-top')} 0%, ${get('--gl-card-glow-bottom')} 100%)`, height));
+  const sheet = (height) => pane(SHEET, layersAt(`linear-gradient(to bottom, ${get('--gl-sheet-glow-top') ?? get('--gl-dialog-glow-top', '--gl-card-glow-top')} 0%, ${get('--gl-card-glow-bottom')} 100%)`, height));
+  const sidebar = (height) => pane(SIDE, layersAt(`linear-gradient(to bottom, ${get('--gl-surface-3')} 0%, ${get('--gl-surface-1')} 100%)`, height));
   const chosen = (raised) => [...well('--gl-dialog-well', 1), ...well(raised, 5)];
   const both = (make) => [false, true].map(make);
   const heights = [0, 0.25, 0.55, 1];
+  const onCard = (layers) => both((twice) => inside(card, white(2), layers, twice));
+  // What stands on the page, or `on` another pane: what is written on it, the
+  // parts whose rules hold its edge, and its colour from the page's.
   const panes = {
-    page: [[page], { ...inks, accent: '--gl-color-primary-on-glass' }],
-    card: [[card], { ...onGlass, 'card text': '--gl-card-text-color' }],
-    'glowing card': [heights.map(glowing), { ...deep, 'card text': '--gl-card-text-color' }],
-    list: [[pane(white(1))], onGlass],
-    accordion: [[pane(white(2))], { ...onGlass, 'its text': '--gl-accordion-body-color' }],
-    'open accordion': [[pane(white(3))], { ...deep, 'its text': '--gl-accordion-body-color' }],
-    field: [[pane(white(2)), pane(white(3))], field],
-    'field on a card': [both((twice) => inside(card, white(2), well('--gl-dialog-well', 2), twice)), field],
-    'field on a glowing card': [heights.flatMap((height) => both((twice) => inside(glowing(height), glow(height), well('--gl-nested-well', 2), twice))), field],
-    'sheet in the page': [heights.map(sheet), deep],
-    'chosen option': [[(c) => lay(chosen('--gl-segmented-raised'), c)], { label: '--gl-color-text-heading' }],
-    'chosen option on a card': [[(c) => lay(chosen('--gl-dialog-raised'), card(c))], { label: '--gl-color-text-heading' }],
-    'glass on a card': [[1, 2].flatMap((n) => both((twice) => inside(card, white(2), thin(white(n)), twice))), deep],
-    'glass on a glowing card': [heights.flatMap((height) => both((twice) => inside(glowing(height), glow(height), thin(white(2)), twice))), deep],
-    'glass on glass on a card': [both((twice) => inside(inside(card, white(2), thin(white(2)), twice), thin(white(2)), thin(white(2)), twice)), deep],
+    page: { writes: { ...inks, accent: '--gl-color-primary-on-glass' }, grounds: [page] },
+    card: { writes: { ...onGlass, 'card text': '--gl-card-text-color' }, parts: CARD, grounds: [card] },
+    'glowing card': { writes: { ...deep, 'card text': '--gl-card-text-color' }, parts: GLOWING, grounds: heights.map(glowing) },
+    list: { writes: onGlass, parts: LIST, grounds: [pane(LIST, white(1))] },
+    accordion: { writes: { ...onGlass, 'its text': '--gl-accordion-body-color' }, parts: ITEM, grounds: [pane(ITEM, white(2))] },
+    'open accordion': { writes: { ...deep, 'its text': '--gl-accordion-body-color' }, parts: OPEN, grounds: [pane(OPEN, white(3))] },
+    field: { writes: field, parts: FIELD, grounds: [pane(FIELD, white(2))] },
+    'field with the focus': { writes: field, grounds: [pane([...FIELD, '.glass-input:focus'], white(3))] },
+    'field on a card': { writes: field, parts: FIELD, on: [card, card], grounds: onCard(well('--gl-dialog-well', 2)) },
+    'field on a glowing card': { writes: field, parts: FIELD, on: heights.flatMap((height) => both(() => glowing(height))), grounds: heights.flatMap((height) => both((twice) => inside(glowing(height), glow(height), well('--gl-nested-well', 2), twice))) },
+    'sheet in the page': { writes: deep, parts: SHEET, grounds: heights.map(sheet) },
+    sidebar: { writes: { labels: ['--gl-color-text-muted-on-glass', '--gl-color-text-muted'], icons: '--gl-icon-default' }, parts: SIDE, grounds: heights.map(sidebar) },
+    'chosen row of a sidebar': { writes: { accent: '--gl-color-primary-text' }, grounds: heights.map((height) => (c) => lay(layersAt(get('--gl-selected-bg', '--gl-surface-3'), 0.5), sidebar(height)(c))) },
+    'chosen option': { writes: { label: '--gl-color-text-heading' }, grounds: [(c) => lay(chosen('--gl-segmented-raised'), c)] },
+    'chosen option on a card': { writes: { label: '--gl-color-text-heading' }, grounds: [(c) => lay(chosen('--gl-dialog-raised'), card(c))] },
+    'glass on a card': { writes: deep, parts: LIST, on: [card, card, card, card], grounds: [1, 2].flatMap((n) => onCard(thin(white(n)))) },
+    'glass on a glowing card': { writes: deep, parts: LIST, on: heights.flatMap((height) => both(() => glowing(height))), grounds: heights.flatMap((height) => both((twice) => inside(glowing(height), glow(height), thin(white(2)), twice))) },
+    'glass on glass on a card': { writes: deep, parts: LIST, on: onCard(thin(white(2))), grounds: both((twice) => inside(inside(card, white(2), thin(white(2)), twice), thin(white(2)), thin(white(2)), twice)) },
   };
 
   const spots = [[1440, 900], [834, 1112], [390, 844]].flatMap((size) => backdrop(tokens, size));
@@ -395,10 +491,15 @@ for (const [theme, tokens] of Object.entries(THEMES)) {
   // above: they read as they do on white, less what the page takes away.
   const own = Object.entries({ accent: '--gl-color-primary', red: '--gl-color-error' }).map(([what, token]) => [what, 0.66 * contrast(colour(get(token)), [1, 1, 1])]);
   const limits = { icons: ICON, ...(theme === 'light' ? Object.fromEntries(own) : {}) };
-  for (const [name, [grounds, writes]] of Object.entries(panes)) {
+  for (const [name, { grounds, writes, parts, on }] of Object.entries(panes)) {
+    // The edge of the pane, on other glass that of a tray, and its light
+    // where the text begins: 40 px below the top of a card and 24 px from its
+    // sides, 16 px from the edge of what is flatter.
+    const shadow = parts && resolve(declared(parts, 'box-shadow'), on ? { ...tokens, '--gl-in-glass-shadow': tokens['--gl-nested-shadow'] } : tokens);
+    const light = shadow ? shadows(shadow, true, parts[0] === '.glass-card' ? [40, 24, 32, 24] : [16, 16, 16, 16]).sort((a, b) => b.reduce((sum, c) => sum + c[3], 0) - a.reduce((sum, c) => sum + c[3], 0))[0].reverse() : [];
     const lowest = Object.entries(writes).map(([what, token]) => {
       const ink = colour(get(...[token].flat()));
-      const value = Math.min(...grounds.flatMap((ground) => spots.map((spot) => contrast(ink, ground(spot)))));
+      const value = Math.min(...grounds.map((ground) => Math.min(...spots.map((spot) => contrast(ink, lay(light, ground(spot)))))));
       const limit = limits[what] ?? TEXT;
       if (value < limit) problems.push(`${theme}, ${name}: ${what} reads ${at(value, 2)}:1 on the ${theme === 'dark' ? 'brightest' : 'darkest'} part of .glass-bg, less than ${at(limit, 2)}:1`);
       return `${what} ${at(value)}:1`;
@@ -406,9 +507,22 @@ for (const [theme, tokens] of Object.entries(THEMES)) {
     // A page's own colours: strong lights on its ground, as the auroras are.
     // A pure yellow under the pane has no more to give than its brightness.
     const hues = Object.values(HUES).map((hue) => over([...hue.map((v) => v / 255), 0.6], colour(get('--gl-color-bg-mid'))));
-    const share = grounds.reduce((sum, ground) => sum + hues.reduce((all, hue) => all + chroma(ground(hue)) / chroma(hue), 0) / hues.length, 0) / grounds.length;
+    const share = mean(grounds.map((ground) => mean(hues.map((hue) => chroma(ground(hue)) / chroma(hue)))));
     if (share < (REST[theme][name] ?? 0) - 0.001) problems.push(`${theme}, ${name}: only ${Math.round(share * 100)} % of the page's colour come through, less than ${Math.round(REST[theme][name] * 100)} % – the glass no longer shows`);
-    console.log(`   ${theme}, ${name}: ${Math.round(share * 100)} % of the colour · ${lowest.join(', ')}`);
+
+    let stands = '';
+    if (shadow) {
+      const [within, around] = [true, false].map((inner) => shadows(shadow, inner, [STRIP, STRIP, STRIP, STRIP]).map((side) => side.reverse()));
+      const steps = spots.filter((_, i) => i % 7 === 0).map((spot) => mean(grounds.map((ground, i) => apart(
+        mixed(within.map((side) => lay(side, ground(spot)))),
+        mixed(around.map((side) => lay(side, on ? on[i](spot) : spot))),
+      ))));
+      const [all, worst] = [mean(steps), Math.min(...steps)];
+      stands = ` · stands out by ${at(all)}, ${at(worst)} at the worst spot`;
+      const least = STANDS[theme][on ? 'glass' : 'page'];
+      if (all < least.mean || worst < least.worst) problems.push(`${theme}, ${name}: stands out from ${on ? 'the glass it lies on' : 'the page'} by ${at(all)}, and by ${at(worst)} at the worst spot of .glass-bg, less than ${least.mean} and ${least.worst} – an outline is all that is left of the pane`);
+    }
+    console.log(`   ${theme}, ${name}: ${Math.round(share * 100)} % of the colour${stands} · ${lowest.join(', ')}`);
   }
 }
 
@@ -417,6 +531,7 @@ for (const part of RESTS) {
   const filter = own.map((rule) => last(rule.body, 'backdrop-filter')).filter(Boolean).at(-1);
   const ground = own.map((rule) => last(rule.body, 'background')).filter(Boolean).at(-1);
   if (!filter || !/blur\(/.test(filter) || !/var\(--gl-pane-dim/.test(filter)) problems.push(`${part}: its backdrop-filter does not take --gl-pane-dim`);
+  if (!/var\(--gl-in-glass-shadow,.*var\(--gl-pane-edge/.test(declared([part], 'box-shadow') ?? '')) problems.push(`${part}: its box-shadow does not take --gl-pane-edge, within --gl-in-glass-shadow`);
   if (!ground || !/var\(--gl-(surface-\d|card-glow-top)/.test(ground) || /#|rgba?\(/.test(ground)) problems.push(`${part}: its background is not white glass alone – a ground of its own covers the page up`);
 }
 
@@ -463,7 +578,7 @@ const sources = (dir) => readdirSync(dir).flatMap((name) => {
 if (existsSync('src/components')) {
   for (const path of sources('src/components')) {
     for (const [i, line] of readFileSync(path, 'utf-8').split('\n').entries()) {
-      if (/--gl-(float-(ground|base|dim|dim-deep|sheen|sheen-deep)|pane-dim(-deep)?|nested-(white|shade|dim))\s*:/.test(line)) problems.push(`${path}:${i + 1} – sets a value of the glass; that is the page's to do, or GlassKit's`);
+      if (/--gl-(float-(ground|base|dim|dim-deep|sheen|sheen-deep)|pane-(dim|dim-deep|edge)|nested-(white|shade|dim|shadow))\s*:/.test(line)) problems.push(`${path}:${i + 1} – sets a value of the glass; that is the page's to do, or GlassKit's`);
     }
   }
 }
@@ -472,4 +587,4 @@ if (problems.length) {
   console.error(`\n❌ ${FILE}: ${problems.length} problem${problems.length === 1 ? '' : 's'} with the glass\n   ${[...new Set(problems)].join('\n   ')}\n`);
   process.exit(1);
 }
-console.log(`✅ ${FILE}: the glass shows, and what stands on it reads`);
+console.log(`✅ ${FILE}: the glass shows, stands out, and what is written on it reads`);

@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.48.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.48.1 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -485,7 +485,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.48.0</span>
+      <span class="docs-hero__badge">v1.48.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -555,7 +555,9 @@
         <tr><td><code>--gl-surface-4</code></td><td>rgba(…, 0.16)</td><td>Hover states</td></tr>
         <tr><td><code>--gl-surface-5</code></td><td>rgba(…, 0.22)</td><td>Strong hover</td></tr>
         <tr><td><code>--gl-selected-bg</code>, <code>--gl-selected-shadow</code></td><td>linear-gradient(to bottom, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.36) 100%) and an inner rim</td><td>What is chosen (since 1.45.0): the chosen row of a <a href="#list-selected">list</a> and of a <a href="#tree">tree</a>, the active row of a <a href="#tab-bar-layouts">sidebar</a>, the <a href="#droplet">drop</a> of a tab bar and the ground of its spotlight. Unset in light mode, where raised glass marks them</td></tr>
-        <tr><td><code>--gl-pane-dim</code>, <code>--gl-pane-dim-deep</code></td><td>brightness(0.74) saturate(1.38); deep brightness(0.62) saturate(1.62)</td><td>What <a href="#glass-at-rest">the glass at rest</a> does to the page behind it, after the blur (since 1.48.0): card, list, accordion, status, fields, split panes, a sidebar that does not float, a sheet in the flow of the page; a glowing card takes the deeper one. Unset in light mode</td></tr>
+        <tr><td><code>--gl-pane-dim</code>, <code>--gl-pane-dim-deep</code></td><td>contrast(0.75) brightness(0.72) saturate(2.1); deep contrast(0.8) brightness(0.67) saturate(2.15)</td><td>What <a href="#glass-at-rest">the glass at rest</a> does to the page behind it, after the blur (since 1.48.0): card, list, accordion, status, fields, split panes. What carries more white takes the deeper one: a glowing card, an open item of an accordion, a field with the focus, a sidebar that does not float, a sheet in the flow of the page. Unset in light mode</td></tr>
+        <tr><td><code>--gl-pane-edge</code></td><td>0 4px 22px rgba(0, 0, 0, 0.18), inset 0 0 22px rgba(255, 255, 255, 0.10)</td><td>The edge of that glass (since 1.48.1): the light it catches along its edge and a shade around it, two layers of the <code>box-shadow</code> of every pane at rest. Unset in light mode</td></tr>
+        <tr><td><code>--gl-card-glow-edge</code></td><td>inset 0 30px 32px -24px rgba(255, 255, 255, 0.32)</td><td>The light along the upper edge of a glowing card (since 1.48.1). Unset in light mode</td></tr>
         <tr><td><code>--gl-float-dim</code>, <code>--gl-float-dim-deep</code></td><td>contrast(0.32) brightness(0.55) saturate(4.4); deep contrast(0.26) brightness(0.315) saturate(6.7)</td><td>What the glass of everything that <a href="#tab-bar-ground">floats</a> does to the page behind it, after the blur (since 1.46.0): menu, toast, tooltip, floating tab bar, accessory and the row a drag carries take the first, popover, modeless sheet and the bar at the window&rsquo;s edge the deeper one. Keep the order and these three filters: with a <code>drop-shadow()</code> in it iOS drops the whole effect</td></tr>
         <tr><td><code>--gl-float-sheen</code>, <code>--gl-float-sheen-deep</code></td><td>linear-gradient(150deg, &hellip;)</td><td>The white on that glass, mixed from <code>--gl-surface-2</code> and <code>-3</code>, in light mode from <code>-1</code> (since 1.46.0)</td></tr>
         <tr><td><code>--gl-float-rim</code>, <code>--gl-float-rim-flat</code>, <code>--gl-float-border</code></td><td>inset &hellip;; <code>--gl-border-medium</code> at 87&nbsp;%</td><td>The light it catches at its edges, the same for what is low, and its border (since 1.46.0)</td></tr>
@@ -1714,14 +1716,25 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </table></div>
 
     <h3 id="glass-at-rest">The glass at rest</h3>
-    <p>A card is white over a blurred page, and so brighter than the page. On the brightest part of the background muted text read 3.1:1 on a card in dark mode, white 3.5:1 on a glowing one. Since 1.48.0 the glass dims what lies under it, as the glass of what <a href="#tab-bar-ground">floats</a> does: <code>--gl-pane-dim</code> after the blur, <code>--gl-pane-dim-deep</code> on a glowing card. Text reads 4.5:1 or more over the whole of <code>.glass-bg</code>, icons 3:1 or more, and as much of the page&rsquo;s colour comes through as before: 92&nbsp;% under a card, 82&nbsp;% under a glowing one, where 1.47 let 90 and 73&nbsp;% through. A dark ground under the card would do it for the text, and turn the colours grey. In light mode the white itself is the ground for dark text, and the glass is as it was.</p>
-    <p>The same glass is on everything that rests on the page: a card, a list with its tiles and cards, an accordion&rsquo;s item, the rows of a table as cards, a status, the fields, the panes of a <a href="#split">split surface</a>, a sidebar and a rail that do not float, a <a href="#sheet">sheet</a> in the flow of the page, and a neutral button and badge right on the page. A pane on other glass, a list in a card, sees nothing of the page: it keeps 40&nbsp;% of its white, <code>--gl-nested-white</code>, under 5&nbsp;% black, <code>--gl-nested-shade</code>, and is as bright as the pane it lies on, at any depth. A field on glass lies in a well, with the focus too, which the ring shows. The strength of the blur is <code>--gl-blur</code>; a <code>backdrop-filter</code> of your own on a card would replace the dimming with it.</p>
+    <p>A card is white over a blurred page. Clear glass made that brighter than the page everywhere, and on the brightest part of the background muted text read 3.1:1 on a card in dark mode, white 3.5:1 on a glowing one. Since 1.48.0 the glass dims what lies under it, as the glass of what <a href="#tab-bar-ground">floats</a> does: <code>--gl-pane-dim</code> after the blur, <code>--gl-pane-dim-deep</code> under more white. Three things hold at once, over the whole of <code>.glass-bg</code>: text reads 4.5:1 or more and icons 3:1 or more; the page&rsquo;s colours come through at full strength, 100&nbsp;% of them under a card and 97&nbsp;% under a glowing one, where 1.47 let 90 and 73&nbsp;% through; and the pane stands out from the page. A dark ground under the card would do it for the text, and turn the colours grey. In light mode the white itself is the ground for dark text, and the glass is as it was.</p>
+    <p>The filter is a curve (since 1.48.1): <code>contrast()</code> lifts the dark parts of the page, <code>brightness()</code> holds the bright ones down, <code>saturate()</code> gives the colours back. So a pane is lighter than the page wherever its text leaves room for that. Where the page is brightest there is none, and there the edge shows the pane: <code>--gl-pane-edge</code> is the light that the glass catches along its edge, faded where the text begins, and a shade around it. In 1.48.0 the dimming and the white of a pane cancelled each other out, and an outline was left of it.</p>
+    <p>The same glass is on everything that rests on the page: a card, a list with its tiles and cards, an accordion&rsquo;s item, the rows of a table as cards, a status, the fields, the panes of a <a href="#split">split surface</a>, a sidebar and a rail that do not float, a <a href="#sheet">sheet</a> in the flow of the page, and a neutral button and badge right on the page. A pane on other glass, a list in a card, sees nothing of the page. Lighter than the pane below it cannot be, that one is as bright as its text allows, so it is a tray in it (since 1.48.1), darker by 16&nbsp;% black, <code>--gl-nested-shade</code>, with a tenth of its own white, <code>--gl-nested-white</code>, and without shadow. A field on glass lies in a well, with the focus too, which the ring shows. The strength of the blur is <code>--gl-blur</code>; a <code>backdrop-filter</code> of your own on a card would replace the dimming with it.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="cmt">/* A page that may be bright anywhere in dark mode, a photo of your own:
    its cards take the glass of what floats */</span>
 [data-theme="dark"] {
   --gl-pane-dim: <span class="val">var(--gl-float-dim-deep)</span>;
   --gl-pane-dim-deep: <span class="val">var(--gl-float-dim-deep)</span>;
+}
+
+<span class="cmt">/* A pane of your own, of the same glass. The tokens are unset in light
+   mode, so each var() has its fallback. */</span>
+.my-pane {
+  background: <span class="val">var(--gl-surface-2)</span>;
+  -webkit-backdrop-filter: <span class="val">blur(var(--gl-blur)) var(--gl-pane-dim, brightness(1))</span>;
+  backdrop-filter: <span class="val">blur(var(--gl-blur)) var(--gl-pane-dim, brightness(1))</span>;
+  border: <span class="val">1.5px solid var(--gl-border-medium)</span>;
+  box-shadow: <span class="val">var(--gl-shadow-card), var(--gl-pane-edge, 0 0 transparent), var(--gl-inset-strong)</span>;
 }</div>
     </div>
 
@@ -3914,7 +3927,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-dialog-glow-top</code></td><td>rgba(255, 255, 255, 0.22)</td><td>Where the glow of a modal and a sheet starts; until 1.47 the card&rsquo;s middle one</td></tr>
         <tr><td><code>--gl-sheet-glow-top</code></td><td>var(--gl-surface-3)</td><td>The same for a sheet in the flow of the page, which no overlay darkens (since 1.48.0)</td></tr>
         <tr><td><code>--gl-segmented-raised</code></td><td>rgba(255, 255, 255, 0.19)</td><td>The chosen option of a segmented control right on the page (since 1.48.0)</td></tr>
-        <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.10)</td><td>The track of a segmented control on dialog glass</td></tr>
+        <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.13)</td><td>The track of a segmented control on dialog glass</td></tr>
         <tr><td><code>--gl-dialog-raised</code></td><td>var(--gl-surface-3)</td><td>Its chosen option</td></tr>
         <tr><td><code>--gl-dialog-control</code></td><td>var(--gl-dialog-well)</td><td>A tertiary button on dialog glass (since 1.42.0; <code>var(--gl-surface-1)</code> before)</td></tr>
         <tr><td><code>--gl-badge-selected-color</code></td><td>var(--gl-color-text)</td><td>The label of a chosen badge, anywhere</td></tr>
@@ -3923,8 +3936,8 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-nested-raised</code></td><td>rgba(255, 255, 255, 0.08)</td><td>Glass on glass: the chosen segmented option (since 1.42.0)</td></tr>
         <tr><td><code>--gl-nested-scrim</code></td><td>rgba(0, 0, 0, 0.55)</td><td>Glass on glass: the ground of the tinted badges (since 1.42.0); in light mode rgba(255, 255, 255, 0.50)</td></tr>
         <tr><td><code>--gl-nested-control-text</code></td><td>var(--gl-color-text)</td><td>Glass on glass: the labels of segmented options and tertiary buttons (since 1.42.0)</td></tr>
-        <tr><td><code>--gl-nested-white</code>, <code>--gl-nested-shade</code></td><td>40%; rgba(0, 0, 0, 0.05)</td><td>Glass on glass: the share of its white a pane keeps, and the shade under it (since 1.48.0)</td></tr>
-        <tr><td><code>--gl-nested-dim</code></td><td>brightness(0.37) saturate(1.38)</td><td>Glass on glass: its filter (since 1.48.0)</td></tr>
+        <tr><td><code>--gl-nested-white</code>, <code>--gl-nested-shade</code></td><td>10%; rgba(0, 0, 0, 0.16)</td><td>Glass on glass: the share of its white a pane keeps, and the shade under it (since 1.48.0; 40% and 0.05 there)</td></tr>
+        <tr><td><code>--gl-nested-dim</code>, <code>--gl-nested-shadow</code></td><td>opacity(0); 0 0 transparent</td><td>Glass on glass: no filter, as it sees nothing of the page, and no shadow (since 1.48.1)</td></tr>
         <tr><td><code>--gl-nested-primary-text</code></td><td>color-mix(in srgb, var(--gl-color-primary-text) 40%, #ffffff)</td><td>Glass on glass, and a glowing card: the accent as text (since 1.48.0)</td></tr>
       </tbody>
     </table></div>
