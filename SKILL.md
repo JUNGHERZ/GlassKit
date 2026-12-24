@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.48.1) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.49.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.48.1) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.49.0 — a control that saves by itself says so and rests, and long words break in five more places.** `aria-busy="true"` with `aria-disabled="true"`, as on a button since 1.47.0, turns a small ring in a toggle, a checkbox, a radio, a select, a range slider and on the chosen option of a segmented control; colours, focus and place stay (3.48). **Where a project sets `disabled` for the time of a request, replace it with that:** the browser takes the focus from a disabled control for good. A word that does not fit breaks in a status, in an accordion's title, in an empty state and beside a toggle, a checkbox and a radio (3.11); an `overflow-wrap` of your own for it can go.
 
 > **New in 1.48.0 — text reads on every card, list and field of the dark theme, and placeholders read in both themes.** The glass of what rests on the page dims it, as the glass of what floats has done since 1.46.0: `--gl-pane-dim` (3.6, The glass at rest). Text reads 4.5:1 or more over the whole of `.glass-bg`, and the page's colours come through as before. **Since 1.48.1 the panes stand out from the page as well,** in 1.48.0 an outline was all that was left of them: their filter is a curve, the glass catches light along its edge (`--gl-pane-edge`), and glass on glass is a tray, a little darker than the pane it lies on. Muted text is white at 80 %; the accent and red as text take lighter tones on the page and on glass, `--gl-color-primary-on-glass` and `--gl-color-error-on-glass`; a glowing card has its light along its upper edge; a field on glass lies in a well, with the focus too (3.14). `--gl-placeholder` is the muted text, and that is all that changes in the light theme. **Where a project laid a scrim under its cards, set `--gl-split-scrim`, or gave muted text, placeholders or error texts a tone of its own so that they could be read, that can go. Never lay a dark ground under a card for it: it greys the page's colours. A `backdrop-filter` of your own on a card takes the place of the dimming; set `--gl-blur` instead. A page that may be bright anywhere in the dark theme, a photo, gives its cards the glass of what floats: `[data-theme="dark"] { --gl-pane-dim: var(--gl-float-dim-deep); --gl-pane-dim-deep: var(--gl-float-dim-deep); }`.**
 
@@ -1086,7 +1088,7 @@ Info/notice card with icon and text.
 
 | Class | Description |
 |---|---|
-| `.glass-status` | Container with subtle glass surface; `--gl-status-color` sets the message's colour (since 1.35.0). The `p` has no margin of its own (since 1.36.0; the browser's 1em made the card 82px instead of 54px without a page reset) |
+| `.glass-status` | Container with subtle glass surface; `--gl-status-color` sets the message's colour (since 1.35.0). The `p` has no margin of its own (since 1.36.0; the browser's 1em made the card 82px instead of 54px without a page reset). A word that does not fit breaks (since 1.49.0) |
 
 
 **Tones, small, an action (since 1.43.0).** `--info`, `--success`, `--warning` and `--error` colour the icon, lay the tone's tint over the state scrim and take its border and text colour (with 15 % of the text colour), 5.0:1 or more on the page and on glass in both themes. `--sm` is a one-line hint inside a card, a list row or under a field: no glass, 13px text, a 16px icon. `.glass-status__action` at its end holds one small button and wraps below the text where the line is too narrow.
@@ -1104,6 +1106,8 @@ Info/notice card with icon and text.
 | `--info / --success / --warning / --error` | Tone: icon, tinted ground over the state scrim, edge, text (since 1.43.0) |
 | `--sm` | One line inside other parts, without glass (since 1.43.0) |
 | `__action` | One small button at the end, wraps below the text (since 1.43.0) |
+
+**Long words (since 1.49.0).** A mail address or the name of a host breaks where it does not fit: in a status, in the title of an accordion's item, in an empty state and in the label of a toggle, a checkbox or a radio, as in a modal and a sheet since 1.47.0. It takes a width to break at: in a grid column or a flex row that takes its width from its content the word still counts in full. Give that column `minmax(0, 1fr)`, or the item `min-width: 0`.
 
 ---
 
@@ -1415,6 +1419,8 @@ The chevron is the token `--gl-select-chevron` — an SVG `url(…)` in each the
 
 **A placeholder (since 1.37.0)** is the native pattern: a first option with an empty value, `disabled` and `hidden`, `selected` while nothing is chosen. It cannot be picked, `required` keeps the form from submitting while it shows, and the field says it in the placeholder colour (`--gl-placeholder`), as an input does. **Do not** use a first real option such as "Please select…" for "nothing chosen": picking the option already shown changes nothing, so it cannot be chosen. In GlassKit Elements: `placeholder` on `<glk-select>`.
 
+While a choice is being saved: `aria-busy="true"` and a `.glass-input-wrap` around the select, which draws the ring in the chevron's place (3.48).
+
 ```html
 <select class="glass-select" required>
   <option value="" disabled hidden selected>Choose a kind…</option>
@@ -1467,9 +1473,9 @@ iOS-style switch.
 | `.glass-toggle__input` | Hidden checkbox input |
 | `.glass-toggle__track` | Visible track |
 | `.glass-toggle__thumb` | Movable thumb |
-| `.glass-toggle__label` | Text label |
+| `.glass-toggle__label` | Text label; it wraps, and a word that does not fit breaks (since 1.49.0) |
 
-**State:** `:checked` on the input activates the toggle visually.
+**State:** `:checked` on the input activates the toggle visually. `aria-busy="true"` on it turns a ring in the thumb while the switch saves (3.48).
 
 The input is invisible but lies **on top of** the track and takes the click itself (since 1.20.0) — a test tool clicking the switch by role (`getByRole('switch')` with `role="switch"` on the input) reaches it. It covers only the track; label text, links in it included, stays the label's. An empty `__label` takes no room (no 12px gap). Both apply to checkbox and radio as well.
 
@@ -1515,6 +1521,8 @@ Animated checkbox with checkmark SVG.
 
 **Mixed (since 1.42.0).** A box that stands for several — the box for all the rows of a table — shows a dash on the checked fill while only some are chosen. Set the input's own `indeterminate` by script (`box.indeterminate = true`); the browser announces it as mixed.
 
+**Busy (since 1.49.0).** `aria-busy="true"` on the input turns a ring around the tick while the box saves (3.48).
+
 
 **Inherited, denied, on a picture (since 1.43.0).** `.glass-checkbox--inherited` shows the value of a general rule, not one set here: a dashed edge (`--gl-checkbox-inherited-border`), no fill for "no", a muted fill for "yes" (`--gl-checkbox-inherited-fill`). `.glass-checkbox--denied`: a cross on `--gl-checkbox-denied-color`, the input unticked. Say what they mean with `aria-describedby` on the input. `.glass-checkbox--on-media` lays the box on a photo: an opaque plate (`--gl-check-media-bg`, black at 55 %), a 2px white edge (`--gl-check-media-border`), a small shadow and a larger target — the unticked box read 1.03:1 on a light photo, the plate now 4.6:1 there.
 
@@ -1552,6 +1560,8 @@ Animated radio button with dot.
 
 **Important:** Radio buttons in the same group need the same `name` attribute value.
 
+**Busy (since 1.49.0).** `aria-busy="true"` on the input that saves turns a ring around its dot, `aria-disabled="true"` stands on every radio of the group (3.48).
+
 **Radio tokens (since 1.25.0).** `--gl-radio-bg` / `--gl-radio-bg-checked` (unset `--gl-surface-2` / the primary gradient), `--gl-radio-border` / `--gl-radio-border-checked` (whole border values; unset `1.5px solid` in `--gl-border-medium` / `--gl-border-warm` — give both the same width), `--gl-radio-dot-size` (`10px`; `50%` follows the circle) and `--gl-radio-dot-color` (unset: `--gl-color-on-primary`, white by default — since 1.32.0, so the dot turns dark with the checkbox tick where a project switches the ink; before, `white`). A ring that turns the accent colour: `--gl-radio-bg: transparent; --gl-radio-bg-checked: transparent; --gl-radio-border: 2px solid color-mix(in srgb, var(--gl-color-text) 60%, transparent); --gl-radio-border-checked: 2px solid var(--gl-color-primary); --gl-radio-dot-size: 50%; --gl-radio-dot-color: var(--gl-color-primary)`.
 
 
@@ -1579,7 +1589,7 @@ Slider with gradient thumb. Used in a group with header and value display.
 | `.glass-range-group` | Wrapper |
 | `.glass-range-header` | Flex container for label + value |
 | `.glass-range-value` | Value display (right) |
-| `.glass-range` | The actual slider |
+| `.glass-range` | The actual slider; `aria-busy="true"` turns a ring in its thumb while it saves (since 1.49.0, 3.48) |
 
 ---
 
@@ -1660,7 +1670,7 @@ Collapsible content sections. Controlled via `is-open` on items.
 | `.glass-accordion` | Container |
 | `.glass-accordion__item` | Individual item |
 | `.glass-accordion__item.is-open` | Expanded item |
-| `.glass-accordion__trigger` | Clickable header button |
+| `.glass-accordion__trigger` | Clickable header button; its first `<span>` is the title, in which a word that does not fit breaks (since 1.49.0) |
 | `.glass-accordion__trigger-icon` | Chevron icon (rotates on open) |
 | `.glass-accordion__content` | Wrapper for the animated height: a one-row grid from `0fr` to `1fr`, so an open item takes its content's height however long (since 1.30.0; before, it ended at 500px). Never add a `max-height` of your own |
 | `.glass-accordion__body` | Actual content |
@@ -2095,7 +2105,7 @@ More options than fit — seven areas on a phone: without a modifier the row sta
 | `.glass-segmented--full` | Buttons share the width |
 | `.glass-segmented--scroll` | One row that scrolls sideways when the options do not fit, scrollbar hidden (since 1.17.0); marked `data-fits` while every option fits, it clips nothing (since 1.44.5) |
 | `.glass-segmented--wrap` | Breaks the row into lines when the options do not fit (since 1.17.0) |
-| `.glass-segmented__item` | One option; `aria-pressed="true"` marks the chosen one, `disabled` dims it |
+| `.glass-segmented__item` | One option; `aria-pressed="true"` marks the chosen one, `disabled` dims it; `aria-busy="true"` turns a ring on the chosen one while the choice is being saved (since 1.49.0, 3.48) |
 | `.glass-segmented__item--success` / `--warning` / `--error` | Tone: sets `--gl-segmented-tone` for the dot |
 | `.glass-segmented__dot` | The dot before the label, in the tone colour |
 | `.glass-segmented__icon` | An icon before the label (since 1.28.0): an SVG strokes in the option's colour, a font icon or any element inherits it; 18px |
@@ -2242,7 +2252,7 @@ For empty lists and result pages (since 1.15.0): a centred column with a round i
 |---|---|
 | `.glass-empty` | Centred column |
 | `.glass-empty__icon` | 48 px round plate, 24 px stroked icon inside (`::slotted(svg)` twin) |
-| `.glass-empty__title`, `__text` | Heading and muted text (max 38 ch) |
+| `.glass-empty__title`, `__text` | Heading and muted text (max 38 ch); a word that does not fit breaks (since 1.49.0) |
 | `.glass-empty__action` | Room for one action or several: side by side with 8 px between them, wrapping and centred when narrow (since 1.17.0) |
 
 ### 3.33 Date strip
@@ -2815,6 +2825,40 @@ A field that holds its chosen values as chips (since 1.44.0), with a text input 
 | `__menu` | On a `.glass-menu`: the suggestions, as wide as the field, at least `--gl-chip-field-menu-min` (260px), on the menu's glass (`--gl-chip-field-menu-scrim` puts a ground under it); rows `.glass-menu__item` with `.is-focused` and `.is-checked`; `__detail`, `__match`, `__dot`, `__empty`, `__loading`, `__footer` |
 ---
 
+### 3.48 Busy controls
+
+A control that saves by itself, a switch in the settings, rests until the answer is there (since 1.49.0). `aria-busy="true"` with `aria-disabled="true"` on the **native control**, as on a busy button (3.7): it keeps its colours, its focus and its place, and a small ring turns in the part that shows the value. **Do not** set `disabled` for the time of a request: the browser takes the focus from the control for good, and dimmed says "you cannot do this".
+
+```html
+<label class="glass-toggle">
+  <input class="glass-toggle__input" type="checkbox" checked aria-busy="true" aria-disabled="true">
+  <span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span>
+  <span class="glass-toggle__label">Send a copy</span>
+</label>
+
+<!-- a <select> takes no pseudo-element: the box around it draws the ring -->
+<div class="glass-input-wrap">
+  <select class="glass-select" aria-busy="true" aria-disabled="true">…</select>
+</div>
+
+<!-- aria-busy on the chosen option, aria-disabled on every one -->
+<div class="glass-segmented" role="group" aria-label="Span">
+  <button class="glass-segmented__item" type="button" aria-pressed="false" aria-disabled="true">Day</button>
+  <button class="glass-segmented__item" type="button" aria-pressed="true" aria-busy="true" aria-disabled="true">Week</button>
+</div>
+```
+
+| Control | Where the ring turns |
+|---|---|
+| Toggle, Range | In the thumb. `--gl-toggle-thumb-ring` colours it on a thumb that is dark (unset: a dark blue, for the thumb is light in both themes) |
+| Checkbox, Radio | Around the tick, the dash, the cross or the dot, or in the empty box. In a group of radios `aria-busy` stands on the one that saves, `aria-disabled` on all of them |
+| Select | In place of the chevron, drawn by a `.glass-input-wrap` around it; without that box only the pointer tells |
+| Segmented | On the chosen option: beside its label, or in place of its icon or its tone dot; the row stays as wide as it is |
+
+**GlassKit draws the state; that a press changes nothing is the page's part:** a checkbox, a switch and a radio with `preventDefault()` on `click` (a radio with its whole group, the arrow keys on `keydown`), a slider by setting its value back on `input`, a select with `pointer-events: none` and a prevented `keydown` — an iPhone opens its list as soon as a tap gives it the focus. `busy` on `<glk-toggle>`, `<glk-checkbox>`, `<glk-radio>`, `<glk-segmented>`, `<glk-select>` and `<glk-range>` of GlassKit Elements does all of it. `disabled` wins where both are set; under `prefers-reduced-motion` the ring stands still.
+
+---
+
 ## 4. Utility Classes
 
 ### Stack (Vertical)
@@ -2900,6 +2944,7 @@ Flexbox row with gap.
 | `:focus` | Input, Textarea, Select | Focus ring |
 | `:focus-visible` | Every other control | Focus mark: a ring, an outline on Button, Pill, Theme Toggle and Modal action (since 1.40.0) |
 | `:disabled` | Input, Select, Textarea, Range (0.4); Button, Pill, Tab Bar Accessory, Modal action, list row, calendar arrow, Toggle, Checkbox, Radio (0.45) | Dimmed, not-allowed cursor, no hover (most since 1.21.2) |
+| `[aria-busy="true"]` | Button, Modal action (since 1.47.0); Toggle, Checkbox, Radio, Select, Range, chosen Segmented option (since 1.49.0, 3.48) | Under way: a turning ring, not dimmed; `aria-disabled="true"` with it |
 | `[aria-disabled="true"]` | `a.glass-btn` and the other buttons; date strip and calendar days; `.glass-menu__item` | As `:disabled`, for elements that cannot be disabled — a link still navigates; a menu item stays reachable with the arrow keys |
 | `:popover-open` | `.glass-popover[popover]`, `.glass-tooltip[popover]`, `.glass-menu[popover]`, `.glass-sort__ghost` | Shown in the top layer, by `showPopover()` or a `popovertarget` button (since 1.32.0) |
 | `.is-checked` / `[aria-checked="true"]` | `.glass-menu__item` | Shows the check mark (since 1.32.0) |
@@ -3369,6 +3414,8 @@ Key points:
 | A `background: none` of your own on the active item of an upright floating tab bar with a drop, or a `bottom` on `.glass-tab-bar-dock` for Android's three buttons | Not needed since 1.46.1: the drop is the only disc, and the bar rests on top of a safe area that holds buttons |
 | `data-drop-label` on a column longer than the screen: the words are out of sight | `<li class="glass-list__drop" aria-hidden="true"><span class="glass-list__drop-label">Set to Done</span></li>` as the list's first child (since 1.47.0) |
 | A file's name runs out of a sheet or a dialog, or a select in it makes it scroll sideways in Safari | Fixed in 1.47.0; an `overflow-wrap` or `overflow: hidden` of your own for it can go |
+| `disabled` on a switch, a checkbox or a select for the time of its request: the focus is gone, and it looks locked | `aria-busy="true"` with `aria-disabled="true"`, or `busy` in GlassKit Elements (since 1.49.0, 3.48) |
+| An address or the name of a host runs out of a status, an accordion's title or a checkbox's label | Fixed in 1.49.0; an `overflow-wrap` of your own for it can go. In a grid column that takes its width from its content: `minmax(0, 1fr)` |
 | A dialog's action cuts off a label of three lines | Fixed in 1.47.0; `height: auto` of your own can go. Better still, a short label: "Move", with the folder's name in the dialog's text |
 | The dots in front of a month's items are missing in the light theme | Fixed in 1.45.1: `glasskit.min.css` had lost their colour. A `--gl-tone-lift: 0%` of your own that brought them back can go |
 | An icon in a primary button is missing, or a filled wedge | Since 1.45.0 icons are lines there too; an override that did this can go. Solid icons take `glass-icon--fill` |
@@ -3425,13 +3472,13 @@ Key points:
 | Label | `.glass-label` | – |
 | Hint | `.glass-hint` | `--error` |
 | Textarea | `.glass-textarea` | `:disabled`; `.glass-textarea-wrap` with `__actions`, `--actions` (since 1.42.0) |
-| Select | `.glass-select` | `:disabled` |
+| Select | `.glass-select` | `:disabled`, `[aria-busy="true"]` (since 1.49.0) |
 | Search | `.glass-search` | – |
 | Chip field | `.glass-chip-field` + `.glass-chip` | `__chips`, `__input`, `__icon`, `__more`, `__menu`, `--folded`, `--readonly`, `--disabled`; `.glass-chip--link`, `__remove` (since 1.44.0) |
-| Toggle | `.glass-toggle` | `:checked`, `:disabled` |
-| Checkbox | `.glass-checkbox` | `:checked`, `:indeterminate` (since 1.42.0), `:disabled` |
-| Radio | `.glass-radio` | `:checked`, `:disabled` |
-| Range | `.glass-range` | `:disabled` |
+| Toggle | `.glass-toggle` | `:checked`, `:disabled`, `[aria-busy="true"]` (since 1.49.0) |
+| Checkbox | `.glass-checkbox` | `:checked`, `:indeterminate` (since 1.42.0), `:disabled`, `[aria-busy="true"]` (since 1.49.0) |
+| Radio | `.glass-radio` | `:checked`, `:disabled`, `[aria-busy="true"]` (since 1.49.0) |
+| Range | `.glass-range` | `:disabled`, `[aria-busy="true"]` (since 1.49.0) |
 | Progress | `.glass-progress` | `--sm`, `--lg`, `--success`, `--error` |
 | Small figures | `.glass-distribution`, `.glass-meter`, `.glass-columns`, `.glass-figure-line` | `__part`, `__part--other`, `--list` with `__row`, `__name`, `__bar`, `__count`, `__share`; `__fill` and the tones; `__col`, `__col--current`, `--axis`; `__value`, `__label`, `--split`; `--sm` (since 1.44.0) |
 | Modal | `.glass-modal-overlay` | `.is-active` |
@@ -3450,7 +3497,7 @@ Key points:
 | Table | `.glass-table` | `-wrap`, `-wrap--sticky`, `-frame`, `__num`, `__muted`, `__sort`, `__sort-icon`, `__actions`, `__empty`, `--sticky`, `--scrolls`, `--list`, `[aria-sort]`; `--sticky-first`, `-frame--sticky-first`, `__select`, `.is-selected` (since 1.42.0) |
 | Prose | `.glass-prose` | – |
 | Code block | `.glass-code` | `__caption`, `__copy`, `__pre`, `--wrap`, `--inline` (since 1.44.0) |
-| Segmented | `.glass-segmented` | `--full`, `--scroll`, `--wrap`, `--icons`, `--droplet`, `--sm` (since 1.42.0), `__item`, `__item--success`/`--warning`/`--error`, `__dot`, `__icon`, `__badge`, `[aria-pressed]` |
+| Segmented | `.glass-segmented` | `--full`, `--scroll`, `--wrap`, `--icons`, `--droplet`, `--sm` (since 1.42.0), `__item`, `__item--success`/`--warning`/`--error`, `__dot`, `__icon`, `__badge`, `[aria-pressed]`, `[aria-busy="true"]` (since 1.49.0) |
 | Steps | `.glass-steps` | `__item`, `__item--done`, `__item--current`, `__num`, `__label`, `__line` |
 | Sheet | `.glass-sheet-overlay` + `.glass-sheet` | `.is-active`, `--inline`, `__grip`, `__title`, `__body`, `__actions`; overlay `--start`, `--end`, `--modeless`, `--contained` (since 1.42.0) |
 | Split surface | `.glass-split` | `__pane`, `__rail`, `__main`, `__aside`, `__head`, `__body`, `__foot`, `__railbutton`, `__sheet`, `--rail-folded`, `--aside-sheet`, `--narrow`, `--wide` (since 1.44.0) |

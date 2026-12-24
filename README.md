@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.48.1-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.49.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.48.1-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.49.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 441 KB raw / 255 KB minified / 36 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 457 KB raw / 265 KB minified / 37 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.48/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.49/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.48` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.49` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -246,6 +246,8 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Image picker** | `.glass-image-picker` | Preview plate, label, hint and actions for choosing one image; a frame while a file is dragged over it |
 | **Drop zone** | `.glass-dropzone` | A large place to drop a file or choose one; lit while a file is over it, states for a wrong file, one being read and one taken |
 | **Chip field** | `.glass-chip-field` | Chosen values as chips in a field, with a text input after them: link chips for records, toned pills of a choice; "+n" for what does not fit on one line, a list of suggestions on the menu's glass |
+
+**Busy controls (since 1.49.0).** A control that saves by itself, a switch in the settings, takes `aria-busy="true"` until the answer is there, and `aria-disabled="true"` with it, as a button does since 1.47.0. A small ring turns in the part that shows the value: in the thumb of a toggle and a slider, around the tick or the dot, in place of the select's chevron, on the chosen option of a segmented control. The control keeps its colours, its place and the focus, which the browser takes from a `disabled` one for good. [How a page holds the press back](https://glasskit.jungherz.com/docs.html#busy-controls), or `busy` in [GlassKit Elements](https://glasskit-elements.jungherz.com).
 
 ---
 
@@ -649,6 +651,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-list-subtitle-lines        /* clamp of __subtitle--wrap, 3; none = all */
 --gl-blur-overlay               /* blur behind dialogs; unset: --gl-blur-soft; kept by the surface presets, off under prefers-reduced-transparency */
 --gl-toggle-track-bg            /* toggle track when off; unset: --gl-surface-2 (…-checked: the primary gradient) */
+--gl-toggle-thumb-ring          /* the ring in the thumb of a busy toggle; unset: a dark blue, for the thumb is light in both themes (since 1.49.0) */
 --gl-radio-bg, --gl-radio-bg-checked, --gl-radio-border, --gl-radio-border-checked
 --gl-radio-dot-size             /* 10px */
 --gl-radio-dot-color            /* unset: --gl-color-on-primary (white), so it follows a dark ink */
@@ -984,6 +987,8 @@ Interactive States:
   :disabled           → Input, Select, Textarea, Range, Toggle, Checkbox, Radio,
                         Button, Pill, Tab Bar Accessory, Modal action, list row
   [aria-disabled]     → a.glass-btn and the other buttons (link still navigates), menu items
+  [aria-busy="true"]  → Button, Modal action (since 1.47.0); Toggle, Checkbox, Radio, Range, Select in a
+                        .glass-input-wrap, chosen Segmented option (since 1.49.0): a turning ring, not dimmed
   .is-drop-target     → Drop zone, Image picker: a file is dragged over it (since 1.43.0)
   :focus-within       → Chip field: the field's ring and every chip's × (since 1.44.0; .is-focused does the same)
 

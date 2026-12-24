@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.48.1
+   Jungherz GmbH – v1.49.0
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -1538,9 +1538,15 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 
 /* No margin of its own (since 1.36.0): the browser's 1em above and below
    made the card 82px high instead of 54px wherever no page reset reached
-   the p — GlassKit's own showcase, the shadow root of <glk-status>. */
+   the p — GlassKit's own showcase, the shadow root of <glk-status>.
+   A word that does not fit breaks (since 1.49.0, #58): an address, a host
+   name. In a flex row overflow-wrap alone does not do it: the item stays as
+   wide as its longest word, and the text ran out of the card, in a sheet
+   the whole sheet scrolled sideways. min-width lets it give way. Not with
+   overflow-wrap: anywhere, which counts no word at all: beside a longer
+   text or in a table's cell a short message then broke letter by letter. */
 .glass-status p {
-  margin: 0;
+  margin: 0; min-width: 0; overflow-wrap: break-word;
   color: var(--gl-status-color, var(--gl-status-ink, var(--gl-color-text-muted)));
   font-size: var(--gl-font-size-sm);
   font-weight: var(--gl-font-weight-normal);
@@ -2027,6 +2033,18 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
    track scrolled away, invisible and taking clicks (#41). In :where(), so
    a position a page gives the control still wins. */
 :where(.glass-toggle, .glass-checkbox, .glass-radio) { position: relative; }
+/* Never wider than its place, and a word of the label that does not fit
+   there breaks (since 1.49.0, #58). In a flex row overflow-wrap alone does
+   not do it, for the item stays as wide as its longest word; no wider than
+   the room beside the control, it breaks. Not below 4em, though: in a column
+   of 90px, on a phone, the label went letter by letter otherwise. */
+.glass-toggle, .glass-checkbox, .glass-radio { max-width: 100%; }
+.glass-toggle__label, .glass-checkbox__label, .glass-radio__label {
+  /* A hair more than the room: rounded down, a label that just fits broke. */
+  max-width: max(4em, calc(100% - var(--gl-check-size, 24px) - var(--gl-space-sm) + .02px));
+  overflow-wrap: break-word;
+}
+.glass-toggle__label { max-width: max(4em, calc(100% - var(--gl-toggle-width, 52px) - var(--gl-space-sm) + .02px)); }
 .glass-toggle__input {
   position: absolute; z-index: 1; opacity: 0; cursor: inherit;
   width: var(--gl-toggle-width, 52px); height: var(--gl-toggle-height, 30px); margin: 0; font: inherit;
@@ -2164,9 +2182,13 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   );
   border-color: var(--gl-border-warm);
 }
+/* The dash, like the cross below, lies over the middle of the box (since
+   1.49.0). Beside the hidden tick, which keeps its 14px, it stood at the
+   edge. The tick stays there: the box takes its baseline from it. */
+.glass-checkbox__input:indeterminate + .glass-checkbox__box { position: relative; }
 .glass-checkbox__input:indeterminate + .glass-checkbox__box svg { opacity: 0; }
 .glass-checkbox__input:indeterminate + .glass-checkbox__box::after {
-  content: ""; width: 50%; height: 2.5px; border-radius: 2px;
+  content: ""; position: absolute; inset: 0; margin: auto; width: 50%; height: 2.5px; border-radius: 2px;
   background: var(--gl-color-on-primary, #ffffff);
 }
 /* Inherited (since 1.43.0): the value is not set here, a general rule's
@@ -2191,10 +2213,11 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box {
   background: var(--gl-checkbox-denied-color, var(--gl-color-error));
   border: 1.5px solid color-mix(in srgb, var(--gl-checkbox-denied-color, var(--gl-color-error)) 70%, #000000);
+  position: relative;
 }
 .glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box svg { opacity: 0; }
 .glass-checkbox.glass-checkbox--denied .glass-checkbox__input + .glass-checkbox__box::after {
-  content: ""; width: 12px; height: 12px; border-radius: 0;
+  content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 12px; border-radius: 0;
   background: var(--gl-color-on-error, #ffffff);
   -webkit-mask: var(--gl-check-cross) center / contain no-repeat;
   mask: var(--gl-check-cross) center / contain no-repeat;
@@ -2358,6 +2381,108 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
 .glass-range:disabled { opacity: 0.4; cursor: not-allowed; }
 .glass-range:disabled::-webkit-slider-thumb { cursor: not-allowed; transform: none; }
 .glass-range:disabled::-moz-range-thumb { cursor: not-allowed; }
+
+
+/* ============================================================
+   14b. BUSY CONTROLS
+   ============================================================ */
+/* Busy (since 1.49.0): a control that saves by itself rests until the
+   answer is there. A disabled one says "you cannot do this", and the browser
+   takes the focus from it for good. aria-busy="true" on the native control,
+   with aria-disabled="true" as on a busy button (section 6): it keeps its
+   colours, its focus and its place, and a small ring turns in the part that
+   shows the value: in the thumb of a switch or a slider, around the tick or
+   the dot, in place of the select's chevron, on the chosen option of a
+   segmented control (section 29). So it takes no room and needs no label,
+   which a box in a table does not have. That a press changes nothing is the
+   page's part, or GlassKit Elements' busy. disabled wins where both are set. */
+.glass-toggle:has(> .glass-toggle__input[aria-busy="true"]:not(:disabled)),
+.glass-checkbox:has(> .glass-checkbox__input[aria-busy="true"]:not(:disabled)),
+.glass-radio:has(> .glass-radio__input[aria-busy="true"]:not(:disabled)) { cursor: progress; }
+.glass-select[aria-busy="true"]:where(:not(:disabled)),
+.glass-range[aria-busy="true"]:where(:not(:disabled)) { cursor: progress; }
+
+.glass-toggle__input[aria-busy="true"]:where(:not(:disabled)) + .glass-toggle__track .glass-toggle__thumb::before,
+.glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)) + .glass-checkbox__box::before,
+.glass-radio__input[aria-busy="true"]:where(:not(:disabled)) + .glass-radio__circle::before {
+  /* 16px in a box of 24px. Even sizes throughout: Firefox leaves seams
+     between the sides of a small ring otherwise. */
+  content: ''; box-sizing: border-box; position: absolute; inset: 0; margin: auto;
+  width: calc(var(--gl-check-size, 24px) - 8px); height: calc(var(--gl-check-size, 24px) - 8px);
+  /* The colour on its own — see .glass-btn[aria-busy]. */
+  border: 2px solid; border-color: currentColor color-mix(in srgb, currentColor 30%, transparent) color-mix(in srgb, currentColor 30%, transparent); border-radius: 50%;
+  color: var(--gl-color-text);
+  animation: glass-spin .8s linear infinite;
+}
+/* The thumb is light in both themes; --gl-toggle-thumb-ring for one that is not. */
+.glass-toggle__input[aria-busy="true"]:where(:not(:disabled)) + .glass-toggle__track .glass-toggle__thumb::before { inset: 4px; width: auto; height: auto; margin: 0; color: var(--gl-toggle-thumb-ring, rgba(26, 42, 54, 0.85)); }
+/* The mark makes way: smaller, in the middle of the ring. */
+.glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)) + .glass-checkbox__box,
+.glass-radio__input[aria-busy="true"]:where(:not(:disabled)) + .glass-radio__circle { position: relative; }
+.glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)) + .glass-checkbox__box svg { width: 46%; height: 46%; stroke-width: 4; }
+.glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)) + .glass-checkbox__box::after { width: 34%; }
+.glass-checkbox.glass-checkbox--denied .glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)) + .glass-checkbox__box::after { width: 36%; height: 36%; }
+.glass-radio__input[aria-busy="true"]:where(:not(:disabled)):checked + .glass-radio__circle .glass-radio__dot { transform: scale(0.65); }
+/* On a fill the ring takes the ink of the mark. */
+.glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)):is(:checked, :indeterminate) + .glass-checkbox__box::before { color: var(--gl-color-on-primary, #ffffff); }
+.glass-radio__input[aria-busy="true"]:where(:not(:disabled)):checked + .glass-radio__circle::before { color: var(--gl-radio-dot-color, var(--gl-color-on-primary, white)); }
+.glass-checkbox--on-media .glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)):not(:checked, :indeterminate) + .glass-checkbox__box::before,
+.glass-radio--on-media .glass-radio__input[aria-busy="true"]:where(:not(:disabled)):not(:checked) + .glass-radio__circle::before { color: var(--gl-check-media-border, #ffffff); }
+.glass-checkbox--inherited .glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)):is(:checked, :indeterminate) + .glass-checkbox__box::before { color: var(--gl-color-text); }
+.glass-checkbox.glass-checkbox--denied .glass-checkbox__input[aria-busy="true"]:where(:not(:disabled)) + .glass-checkbox__box::before { color: var(--gl-color-on-error, #ffffff); }
+
+/* A select takes no pseudo-element: a .glass-input-wrap around it draws the
+   ring, in place of the chevron. */
+.glass-input-wrap > .glass-select[aria-busy="true"]:where(:not(:disabled)) { background-image: none; }
+.glass-input-wrap:has(> .glass-select[aria-busy="true"]:not(:disabled))::after {
+  content: ''; box-sizing: border-box; grid-area: 1 / 1; justify-self: end;
+  position: relative; z-index: 1; pointer-events: none;
+  width: 16px; height: 16px; margin-inline-end: 17px;
+  border: 2px solid; border-color: currentColor color-mix(in srgb, currentColor 30%, transparent) color-mix(in srgb, currentColor 30%, transparent); border-radius: 50%;
+  color: var(--gl-color-text);
+  animation: glass-spin .8s linear infinite;
+}
+
+/* The thumb of a slider takes none either, and Firefox runs no animation on
+   it. The ring is a layer of its background, between its padding and its
+   content box, and the angle it starts at turns on the slider itself: in 24
+   steps, for a custom property nobody registered does not glide, and in a
+   shadow root nobody can. The rim is an outline meanwhile. */
+.glass-range[aria-busy="true"]:where(:not(:disabled)) { animation: glass-range-turn .8s linear infinite; }
+.glass-range[aria-busy="true"]:where(:not(:disabled))::-webkit-slider-thumb {
+  border: 5px solid transparent; padding: 2px;
+  outline: var(--gl-range-thumb-border); outline-offset: -2px;
+  background-image: linear-gradient(135deg, var(--gl-color-primary) 0%, var(--gl-color-primary-dark) 100%),
+    conic-gradient(from var(--gl-range-turn, 0deg), var(--gl-color-on-primary, #ffffff) 90deg, color-mix(in srgb, var(--gl-color-on-primary, #ffffff) 30%, transparent) 0),
+    linear-gradient(135deg, var(--gl-color-primary) 0%, var(--gl-color-primary-dark) 100%);
+  background-clip: content-box, padding-box, border-box; background-origin: border-box;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gl-color-primary-mid) 35%, transparent);
+  cursor: progress; transform: none; transition: none;
+}
+.glass-range[aria-busy="true"]:where(:not(:disabled))::-moz-range-thumb {
+  width: 12px; height: 12px;
+  border: 7px solid transparent; padding: 2px;
+  outline: var(--gl-range-thumb-border); outline-offset: -2px;
+  background-image: linear-gradient(135deg, var(--gl-color-primary) 0%, var(--gl-color-primary-dark) 100%),
+    conic-gradient(from var(--gl-range-turn, 0deg), var(--gl-color-on-primary, #ffffff) 90deg, color-mix(in srgb, var(--gl-color-on-primary, #ffffff) 30%, transparent) 0),
+    linear-gradient(135deg, var(--gl-color-primary) 0%, var(--gl-color-primary-dark) 100%);
+  background-clip: content-box, padding-box, border-box; background-origin: border-box;
+  cursor: progress;
+}
+@keyframes glass-range-turn {
+  0% { --gl-range-turn: 0deg; } 4.167% { --gl-range-turn: 15deg; } 8.333% { --gl-range-turn: 30deg; } 12.5% { --gl-range-turn: 45deg; } 16.667% { --gl-range-turn: 60deg; }
+  20.833% { --gl-range-turn: 75deg; } 25% { --gl-range-turn: 90deg; } 29.167% { --gl-range-turn: 105deg; } 33.333% { --gl-range-turn: 120deg; } 37.5% { --gl-range-turn: 135deg; }
+  41.667% { --gl-range-turn: 150deg; } 45.833% { --gl-range-turn: 165deg; } 50% { --gl-range-turn: 180deg; } 54.167% { --gl-range-turn: 195deg; } 58.333% { --gl-range-turn: 210deg; }
+  62.5% { --gl-range-turn: 225deg; } 66.667% { --gl-range-turn: 240deg; } 70.833% { --gl-range-turn: 255deg; } 75% { --gl-range-turn: 270deg; } 79.167% { --gl-range-turn: 285deg; }
+  83.333% { --gl-range-turn: 300deg; } 87.5% { --gl-range-turn: 315deg; } 91.667% { --gl-range-turn: 330deg; } 95.833% { --gl-range-turn: 345deg; } 100% { --gl-range-turn: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-toggle__input[aria-busy="true"] + .glass-toggle__track .glass-toggle__thumb::before,
+  .glass-checkbox__input[aria-busy="true"] + .glass-checkbox__box::before,
+  .glass-radio__input[aria-busy="true"] + .glass-radio__circle::before,
+  .glass-input-wrap:has(> .glass-select[aria-busy="true"])::after,
+  .glass-range[aria-busy="true"] { animation: none; }
+}
 
 
 /* ============================================================
@@ -3798,7 +3923,15 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   color: var(--gl-color-text); text-align: start;
   outline: none; transition: var(--gl-transition);
   -webkit-tap-highlight-color: transparent;
+  /* A word that does not fit breaks (since 1.49.0, #58); the item cut it
+     off. anywhere, for the title may be bare text in a flex row: it is an
+     item no rule reaches, and as wide as its longest word otherwise. */
+  overflow-wrap: anywhere;
 }
+/* The title in a <span>, as the docs write it: its words count for the
+   least width of the accordion, which in a table's cell or a row beside
+   other things then stays wide enough for them. */
+.glass-accordion__trigger > span:first-child:not([class]) { min-width: 0; overflow-wrap: break-word; }
 
 .glass-accordion__trigger:hover { color: var(--gl-ctx-primary-text, var(--gl-color-primary-text)); }
 /* A ring for the keyboard (since 1.39.0), inside the trigger as on list and
@@ -5732,6 +5865,35 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-segmented__item:disabled { opacity: 0.45; cursor: not-allowed; }
 .glass-segmented__item[hidden] { display: none; }
 
+/* Busy (since 1.49.0) — see section 14b. The chosen option says
+   aria-busy="true", every option aria-disabled="true": a ring turns beside
+   its label, which makes way by half of it, or in place of its icon or its
+   dot, and the row keeps its width and its colours. The options that rest
+   do not light up under the pointer. */
+.glass-segmented:has(> .glass-segmented__item[aria-busy="true"]:not(:disabled)) .glass-segmented__item:not(:disabled) { cursor: progress; }
+.glass-segmented:has(> .glass-segmented__item[aria-busy="true"]:not(:disabled)) .glass-segmented__item:not([aria-pressed="true"]):hover { color: var(--gl-ctx-control-text, var(--gl-color-control-text, var(--gl-color-text-muted))); }
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled))::before,
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled)):not(:has(> .glass-segmented__icon:not([hidden]))) > .glass-segmented__dot,
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled)) > .glass-segmented__icon::before {
+  content: ''; box-sizing: border-box; flex: none;
+  border: 2px solid; border-color: currentColor color-mix(in srgb, currentColor 30%, transparent) color-mix(in srgb, currentColor 30%, transparent); border-radius: 50%;
+  animation: glass-spin .8s linear infinite;
+}
+/* 6px is the gap of the option's row; the ring and its own gap go half into
+   the padding at each end, which leaves 2.9px in the small row. */
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled))::before { width: 10px; height: 10px; margin-inline: calc(-5px - .15em) calc(.3em - 6px); }
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled))::after { content: ''; flex: none; margin-inline-start: calc(-11px - .15em); }
+.glass-segmented__item[aria-busy="true"]:has(> .glass-segmented__dot, > .glass-segmented__icon:not([hidden]))::before,
+.glass-segmented__item[aria-busy="true"]:has(> .glass-segmented__dot, > .glass-segmented__icon:not([hidden]))::after { content: none; }
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled)):not(:has(> .glass-segmented__icon:not([hidden]))) > .glass-segmented__dot { background: none; color: var(--gl-segmented-tone, currentColor); }
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled)) > .glass-segmented__icon::before { position: absolute; inset: 1px; }
+.glass-segmented__item[aria-busy="true"]:where(:not(:disabled)) > .glass-segmented__icon > :not(.glass-segmented__badge) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-segmented__item[aria-busy="true"]::before,
+  .glass-segmented__item[aria-busy="true"] > .glass-segmented__dot,
+  .glass-segmented__item[aria-busy="true"] > .glass-segmented__icon::before { animation: none; }
+}
+
 .glass-segmented__dot {
   width: 10px; height: 10px; border-radius: 50%;
   background: var(--gl-segmented-tone, currentColor);
@@ -6345,9 +6507,12 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
   width: 24px; height: 24px; fill: none; stroke: currentColor;
   stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
+/* A word that does not fit breaks (since 1.49.0) — see .glass-status p. */
+.glass-empty__title,
+.glass-empty__text { max-width: 100%; overflow-wrap: break-word; }
 .glass-empty__title { margin: 4px 0 0; font-weight: var(--gl-font-weight-semibold); color: var(--gl-color-text-heading); }
 .glass-empty__text {
-  margin: 0; max-width: 38ch;
+  margin: 0; max-width: min(38ch, 100%);
   font-size: var(--gl-font-size-sm); line-height: 1.55;
   color: var(--gl-color-text-muted);
 }
@@ -8164,6 +8329,28 @@ svg.glass-icon--fill,
   .glass-btn[aria-busy="true"]::before,
   .glass-btn[aria-busy="true"] > svg:first-of-type,
   .glass-modal__action[aria-busy="true"]::before { forced-color-adjust: none; border-color: GrayText; border-top-color: ButtonText; }
+  /* The switch (since 1.49.0): the fill of its thumb is a gradient, and
+     those go. On looked like off, an empty pill. */
+  .glass-toggle__thumb { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .glass-toggle__input:checked + .glass-toggle__track { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  .glass-toggle__input:checked + .glass-toggle__track .glass-toggle__thumb { background: HighlightText; }
+  /* The ring of a busy control (since 1.49.0): the colour of what it turns
+     on, dimmed but for the part that leads. */
+  .glass-checkbox__input[aria-busy="true"]:not(:disabled) + .glass-checkbox__box::before,
+  .glass-radio__input[aria-busy="true"]:not(:disabled) + .glass-radio__circle::before { forced-color-adjust: none; border-color: GrayText; border-top-color: CanvasText; }
+  .glass-input-wrap:has(> .glass-select[aria-busy="true"]:not(:disabled))::after { forced-color-adjust: none; border-color: GrayText; border-top-color: FieldText; }
+  .glass-checkbox:not(.glass-checkbox--inherited, .glass-checkbox--denied) .glass-checkbox__input[aria-busy="true"]:is(:checked, :indeterminate):not(:disabled) + .glass-checkbox__box::before { border-color: HighlightText color-mix(in srgb, HighlightText 35%, transparent) color-mix(in srgb, HighlightText 35%, transparent); }
+  .glass-toggle__input[aria-busy="true"]:not(:disabled) + .glass-toggle__track .glass-toggle__thumb::before { border-color: Canvas color-mix(in srgb, Canvas 35%, transparent) color-mix(in srgb, Canvas 35%, transparent); }
+  .glass-toggle__input[aria-busy="true"]:checked:not(:disabled) + .glass-toggle__track .glass-toggle__thumb::before { border-color: Highlight color-mix(in srgb, Highlight 35%, transparent) color-mix(in srgb, Highlight 35%, transparent); }
+  .glass-range[aria-busy="true"]:not(:disabled)::-webkit-slider-thumb {
+    forced-color-adjust: none; outline: 2px solid CanvasText; box-shadow: none;
+    background-image: linear-gradient(Canvas, Canvas), conic-gradient(from var(--gl-range-turn, 0deg), CanvasText 90deg, GrayText 0), linear-gradient(Canvas, Canvas);
+  }
+  .glass-range[aria-busy="true"]:not(:disabled)::-moz-range-thumb {
+    forced-color-adjust: none; outline: 2px solid CanvasText; box-shadow: none;
+    background-image: linear-gradient(Canvas, Canvas), conic-gradient(from var(--gl-range-turn, 0deg), CanvasText 90deg, GrayText 0), linear-gradient(Canvas, Canvas);
+  }
+  .glass-segmented__item[aria-busy="true"][aria-pressed="true"]:not(:disabled) > .glass-segmented__dot { color: inherit; }
   /* The ticked box, its dash, the radio's dot and the chosen segmented
      option (since 1.43.0): drawn in the theme's colours, they went with
      the forced ground — a ticked box looked as an empty one. */

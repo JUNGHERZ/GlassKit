@@ -7,6 +7,24 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.49.0] – 2026-12-24
+
+### Added
+
+- **A control that saves by itself says so, and rests.** `aria-busy="true"` with `aria-disabled="true"`, as a button takes it since 1.47.0, on the input of a toggle, a checkbox and a radio, on a range slider, on a select and on the chosen option of a segmented control. A small ring turns in the part that shows the value: in the thumb, around the tick, the dash, the cross or the dot, in place of the select's chevron, beside the option's label or in place of its icon or its tone dot. So it takes no room, nothing moves, and it needs no label, which a box in a table does not have. The control keeps its colours and the focus. Until now there was `disabled` alone: dimmed, as if it could not be done, and the browser takes the focus from such a control for good. A `<select>` takes no pseudo-element, so a `.glass-input-wrap` around it draws its ring. `--gl-toggle-thumb-ring` colours the ring in the thumb of a toggle; unset it is a dark blue, for the thumb is light in both themes. Under `prefers-reduced-motion` the ring stands still, and `disabled` wins where both are set. That a press changes nothing in the meantime is the page's part, as it is with a button: the docs say how, under [Busy Controls](https://glasskit.jungherz.com/docs.html#busy-controls), and `busy` in GlassKit Elements does it. ([GlassKit Elements #127](https://github.com/JUNGHERZ/GlassKit-Elements/issues/127))
+
+### Fixed
+
+- **A long word breaks in more places:** in a status, in the title of an accordion's item, in the title and the text of an empty state, and in the label of a toggle, a checkbox and a radio. An address or the name of a host ran out of them, 102 to 252px past a box of 320. In a sheet it cut off the text around it and made the whole sheet scroll sideways, and an accordion's item cut off its own title. It is `break-word` in an item that may get narrower than its longest word, not `anywhere`: with that no word counts for the width at all, and beside a longer text or in a table's cell a short message broke letter by letter. A label beside its control never gets narrower than 4em. ([#58](https://github.com/JUNGHERZ/GlassKit/issues/58))
+- **The dash of a mixed checkbox and the cross of a denied one stand in the middle of the box.** The hidden tick beside them kept its room and pushed them 6px to the end.
+- **Under forced colors a toggle shows its thumb.** The fill of the thumb is a gradient, and those vanish there, so a switch that was on looked like one that was off.
+
+### Compatibility
+
+- **No box moves where every word fits.** Where one did not, the text has a line more now instead of running out.
+- **A word still counts in full where the place takes its width from it:** in a grid column of `1fr` or `auto`, and as an item of a flex row. `minmax(0, 1fr)` for the column, or `min-width: 0` for the item, lets it break.
+- **An `overflow-wrap` of a page's own for these parts can go.**
+
 ## [1.48.1] – 2026-12-24
 
 ### Fixed
@@ -2234,6 +2252,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.49.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.49.0
 [1.48.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.1
 [1.48.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.0
 [1.47.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.47.0

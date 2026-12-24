@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.48.1 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.49.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -464,6 +464,7 @@
     <a class="docs-sidebar__link" href="#checkbox">Checkbox</a>
     <a class="docs-sidebar__link" href="#radio">Radio</a>
     <a class="docs-sidebar__link" href="#range">Range Slider</a>
+    <a class="docs-sidebar__link" href="#busy-controls">Beschäftigt</a>
     <a class="docs-sidebar__link" href="#progress">Progress Bar</a>
   </div>
 
@@ -485,7 +486,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.48.1</span>
+      <span class="docs-hero__badge">v1.49.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Komponenten</span>
@@ -754,14 +755,14 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
           <span class="glass-label">Standard</span>
           <input class="glass-input" type="text" placeholder="Name">
           <button class="glass-btn glass-btn--primary">Speichern</button>
-          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Benachrichtigungen</span></label>
+          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Updates</span></label>
           <label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Angemeldet bleiben</span></label>
         </div>
         <div class="gl-stack gl-stack--sm" data-density="compact">
           <span class="glass-label">Kompakt</span>
           <input class="glass-input" type="text" placeholder="Name">
           <button class="glass-btn glass-btn--primary">Speichern</button>
-          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Benachrichtigungen</span></label>
+          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Updates</span></label>
           <label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Angemeldet bleiben</span></label>
         </div>
       </div>
@@ -792,19 +793,19 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
           <span class="glass-label">Glas</span>
           <input class="glass-input" type="text" placeholder="Name">
           <button class="glass-btn glass-btn--secondary">Abbrechen</button>
-          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Benachrichtigungen</span></label>
+          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Updates</span></label>
         </div>
         <div class="glass-card gl-stack gl-stack--sm" data-surface="solid" style="padding:20px">
           <span class="glass-label">Solid</span>
           <input class="glass-input" type="text" placeholder="Name">
           <button class="glass-btn glass-btn--secondary">Abbrechen</button>
-          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Benachrichtigungen</span></label>
+          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Updates</span></label>
         </div>
         <div class="glass-card gl-stack gl-stack--sm" data-surface="tint" style="padding:20px">
           <span class="glass-label">Tint</span>
           <input class="glass-input" type="text" placeholder="Name">
           <button class="glass-btn glass-btn--secondary">Abbrechen</button>
-          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Benachrichtigungen</span></label>
+          <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Updates</span></label>
         </div>
       </div>
     </div>
@@ -1474,7 +1475,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.48/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// jede --droplet-Zeile der Seite; attachDroplet(row) für eine</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -1803,7 +1804,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
     <p>Auf dem Glas eines Modals oder eines Sheets nimmt ein tertiärer Button keinen eigenen Blur (seit 1.35.0), und im dunklen Modus liegt er in der Mulde, <code>--gl-dialog-control</code>, auch auf einer Karte (seit 1.42.0). Seine Beschriftung ist <code>--gl-color-control-text</code>, im dunklen Modus der Text zu 85&nbsp;% (seit 1.42.0): Der gedämpfte Text las auf der hellsten Stelle der Seite 3,6:1. Siehe <a href="#glass-on-glass">Bedienelemente auf Glas</a>.</p>
     <p>Ein deaktivierter Button &mdash; <code>disabled</code>, oder <code>aria-disabled="true"</code> an einem <code>a.glass-btn</code>, der sich nicht deaktivieren lässt &mdash; ist gedimmt, zeigt den Cursor not-allowed und hebt sich beim Hover nicht mehr an (seit 1.21.2; vorher sah er genau aus wie ein aktiver). Der Link selbst navigiert weiter, wenn die Seite ihn nicht abfängt. Dasselbe gilt für Pill, Tab-Bar-Accessory, Modal-Aktionen, interaktive Listenzeilen und die Monatspfeile des Kalenders; Toggle, Checkbox und Radio dimmen Bedienelement und Label, Select, Textarea und Range dimmen wie das Input.</p>
-    <p id="button-busy"><strong>Beschäftigt (seit 1.47.0).</strong> Ein Button, der speichert, sendet oder lädt, trägt so lange <code>aria-busy="true"</code> und dazu <code>aria-disabled="true"</code>. Ein Ring dreht sich neben seiner Beschriftung oder an der Stelle seines <code>&lt;svg&gt;</code>, und der Button bleibt so breit wie vorher. Auch den Fokus behält er, den der Browser einem mit <code>disabled</code> endgültig nimmt, und er wird nicht gedimmt: Das hieße &bdquo;das geht nicht&ldquo;. Die Seite lässt einen Klick in dieser Zeit ohne Wirkung. Sind beide gesetzt, gewinnt <code>disabled</code>, und unter <code>prefers-reduced-motion</code> steht der Ring still. Die Aktionen eines <a href="#modal">Modals</a> haben denselben Zustand.</p>
+    <p id="button-busy"><strong>Beschäftigt (seit 1.47.0).</strong> Ein Button, der speichert, sendet oder lädt, trägt so lange <code>aria-busy="true"</code> und dazu <code>aria-disabled="true"</code>. Ein Ring dreht sich neben seiner Beschriftung oder an der Stelle seines <code>&lt;svg&gt;</code>, und der Button bleibt so breit wie vorher. Auch den Fokus behält er, den der Browser einem mit <code>disabled</code> endgültig nimmt, und er wird nicht gedimmt: Das hieße &bdquo;das geht nicht&ldquo;. Die Seite lässt einen Klick in dieser Zeit ohne Wirkung. Sind beide gesetzt, gewinnt <code>disabled</code>, und unter <code>prefers-reduced-motion</code> steht der Ring still. Die Aktionen eines <a href="#modal">Modals</a> haben denselben Zustand und seit 1.49.0 auch <a href="#busy-controls">die Bedienelemente eines Formulars</a>.</p>
     <div class="docs-preview docs-preview--row docs-preview--compact">
       <button class="glass-btn glass-btn--primary glass-btn--sm glass-btn--auto" aria-busy="true" aria-disabled="true">Speichern</button>
       <button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" aria-busy="true" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="8 8 12 4 16 8"/><path d="M20 17v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/></svg>Hochladen</button>
@@ -1934,6 +1935,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       </div>
     </div>
     <p><code>--gl-status-color</code> setzt die Farbe der Nachricht (seit 1.35.0), ohne Wert gedämpfter Text. Ein Wort darin in <code>&lt;b&gt;</code>, etwa ein Paketname, bekommt die Textfarbe über eine Regel der Seite. Seit 1.36.0 hat die Nachricht keinen eigenen Außenabstand. Das 1em des Browsers darüber und darunter machte die Karte 82&nbsp;px statt 54&nbsp;px hoch, wo kein Reset der Seite das <code>&lt;p&gt;</code> erreichte: auf einer Seite ohne Reset, im Shadow Root von <code>&lt;glk-status&gt;</code>.</p>
+    <p id="long-words">Ein Wort, das nicht passt, bricht um (seit 1.49.0): eine Adresse, der Name eines Servers. Dasselbe gilt für den Titel eines <a href="#accordion">Akkordeon</a>-Eintrags, einen <a href="#empty">Leerzustand</a> und die Beschriftung von Toggle, Checkbox und Radio. Dafür braucht es allerdings eine Breite: In einer Grid-Spalte oder einer Flex-Zeile, die ihre Breite selbst aus dem Inhalt nimmt, zählt das Wort weiter ganz. Gib dieser Spalte <code>minmax(0, 1fr)</code> oder dem Element darin <code>min-width: 0</code>.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-status"</span><span class="tag">&gt;</span>
   <span class="tag">&lt;svg</span> <span class="attr">viewBox=</span><span class="val">"0 0 24 24"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- Icon --&gt;</span><span class="tag">&lt;/svg&gt;</span>
@@ -3025,7 +3027,7 @@ toast.classList.add('is-visible');</div>
   <span class="tag">&lt;option&gt;</span>Bitte wählen…<span class="tag">&lt;/option&gt;</span>
 <span class="tag">&lt;/select&gt;</span></div>
     </div>
-    <p>Der Chevron ist <code>--gl-select-chevron</code>, ein SVG in der gedämpften Textfarbe des jeweiligen Themes &mdash; seit 1.20.0; vorher blieb er auch im hellen Theme weiß und war kaum zu sehen. Mit einem eigenen <code>url(&hellip;)</code> im Token lässt er sich ersetzen. Von rechts nach links wandern der Chevron und der Platz für ihn nach links.</p>
+    <p>Der Chevron ist <code>--gl-select-chevron</code>, ein SVG in der gedämpften Textfarbe des jeweiligen Themes &mdash; seit 1.20.0; vorher blieb er auch im hellen Theme weiß und war kaum zu sehen. Mit einem eigenen <code>url(&hellip;)</code> im Token lässt er sich ersetzen. Von rechts nach links wandern der Chevron und der Platz für ihn nach links. Solange eine Wahl gespeichert wird, dreht sich an seiner Stelle ein Ring, siehe <a href="#busy-controls">Beschäftigte Bedienelemente</a>.</p>
     <p>Ein Platzhalter ist das native Muster: eine erste Option mit leerem Wert, <code>disabled</code> und <code>hidden</code>, gewählt, solange nichts gewählt ist. Sie lässt sich nicht auswählen, und mit <code>required</code> sendet das Formular nicht, solange sie steht. Seit 1.37.0 zeigt das Feld sie in der Platzhalterfarbe, wie ein Eingabefeld; eine erste echte Option, die für &bdquo;nichts gewählt&ldquo; stand, ließ sich nicht wählen, weil die schon gezeigte Option zu wählen nichts ändert.</p>
     <div class="docs-preview docs-preview--constrained">
       <select class="glass-select" aria-label="Art wählen…"><option value="" disabled hidden selected>Art wählen…</option><option>Facebook</option><option>Instagram</option></select>
@@ -3074,6 +3076,7 @@ toast.classList.add('is-visible');</div>
 <span class="tag">&lt;/label&gt;</span></div>
     </div>
     <p>Das Input ist unsichtbar, liegt aber über der Spur und nimmt den Klick selbst an (seit 1.20.0): Ein Testwerkzeug, das den Schalter über seine Rolle anklickt, erreicht es &mdash; vorher zeichnete die Spur darüber und nahm den Klick. Es deckt nur die Spur ab; der Labeltext, der auch einen Link enthalten kann, bleibt beim Label. Ein leeres <code>__label</code> nimmt keinen Platz ein, ein Schalter ohne Text hält also keine 12&nbsp;px Lücke dafür frei. Beides gilt genauso für Checkbox und Radio Button. Von rechts nach links beginnt der Knopf rechts.</p>
+    <p>Eine lange Beschriftung bricht um, und ein Wort, das neben dem Schalter nicht passt, bricht in sich (seit 1.49.0), auch neben Checkbox und Radio; schmaler als 4em wird die Beschriftung nie. Solange ein Schalter speichert, kann er das <a href="#busy-controls">zeigen und ruhen</a>.</p>
     <p>Die Spur ist <code>--gl-toggle-track-bg</code>, wenn aus, und <code>--gl-toggle-track-bg-checked</code>, wenn an (seit 1.25.0; ungesetzt <code>--gl-surface-2</code> und der Primärverlauf): eine kräftigere Spur für eine Seite ohne Glas, auf der die Fläche schwer zu sehen sein kann.</p>
     <p id="toggle-placement">Wo der Schalter steht (seit 1.39.0): <code>.glass-toggle--label-start</code> setzt den Text davor, und <code>.glass-toggle--full</code> spannt das Bedienelement über seine Zeile, sodass mit beiden der Text am Anfang der Zeile steht und der Schalter an ihrem Ende, wie in den Einstellungen von iOS &mdash; von rechts nach links gespiegelt. Die ganze Zeile ist das Label, ein Klick irgendwo darauf schaltet. <code>.glass-checkbox--label-start</code>, <code>--full</code> und dasselbe für <code>.glass-radio</code> tun es für Checkbox und Radio. In einer <a href="#list">Listen</a>-Zeile kommt der Schalter stattdessen in <code>__trailing</code>, mit dem Titel der Zeile als Namen.</p>
     <div class="docs-preview docs-preview--constrained">
@@ -3101,7 +3104,7 @@ toast.classList.add('is-visible');</div>
       </div>
     </div>
     <p>Wie beim Toggle liegt das Input über der Box, und ein leeres <code>__label</code> nimmt keinen Platz ein (seit 1.20.0).</p>
-    <p>Gemischt (seit 1.42.0): Ein Kästchen, das für mehrere steht, wie das Kästchen für alle Zeilen einer Tabelle, zeigt einen Strich auf der angehakten Füllung, solange nur einige gewählt sind. Der Zustand ist das eigene <code>indeterminate</code> des Inputs, per Skript gesetzt; der Browser sagt ihn als gemischt an.</p>
+    <p>Gemischt (seit 1.42.0): Ein Kästchen, das für mehrere steht, wie das Kästchen für alle Zeilen einer Tabelle, zeigt einen Strich auf der angehakten Füllung, solange nur einige gewählt sind. Der Zustand ist das eigene <code>indeterminate</code> des Inputs, per Skript gesetzt; der Browser sagt ihn als gemischt an. Ein Kästchen, das von selbst speichert, bekommt den Zustand der <a href="#busy-controls">beschäftigten Bedienelemente</a>.</p>
     <div class="docs-preview docs-preview--compact">
       <label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" data-docs-mixed><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Alle Zeilen</span></label>
     </div>
@@ -3169,6 +3172,64 @@ toast.classList.add('is-visible');</div>
         <input class="glass-range" type="range" min="0" max="100" value="75" oninput="document.getElementById('doc-range-val').textContent=this.value+'%'">
       </div>
     </div>
+  </section>
+
+  <!-- BUSY CONTROLS -->
+  <section class="docs-section" id="busy-controls">
+    <h2>Beschäftigte Bedienelemente</h2>
+    <p>Seit 1.49.0. Ein Schalter in den Einstellungen speichert, sobald man ihn umlegt, und bis die Antwort da ist, muss er ruhen. <code>disabled</code> ist dafür das falsche Wort: Es sagt &bdquo;das geht hier nicht&ldquo;, und der Browser nimmt dem Element den Fokus endgültig. <code>aria-busy="true"</code> am nativen Element, dazu <code>aria-disabled="true"</code> wie am <a href="#button-busy">beschäftigten Button</a>, lässt ihm Farben, Fokus und Platz, und ein kleiner Ring dreht sich in dem Teil, der den Wert zeigt. So braucht er keinen Platz und keine Beschriftung, die ein Kästchen in einer Tabelle nicht hat.</p>
+    <div class="docs-preview docs-preview--constrained">
+      <div class="gl-stack gl-stack--md">
+        <label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked aria-busy="true" aria-disabled="true" data-docs-busy><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Kopie senden</span></label>
+        <label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" checked aria-busy="true" aria-disabled="true" data-docs-busy><span class="glass-checkbox__box"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Angemeldet bleiben</span></label>
+        <div role="radiogroup" aria-label="Antwort per" style="display:flex;gap:20px">
+          <label class="glass-radio"><input class="glass-radio__input" type="radio" name="docs-busy" checked aria-busy="true" aria-disabled="true" data-docs-busy><span class="glass-radio__circle"><span class="glass-radio__dot"></span></span><span class="glass-radio__label">Mail</span></label>
+          <label class="glass-radio"><input class="glass-radio__input" type="radio" name="docs-busy" aria-disabled="true" data-docs-busy><span class="glass-radio__circle"><span class="glass-radio__dot"></span></span><span class="glass-radio__label">Telefon</span></label>
+        </div>
+        <div class="glass-input-wrap"><select class="glass-select" aria-label="Sprache" aria-busy="true" aria-disabled="true" data-docs-busy><option>Deutsch</option><option>Dänisch</option></select></div>
+        <input class="glass-range" type="range" value="40" aria-label="Lautstärke" aria-busy="true" aria-disabled="true" data-docs-busy>
+        <div class="glass-segmented glass-segmented--full" role="group" aria-label="Zeitraum">
+          <button class="glass-segmented__item" type="button" aria-pressed="false" aria-disabled="true">Tag</button>
+          <button class="glass-segmented__item" type="button" aria-pressed="true" aria-busy="true" aria-disabled="true">Woche</button>
+          <button class="glass-segmented__item" type="button" aria-pressed="false" aria-disabled="true">Monat</button>
+        </div>
+      </div>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;label</span> <span class="attr">class=</span><span class="val">"glass-toggle"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;input</span> <span class="attr">class=</span><span class="val">"glass-toggle__input"</span> <span class="attr">type=</span><span class="val">"checkbox"</span> <span class="attr">checked</span> <span class="attr">aria-busy=</span><span class="val">"true"</span> <span class="attr">aria-disabled=</span><span class="val">"true"</span><span class="tag">&gt;</span>
+  &hellip;
+<span class="tag">&lt;/label&gt;</span>
+
+<span class="cmt">&lt;!-- Der Kasten um das Select zeichnet dessen Ring --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-input-wrap"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;select</span> <span class="attr">class=</span><span class="val">"glass-select"</span> <span class="attr">aria-busy=</span><span class="val">"true"</span> <span class="attr">aria-disabled=</span><span class="val">"true"</span><span class="tag">&gt;</span>&hellip;<span class="tag">&lt;/select&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Element</th><th>Wo sich der Ring dreht</th></tr></thead>
+      <tbody>
+        <tr><td>Toggle, Range</td><td>Im Knopf. <code>--gl-toggle-thumb-ring</code> färbt ihn auf einem dunklen Knopf; nicht gesetzt ein dunkles Blau, denn der Knopf ist in beiden Themes hell</td></tr>
+        <tr><td>Checkbox, Radio</td><td>Um den Haken, den Strich, das Kreuz oder den Punkt, der so lange kleiner ist, oder im leeren Kästchen. In einer Radio-Gruppe ist das Element beschäftigt, das speichert, und alle tragen <code>aria-disabled="true"</code></td></tr>
+        <tr><td>Select</td><td>An der Stelle des Pfeils, gezeichnet von einem <code>.glass-input-wrap</code> um das Element, denn ein <code>&lt;select&gt;</code> nimmt kein Pseudo-Element an. Ohne diesen Kasten zeigt es nur der Mauszeiger</td></tr>
+        <tr><td>Segmented</td><td>Auf der gewählten Option: neben ihrer Beschriftung oder an der Stelle ihres Icons oder ihres Punkts; die Reihe bleibt so breit, wie sie ist. <code>aria-disabled="true"</code> an jeder Option, und die anderen leuchten unter dem Zeiger nicht auf</td></tr>
+      </tbody>
+    </table></div>
+    <p>GlassKit zeichnet den Zustand; dass ein Druck nichts ändert, ist Sache der Seite:</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="cmt">// Checkbox, Schalter und Radio: Ein Druck ändert nichts, solange sie ruhen</span>
+<span class="cls">input</span>.addEventListener(<span class="val">'click'</span>, e =&gt; {
+  <span class="tag">if</span> (input.matches(<span class="val">'[aria-busy="true"]'</span>)) e.preventDefault();
+});</div>
+    </div>
+    <p>Ein Radio wird mit seiner Gruppe festgehalten, die Pfeiltasten beim <code>keydown</code>. Ein Slider setzt seinen Wert beim <code>input</code> zurück. Ein Select bekommt <code>pointer-events: none</code> und ein verhindertes <code>keydown</code>, denn ein iPhone öffnet die Liste, sobald ein Tipp dem Element den Fokus gibt. <code>busy</code> an den Elementen von <a href="https://glasskit-elements.jungherz.com">GlassKit Elements</a> macht das alles. <code>disabled</code> gewinnt, wo beides gesetzt ist, unter <code>prefers-reduced-motion</code> steht der Ring still, und unter <code>forced-colors</code> nimmt er die Farben des Systems.</p>
+    <script>
+      for (const el of document.querySelectorAll('[data-docs-busy]')) {
+        if (el.type === 'checkbox' || el.type === 'radio') el.addEventListener('click', e => e.preventDefault());
+        else if (el.type === 'range') el.addEventListener('input', () => { el.value = 40; });
+        else { el.style.pointerEvents = 'none'; el.addEventListener('keydown', e => { if (e.key !== 'Tab') e.preventDefault(); }); }
+      }
+    </script>
   </section>
 
   <!-- PROGRESS -->
@@ -4661,7 +4722,7 @@ toast.classList.add('is-visible');</div>
         <tr><td>Tabelle</td><td><code>.glass-table</code></td><td><code>-wrap</code>, <code>-wrap--sticky</code>, <code>-frame</code>, <code>__num</code>, <code>__muted</code>, <code>__sort</code>, <code>__sort-icon</code>, <code>[aria-sort]</code>, <code>__actions</code>, <code>__empty</code>, <code>--sticky</code>, <code>--scrolls</code>, <code>--list</code>; <code>--sticky-first</code>, <code>-frame--sticky-first</code>, <code>__select</code>, <code>tr.is-selected</code> (seit 1.42.0)</td></tr>
         <tr><td>Flie&szlig;text</td><td><code>.glass-prose</code></td><td>–</td></tr>
         <tr><td>Codeblock</td><td><code>.glass-code</code></td><td><code>__caption</code>, <code>__copy</code>, <code>__pre</code>, <code>--wrap</code>, <code>--inline</code> (seit 1.44.0)</td></tr>
-        <tr><td>Segmentwahl</td><td><code>.glass-segmented</code></td><td><code>--full</code>, <code>--scroll</code>, <code>--wrap</code>, <code>--icons</code>, <code>__item</code>, <code>__item--success</code>/<code>--warning</code>/<code>--error</code>, <code>__dot</code>, <code>__icon</code>, <code>__badge</code>, <code>[aria-pressed]</code>, <code>--droplet</code>, <code>--sm</code> (seit 1.42.0)</td></tr>
+        <tr><td>Segmentwahl</td><td><code>.glass-segmented</code></td><td><code>--full</code>, <code>--scroll</code>, <code>--wrap</code>, <code>--icons</code>, <code>__item</code>, <code>__item--success</code>/<code>--warning</code>/<code>--error</code>, <code>__dot</code>, <code>__icon</code>, <code>__badge</code>, <code>[aria-pressed]</code>, <code>[aria-busy="true"]</code> (seit 1.49.0), <code>--droplet</code>, <code>--sm</code> (seit 1.42.0)</td></tr>
         <tr><td>Schrittanzeige</td><td><code>.glass-steps</code></td><td><code>__item</code>, <code>__item--done</code>, <code>__item--current</code>, <code>__num</code>, <code>__label</code>, <code>__line</code></td></tr>
         <tr><td>Bottom-Sheet</td><td><code>.glass-sheet-overlay</code> + <code>.glass-sheet</code></td><td><code>.is-active</code>, <code>--inline</code>, <code>__grip</code>, <code>__title</code>, <code>__body</code>, <code>__actions</code>; Overlay <code>--start</code>, <code>--end</code>, <code>--modeless</code>, <code>--contained</code> (seit 1.42.0)</td></tr>
         <tr><td>Geteilte Fläche</td><td><code>.glass-split</code></td><td><code>__pane</code>, <code>__rail</code>, <code>__main</code>, <code>__aside</code>, <code>__head</code>, <code>__body</code>, <code>__foot</code>, <code>__railbutton</code>, <code>__sheet</code>, <code>--rail-folded</code>, <code>--aside-sheet</code>, <code>--narrow</code>, <code>--wide</code> (seit 1.44.0)</td></tr>
@@ -4676,13 +4737,13 @@ toast.classList.add('is-visible');</div>
         <tr><td>Menü</td><td><code>.glass-menu</code></td><td><code>__item</code>, <code>__item--danger</code>, <code>__check</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__separator</code>, <code>__group-label</code>, <code>[aria-checked]</code>, <code>[aria-disabled]</code>, <code>.is-checked</code>, <code>.is-focused</code>, <code>.is-focus-visible</code>, <code>[popover]</code>; <code>--columns</code>, <code>__group</code>, <code>__icon--tile</code> (seit 1.42.0)</td></tr>
         <tr><td>Input</td><td><code>.glass-input</code></td><td><code>--error</code>, <code>:disabled</code>; <code>.glass-input-wrap</code> mit <code>__prefix</code> / <code>__suffix</code>; <code>.glass-input-group--label-end</code> mit <code>__label-end</code> und <code>__counter</code> (seit 1.37.0)</td></tr>
         <tr><td>Textarea</td><td><code>.glass-textarea</code></td><td><code>:disabled</code>; <code>.glass-textarea-wrap</code> mit <code>__actions</code>, <code>--actions</code> (seit 1.42.0)</td></tr>
-        <tr><td>Select</td><td><code>.glass-select</code></td><td><code>:disabled</code>; eine Platzhalter-Option in der Platzhalterfarbe (seit 1.37.0)</td></tr>
+        <tr><td>Select</td><td><code>.glass-select</code></td><td><code>:disabled</code>, <code>[aria-busy="true"]</code> (seit 1.49.0); eine Platzhalter-Option in der Platzhalterfarbe (seit 1.37.0)</td></tr>
         <tr><td>Suchfeld</td><td><code>.glass-search</code></td><td>–</td></tr>
         <tr><td>Chip-Feld</td><td><code>.glass-chip-field</code> + <code>.glass-chip</code></td><td><code>__chips</code>, <code>__input</code>, <code>__icon</code>, <code>__more</code>, <code>__menu</code>, <code>--folded</code>, <code>--readonly</code>, <code>--disabled</code>; <code>.glass-chip--link</code>, <code>__remove</code> (seit 1.44.0)</td></tr>
-        <tr><td>Toggle</td><td><code>.glass-toggle</code></td><td><code>:checked</code>, <code>:disabled</code>; <code>--label-start</code>, <code>--full</code> (seit 1.39.0)</td></tr>
-        <tr><td>Checkbox</td><td><code>.glass-checkbox</code></td><td><code>:checked</code>, <code>:indeterminate</code> (seit 1.42.0), <code>:disabled</code></td></tr>
-        <tr><td>Radio</td><td><code>.glass-radio</code></td><td><code>:checked</code>, <code>:disabled</code></td></tr>
-        <tr><td>Range</td><td><code>.glass-range</code></td><td><code>:disabled</code></td></tr>
+        <tr><td>Toggle</td><td><code>.glass-toggle</code></td><td><code>:checked</code>, <code>:disabled</code>, <code>[aria-busy="true"]</code> (seit 1.49.0); <code>--label-start</code>, <code>--full</code> (seit 1.39.0)</td></tr>
+        <tr><td>Checkbox</td><td><code>.glass-checkbox</code></td><td><code>:checked</code>, <code>:indeterminate</code> (seit 1.42.0), <code>:disabled</code>, <code>[aria-busy="true"]</code> (seit 1.49.0)</td></tr>
+        <tr><td>Radio</td><td><code>.glass-radio</code></td><td><code>:checked</code>, <code>:disabled</code>, <code>[aria-busy="true"]</code> (seit 1.49.0)</td></tr>
+        <tr><td>Range</td><td><code>.glass-range</code></td><td><code>:disabled</code>, <code>[aria-busy="true"]</code> (seit 1.49.0)</td></tr>
         <tr><td>Progress</td><td><code>.glass-progress</code></td><td><code>--sm</code>, <code>--lg</code>, <code>--success</code>, <code>--error</code></td></tr>
         <tr><td>Kennzahlen</td><td><code>.glass-distribution</code>, <code>.glass-meter</code>, <code>.glass-columns</code>, <code>.glass-figure-line</code></td><td><code>__part</code>, <code>__part--other</code>, <code>--list</code> mit <code>__row</code>, <code>__name</code>, <code>__bar</code>, <code>__count</code>, <code>__share</code>; <code>__fill</code> und die Töne; <code>__col</code>, <code>__col--current</code>, <code>--axis</code>; <code>__value</code>, <code>__label</code>, <code>--split</code>; <code>--sm</code> (seit 1.44.0)</td></tr>
         <tr><td>Modal</td><td><code>.glass-modal-overlay</code></td><td><code>.is-active</code></td></tr>
