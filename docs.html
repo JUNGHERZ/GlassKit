@@ -393,7 +393,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.49.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.50.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -486,7 +486,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.49.0</span>
+      <span class="docs-hero__badge">v1.50.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">45 Components</span>
@@ -555,7 +555,7 @@
         <tr><td><code>--gl-surface-3</code></td><td>rgba(…, 0.14)</td><td>Nav pills, badges</td></tr>
         <tr><td><code>--gl-surface-4</code></td><td>rgba(…, 0.16)</td><td>Hover states</td></tr>
         <tr><td><code>--gl-surface-5</code></td><td>rgba(…, 0.22)</td><td>Strong hover</td></tr>
-        <tr><td><code>--gl-selected-bg</code>, <code>--gl-selected-shadow</code></td><td>linear-gradient(to bottom, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.36) 100%) and an inner rim</td><td>What is chosen (since 1.45.0): the chosen row of a <a href="#list-selected">list</a> and of a <a href="#tree">tree</a>, the active row of a <a href="#tab-bar-layouts">sidebar</a>, the <a href="#droplet">drop</a> of a tab bar and the ground of its spotlight. Unset in light mode, where raised glass marks them</td></tr>
+        <tr><td><code>--gl-selected-bg</code>, <code>--gl-selected-shadow</code></td><td>linear-gradient(to bottom, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.36) 100%) and an inner rim</td><td>What is chosen (since 1.45.0): the chosen row of a <a href="#list-selected">list</a>, of a <a href="#tree">tree</a> and since 1.50.0 of a <a href="#table">table</a>, the active row of a <a href="#tab-bar-layouts">sidebar</a>, the <a href="#droplet">drop</a> of a tab bar and the ground of its spotlight. Unset in light mode, where raised glass marks them</td></tr>
         <tr><td><code>--gl-pane-dim</code>, <code>--gl-pane-dim-deep</code></td><td>contrast(0.75) brightness(0.72) saturate(2.1); deep contrast(0.8) brightness(0.67) saturate(2.15)</td><td>What <a href="#glass-at-rest">the glass at rest</a> does to the page behind it, after the blur (since 1.48.0): card, list, accordion, status, fields, split panes. What carries more white takes the deeper one: a glowing card, an open item of an accordion, a field with the focus, a sidebar that does not float, a sheet in the flow of the page. Unset in light mode</td></tr>
         <tr><td><code>--gl-pane-edge</code></td><td>0 4px 22px rgba(0, 0, 0, 0.18), inset 0 0 22px rgba(255, 255, 255, 0.10)</td><td>The edge of that glass (since 1.48.1): the light it catches along its edge and a shade around it, two layers of the <code>box-shadow</code> of every pane at rest. Unset in light mode</td></tr>
         <tr><td><code>--gl-card-glow-edge</code></td><td>inset 0 30px 32px -24px rgba(255, 255, 255, 0.32)</td><td>The light along the upper edge of a glowing card (since 1.48.1). Unset in light mode</td></tr>
@@ -578,6 +578,7 @@
         <tr><td><code>--gl-gloss-progress</code></td><td>linear-gradient(to bottom, …)</td><td>Sheen on the progress fill</td></tr>
         <tr><td><code>--gl-range-thumb-border</code></td><td>2px solid rgba(255,255,255,0.5)</td><td>Rim of the range thumb</td></tr>
         <tr><td><code>--gl-gloss-droplet</code></td><td>radial-gradient(&hellip;), radial-gradient(&hellip;)</td><td>Highlight and glow in the drop of <a href="#droplet"><code>--droplet</code></a> rows (since 1.27.0); fainter in dark mode since 1.45.0</td></tr>
+        <tr><td><code>--gl-gloss-segmented</code></td><td>radial-gradient(&hellip;), radial-gradient(&hellip;)</td><td>The same in the drop of a <a href="#segmented">segmented control</a> in dark mode, along its upper edge, so that the label reads (since 1.50.0). Unset in light mode: <code>--gl-gloss-droplet</code></td></tr>
       </tbody>
     </table></div>
     <p>Since 1.24.0, the same in both themes but for the drop&rsquo;s. <a href="#surface"><code>data-surface="solid"</code></a> turns them off, together with the blur and the <code>--gl-inset-*</code> shine.</p>
@@ -1475,11 +1476,11 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// every --droplet row in the page; attachDroplet(row) for one</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
-    <p>The drop takes the active item&rsquo;s surface where a project set one (<code>--gl-tab-bar-active-bg</code>, <code>-shadow</code>), else one of its own: <code>--gl-tab-bar-selected-bg</code> with a rim (since 1.46.0), smoked glass in the dark theme, where the accent label reads 5:1 or more, and white in the light one; its highlight is <code>--gl-gloss-droplet</code>. With <code>data-surface="solid"</code> and <code>"tint"</code> nothing blurs behind it, and with <code>prefers-reduced-motion</code> it moves without travelling. A transform on an ancestor &mdash; an app that zooms in on start, a popover that opens from <code>scale(0.96)</code> &mdash; leaves it on its item, at rest and while the transform runs (since 1.28.0). <a href="#segmented">Segmented controls</a> take the same drop. In GlassKit Elements it is one attribute: <code>&lt;glk-tab-bar floating droplet&gt;</code>.</p>
+    <p>The drop takes the active item&rsquo;s surface where a project set one (<code>--gl-tab-bar-active-bg</code>, <code>-shadow</code>), else one of its own: <code>--gl-tab-bar-selected-bg</code> with a rim (since 1.46.0), smoked glass in the dark theme, where the accent label reads 5:1 or more, and white in the light one; its highlight is <code>--gl-gloss-droplet</code>, in a segmented control of the dark theme <code>--gl-gloss-segmented</code>, along the upper edge (since 1.50.0). With <code>data-surface="solid"</code> and <code>"tint"</code> nothing blurs behind it, and with <code>prefers-reduced-motion</code> it moves without travelling. A transform on an ancestor &mdash; an app that zooms in on start, a popover that opens from <code>scale(0.96)</code> &mdash; leaves it on its item, at rest and while the transform runs (since 1.28.0). <a href="#segmented">Segmented controls</a> take the same drop. In GlassKit Elements it is one attribute: <code>&lt;glk-tab-bar floating droplet&gt;</code>.</p>
     <p>In a column &mdash; a <a href="#tab-bar-layouts">sidebar</a>, the <a href="#tab-bar-floating-vertical">upright floating bar</a> &mdash; the drop runs along y (since 1.32.0). The script reads the row&rsquo;s <code>flex-direction</code> or its <code>aria-orientation="vertical"</code>, sets <code>data-droplet-axis="y"</code> and the directions <code>"down"</code> and <code>"up"</code>, and a finger drags the drop up and down while a sideways swipe goes to the page. A horizontal bar at the top of a page, static or floating, runs it as the bottom bar does. Try the sidebar:</p>
     <div class="docs-preview docs-preview--constrained" style="padding:0;height:260px;display:grid;grid-template-columns:210px minmax(0,1fr);">
       <nav class="glass-tab-bar glass-tab-bar--vertical glass-tab-bar--droplet" aria-label="Sections" data-docs-tabs>
@@ -1773,6 +1774,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <button class="glass-btn glass-btn--primary"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Primary</button>
         <button class="glass-btn glass-btn--secondary"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="8 8 12 4 16 8"/><path d="M20 17v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/></svg>Secondary</button>
         <button class="glass-btn glass-btn--tertiary"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Tertiary</button>
+        <button class="glass-btn glass-btn--danger"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>Danger</button>
         <button class="glass-btn glass-btn--primary" disabled>Disabled</button>
       </div>
     </div>
@@ -1783,6 +1785,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>--primary</code></td><td>Colored gradient</td></tr>
         <tr><td><code>--secondary</code></td><td>Milky white</td></tr>
         <tr><td><code>--tertiary</code></td><td>Subtle glass</td></tr>
+        <tr><td><code>--danger</code></td><td>What deletes: glass tinted in the error colour, its label and its edge in the tones of it (since 1.50.0). <code>--gl-btn-danger-tint</code>, <code>-tint-hover</code>, <code>-border</code> and <code>-color</code> set how red</td></tr>
         <tr><td><code>--sm</code></td><td>44px height</td></tr>
         <tr><td><code>--lg</code></td><td>64px height</td></tr>
         <tr><td><code>--auto</code></td><td>Auto width</td></tr>
@@ -1804,7 +1807,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
     <p>On the glass of a modal or a sheet a tertiary button takes no blur of its own (since 1.35.0), and in dark mode it lies in the well, <code>--gl-dialog-control</code>, on a card too (since 1.42.0). Its label is <code>--gl-color-control-text</code>, the text at 85&nbsp;% in dark mode (since 1.42.0): the muted text read 3.6:1 on the brightest part of the page. See <a href="#glass-on-glass">Controls on glass</a>.</p>
     <p>A disabled button &mdash; <code>disabled</code>, or <code>aria-disabled="true"</code> on an <code>a.glass-btn</code>, which cannot be disabled &mdash; is dimmed, shows the not-allowed cursor and no longer lifts on hover (since 1.21.2; before, it looked exactly like an enabled one). The link still navigates unless the page stops it. The same holds for pill, tab-bar accessory, modal actions, interactive list rows and the calendar&rsquo;s month arrows; toggle, checkbox and radio dim their control and label, select, textarea and range dim like the input.</p>
-    <p id="button-busy"><strong>Busy (since 1.47.0).</strong> A button that saves, sends or loads takes <code>aria-busy="true"</code> while that is under way, and <code>aria-disabled="true"</code> with it. A ring turns beside its label, or in place of its <code>&lt;svg&gt;</code>, and the button is as wide as before. It keeps the focus, too, which the browser takes from a <code>disabled</code> one for good, and it is not dimmed: that says &ldquo;you cannot do this&rdquo;. The page lets a click pass without effect in the meantime. <code>disabled</code> wins where both are set, and under <code>prefers-reduced-motion</code> the ring stands still. The actions of a <a href="#modal">modal</a> have the same state, and since 1.49.0 so do <a href="#busy-controls">the controls of a form</a>.</p>
+    <p id="button-busy"><strong>Busy (since 1.47.0).</strong> A button that saves, sends or loads takes <code>aria-busy="true"</code> while that is under way, and <code>aria-disabled="true"</code> with it. A ring turns beside its label, or in place of its <code>&lt;svg&gt;</code>, and the button is as wide as before. It keeps the focus, too, which the browser takes from a <code>disabled</code> one for good, and it is not dimmed: that says &ldquo;you cannot do this&rdquo;. The page lets a click pass without effect in the meantime. <code>disabled</code> wins where both are set, and under <code>prefers-reduced-motion</code> the ring stands still. The ring and the room for it wait for <code>--gl-busy-delay</code>, 150&nbsp;ms (since 1.50.0): an answer that comes sooner changes nothing on the button, where the label jumped to the side and back. The actions of a <a href="#modal">modal</a> have the same state, and since 1.49.0 so do <a href="#busy-controls">the controls of a form</a>.</p>
     <div class="docs-preview docs-preview--row docs-preview--compact">
       <button class="glass-btn glass-btn--primary glass-btn--sm glass-btn--auto" aria-busy="true" aria-disabled="true">Save</button>
       <button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" aria-busy="true" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><polyline points="8 8 12 4 16 8"/><path d="M20 17v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1"/></svg>Upload</button>
@@ -1910,6 +1913,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
       <div class="docs-code"><span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-avatar glass-avatar--lg"</span><span class="tag">&gt;</span>L<span class="tag">&lt;/div&gt;</span></div>
     </div>
     <p>Since 1.37.0 <code>--gl-avatar-size</code> sets any size, on the avatar or a container around it, and <code>--gl-avatar-font-size</code> the initials&rsquo; size with it. In the leading box of a <a href="#list">list</a> row an avatar takes the box&rsquo;s size, 28&nbsp;px, and 40&nbsp;px in <code>--lg</code>, the avatar of a contact list: 44&nbsp;px was cut by the box, 32&nbsp;px looked lost in it. The token on the avatar itself still decides.</p>
+    <p>On glass &mdash; a card, a sheet, a sidebar &mdash; the avatar of dark mode is a disc of smoked glass, in <a href="#glass-at-rest">the well</a> as a badge (since 1.50.0): white on the white of a card, its initials read 3.8:1. On the page it is glass that dims.</p>
     <div class="docs-code-wrapper">
       <div class="docs-code"><span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-list__leading glass-list__leading--lg"</span><span class="tag">&gt;&lt;span</span> <span class="attr">class=</span><span class="val">"glass-avatar"</span><span class="tag">&gt;</span>LH<span class="tag">&lt;/span&gt;&lt;/span&gt;</span>   <span class="cmt">&lt;!-- 40px --&gt;</span>
 <span class="cls">.contacts</span> { <span class="attr">--gl-avatar-size</span>: <span class="val">36px</span>; <span class="attr">--gl-avatar-font-size</span>: <span class="val">14px</span>; }</div>
@@ -2221,7 +2225,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
     </div>
 
     <h3 id="list-selected">The chosen row</h3>
-    <p>A compact list next to an editor marks the entry that is open (since 1.34.0): <code>.is-selected</code> on the row lays a pill into it, as the chosen <a href="#tree">tree</a> row and the active row of a sidebar have, with the title semibold and the icon in the accent. <code>aria-current="true"</code> tells assistive technology which entry it is &mdash; <code>aria-selected</code> instead where the list is a listbox. Hover and press leave the chosen row as it is, and the keyboard ring runs along the pill. The rows beside it take the pill&rsquo;s place and corners for their own hover, press and ring (since 1.47.0): a bar across the row was another shape next to it, and a click made it jump. A list without a chosen row keeps the bar, tiles and cards keep their own. <code>--gl-list-item-selected-bg</code> sets the pill&rsquo;s surface.</p>
+    <p>A compact list next to an editor marks the entry that is open (since 1.34.0): <code>.is-selected</code> on the row lays a pill into it, as the chosen <a href="#tree">tree</a> row and the active row of a sidebar have, with the title semibold and the icon in the accent. <code>aria-current="true"</code> tells assistive technology which entry it is &mdash; <code>aria-selected</code> instead where the list is a listbox. Hover and press leave the chosen row as it is, and the keyboard ring runs along the pill. The rows beside it take the pill&rsquo;s place and corners for their own hover, press and ring (since 1.47.0): a bar across the row was another shape next to it, and a click made it jump. A list without a chosen row keeps the bar, tiles and cards keep their own. A navigation with headings is a list per group, and only one of them holds the chosen row: <code>.glass-list--pill</code> on each gives them all the one shape (since 1.50.0). <code>--gl-list-item-selected-bg</code> sets the pill&rsquo;s surface.</p>
     <p>In the dark theme the pill is smoked glass with a rim since 1.45.0, <code>--gl-selected-bg</code> and <code>--gl-selected-shadow</code>: the raised glass of before was the brightest spot of the page, and the muted second line on it read 2.7 to 3.2:1, now more than 7:1. In the light theme it stays raised glass, <code>--gl-surface-4</code>. The chosen row of a tree, the active row of a sidebar and the <a href="#droplet">drop</a> of a tab bar take the same two tokens; unset in the dark theme, they bring the raised glass back:</p>
     <div class="docs-code-wrapper">
       <div class="docs-code">[data-theme=<span class="val">"dark"</span>] { <span class="attr">--gl-selected-bg</span>: <span class="val">initial</span>; <span class="attr">--gl-selected-shadow</span>: <span class="val">initial</span>; }</div>
@@ -2519,7 +2523,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td><code>.glass-modal-overlay</code></td><td>Fullscreen blur overlay</td></tr>
+        <tr><td><code>.glass-modal-overlay</code></td><td>Fullscreen blur overlay; a dialog taller than the window begins at its top and scrolls in it (since 1.50.0)</td></tr>
         <tr><td><code>.glass-modal-overlay.is-active</code></td><td>Visible + animated</td></tr>
         <tr><td><code>dialog.glass-modal-overlay</code></td><td>The overlay as a native dialog, opened with <code>showModal()</code> (since 1.20.0)</td></tr>
         <tr><td><code>.glass-modal</code></td><td>Dialog container, at most <code>--gl-modal-max-width</code> wide (340px unless set)</td></tr>
@@ -2910,7 +2914,7 @@ toast.classList.add('is-visible');</div>
   <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-input-wrap__suffix"</span><span class="tag">&gt;</span>EUR<span class="tag">&lt;/span&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
-    <p>A placeholder carries the format or an example, so it reads like other hints: since 1.48.0 <code>--gl-placeholder</code> is the muted text in both themes, 4.5:1 or more, where it read 1.6 to 1.9:1. What was typed is the full text colour, and an example says so in words, &ldquo;e.g. &hellip;&rdquo;. In dark mode a field on a card lies in <a href="#glass-at-rest">a well</a>.</p>
+    <p>A placeholder carries the format or an example, so it reads like other hints: since 1.48.0 <code>--gl-placeholder</code> is the muted text in both themes, 4.5:1 or more, where it read 1.6 to 1.9:1. What was typed is the full text colour, and an example says so in words, &ldquo;e.g. &hellip;&rdquo;. In dark mode a field on a card lies in <a href="#glass-at-rest">a well</a>, and there the placeholder is a step paler since 1.50.0: <code>--gl-placeholder-on-glass</code>, the text at 70&nbsp;%, and <code>--gl-nested-placeholder</code>, 60&nbsp;%, on glass on glass and on a glowing card. At 1.4:1 from a value, an empty field alone on a card looked filled in; it reads 4.6:1 or more as before. On the page there is no room for that.</p>
     <p>A value or placeholder too long for the field ends in an ellipsis while the field is not being edited, and a <code>.glass-label</code> without text takes no room (both since 1.25.0). Date and time fields keep the browser&rsquo;s own picker button; <code>--gl-input-picker-icon: none</code> hides it in Chromium &mdash; when the field&rsquo;s prefix is the picker, for instance; call <code>showPicker()</code> from it then. It also hides the arrow of a field with a <code>&lt;datalist&gt;</code>.</p>
     <h3 id="input-buttons">Buttons of the field</h3>
     <p>Since 1.43.0 <code>.glass-input-wrap__button</code> in the suffix is a button of the field itself: a 32&nbsp;px square with a 44&nbsp;px target, the icon in the default icon colour &mdash; it shows and hides a password (<code>aria-pressed</code>) or copies a secret. <code>.glass-input-wrap__reason</code> takes their place in a field whose value someone may not see: a short sentence why, with a lock. <code>&lt;glk-input reveal copy mask="last4" locked&gt;</code> in GlassKit Elements brings the behaviour.</p>
@@ -3446,7 +3450,7 @@ toast.classList.add('is-visible');</div>
 
     <h3 id="table-sticky-first">A fixed first column, rows to choose</h3>
     <p>Since 1.42.0 <code>--sticky-first</code> keeps the cells that name the rows in view while the table scrolls sideways, as <code>--sticky</code> keeps the header. Once it scrolls, they lie on a ground of their own, <code>--gl-table-sticky-bg</code>, else the header&rsquo;s, else the theme&rsquo;s middle background, solid, so the columns passing under them do not show through, with a shade at their end edge; the frame then draws no shade at its start, <code>.glass-table-frame--sticky-first</code>. With <code>--sticky</code> the corner lies above both. A column of checkboxes before them stays with them.</p>
-    <p><code>.glass-table__select</code> is that column: <code>--gl-table-select-width</code> (44&nbsp;px) wide, the box in its middle at 18&nbsp;px, one in the header for all the rows, mixed while only some are chosen. <code>.is-selected</code> on a row tints it in <code>--gl-table-selected-bg</code>, as a whole card in <code>--list</code>, where the box stands at the card&rsquo;s start. The page keeps which rows are chosen; GlassKit Elements&rsquo; <code>&lt;glk-table selectable&gt;</code> does it, with Shift for a range.</p>
+    <p><code>.glass-table__select</code> is that column: <code>--gl-table-select-width</code> (44&nbsp;px) wide, the box in its middle at 18&nbsp;px, one in the header for all the rows, mixed while only some are chosen. <code>.is-selected</code> on a row makes it a shape of glass, smoked in dark mode and raised in light mode, with a rim and round ends, as the chosen row of a <a href="#list-selected">list</a> (since 1.50.0; before, a tint of the primary from edge to edge). Beside it the light under the pointer takes the same shape. In <code>--list</code> the card wears the ring of a list&rsquo;s chosen card, and the box stands at its start. The page keeps which rows are chosen; GlassKit Elements&rsquo; <code>&lt;glk-table selectable&gt;</code> does it, with Shift for a range.</p>
     <div class="docs-preview" data-docs-table data-docs-select>
       <div class="glass-table-frame glass-table-frame--sticky-first">
         <div class="glass-table-wrap">
@@ -3553,7 +3557,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--sticky-first</code></td><td>The first column stays at the inline start while the table scrolls sideways, on a ground of its own with a shade at its end edge; a <code>__select</code> column before it stays with it. Not for <code>--list</code> (since 1.42.0)</td></tr>
         <tr><td><code>.glass-table-frame--sticky-first</code></td><td>The frame of such a table: no shade at its start edge, the column has its own</td></tr>
         <tr><td><code>__select</code></td><td>The column of checkboxes to choose rows, in the header the box for all of them (since 1.42.0)</td></tr>
-        <tr><td><code>tr.is-selected</code></td><td>A chosen row, tinted in <code>--gl-table-selected-bg</code>; as a card the card as a whole</td></tr>
+        <tr><td><code>tr.is-selected</code></td><td>A chosen row: a shape of glass as in a list, drawn in pieces by the <code>::after</code> of its cells; as a card a ring around it (since 1.50.0, tinted before)</td></tr>
       </tbody>
     </table></div>
     <div class="docs-table-wrap"><table class="docs-table">
@@ -3565,7 +3569,8 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-table-header-bg</code></td><td><code>--gl-color-bg-mid</code> at 94&nbsp;%</td><td>The sticky header&rsquo;s surface, and that of the actions while the table scrolls sideways; opaque on <a href="#surface">solid surfaces</a> (since 1.45.0)</td></tr>
         <tr><td><code>--gl-table-sticky-bg</code></td><td><code>--gl-table-header-bg</code>, else <code>--gl-color-bg-mid</code></td><td>The ground of the fixed first column while the table scrolls sideways, solid unless set (since 1.42.0)</td></tr>
         <tr><td><code>--gl-table-select-width</code></td><td><code>44px</code></td><td>The column of checkboxes (since 1.42.0)</td></tr>
-        <tr><td><code>--gl-table-selected-bg</code></td><td>the primary at 12&nbsp;%</td><td>A chosen row (since 1.42.0)</td></tr>
+        <tr><td><code>--gl-table-selected-bg</code></td><td>--gl-selected-bg; light: --gl-surface-4</td><td>The ground of a chosen row, a colour or a gradient (since 1.42.0; the primary at 12&nbsp;% until 1.49)</td></tr>
+        <tr><td><code>--gl-table-selected-border</code>, <code>-inset</code>, <code>-radius</code></td><td>--gl-border-subtle; 3px; --gl-radius-sm</td><td>Its rim, the room above and below, its corners (since 1.50.0). A flat tint over the whole row: a colour for the ground, <code>transparent</code>, <code>0px</code> and <code>0px</code></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -3988,7 +3993,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>--gl-dialog-glow-top</code></td><td>rgba(255, 255, 255, 0.22)</td><td>Where the glow of a modal and a sheet starts; until 1.47 the card&rsquo;s middle one</td></tr>
         <tr><td><code>--gl-sheet-glow-top</code></td><td>var(--gl-surface-3)</td><td>The same for a sheet in the flow of the page, which no overlay darkens (since 1.48.0)</td></tr>
         <tr><td><code>--gl-segmented-raised</code></td><td>rgba(255, 255, 255, 0.19)</td><td>The chosen option of a segmented control right on the page (since 1.48.0)</td></tr>
-        <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.13)</td><td>The track of a segmented control on dialog glass</td></tr>
+        <tr><td><code>--gl-dialog-well</code></td><td>rgba(0, 0, 0, 0.13)</td><td>The well of the controls on glass in dark mode: the track of a segmented control, a field, a badge, an avatar, a day of the date strip; the track on the page as well</td></tr>
         <tr><td><code>--gl-dialog-raised</code></td><td>var(--gl-surface-3)</td><td>Its chosen option</td></tr>
         <tr><td><code>--gl-dialog-control</code></td><td>var(--gl-dialog-well)</td><td>A tertiary button on dialog glass (since 1.42.0; <code>var(--gl-surface-1)</code> before)</td></tr>
         <tr><td><code>--gl-badge-selected-color</code></td><td>var(--gl-color-text)</td><td>The label of a chosen badge, anywhere</td></tr>
@@ -4089,9 +4094,9 @@ toast.classList.add('is-visible');</div>
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
         <tr><td><code>.glass-date-strip</code></td><td>Scrolling row; hidden scrollbar; 4 px padding so its own overflow does not clip the focus ring</td></tr>
-        <tr><td><code>__day</code></td><td>Chip button, 44 px minimum; <code>[aria-pressed="true"]</code> chosen, on <code>--gl-color-primary-fill</code> where set, else the primary (since 1.32.0), <code>:disabled</code> / <code>[aria-disabled="true"]</code> dimmed</td></tr>
+        <tr><td><code>__day</code></td><td>Chip button, 44 px minimum; <code>[aria-pressed="true"]</code> chosen, on <code>--gl-color-primary-fill</code> where set, else the primary (since 1.32.0), <code>:disabled</code> / <code>[aria-disabled="true"]</code> dimmed. On glass in dark mode a day lies in <a href="#glass-at-rest">a well</a>, as a badge (since 1.50.0)</td></tr>
         <tr><td><code>__day--today</code></td><td>Underlines the number</td></tr>
-        <tr><td><code>__wd</code>, <code>__num</code></td><td>Weekday in small caps, day number</td></tr>
+        <tr><td><code>__wd</code>, <code>__num</code></td><td>Weekday in small caps, in muted text, on the page of dark mode in the text colour (since 1.50.0), day number</td></tr>
         <tr><td><code>__mark</code></td><td>6 px dot; transparent without a tone</td></tr>
         <tr><td><code>__mark--primary</code>, <code>--success</code>, <code>--warning</code>, <code>--error</code></td><td>Tone of the dot via <code>--gl-date-strip-tone</code>; on the chosen chip every tone becomes the ink on primary (<code>--gl-date-strip-ink</code>)</td></tr>
       </tbody>
@@ -4576,6 +4581,7 @@ toast.classList.add('is-visible');</div>
       </tbody>
     </table></div>
     <p>A sheet from below may float (since 1.44.0): <code>--gl-sheet-bottom-inset</code> keeps it that far from the overlay&rsquo;s sides and foot, with all its corners rounded, and <code>--gl-sheet-bottom-width</code> (560&nbsp;px) is the widest it grows. The split&rsquo;s sheet sets both; unset, a sheet from below looks as before.</p>
+    <p id="wheel"><strong>The wheel goes on (since 1.50.0).</strong> A pane&rsquo;s body and the list of the rail scroll without <code>overscroll-behavior: contain</code>, as do a table with a sticky head, a sidebar and a chip field. Since Chrome 144 such a box keeps the wheel and the finger also while it has nothing to scroll, and over a pane as high as its content the page stood still. For boxes of your own it is the same: <code>contain</code> belongs on what floats above the page, a menu or a sheet, not on a box in its flow. An app as high as the window that wants neither the bounce of the page nor pull-to-refresh sets <code>overscroll-behavior: none</code> on <code>&lt;html&gt;</code>.</p>
   </section>
 
   <!-- CHIP FIELD -->

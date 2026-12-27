@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.49.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.50.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.49.0) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.50.0 — a button that deletes, what is chosen in a table is glass, controls that read on every card.** `.glass-btn--danger` is glass tinted in the error colour (3.7); a tertiary button with tokens of your own for it can go. The chosen row of a table is a shape of smoked or raised glass, as in a list and a tree, no longer a tint of the accent from edge to edge (3.27). On glass in the dark theme an avatar, a day of the date strip and what stands in a sidebar lie in a well, and an empty field there is paler than a filled one (3.6). `.glass-list--pill` gives the lists of a grouped navigation one shape (3.24). The ring of a busy button waits 150ms. **A pane that scrolls in the flow of a page takes no `overscroll-behavior: contain`**, for since Chrome 144 such a box keeps the wheel although it has nothing to scroll (3.46).
 
 > **New in 1.49.0 — a control that saves by itself says so and rests, and long words break in five more places.** `aria-busy="true"` with `aria-disabled="true"`, as on a button since 1.47.0, turns a small ring in a toggle, a checkbox, a radio, a select, a range slider and on the chosen option of a segmented control; colours, focus and place stay (3.48). **Where a project sets `disabled` for the time of a request, replace it with that:** the browser takes the focus from a disabled control for good. A word that does not fit breaks in a status, in an accordion's title, in an empty state and beside a toggle, a checkbox and a radio (3.11); an `overflow-wrap` of your own for it can go.
 
@@ -238,6 +240,9 @@ All are derived from the state color via `color-mix()`, so overriding
 | `--gl-dialog-scrim`, `--gl-nested-well`, `--gl-nested-raised`, `--gl-nested-scrim`, `--gl-nested-control-text` | Controls on glass (since 1.42.0): the ground of the tinted badges on a card, a modal or a sheet (black 40 %), and the deeper values of glass on glass — the well (black 28 %), the chosen segmented option (white 8 %), the tinted badges' ground (black 55 %), the labels (the text colour). In light mode only the two scrims, white 50 %. See 3.6 |
 | `--gl-nested-white`, `--gl-nested-shade`, `--gl-nested-dim`, `--gl-nested-shadow`, `--gl-nested-primary-text` | A pane on other glass, a tray in it (since 1.48.0, dark mode only): the share of its white it keeps (10 %, 40 in 1.48.0), the shade under it (black 16 %, 5 in 1.48.0), its filter (`opacity(0)`, that is none: it sees nothing of the page), its shadow (none; since 1.48.1), and the accent as text on it and on a glowing card (60 % white). See 3.6, The glass at rest |
 | `--gl-placeholder` | Placeholders (since 1.48.0 `var(--gl-color-text-muted)` in both themes; white at 35 % and ink at 30 % before, 1.6 to 1.9:1) |
+| `--gl-placeholder-on-glass`, `--gl-nested-placeholder` | Placeholders of the fields on glass in the dark theme (since 1.50.0): the text at 70 %, and at 60 % on glass on glass and on a glowing card, where the well is deeper. In the light theme it is `--gl-placeholder`. Glass sets `--gl-placeholder` to it for what lies in it, so a field of your own that reads the token follows, and a value you set inside the glass still decides. A page with a placeholder colour of its own on `<html>` sets `--gl-placeholder-on-glass` as well |
+| `--gl-btn-danger-tint`, `--gl-btn-danger-tint-hover`, `--gl-btn-danger-border`, `--gl-btn-danger-color` | `.glass-btn--danger` (since 1.50.0): its tint, the one under the pointer, its edge and its label. The error colour at 30, 40 and 55 % in the dark theme, where the label is unset and takes `--gl-color-error-on-glass`; in the light theme the first three are unset and it takes `--gl-color-error-surface` and `-border` |
+| `--gl-selected-light` | The light along the upper edge of a chosen table row in the dark theme (since 1.50.0), a layer of its ground; unset in the light theme |
 | `--gl-in-glass-well`, `--gl-in-glass-raised`, `--gl-in-glass-scrim`, `--gl-in-glass-control-text`, since 1.48.0 `--gl-in-glass-white`, `--gl-in-glass-shade`, `--gl-in-glass-dim`, `--gl-in-glass-primary-text` | Set by GlassKit on what lies in a glass surface (since 1.42.1), so that a glass surface within takes the deeper values: a list or an accordion in a card, a card in an accordion's item. Inherited through slots and shadow roots. Not for pages to set: a pane of a page's own glass marks a card in it with `.glass-card--nested`, or sets the `--gl-ctx-*` hooks | `var(--gl-nested-well)` and the other `--gl-nested-*` of the same name |
 | `--gl-color-control-text` | The label of a segmented option that is not chosen, of a tertiary button and of a list header that folds (since 1.42.0): dark the text at 85 % — the muted text, then 65 %, read 3.6 to 4.0:1 on the brightest part of the background; light the muted text |
 | `--gl-tone-lift` | The white a page's own tone takes where it draws a glyph on dark glass, the icon on a menu tile (since 1.42.0): 50 % in dark mode, unset in light mode |
@@ -359,6 +364,7 @@ All four are `0px` under `data-surface="solid"` and `"tint"`, and under `prefers
 | `--gl-gloss-progress` | `linear-gradient(to bottom, …)` | Sheen on the progress fill |
 | `--gl-range-thumb-border` | `2px solid rgba(255,255,255,0.5)` | Rim of the range thumb |
 | `--gl-gloss-droplet` | `radial-gradient(…), radial-gradient(…)` | Highlight and caustic glow in the drop of `--droplet` rows (since 1.27.0); fainter in the dark theme since 1.45.0, where the glow lies under a tab's label |
+| `--gl-gloss-segmented` | dark theme: `radial-gradient(62% 30% at 32% 0%, …), radial-gradient(…)`; unset in the light theme | The light in the drop of a segmented control (since 1.50.0): along its upper edge, faded where the label begins. Unset: `--gl-gloss-droplet` |
 
 The same in both themes but for the drop's; `data-surface="solid"` sets them to `none` (the thumb's rim to `2px solid transparent`). They were literals before 1.24.0.
 
@@ -892,6 +898,7 @@ Glassmorphism container for content. Optionally with glow effect (frosted glass 
 - **How a pane stands out (since 1.48.1).** `--gl-pane-dim` is a curve: `contrast()` lifts the dark parts of the page, `brightness()` holds the bright ones down, `saturate()` gives the colours back. So the pane is lighter than the page wherever the text leaves room for it. Where the page is brightest there is none, and there the edge shows the pane: `--gl-pane-edge` is the light that the glass catches along its edge, faded where the text begins, and a shade around it. In 1.48.0 the dimming and the white cancelled each other out, and an outline was left. On a page darker than `.glass-bg` the panes are lighter than in 1.47, on black 47 of 255 instead of 26.
 - **A pane of your own is made of the same:** `background: var(--gl-surface-2)` or `-1`, `backdrop-filter: blur(var(--gl-blur)) var(--gl-pane-dim, brightness(1))` with the `-webkit-` form beside it, `border: 1.5px solid var(--gl-border-medium)`, `box-shadow: var(--gl-shadow-card), var(--gl-pane-edge, 0 0 transparent), var(--gl-inset-strong)`. With `--gl-surface-3` or more it takes `--gl-pane-dim-deep`. Give each `var()` its fallback: the tokens are unset in the light theme, and one unset value drops the whole declaration.
 - **The same glass is on everything that rests on the page:** a card, a list with its tiles and cards, an accordion's item, the rows of a table as cards, a status, input, text area, select and chip field, the panes of a split surface, a sidebar and a rail that do not float, a sheet in the flow of the page, and a neutral button and badge right on the page.
+- **What stands in glass takes its values:** a field, an avatar, a neutral badge, a tertiary button and a day of the date strip lie in a well, `--gl-dialog-well`, on glass on glass in the deeper `--gl-nested-well`. A card, a list, an accordion's item, a split pane, a popover and a menu hand them on (`--gl-ctx-*`), and since 1.50.0 a sidebar and a rail do too: the placeholder of a search field in one and an avatar at its foot read 3.7:1.
 - **Glass on glass is a tray (since 1.48.1).** A pane on another pane sees nothing of the page, and up to 1.47 each one laid its white over the page's colour once more: white read 3.4:1 on a card in a card. Lighter than the pane below it cannot be, that one is as bright as its text allows, so it is darker: 16 % black, `--gl-nested-shade`, and a tenth of its own white, `--gl-nested-white`, without shadow (`--gl-nested-shadow`) and filter (`--gl-nested-dim`). A list in a card, a card in a card, and one more in that. A pane of a page's own glass marks a card in it with `.glass-card--nested`.
 - **A field on glass lies in a well,** as the other controls do, with the focus too, which the ring and the edge show. Hook for a ground of your own: `--gl-ctx-field-bg` on the surface around it.
 - **Never a dark ground under a card so that its text reads.** It turns the page's colours grey, and the glass is gone. For a page that may be bright anywhere in the dark theme, a photo or a brand's own strong ground, give the cards the glass of what floats; text reads 5.7:1 or more over white then:
@@ -950,18 +957,21 @@ Full-width buttons (56px height) with three variants and size modifiers.
 | `.glass-btn--primary` | Color gradient (orange) |
 | `.glass-btn--secondary` | Milky white, dark text |
 | `.glass-btn--tertiary` | Subtle glass, more transparent; on the glass of a modal or a sheet without a blur of its own (since 1.35.0), in dark mode in the well there and on a card (since 1.42.0); its label `--gl-color-control-text`, the text at 85 % in dark mode (since 1.42.0) |
+| `.glass-btn--danger` | What deletes (since 1.50.0): glass as tertiary, tinted in the error colour, its label and its edge in the tones of it |
 | `.glass-btn--sm` | 44px height |
 | `.glass-btn--lg` | 64px height |
 | `.glass-btn--auto` | Width: auto instead of 100% |
 | `.glass-btn--icon` | Square, as wide as it is high, at each size and density — for an icon alone; name it with `aria-label` (since 1.42.0) |
-| `.glass-btn[aria-busy="true"]` | Under way: a turning ring beside the label or in place of the `<svg>`, the same width, not dimmed (since 1.47.0) |
+| `.glass-btn[aria-busy="true"]` | Under way: a turning ring beside the label or in place of the `<svg>`, the same width, not dimmed (since 1.47.0); after `--gl-busy-delay`, 150ms (since 1.50.0) |
 | `.glass-icon--fill` | On the `<svg>`: a deliberately filled icon (a brand logo, a solid icon) in any variant |
 
 **Important:** Buttons default to `width: 100%`. Use `--auto` for inline/auto-width buttons.
 
 **Disabled (since 1.21.2):** `disabled` — or `aria-disabled="true"` on `a.glass-btn`, which cannot be disabled — dims the button to 0.45, shows the not-allowed cursor and stops the hover lift. The link still navigates unless the page stops it. Never fake a disabled look with your own opacity: pill, tab-bar accessory, modal actions, interactive list rows, calendar arrows, toggle, checkbox, radio, select, textarea and range all have the state too.
 
-**Busy (since 1.47.0):** `aria-busy="true"` with `aria-disabled="true"` — on a button that saves, sends or loads, and on a `.glass-modal__action` — turns a ring beside the label, or in place of a `<svg>` that is a child of the button. Colours, width and focus stay. The page has to let clicks pass without effect meanwhile. **Do not** set `disabled` for the time of a request: the browser takes the focus from the button and does not give it back, and dimmed says "you cannot do this". `disabled` wins where both are set; under `prefers-reduced-motion` the ring stands still.
+**Busy (since 1.47.0):** `aria-busy="true"` with `aria-disabled="true"` — on a button that saves, sends or loads, and on a `.glass-modal__action` — turns a ring beside the label, or in place of a `<svg>` that is a child of the button. Colours, width and focus stay. The page has to let clicks pass without effect meanwhile. **Do not** set `disabled` for the time of a request: the browser takes the focus from the button and does not give it back, and dimmed it says "you cannot do this". `disabled` wins where both are set; under `prefers-reduced-motion` the ring stands still. The state holds from the first moment, but the ring and its room wait for `--gl-busy-delay` (150ms, since 1.50.0): an answer that comes sooner changes nothing on the button, and after that the label glides. Set `aria-busy` right with the click; no timer of your own.
+
+**What deletes (since 1.50.0):** `.glass-btn--danger`, with `.glass-btn--tertiary` for "Cancel" beside it. It is glass, not a filled red button: in a dialog the action is `.glass-modal__action--danger`, in a menu `.glass-menu__item--danger`. `--gl-btn-danger-tint` says how red it is.
 
 ```html
 <button class="glass-btn glass-btn--primary" aria-busy="true" aria-disabled="true">Save</button>
@@ -1055,6 +1065,8 @@ Glass circles in three sizes. For initials, icons, or images.
 
 Sizes: 44px, `--sm` 32px, `--lg` 56px. **`--gl-avatar-size` (since 1.37.0)** sets any other size, on the avatar or a container around it, and `--gl-avatar-font-size` the initials' size with it. In the `__leading` box of a list row an avatar takes the box's size: 28px, and 40px in `--lg` — a contact list. Before, a 44px avatar was cut by the 40px box and a 32px one looked lost in it. A token on the avatar itself still decides.
 
+On glass — a card, a sheet, a sidebar — the avatar of the dark theme is a disc of smoked glass, in the well as a badge, and on the page glass that dims (since 1.50.0). White on the white of a card, its initials read 3.8:1. A picture covers it either way.
+
 ```html
 <span class="glass-list__leading glass-list__leading--lg"><span class="glass-avatar">LH</span></span>   <!-- 40px -->
 ```
@@ -1140,7 +1152,7 @@ Danger variant:
 
 | Class | Description |
 |---|---|
-| `.glass-modal-overlay` | Fullscreen container with blur |
+| `.glass-modal-overlay` | Fullscreen container with blur; a dialog taller than the window begins at its top and scrolls in it (since 1.50.0; centred before, its title above the edge) |
 | `.glass-modal-overlay.is-active` | Visible + animated |
 | `dialog.glass-modal-overlay` | The overlay as a native `<dialog>`, opened with `showModal()` (since 1.20.0) |
 | `.glass-modal` | Dialog box, at most `--gl-modal-max-width` wide (340px unless set; since 1.20.0); `--gl-modal-bg` replaces its surface, and in dark mode its glow starts at `--gl-dialog-glow-top` (since 1.35.0, see 3.31) |
@@ -1326,7 +1338,7 @@ Date and time fields (`type="date"`, `time`, `datetime-local`, `month`) take the
 </div>
 ```
 
-**Placeholder and ground (since 1.48.0).** A placeholder carries the format or an example, so it reads like other hints: `--gl-placeholder` is the muted text in both themes, 4.5:1 or more, where it read 1.6 to 1.9:1. In the dark theme a field on a card or on other glass lies in a well, with the focus too (3.6, The glass at rest). A value the user has typed is the full text colour, so the two stay apart; an example says so in words, "e.g. …". Never make a placeholder paler again, and never use it in place of a label.
+**Placeholder and ground (since 1.48.0).** A placeholder carries the format or an example, so it reads like other hints: `--gl-placeholder` is the muted text in both themes, 4.5:1 or more, where it read 1.6 to 1.9:1. In the dark theme a field on a card or on other glass lies in a well, with the focus too (3.6, The glass at rest). A value the user has typed is the full text colour, so the two stay apart; an example says so in words, "e.g. …". On glass the placeholder of the dark theme is a step paler since 1.50.0, `--gl-placeholder-on-glass` and `--gl-nested-placeholder`: the well a field lies in there leaves room for it, 4.6:1 or more, and at 1.4:1 from a value an empty field alone on a card looked filled in. Never make a placeholder paler than that, and never use it in place of a label.
 
 **Long values, empty labels, picker icon (since 1.25.0).** A value or placeholder too long for the field ends in an ellipsis while the field is not being edited, and a `.glass-label` without text takes no room (`:empty`; it used to keep the group's 8px gap). Date and time fields keep the browser's own picker button; `--gl-input-picker-icon: none` hides it in Chromium (WebKit and Firefox draw none to hide) — for a field whose prefix is the picker; call `showPicker()` from it then. It also hides the arrow of a field with a `<datalist>`.
 
@@ -1787,6 +1799,7 @@ iOS-style grouped settings list. Items can carry a leading icon, a title with op
 | `.glass-list__title-row` | Holds `.glass-list__title` and `.glass-list__title-trailing` — a badge, a mark —, which moves under the title where the row is too narrow (since 1.35.0) |
 | `.glass-list__extra` | Below the subtitle: a link ("Undo"), a line of chips (since 1.35.0) |
 | `.glass-list__item.is-selected` | The chosen row of a list beside its detail (since 1.34.0): a pill inside the row, of smoked glass with a rim in the dark theme (since 1.45.0) and of raised glass in the light one (`--gl-list-item-selected-bg`, unset `--gl-selected-bg`, else `--gl-surface-4`), the title semibold, the icon in the accent. Put `aria-current="true"` on the row (`aria-selected` in a listbox). Hover and press leave it as it is; the keyboard ring runs along the pill. The rows beside it take the pill's place and corners for their own hover, press and ring (since 1.47.0; a bar across the row before). A list without a chosen row keeps the bar, `--grid` and `--cards` keep their own. GlassKit looks for the chosen row with `:has()`; where the rows lie in shadow roots of their own, put `.glass-list__item--pill` on each |
+| `.glass-list--pill` | The same shape for hover, press and ring without a chosen row (since 1.50.0): a navigation with headings is a list per group, and only one of them holds the chosen row. Put it on each. Not for `--grid` and `--cards` |
 | `.glass-list__item.is-flash` | A 1.2s flash for an item that changed elsewhere — on another device, by an undo — so the eye finds it; tinted by `--gl-flash-color` (unset: the primary at 30 %), none under `prefers-reduced-motion` (since 1.32.0). Take the class off on `animationend`; GlassKit Elements' `highlight()` sets it |
 
 **Notes:**
@@ -1995,7 +2008,7 @@ A plain `<table>` on glass (since 1.14.0): hairline rows, a muted header, number
 | `.glass-table--sticky-first` | The first column stays at the inline start while the table scrolls sideways; once it scrolls, on `--gl-table-sticky-bg` (unset: the header's, else the theme's middle background, solid) with a shade at its end edge. A `__select` column before it stays with it; with `--sticky` the corner lies above both. Not for `--list` (since 1.42.0) |
 | `.glass-table-frame--sticky-first` | The frame of such a table: no shade at its start edge (since 1.42.0) |
 | `.glass-table__select` | The column of checkboxes to choose rows, `--gl-table-select-width` (44px) wide, the box 18px; in the header the box for all of them, mixed while only some are chosen (since 1.42.0) |
-| `tr.is-selected` | A chosen row, on `--gl-table-selected-bg` (the primary at 12 %); in `--list` the card as a whole, the box at its start (since 1.42.0) |
+| `tr.is-selected` | A chosen row: a shape of glass with a rim and round ends, smoked in the dark theme, raised in the light one, as in a list and a tree (since 1.50.0; before, a tint of the primary from edge to edge). In `--list` the card wears the ring of a chosen card of a list, the box at its start |
 
 **Sorting, a sticky header, row actions, an empty row and cards (since 1.32.0).** What a list of invoices or users needs around the table. GlassKit Elements' `<glk-table>` sets all of it on a native table; in plain markup the script is the page's.
 
@@ -2028,8 +2041,9 @@ A plain `<table>` on glass (since 1.14.0): hairline rows, a muted header, number
 - **Sorting shows a state, it does not sort.** A click on `__sort` flips the `th`'s `aria-sort` and the page sorts the rows (often on the server); every other sortable `th` gets `aria-sort="none"`.
 - **The sticky header sticks to the wrap, not the page.** With `--sticky` the wrap is the scroller in both directions; set `--gl-table-max-height` to what the page leaves, e.g. `calc(100dvh - 160px)` below a header bar. The header cells draw their bottom line as an inset shadow, so it stays with them while the rows scroll below. Never put `position: sticky` on `th` inside a plain `.glass-table-wrap`: its `overflow-x: auto` makes it a scroll container in both directions, and the header sticks to a box that never scrolls vertically.
 - **Cards** (`--list`): toggle it below a width — measured on the table's container, not the viewport — and drop `--sticky` meanwhile. Each cell needs `data-label` (empty for the actions); the labels are generated content without a text of their own, so a screen reader does not hear the column twice. The header stays for assistive technology, hidden from view; since the cards change the table's `display`, give the parts explicit roles (`table`, `rowgroup`, `row`, `columnheader`, `cell`), or some browsers drop the table semantics.
-- **Tokens:** `--gl-table-cell-padding` (`9px 10px`), `--gl-table-header-padding` (`8px 10px`), `--gl-table-max-height` (`60vh`) and `--gl-table-header-bg`, the surface of the sticky header and of the actions while the table scrolls (unset: the theme's middle background at 94 %, opaque on solid and tint surfaces since 1.45.0). Since 1.42.0 `--gl-table-sticky-bg`, `--gl-table-select-width` and `--gl-table-selected-bg`.
+- **Tokens:** `--gl-table-cell-padding` (`9px 10px`), `--gl-table-header-padding` (`8px 10px`), `--gl-table-max-height` (`60vh`) and `--gl-table-header-bg`, the surface of the sticky header and of the actions while the table scrolls (unset: the theme's middle background at 94 %, opaque on solid and tint surfaces since 1.45.0). Since 1.42.0 `--gl-table-sticky-bg`, `--gl-table-select-width` and `--gl-table-selected-bg`, the ground of a chosen row, a colour or a gradient (unset `--gl-selected-bg`, else `--gl-surface-4`); since 1.50.0 `--gl-table-selected-border` (`--gl-border-subtle`), `--gl-table-selected-inset` (3px, the room above and below) and `--gl-table-selected-radius` (`--gl-radius-sm`).
 - **A fixed first column and rows to choose (since 1.42.0).** `--sticky-first` on the table and `.glass-table-frame--sticky-first` on the frame keep the column that names the rows in view; the page sets `--scrolls` as for the actions. `.glass-table__select` cells hold a `.glass-checkbox` each, the header's one for all rows (`indeterminate` while only some are chosen), and `.is-selected` marks a chosen row. The page keeps the set of chosen rows; `<glk-table selectable>` does it, with Shift for a range.
+- **A chosen row is glass (since 1.50.0).** Beside it the light under the pointer takes its shape too; a table without a chosen row keeps the bar. Each cell draws its piece of the shape in its `::after`, so **leave the `::after` of cells to GlassKit** (`::before` is free, but for `--list`). The tint of before: `--gl-table-selected-bg: color-mix(in srgb, var(--gl-color-primary) 12%, transparent); --gl-table-selected-border: transparent; --gl-table-selected-inset: 0px; --gl-table-selected-radius: 0px`.
 
 ```html
 <div class="glass-table-frame glass-table-frame--sticky-first">
@@ -2273,9 +2287,9 @@ A row of day chips that scrolls sideways (since 1.16.0) — a booking horizon, t
 | Class | Description |
 |---|---|
 | `.glass-date-strip` | Scrolling row, hidden scrollbar, 4 px padding |
-| `.glass-date-strip__day` | Chip button, 44 px minimum; `[aria-pressed="true"]` chosen on `--gl-color-primary-fill` where set (since 1.32.0), else the primary; `:disabled` / `[aria-disabled="true"]` dimmed |
+| `.glass-date-strip__day` | Chip button, 44 px minimum; `[aria-pressed="true"]` chosen on `--gl-color-primary-fill` where set (since 1.32.0), else the primary; `:disabled` / `[aria-disabled="true"]` dimmed; on glass in the dark theme in a well, as a badge (since 1.50.0) |
 | `.glass-date-strip__day--today` | Underlines the number |
-| `.glass-date-strip__wd`, `__num` | Weekday in small caps, day number; on the chosen chip the weekday is as strong as the number (since 1.32.0; before, faded to 0.75) |
+| `.glass-date-strip__wd`, `__num` | Weekday in small caps, day number; the weekday on glass in its muted text, on the page of the dark theme in the text colour (since 1.50.0; the text at 75 % before), on the chosen chip as strong as the number (since 1.32.0) |
 | `.glass-date-strip__mark` | 6 px dot, transparent without a tone |
 | `.glass-date-strip__mark--primary`, `--success`, `--warning`, `--error` | Tone via `--gl-date-strip-tone`; on the chosen chip every tone becomes the ink on primary (`--gl-date-strip-ink`) |
 
@@ -2411,7 +2425,7 @@ A list of actions behind a button (since 1.32.0): the overflow menu of a header,
 | `.glass-menu` | The panel, `role="menu"`, named by its button; 180–320px wide, scrolls past `min(70vh, 480px)`; the glass of what floats, as the popover (since 1.46.0) |
 | `.glass-menu[popover]` | In the top layer, `position: fixed` where the script puts it; scales and fades in |
 | `.glass-menu__item` | An item, 40px high: tinted on hover and `:focus`, a ring on `:focus-visible` — `.is-focused` / `.is-focus-visible` for a script that marks the focus itself |
-| `.glass-menu__item--danger` | Destructive: the error colour, on a calm darker row (light theme: lighter), `--gl-float-well`, so that the red reads (since 1.46.0) |
+| `.glass-menu__item--danger` | Destructive: the error colour, on a calm darker row (light theme: lighter), `--gl-float-well`, so that the red reads (since 1.46.0), on opaque surfaces too (since 1.50.0) |
 | `.glass-menu__item[aria-disabled="true"]` / `.is-disabled` | Announced and reachable with the arrow keys, but dimmed and inert — use `aria-disabled`, not `disabled` |
 | `.glass-menu__check` | The check mark's room; shows on `[aria-checked="true"]` / `.is-checked` |
 | `.glass-menu__icon` | 18px icon before the label; empty or `hidden` takes no room |
@@ -2791,6 +2805,8 @@ A surface for wide tools (since 1.44.0): three panes of glass side by side — a
 
 A sheet from below may float (since 1.44.0): `--gl-sheet-bottom-inset` (unset 0) keeps it that far from the overlay's sides and foot, with all corners rounded; `--gl-sheet-bottom-width` (560px) is the widest it grows.
 
+**The wheel goes on (since 1.50.0).** `__body` and `__list` scroll without `overscroll-behavior: contain`, as do a table with a sticky head, a sidebar and a chip field. Since Chrome 144 such a box keeps the wheel and the finger also while it has nothing to scroll: over a pane as high as its content the page stood still. **The same for boxes of your own:** `contain` belongs on what floats above the page — a menu, a sheet — and not on a box in its flow. An app as high as the window that wants neither the bounce of the page nor pull-to-refresh sets `overscroll-behavior: none` on `<html>`.
+
 ---
 
 ### 3.47 Chip field
@@ -2955,7 +2971,7 @@ Flexbox row with gap.
 | `.is-drop-target` / `.is-drop-refused` | `.glass-breadcrumbs__crumb`, `.glass-breadcrumbs__current` | A dragged item over the crumb: taken into its level / refused (since 1.32.0) |
 | `.is-sort-source`, `-before`, `-after`, `-inside`, `-refused` | `.glass-list__item`, `.glass-tree__row` | The states of a drag that reorders (since 1.32.0, 3.40) |
 | `[aria-sort]` | `th` of `.glass-table` | The sorted column and its direction: the arrow of `__sort-icon` (since 1.32.0) |
-| `.is-selected` | `tr` of `.glass-table` | A chosen row, on `--gl-table-selected-bg` (since 1.42.0) |
+| `.is-selected` | `tr` of `.glass-table` | A chosen row, glass as in a list (since 1.42.0; a tint until 1.49) |
 | `.is-sort-empty` | `.glass-list` | An empty list of a sort while a drag is on, high enough to take an item (since 1.42.0) |
 | `[aria-expanded]` | `.glass-list__fold` | The list open or folded; turns the chevron (since 1.42.0) |
 
@@ -3414,6 +3430,8 @@ Key points:
 | A `background: none` of your own on the active item of an upright floating tab bar with a drop, or a `bottom` on `.glass-tab-bar-dock` for Android's three buttons | Not needed since 1.46.1: the drop is the only disc, and the bar rests on top of a safe area that holds buttons |
 | `data-drop-label` on a column longer than the screen: the words are out of sight | `<li class="glass-list__drop" aria-hidden="true"><span class="glass-list__drop-label">Set to Done</span></li>` as the list's first child (since 1.47.0) |
 | A file's name runs out of a sheet or a dialog, or a select in it makes it scroll sideways in Safari | Fixed in 1.47.0; an `overflow-wrap` or `overflow: hidden` of your own for it can go |
+| `overscroll-behavior: contain` on a box in the flow of the page, a pane or a table: since Chrome 144 it keeps the wheel although it has nothing to scroll | Leave it out (3.46); on `<html>` where the page is as high as the window |
+| A tertiary button with `--gl-ctx-btn-tertiary-bg` and `--gl-ctx-control-text` in the error colour | `.glass-btn--danger` (since 1.50.0, 3.7) |
 | `disabled` on a switch, a checkbox or a select for the time of its request: the focus is gone, and it looks locked | `aria-busy="true"` with `aria-disabled="true"`, or `busy` in GlassKit Elements (since 1.49.0, 3.48) |
 | An address or the name of a host runs out of a status, an accordion's title or a checkbox's label | Fixed in 1.49.0; an `overflow-wrap` of your own for it can go. In a grid column that takes its width from its content: `minmax(0, 1fr)` |
 | A dialog's action cuts off a label of three lines | Fixed in 1.47.0; `height: auto` of your own can go. Better still, a short label: "Move", with the folder's name in the dialog's text |
@@ -3462,7 +3480,7 @@ Key points:
 | Theme Toggle | `.glass-theme-toggle` | `.icon-moon`, `.icon-sun`, `.icon-auto` (since 1.41.0) with `data-theme-mode="auto"` on `<html>` |
 | Title | `.glass-title` | – |
 | Card | `.glass-card` | `--glow`, `--nested` (since 1.42.0) |
-| Button | `.glass-btn` | `--primary`, `--secondary`, `--tertiary`, `--sm`, `--lg`, `--auto`, `--icon` (since 1.42.0), `:disabled` |
+| Button | `.glass-btn` | `--primary`, `--secondary`, `--tertiary`, `--danger` (since 1.50.0), `--sm`, `--lg`, `--auto`, `--icon` (since 1.42.0), `:disabled` |
 | Badge | `.glass-badge` | `--primary`, `--success`, `--warning`, `--error`, `--interactive`, `--selected`, `--md`, `--tone` (since 1.42.0) |
 | Avatar | `.glass-avatar` | `--sm`, `--lg` |
 | Divider | `.glass-divider` | – |
@@ -3485,7 +3503,7 @@ Key points:
 | Toast | `.glass-toast` | `--success`, `--error`, `--warning`, `.is-visible`, `__action`, `__close` |
 | Tab Bar | `.glass-tab-bar` | `.is-active` on items, `__icon`, `__label`, `__badge`, `__leading`, `__trailing`, `__accessory-item`, `__accessory-label`, `--floating`, `--droplet`, `--vertical`, `--start`, `--end`, `--rail`, `--labels`, `--top`; `.glass-tab-bar-dock--vertical`, `-dock--start` / `--end` |
 | Accordion | `.glass-accordion` | `.is-open` on items |
-| List | `.glass-list` | `--flush`, `--bare`, `__item--interactive`, `__item--center`, `__item--danger`, `__item--accent`, `__leading--lg`, `__subtitle--wrap`, `__value`, `__section-header`, `__fold`, `__count` (since 1.42.0), `__drop`, `__drop-label`, `__item--pill` (since 1.47.0), `.is-flash` on items, `.is-sort-empty` |
+| List | `.glass-list` | `--flush`, `--bare`, `__item--interactive`, `__item--center`, `__item--danger`, `__item--accent`, `__leading--lg`, `__subtitle--wrap`, `__value`, `__section-header`, `__fold`, `__count` (since 1.42.0), `__drop`, `__drop-label`, `__item--pill` (since 1.47.0), `--pill` (since 1.50.0), `.is-flash` on items, `.is-sort-empty` |
 | Popover | `.glass-popover` | `--top`, `--start`, `--end`, `.is-open`, `[popover]`, `[data-side]` |
 | Tooltip | `.glass-tooltip` | `[popover]` |
 | Menu | `.glass-menu` | `[popover]`, `__item`, `__item--danger`, `__check`, `__icon`, `__label`, `__trailing`, `__separator`, `__group-label`, `[aria-checked]` / `.is-checked`, `[aria-disabled]` / `.is-disabled`, `.is-focused`, `.is-focus-visible`; `--columns`, `__group`, `__icon--tile` (since 1.42.0) |

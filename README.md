@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.49.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.50.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.49.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.50.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 457 KB raw / 265 KB minified / 37 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 473 KB raw / 273 KB minified / 38 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.49/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.50/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.49` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.50` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.49/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -221,6 +221,7 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **Button (Primary)** | `.glass-btn--primary` | Colored gradient – primary action |
 | **Button (Secondary)** | `.glass-btn--secondary` | Milky white – secondary action |
 | **Button (Tertiary)** | `.glass-btn--tertiary` | Subtle glass – tertiary action |
+| **Button (Danger)** | `.glass-btn--danger` | Glass tinted in the error colour – what deletes (since 1.50.0) |
 | **Button (Icon)** | `.glass-btn--icon` | Square, for an icon alone, at each size and density |
 | **Modal** | `.glass-modal` | Centered dialog with blur overlay; the whole window for a picture (`--media`) |
 | **Toast** | `.glass-toast` | Temporary notification, optionally with one action and a close button |
@@ -573,6 +574,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-color-primary-on-glass /* the primary as text on glass, since 1.48.0 on the page too; dark: 45 % primary text in white */
 --gl-color-error-on-glass /* dark: red as text on the page and on glass, a light red; unset in the light theme (since 1.48.0) */
 --gl-placeholder          /* placeholders; the muted text (since 1.48.0) */
+--gl-placeholder-on-glass, --gl-nested-placeholder   /* dark: --gl-placeholder of what lies in glass, 70 % of the text, and 60 % on glass on glass; in the light theme the page's own (since 1.50.0) */
 --gl-dialog-glow-top / --gl-dialog-well / --gl-dialog-raised / --gl-dialog-control   /* dark glass of modal and sheet: glow start, segmented well, its chosen option, tertiary button */
 --gl-sheet-glow-top, --gl-segmented-raised   /* dark: where the glow of a sheet in the flow of the page starts, and the chosen option of a segmented control right on the page; unset in the light theme (since 1.48.0) */
 --gl-dialog-scrim / --gl-nested-well / --gl-nested-raised / --gl-nested-scrim / --gl-nested-control-text   /* controls on a card, and on glass on glass (since 1.42.0) */
@@ -652,6 +654,8 @@ All visual values are controlled via CSS Custom Properties:
 --gl-blur-overlay               /* blur behind dialogs; unset: --gl-blur-soft; kept by the surface presets, off under prefers-reduced-transparency */
 --gl-toggle-track-bg            /* toggle track when off; unset: --gl-surface-2 (…-checked: the primary gradient) */
 --gl-toggle-thumb-ring          /* the ring in the thumb of a busy toggle; unset: a dark blue, for the thumb is light in both themes (since 1.49.0) */
+--gl-busy-delay                 /* how long the ring of a busy button waits, with the room for it; unset: 150ms (since 1.50.0) */
+--gl-btn-danger-tint, --gl-btn-danger-tint-hover, --gl-btn-danger-border, --gl-btn-danger-color   /* .glass-btn--danger: its tint, the one under the pointer, its edge, its label; the first three are unset in the light theme: --gl-color-error-surface and -border (since 1.50.0) */
 --gl-radio-bg, --gl-radio-bg-checked, --gl-radio-border, --gl-radio-border-checked
 --gl-radio-dot-size             /* 10px */
 --gl-radio-dot-color            /* unset: --gl-color-on-primary (white), so it follows a dark ink */
@@ -722,6 +726,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-list-drop-label-top        /* 8px: how far below the top of what scrolls the words of a lit list stand (since 1.47.0) */
 --gl-list-flush-inset           /* how far a --flush list reaches out; set by the card and the modal body, else 20px */
 --gl-gloss-droplet              /* highlight in the drop of --droplet rows; off with data-surface */
+--gl-gloss-segmented            /* dark: the same in the drop of a segmented control, along its upper edge; unset: --gl-gloss-droplet (since 1.50.0) */
 --gl-font-family-mono     /* the fixed-width font: the code block, prose code; ui-monospace, 'SF Mono', Menlo, monospace (since 1.44.0) */
 --gl-code-bg / --gl-code-color / --gl-code-font-size   /* the code block's well, text colour and size; unset: the well of the glass around it, the text colour, 13px (since 1.44.0) */
 --gl-code-max-height      /* the code block's height above which it scrolls; unset: none (since 1.44.0) */
@@ -1001,7 +1006,7 @@ Checkbox & Radio Modifiers (since 1.43.0):
   .glass-checkbox--on-media · .glass-radio--on-media   (a plate on a picture; --gl-check-media-bg / -border)
 
 Button Modifiers:
-  .glass-btn--primary / --secondary / --tertiary
+  .glass-btn--primary / --secondary / --tertiary / --danger   (--danger since 1.50.0)
   .glass-btn--sm / --lg / --auto
   .glass-btn--icon                 (square, for an icon alone; since 1.42.0)
   --gl-btn-primary-bg              (the primary's whole background, for white text with AA)
@@ -1053,6 +1058,7 @@ Input affixes:
 
 List Modifiers:
   .glass-list--flush / --bare
+  .glass-list--pill                (hover, press and ring in the chosen row's shape, for the groups of a navigation; since 1.50.0)
   .glass-list__item--interactive / --center
   .glass-list__item.is-flash       (a changed item flashes; --gl-flash-color)
   .glass-list__item.is-selected    (the chosen row beside its detail, with aria-current; --gl-list-item-selected-bg; hover, press and ring of the other rows take its shape, since 1.47.0)
@@ -1101,7 +1107,8 @@ Table:
   .glass-table__sort / __sort-icon · th[aria-sort] · .glass-table__actions · .glass-table__empty
   .glass-table-wrap--sticky + .glass-table--sticky · .glass-table--scrolls · .glass-table--list · .glass-table-frame[data-more-start / data-more-end]
   .glass-table--sticky-first + .glass-table-frame--sticky-first   (the first column stays; --gl-table-sticky-bg; since 1.42.0)
-  .glass-table__select · tr.is-selected   (rows to choose; --gl-table-select-width / --gl-table-selected-bg; since 1.42.0)
+  .glass-table__select · tr.is-selected   (rows to choose; --gl-table-select-width; since 1.42.0)
+  --gl-table-selected-bg / -border / -inset / -radius   (the chosen row, glass as in a list; since 1.50.0)
   .glass-table__sort-rank · __sort[data-direction] · .glass-table__head   (several sort keys, an action beside a header; since 1.43.0)
   tfoot · .glass-table--sticky-foot · --gl-table-head-offset   (a foot that stays, header rows that stack; since 1.43.0)
 

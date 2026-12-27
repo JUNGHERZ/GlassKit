@@ -7,6 +7,49 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.50.0] – 2026-12-27
+
+### Added
+
+- **`.glass-btn--danger`, the button that deletes.** Glass as the tertiary button, tinted in the error colour, its label and its edge in the tones of it: it warns, and leaves the filled button to what the page is about. Lists, menus and dialogs had their red action, a button had none. Its label reads 5:1 or more in both themes. `--gl-btn-danger-tint`, `-tint-hover`, `-border` and `-color` set how red it is. ([GlassKit Elements #131](https://github.com/JUNGHERZ/GlassKit-Elements/issues/131))
+- **`.glass-list--pill`, one shape for the groups of a navigation.** Hover, press and the keyboard's ring take the shape of the chosen row in a list that holds one (since 1.47.0). A navigation with headings is a list per group, and only one of them does: in every other the pointer lit a bar across the row, and with each change of page the groups swapped their look. ([GlassKit Elements #133](https://github.com/JUNGHERZ/GlassKit-Elements/issues/133))
+
+### Changed
+
+- **A chosen row of a table is a shape of glass, as in a list and a tree:** smoked in the dark theme, raised in the light one, with a rim, round ends and 3px of room to the lines above and below. It was tinted in the accent, square and from edge to edge, a second way to say the same, and muted text on it read 4.2:1, now 7:1 or more. Beside it the light under the pointer takes that shape; a table without a chosen row keeps the bar. A chosen card of `--list` wears the ring of a list's chosen card. `--gl-table-selected-bg` takes a colour or a gradient everywhere now, also in `--list` and in a first column that stays, where a gradient left the row without any ground; new are `--gl-table-selected-border`, `-inset` and `-radius`. ([#62](https://github.com/JUNGHERZ/GlassKit/issues/62))
+- **An empty field on glass no longer looks filled in, in the dark theme.** Its placeholder was 1.4:1 from a value; alone on a sign-in card, "name@company.com" read like an address that is already there. A field on glass lies in a well, which leaves room for a paler one: `--gl-placeholder-on-glass`, the text at 70 %, and `--gl-nested-placeholder`, 60 %, where the well is deeper, on glass on glass and on a glowing card. That is 1.6 and 2.1:1 from a value, and 4.6:1 or more against the field. On the page there is no room for it, and it stays as it was. Glass sets `--gl-placeholder` itself for what lies in it, so a field of a page's own that reads the token follows. ([#67](https://github.com/JUNGHERZ/GlassKit/issues/67))
+- **The ring of a busy button waits 150ms, and so does the room for it** (`--gl-busy-delay`). When the answer came sooner, nothing was seen but the label, which jumped 12px to the side and back. What busy means holds from the first moment, and once the ring comes, the label glides. The actions of a dialog and the chosen option of a segmented control do the same; a toggle, a checkbox, a slider and a select have their ring in the control and move nothing. ([#66](https://github.com/JUNGHERZ/GlassKit/issues/66))
+- **A sidebar and a rail give what stands in them the values of a card,** in the dark theme: a field, an avatar, a badge, a button lies in a well there, and a card in one is a tray. An avatar at the foot of a sidebar and the placeholder of a search field in it read 3.7:1.
+- **`npm run check:glass` covers the small controls:** avatar, date strip, the drop of a segmented control, the button that deletes, fields in a sidebar, the chosen row of a table, the red of a menu on opaque surfaces, and how far a placeholder is from a value. With 1.49.0 it fails in ten places. Each of these had come back as an issue of its own.
+
+### Fixed
+
+- **Labels that fell below 4.5:1 in the dark theme** ([#59](https://github.com/JUNGHERZ/GlassKit/issues/59), [#60](https://github.com/JUNGHERZ/GlassKit/issues/60), [#61](https://github.com/JUNGHERZ/GlassKit/issues/61), [#63](https://github.com/JUNGHERZ/GlassKit/issues/63)). Each was white on the white of the glass below it, but for the last, a tone made for a darker ground:
+
+  | The lowest contrast over `.glass-bg` | on the page | on a card | in a sidebar | in a dialog |
+  |---|---|---|---|---|
+  | the chosen label in a segmented control with a drop | 4.1 → 4.8 | 4.3 → 5.5 | 3.8 → 5.4 | 3.8 → 5.8 |
+  | the initials of an avatar | 4.6 → 6.2 | 3.8 → 7.7 | 3.9 → 8.1 | 4.0 → 9.6 |
+  | the weekday of a date strip | 3.9 → 5.5 | 4.0 → 6.5 | 4.3 → 7.1 | 5.1 → 8.4 |
+  | the same under the pointer | 3.4 → 4.9 | 3.5 → 5.9 | 3.8 → 6.4 | 4.4 → 7.6 |
+  | the red row of a menu, `data-surface="solid"` or `"tint"` | 3.7 → 4.7 | | | |
+
+  Measured by pixels in Chromium behind the letters, twelve of each in a window of 1440px. The light in the drop lies along its upper edge now and has faded where the label begins (`--gl-gloss-segmented`). An avatar on glass is a disc of smoked glass, on the page glass that dims. A day on glass lies in a well, as a badge does. On the page it stays the light pane it was, for in a well it would hardly stand out there, and its weekday is written in the text colour, not in the text at 75 %.
+- **The wheel, the trackpad and the finger move the page over a pane, a table, a sidebar and a chip field again.** The body of a split surface's pane and the list of its rail, a table with a sticky head, a sidebar and the chips of a chip field had `overscroll-behavior: contain`. Since Chrome 144 such a box keeps the wheel also while it has nothing to scroll: over a pane as high as its content the page stood still, and what lay below the window could not be reached. They lie in the flow of the page and leave it out; menus, popovers and what else floats keep it. ([#65](https://github.com/JUNGHERZ/GlassKit/issues/65))
+- **A dialog taller than the window begins at its top.** It was centred all the same, so it stood above the edge by as much as below, and nothing scrolls up there: on a phone held sideways the title of a longer question was out of reach. A `.glass-modal-overlay` that is no `<dialog>` scrolls now as well; there the end of a tall one was lost too. A dialog that fits stays in the middle. ([#68](https://github.com/JUNGHERZ/GlassKit/issues/68))
+- **A long option of a select ends in an ellipsis,** not in the middle of a letter, in Chromium and Firefox; Safari cuts the text of a closed select off all the same. ([#64](https://github.com/JUNGHERZ/GlassKit/issues/64))
+- **Under forced colors what is chosen in a list, a tree and a table has an edge.** Its ground and its shadow go there, and in a table nothing told the chosen row from the others.
+- **The actions of a table's row keep their ground under the pointer** while the table scrolls sideways; the columns passing under them showed through.
+- **A tab bar in Safari before 17.4 keeps its items at the top** in the minified stylesheet as well, as the source has it: the minifier had dropped the fallback.
+
+### Compatibility
+
+- **The `::after` of the cells is GlassKit's in a table with a chosen row.** The row cannot carry the shape itself: Safari places nothing against a `<tr>` before 2026, so each cell draws its piece.
+- **The tint of before for a chosen row:** `--gl-table-selected-bg: color-mix(in srgb, var(--gl-color-primary) 12%, transparent)`, with `--gl-table-selected-border: transparent`, `--gl-table-selected-inset: 0px` and `--gl-table-selected-radius: 0px`.
+- **A page with a placeholder colour of its own on `<html>`** sets `--gl-placeholder-on-glass` as well for its cards in the dark theme. A `--gl-placeholder` set in a card, on a field or around it, decides as before.
+- **A workaround can go:** a tertiary button turned red with `--gl-ctx-btn-tertiary-bg` and `--gl-ctx-control-text`, an `overscroll-behavior: auto` on these parts, an `align-items: safe center` on the overlay of a dialog, a timer that delays `aria-busy`.
+- **No box moves,** but for the label of a busy button in its first 350ms.
+
 ## [1.49.0] – 2026-12-24
 
 ### Added
@@ -2252,6 +2295,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.50.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.50.0
 [1.49.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.49.0
 [1.48.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.1
 [1.48.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.0
