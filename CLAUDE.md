@@ -22,5 +22,6 @@ npm run build && npm run check:versions && npm run check:package && npm run chec
 
 - `glasskit.css` is the source. `glasskit.min.css` and `glasskit-styles.js` are built from it and not committed.
 - Every change of behaviour goes into `README.md`, `SKILL.md` (the reference for AI assistants), `docs.html` and `CHANGELOG.md`; a new component also into `showcase.html`. The German pages in `de/` follow the English ones.
+- `site/` holds what the website needs, and is not in the package: styles, scripts and photos. `site.css`, `site.js`, `search.js`, `glass.js`, `docs.css`, `docs.js` and `showcase.css` lie in GlassKit Elements as well; keep the two alike. The show of the start page runs in CSS alone, from one number, and the wall of components without a script: keep it so, the page says it.
 - Markdown has no fixed line width.
 - A release is a tag, `vX.Y.Z`, pushed with its commit; the workflow publishes to npm. [GlassKit Elements](https://github.com/JUNGHERZ/GlassKit-Elements) bundles this stylesheet and is released after it, with the same minor version.

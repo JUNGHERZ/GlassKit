@@ -7,6 +7,29 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.52.0] – 2026-12-30
+
+### Added
+
+- **Views that move.** What happens between two views of a page has a look: another area rises a little, a detail comes from the side and leaves to the side, a tapped row grows into what it opens and folds back into its place, a sidebar folds and the content moves up beside it, a theme blends over. The browser's View Transitions take the pictures, the new section 35i moves them, by `data-glass-view` on `<html>` and the names `glass-view`, `glass-view-card`, `glass-view-<name>` and `glass-view-part-<n>`. ([GlassKit Elements #135](https://github.com/JUNGHERZ/GlassKit-Elements/issues/135))
+  - **A website needs no script for it:** `@view-transition { navigation: auto; }` in the head of every page, `.glass-view` on the box that changes, and each link glides, in Chrome, Edge and Safari.
+  - **Within a page** the class and `document.startViewTransition()` are enough, and with the router of Hybrids it comes forward and goes back by itself. Only the box with the class becomes a picture: the rest of the page stands still, takes clicks, and its glass keeps seeing the page.
+  - **In an application** `transition()` of GlassKit Elements 1.52.0 does each change in one line, for plain HTML with these classes as well. It keeps glass glass while it moves: what moves takes the ground of the page along, `.glass-bg`, or a layer with the class `.glass-ground`.
+  - Tokens: `--gl-view-duration`, `-open-duration`, `-close-duration`, `-fade-duration`, `--gl-view-easing`, `-card-easing`. With `prefers-reduced-motion`, and without View Transitions, the views change at once.
+- **A row that gives way under a finger.** `.is-pressed` while it rests on a row with a menu, `.is-lifted` while the menu is open, on the ground of a chosen row, and `.is-behind` on the rows beside it, which step back. For `.glass-list__item` and `.glass-swipe__row`; the long press is GlassKit Elements'.
+- **`.glass-menu--context`, a menu that grows from a point,** `--gl-float-origin`, where the pointer is or the finger rests.
+- **`.glass-toast--bottom`,** for a page whose tools lie at the top, where a toast with an action covered them. It comes up from the lower edge; `--gl-toast-bottom` is the distance, unset 24px, or 8px above a safe area that reaches further up.
+- **A new website.** The start page takes a card of glass apart into its layers while one scrolls, in CSS alone, and has a pane to break: four dials, and the three rules that `npm run check:glass` measures before every release, worked out live. The docs read in the light theme as in the dark one, with a search (<kbd>⌘K</kbd>), and the showcase lies side by side on a wide screen.
+
+### Fixed
+
+- **The shadow of an avatar in a list row is round.** The large leading box cut it off square. A shadow root that cannot see into its slot says so with `.glass-list__leading--avatar`.
+
+### Compatibility
+
+- **Nothing moves by itself:** without the class, the attribute or `transition()` a page looks and changes as before.
+- **`.glass-view` and `.glass-ground` are GlassKit's now.** A project that uses one of these names for something else renames it.
+
 ## [1.51.0] – 2026-12-30
 
 ### Added
@@ -2324,6 +2347,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.52.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.52.0
 [1.51.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.51.0
 [1.50.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.50.0
 [1.49.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.49.0

@@ -1,0 +1,299 @@
+/* The start page of GlassKit: the headline, the show that takes a card apart,
+   the glass to break, and the wall of components. */
+.hero { display: grid; justify-items: center; gap: 20px; padding-block: clamp(48px, 8vh, 96px) clamp(20px, 3vh, 34px); text-align: center; }
+/* As wide and as high as its letters: with the tight type a g hangs out of the
+   line and a b out of its end, and Safari cuts both off while they fade in. */
+.hero h1 { font-size: clamp(42px, 7.2vw, 104px); font-weight: 740; letter-spacing: -.045em; line-height: 1; padding: .12em .08em .22em; margin: -.12em -.08em -.22em; }
+.hero .lead { max-width: 34em; font-size: clamp(18px, 1.7vw, 23px); }
+.hero .line { justify-content: center; }
+.hero .glass-btn { min-height: 52px; text-decoration: none; }
+@keyframes rise-in { from { opacity: 0; translate: 0 34px; filter: blur(14px); } }
+.hero > * { animation: rise-in .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+.hero > :nth-child(2) { animation-delay: .1s; }
+.hero > :nth-child(3) { animation-delay: .18s; }
+
+/* ============================================================
+   The show: a card of glass, taken apart by the scroll
+
+   No script plays it. One number, --p, goes from 0 to 1 while the section
+   passes, and all of the rest is worked out from it. Browsers without scroll
+   timelines, Firefox for now, get that number from three lines in landing.js.
+   --t counts in beats: the card, the card apart, one beat for each of the six
+   layers, and the card again.
+   ============================================================ */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes play { to { --p: 1; } }
+#show {
+  --beats: 10.4;
+  position: relative; height: 640vh; margin-top: -11vh; overflow-x: clip;
+  view-timeline: --show block;
+}
+@supports (animation-timeline: scroll()) {
+  .show__stage { animation: play linear both; animation-timeline: --show; animation-range: contain 0% contain 100%; }
+  /* Meanwhile the bar at the top makes room, by the same timeline. */
+  body { timeline-scope: --show; }
+  .bar:not(:focus-within) { animation: bar-away linear both; animation-timeline: --show; animation-range: contain 0% contain 100%; }
+}
+@keyframes bar-away { 1.6%, 98.4% { translate: 0 -96px; opacity: 0; pointer-events: none; } }
+.show__stage {
+  --t: calc(var(--p) * var(--beats));
+  /* Apart, and together again: 0 to 1 and back, with a soft start and end. */
+  --go: clamp(0, var(--t) - 1, 1); --home: clamp(0, (var(--t) - 9) * 1.25, 1);
+  --a: calc(var(--go) - var(--home));
+  --apart: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --tour: clamp(0, (var(--t) - 3) / 6, 1);
+  --ink: var(--gl-color-text-heading);
+  position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: visible clip;
+  display: grid; grid-template: minmax(0, 1fr) / minmax(320px, .62fr) minmax(0, 1fr);
+  width: min(1480px, 100% - 64px); margin-inline: auto;
+}
+
+/* ---------- The card and its layers ---------- */
+/* Lengths are counted in widths of the photo, --w. So the names beside the
+   layers find their corners by the same sums as the layers themselves. */
+.stack {
+  --w: min(720px, 48vw, 88vh); --gap: .168;
+  /* How far the card lies inside the photo: of its width, and of its height. */
+  --ix: .185; --iy: .2;
+  --rx: calc(var(--apart) * 57deg); --rz: calc(var(--apart) * (-44deg + 16deg * var(--tour)));
+  /* Over a photo a card takes the glass of what floats, as the docs say. */
+  --gl-pane-dim: var(--gl-float-dim);
+  --s: calc(1 - .2 * var(--apart)); --dx: calc(var(--apart) * -.085); --dy: calc(var(--apart) * .205);
+  display: grid; place-items: center; min-width: 0;
+}
+.tilt { position: relative; width: var(--w); height: calc(var(--w) * .6667); }
+/* How a layer goes in: all of them lie there while the card comes apart, then
+   one after the other falls into its place, and each is lit for its beat. */
+.layer {
+  --k: calc(var(--t) - 3 - var(--i));
+  --in: clamp(0, var(--k) * 4 + 1, 1);
+  --lit: calc(var(--in) - clamp(0, var(--k) * 5 - 4, 1));
+  --all: clamp(0, (3 - var(--t)) * 4, 1);
+  --there: max(var(--in), var(--all));
+  --off: clamp(0, var(--a) * 40, 1);
+}
+.sheet {
+  --z: calc(var(--i) * var(--gap) * var(--apart) + (1 - var(--there)) * .09 + var(--lit) * var(--apart) * .013);
+  position: absolute; inset: calc(var(--iy) * 100%) calc(var(--ix) * 100%); border-radius: calc(var(--w) * .042);
+  opacity: calc((.07 + .93 * var(--there)) * var(--off));
+  transform:
+    perspective(calc(var(--w) * 3.5)) translate(calc(var(--w) * var(--dx)), calc(var(--w) * var(--dy))) scale(var(--s))
+    rotateX(var(--rx)) rotateZ(var(--rz)) translateZ(calc(var(--w) * var(--z)));
+  will-change: transform, opacity;
+}
+.sheet::after { content: ''; position: absolute; inset: -5px; border: 2px solid var(--gl-color-primary); border-radius: calc(var(--w) * .042 + 5px); opacity: calc(var(--lit) * var(--apart)); }
+.slab { --off: 1; inset: 0; border-radius: calc(var(--w) * .05); }
+.slab::after { border-radius: calc(var(--w) * .05 + 5px); }
+.slab, .cut i { background: url(photos/hills-day.webp) center 30% / cover no-repeat; }
+/* The page is a plate: a few thin ones under it make its edge. */
+.plate {
+  --there: 1; --lit: 0; --z: calc(var(--n) * -.0042 * var(--apart)); opacity: 1;
+  /* At rest only the shadow: Safari draws the photo a hair narrower, and the edge looked out beside it. */
+  background: color-mix(in srgb, color-mix(in srgb, #c39c7e calc(100% - var(--n) * 9%), #2a1c14) calc(clamp(0, var(--a) * 40, 1) * 100%), transparent);
+}
+.plate:first-child { box-shadow: 0 0 0 1px var(--line), 0 60px 110px -40px rgba(30, 18, 8, .6); }
+.plate::after { content: none; }
+.cut { overflow: clip; box-shadow: 0 0 0 1px rgba(255, 255, 255, calc(.34 * var(--apart))); }
+.cut::after { inset: 0; border-radius: inherit; }
+.cut i { position: absolute; width: var(--w); height: calc(var(--w) * .6667); left: calc(var(--w) * var(--ix) * -1); top: calc(var(--w) * var(--iy) * -.6667); filter: blur(var(--gl-blur)); }
+.cut--dim i { filter: blur(var(--gl-blur)) var(--gl-pane-dim); }
+.white { background: var(--gl-surface-2); box-shadow: 0 0 0 1px rgba(255, 255, 255, calc(.3 * var(--apart))), 0 calc(var(--w) * .02) calc(var(--w) * .05) rgba(30, 18, 8, calc(.14 * var(--apart))); }
+/* Alone in the air ten percent of white are hardly there: a little more while it hangs. */
+.white::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(255, 255, 255, calc(.16 * var(--apart))); }
+.edge { border: 1.5px solid var(--gl-border-medium); box-shadow: var(--gl-shadow-card), var(--gl-pane-edge), var(--gl-inset-strong); }
+.face:not(.whole) { text-shadow: 0 1px 12px rgba(20, 12, 6, calc(.55 * var(--apart))); }
+.face { display: grid; align-content: space-between; gap: 10px; padding: calc(var(--w) * .042); color: var(--gl-color-text); }
+.face b { font-size: calc(var(--w) * .044); font-weight: 680; letter-spacing: -.02em; line-height: 1.15; color: var(--gl-color-text-heading); }
+.face p { margin-top: calc(var(--w) * .008); font-size: max(11px, var(--w) * .0235); line-height: 1.45; color: var(--gl-color-text-muted-on-glass); }
+.face div + div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.face div + div span { font-size: calc(var(--w) * .034); font-weight: 660; color: var(--gl-color-text-heading); }
+.face .glass-btn { min-width: 0; min-height: 0; height: auto; padding: calc(var(--w) * .017) calc(var(--w) * .032); border-radius: calc(var(--w) * .024); font-size: calc(var(--w) * .0235); line-height: 1.5; }
+/* The real thing: one element with one class. It lies there whole. */
+.whole.glass-card { opacity: calc(1 - clamp(0, var(--a) * 40, 1)); transform: none; padding: calc(var(--w) * .042 - 1.5px); border-radius: calc(var(--w) * .042); }
+.whole::after { content: none; }
+/* Where a point of the stack comes out on the screen: --x and --y on its
+   layer, --z above the page, turned, tilted and seen from 3.5 widths away. */
+.tag, .thread {
+  --x1: calc(var(--x) * cos(var(--rz)) - var(--y) * sin(var(--rz)));
+  --y1: calc(var(--x) * sin(var(--rz)) + var(--y) * cos(var(--rz)));
+  --f: calc(1 / (1 - (var(--y1) * sin(var(--rx)) + var(--z) * cos(var(--rx))) / 3.5));
+  --left: calc((var(--x1) * var(--s) + var(--dx)) * var(--f));
+  --top: calc(((var(--y1) * cos(var(--rx)) - var(--z) * sin(var(--rx))) * var(--s) + var(--dy)) * var(--f));
+  position: absolute; left: 50%; top: 50%;
+}
+/* Threads through the corners, as in the drawing of a machine. */
+.thread {
+  --x: calc(var(--across) * (.503 - var(--ix))); --y: calc(var(--along) * (.505 - var(--iy)) * .6667); --z: 0; --high: calc(5 * var(--gap) * var(--apart));
+  --f2: calc(1 / (1 - (var(--y1) * sin(var(--rx)) + var(--high) * cos(var(--rx))) / 3.5));
+  --to-x: calc((var(--x1) * var(--s) + var(--dx)) * var(--f2) - var(--left));
+  --to-y: calc(((var(--y1) * cos(var(--rx)) - var(--high) * sin(var(--rx))) * var(--s) + var(--dy)) * var(--f2) - var(--top));
+  width: calc(hypot(var(--to-x), var(--to-y)) * var(--w)); border-top: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+  transform-origin: 0 0; opacity: var(--apart);
+  transform: translate(calc(var(--left) * var(--w)), calc(var(--top) * var(--w))) rotate(atan2(var(--to-y), var(--to-x)));
+}
+/* The name of a layer stands beside its corner. */
+.tag {
+  --x: calc(.503 - var(--ix)); --y: calc((.505 - var(--iy)) * .6667); --z: calc(var(--i) * var(--gap) * var(--apart));
+  width: max-content; margin-top: -.75em; padding-left: 34px;
+  font: 600 clamp(12.5px, 1.05vw, 15.5px)/1.5 var(--mono); color: var(--ink); white-space: nowrap;
+  opacity: calc(var(--apart) * (.42 + .58 * max(var(--lit), var(--all), clamp(0, (var(--t) - 8.8) * 5, 1))));
+  transform: translate(calc(var(--left) * var(--w)), calc(var(--top) * var(--w)));
+}
+.tag::before { content: ''; position: absolute; left: 7px; top: 50%; width: 20px; border-top: 1.5px solid currentColor; }
+.tag--slab { --x: .5; --y: .3333; }
+
+/* ---------- What is said ---------- */
+.tell { align-self: center; display: grid; gap: clamp(16px, 2.6vh, 28px); min-width: 0; padding-bottom: 6vh; }
+.beats { display: grid; padding: 0; list-style: none; }
+.beats li {
+  /* One text at a time, and it changes at once: whoever stops between two of
+     them would have both half faded before them. */
+  --on: calc(clamp(0, (var(--t) - var(--from)) * 999, 1) - clamp(0, (var(--t) - var(--to)) * 999, 1));
+  grid-area: 1 / 1; align-self: end; display: grid; gap: 10px;
+  opacity: var(--on); translate: 0 calc((1 - var(--on)) * 12px);
+  transition: opacity .26s ease, translate .4s cubic-bezier(.2, .8, .2, 1);
+}
+.beats h2 { font-size: clamp(28px, 3.3vw, 48px); }
+.beats p { max-width: 27em; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: var(--gl-color-text-muted); text-wrap: pretty; }
+.beats small { display: flex; align-items: baseline; gap: 10px; font-size: 15px; color: var(--gl-color-text-muted); }
+.beats output { font: 640 26px/1.1 var(--gl-font-family); letter-spacing: -.02em; color: var(--gl-color-text-heading); font-variant-numeric: tabular-nums; }
+.beats small.is-low output { color: var(--gl-color-error-on-surface); }
+.recipes { display: grid; }
+.recipes > * { grid-area: 1 / 1; align-self: start; min-width: 0; }
+.recipes .code { font-size: clamp(12px, .95vw, 14px); }
+.recipe--css { opacity: var(--apart); }
+.recipe--html { opacity: calc(1 - var(--apart)); }
+.recipe--css span {
+  --k: calc(var(--t) - 3 - var(--i)); --in: clamp(0, var(--k) * 4 + 1, 1); --lit: calc(var(--in) - clamp(0, var(--k) * 5 - 4, 1));
+  display: block; margin-inline: -12px; padding-inline: 12px; border-radius: 7px;
+  opacity: calc(.28 + .72 * max(var(--in), clamp(0, (3 - var(--t)) * 4, 1)));
+  background: color-mix(in srgb, var(--accent) calc(var(--lit) * 24%), transparent);
+}
+/* Where it stands: a dot for each beat, and each a way to jump there. */
+.stops { position: absolute; inset: auto 0 max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; }
+.stops div { display: flex; padding: 6px 10px; border-radius: 99px; pointer-events: auto; }
+.stops a { --in: clamp(0, (var(--t) - var(--from)) * 5 + .5, 1); --lit: calc(var(--in) - clamp(0, (var(--t) - var(--to)) * 5 + .5, 1)); display: grid; place-items: center; height: 28px; padding-inline: 5px; border-radius: 12px; }
+.stops a::before { content: ''; width: calc(9px + 20px * var(--lit)); height: 9px; border-radius: 9px; background: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), color-mix(in srgb, var(--gl-color-text) 42%, transparent)); }
+.stops a:focus-visible { outline: 2px solid var(--gl-focus-ring, var(--gl-border-focus)); }
+.mark { position: absolute; left: 0; width: 1px; height: 1px; scroll-margin-top: 0; }
+.only-timeline { display: none; }
+@supports (animation-timeline: scroll()) { .only-timeline { display: inline; } .only-script { display: none; } }
+
+/* ============================================================
+   The glass to break: four dials, the four layers of the show, and the three
+   rules that every release is measured by. landing.js works them out.
+   ============================================================ */
+.big { width: min(1480px, 100% - 32px); margin: clamp(80px, 12vh, 150px) auto 0; }
+.big > header { display: grid; gap: 10px; margin-bottom: 24px; }
+.lab { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); padding: 0; border-radius: 28px; overflow: clip; }
+.lab__view { position: relative; min-height: clamp(460px, 68vh, 660px); overflow: clip; touch-action: pan-y; }
+.lab__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lab__pane {
+  --blur: 24px; --curve: var(--gl-float-dim); --white: .1; --edge: 1;
+  position: absolute; left: calc(var(--left, .5) * 100%); top: calc(var(--top, .42) * 100%); translate: -50% -50%;
+  display: grid; gap: 6px; align-content: center; width: min(360px, 74%); min-height: 176px; padding: 22px 26px;
+  border-radius: 28px; color: var(--gl-color-text); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: rgb(255 255 255 / var(--white));
+  -webkit-backdrop-filter: blur(var(--blur)) var(--curve); backdrop-filter: blur(var(--blur)) var(--curve);
+}
+.lab__pane::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--edge); border: 1px solid var(--gl-float-border); box-shadow: var(--gl-shadow-card), var(--gl-float-rim); }
+.lab__pane:active { cursor: grabbing; }
+.lab__pane:focus-visible { outline: 2px solid var(--gl-focus-ring, var(--gl-border-focus)); outline-offset: 4px; }
+.lab__pane b { font-size: 26px; font-weight: 680; letter-spacing: -.02em; line-height: 1.2; color: var(--gl-color-text-heading); }
+.lab__pane span { font-size: 16px; line-height: 1.45; }
+.lab__grounds { position: absolute; inset: auto 0 16px; display: flex; justify-content: center; gap: 8px; padding-inline: 12px; }
+.lab__grounds button { width: 58px; height: 42px; flex: 0 1 auto; padding: 0; border-radius: 13px; border: 2px solid rgba(255, 255, 255, .8); background: center / cover no-repeat var(--ground); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); cursor: pointer; }
+.lab__grounds button[aria-pressed="true"] { outline: 3px solid var(--gl-color-primary); outline-offset: 1px; }
+.lab__grounds button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lab__desk { display: grid; align-content: space-between; gap: 18px; padding: clamp(20px, 2vw, 30px); }
+.verdict { display: grid; gap: 4px; min-height: 5.4em; }
+.verdict b { font-size: clamp(30px, 3vw, 42px); font-weight: 720; letter-spacing: -.03em; line-height: 1.1; color: var(--gl-color-text-heading); }
+.verdict span { font-size: 16.5px; line-height: 1.45; color: var(--gl-color-text-muted); text-wrap: pretty; }
+.rules { display: grid; gap: 14px; }
+.rule { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15.5px; }
+.rule b { font: 600 15px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.rule i { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--gl-color-text) 16%, transparent); }
+.rule i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: calc(var(--at, 0) * 100%); border-radius: inherit; background: var(--gl-color-success); transition: width .15s; }
+/* The least it has to be. */
+.rule i::after { content: ''; position: absolute; left: calc(var(--least) * 100%); top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--gl-color-text-heading); }
+.rule.is-broken b { color: var(--gl-color-error-on-surface); }
+.rule.is-broken i::before { background: var(--gl-color-error); }
+.dials { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.dials label { display: grid; gap: 9px; font-size: 15px; }
+.dials label span { display: flex; justify-content: space-between; gap: 8px; }
+.dials output { font: 500 14px/1.6 var(--mono); color: var(--gl-color-text-muted); }
+.lab__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.lab__foot code { flex: 1 1 240px; min-width: 0; font: 13px/1.6 var(--mono); color: var(--code-ink); }
+
+/* ============================================================
+   The wall: components that work, and not a line of script among them
+   ============================================================ */
+.wall { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; padding: clamp(14px, 2.4vw, 34px); border-radius: 36px; overflow: clip; isolation: isolate; background: url(photos/paper-day.webp) center / cover no-repeat; box-shadow: 0 0 0 1px var(--line), 0 50px 110px -50px rgba(30, 20, 10, .55); }
+[data-theme="light"] .wall { --gl-surface-2: rgba(255, 255, 255, .78); }
+[data-theme="dark"] .wall { background-image: url(photos/paper-night.webp); --gl-pane-dim: var(--gl-float-dim); --gl-pane-dim-deep: var(--gl-float-dim-deep); }
+.tile { display: flex; flex-direction: column; gap: 16px; min-width: 0; margin: 0; padding: 18px 20px 14px; grid-column: span var(--wide, 4); }
+.tile > :first-child { flex: 1; }
+.tile figcaption { font: 500 13px/1.5 var(--mono); color: var(--gl-color-text-muted-on-glass, var(--gl-color-text-muted)); overflow-wrap: anywhere; }
+.tile .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tile .stacked { display: grid; gap: 14px; align-content: start; }
+.tile .glass-btn { text-decoration: none; }
+.dyes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.dyes fieldset { display: flex; gap: 12px; margin: 0; padding: 0; border: 0; }
+.dyes input { appearance: none; -webkit-appearance: none; width: 36px; height: 36px; margin: 0; border-radius: 50%; border: 3px solid var(--gl-surface-5); background: var(--dye); box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.dyes input:checked { box-shadow: 0 0 0 3px var(--gl-color-text-heading); }
+.dyes input:focus-visible { outline: 3px solid var(--gl-focus-ring, var(--gl-border-focus)); outline-offset: 5px; }
+.dyes code { font: 500 15px/1.5 var(--mono); color: var(--gl-color-text); }
+/* The menu hangs on its button by CSS as well. */
+.hut-button { anchor-name: --hut; }
+.hut-menu[popover] { position: fixed; inset: 0; margin: auto; width: max-content; height: max-content; }
+@supports (position-area: bottom) { .hut-menu[popover] { position-anchor: --hut; position-area: block-start span-inline-end; position-try-fallbacks: flip-block, flip-inline; inset: auto; margin: 0 0 8px; transform-origin: 0 100%; } }
+.hut-columns.glass-columns { height: 112px; }
+.hut-columns .glass-columns__col { flex: 1 1 0; }
+.hut-columns .glass-columns__col--current { --gl-figure-tone: var(--gl-color-primary); }
+.tile .glass-list { margin: -6px -10px; }
+.wall .glass-steps { margin-bottom: 4px; }
+/* One token, and the wall is dyed. */
+.big:has(#dye-1:checked) { --gl-color-primary: #2f7de1; --gl-color-primary-dark: #1b57ab; --gl-color-primary-fill: #1f66c4; --gl-btn-primary-bg: linear-gradient(135deg, #2f7de1, #1b57ab); }
+.big:has(#dye-2:checked) { --gl-color-primary: #8a49ff; --gl-color-primary-dark: #6123d6; --gl-color-primary-fill: #7432ee; --gl-btn-primary-bg: linear-gradient(135deg, #8a49ff, #6123d6); }
+.big:has(#dye-3:checked) { --gl-color-primary: #12976a; --gl-color-primary-dark: #0a6a49; --gl-color-primary-fill: #0c7a55; --gl-btn-primary-bg: linear-gradient(135deg, #0f8a60, #0a6a49); }
+.big:has(#dye-4:checked) { --gl-color-primary: #e0457b; --gl-color-primary-dark: #ab2355; --gl-color-primary-fill: #c42f66; --gl-btn-primary-bg: linear-gradient(135deg, #d13a70, #ab2355); }
+
+/* ---------- Tablets on end, phones ---------- */
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .show__stage { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); width: min(720px, 100% - 40px); }
+  .stack { order: -1; --w: min(76vw, 47vh, 620px); --dx: calc(var(--apart) * -.09); --dy: calc(var(--apart) * .19); }
+  .tell { gap: 14px; padding-bottom: max(74px, env(safe-area-inset-bottom) + 58px); }
+  .beats li { align-self: start; gap: 6px; }
+  .recipes .code { padding: 14px 18px; }
+  .lab { grid-template-columns: minmax(0, 1fr); }
+  .lab__view { min-height: clamp(360px, 48vh, 520px); }
+  .tile { grid-column: span 6; }
+}
+@media (max-width: 760px) {
+  #show { height: 560vh; margin-top: -4vh; }
+  .beats h2 { font-size: 25px; }
+  .beats p { font-size: 16px; line-height: 1.42; }
+  .beats small { font-size: 14px; } .beats output { font-size: 20px; }
+  .recipes .code { padding: 12px 14px; font-size: min(11.5px, 2.95vw); line-height: 1.6; }
+  /* What the text leaves of the window: the stack is 1.1 times as high as the photo is wide. */
+  .stack { --w: min(86vw, (100svh - 420px) / 1.08); --dx: 0; --dy: calc(var(--apart) * .175); --ix: .12; --iy: .15; }
+  .face b { font-size: calc(var(--w) * .056); } .face div + div span { font-size: calc(var(--w) * .046); }
+  .face .glass-btn { padding: calc(var(--w) * .02) calc(var(--w) * .042); font-size: calc(var(--w) * .036); border-radius: calc(var(--w) * .032); }
+  .tag { display: none; }
+  .tile { grid-column: 1 / -1; }
+  .dials { gap: 14px 18px; }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .recipes { display: none; }
+  .stack { --w: min(86vw, (100svh - 250px) / 1.08); }
+}
+/* Whoever wants no motion sees the layers apart, and reads them one below the other. */
+@media (prefers-reduced-motion: reduce) {
+  .hero > *, .bar:not(:focus-within) { animation: none; }
+  #show { height: auto; margin-block: 24px 0; }
+  .show__stage { --p: .23; position: static; height: auto; padding-block: 40px; overflow: visible; animation: none; }
+  .stack { align-self: start; min-height: calc(var(--w) * 1.2); }
+  .beats { gap: 22px; } .beats li { grid-area: auto; opacity: 1; translate: none; transition: none; }
+  .beats li:is(:first-child, :last-child), .recipe--html, .stops, .mark { display: none; }
+  .tell { padding-bottom: 0; }
+}

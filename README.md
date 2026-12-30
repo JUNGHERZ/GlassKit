@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.51.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.52.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-46-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.51.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.52.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -11,7 +11,12 @@
 <h1 align="center">🧊 GlassKit</h1>
 
 <p align="center">
-  <a href="https://glasskit.jungherz.com"><img src="https://raw.githubusercontent.com/JUNGHERZ/GlassKit/main/intro_screenshot.jpg" alt="GlassKit Preview" width="720"></a>
+  <a href="https://glasskit.jungherz.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JUNGHERZ/GlassKit/main/site/readme-dark.jpg">
+      <img src="https://raw.githubusercontent.com/JUNGHERZ/GlassKit/main/site/readme-light.jpg" alt="A card of glass taken apart into its layers: the page, blur, contrast, background, border and text" width="860">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
@@ -57,8 +62,9 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🔌 **Framework-agnostic** – works with React, Vue, Svelte, plain HTML, or any other stack
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
+- 🎬 **Views that move** – a website glides from page to page with two lines and no script; in an application a row grows into what it opens, a sidebar folds, a theme blends (since 1.52.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 486 KB raw / 281 KB minified / 39 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 505 KB raw / 293 KB minified / 41 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -74,22 +80,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.52/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.52/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.51/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.52/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.51` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.52` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.52/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -291,6 +297,30 @@ The tab bar's active item can also stand on a capsule of its own, without the dr
 Every edge then stops after about 250ms. Keep `--gl-droplet-lift-duration: 0ms` in it: without it the lift's deeper shadow still fades back until about 600ms.
 
 In a column — a sidebar, see below — the drop runs along y: the module takes the axis from the row's `flex-direction` or `aria-orientation="vertical"`, and a finger drags it up and down.
+
+---
+
+## 🎬 Views that move
+
+What happens between two views has a look of its own (since 1.52.0). A website needs one line of CSS and one class, and every link glides, from page to page and without a script:
+
+```html
+<style>@view-transition { navigation: auto; }</style>
+
+<main class="glass-bg glass-view">…</main>
+```
+
+Within one page put `document.startViewTransition(() => …)` around the change; only the box with the class moves, the rest stands still and takes clicks.
+
+In an application let every change of view move: another area, a detail and the way back, a sidebar that folds, another theme. [`transition()`](https://glasskit-elements.jungherz.com/docs.html#motion) of GlassKit Elements does each in one line, for plain HTML with these classes as well, and keeps the glass on the page while it moves. We recommend it together with [Hybrids](https://hybrids.js.org).
+
+```js
+import { transition } from '@jungherz-de/glasskit-elements/transition.js';
+
+transition('open', () => showMail(id), { area, card: row, then: () => area });
+```
+
+Without View Transitions (before Chrome 111, Safari 18 and Firefox 144; from page to page Chrome 126 and Safari 18.2) and with less motion asked for, the views change at once. The classes, names and tokens are in the [docs](https://glasskit.jungherz.com/docs.html#views).
 
 ---
 
@@ -647,6 +677,9 @@ All visual values are controlled via CSS Custom Properties:
 --gl-btn-padding-x-sm      /* --sm; unset: --gl-btn-padding-x */
 --gl-select-chevron       /* url(…) per theme */
 --gl-toast-top            /* distance of the toast from the top; unset 56px, or 8px below a safe area that reaches further down (since 1.51.0) */
+--gl-toast-bottom         /* distance of a --bottom toast from the bottom; unset 24px, or 8px above a safe area that reaches further up (since 1.52.0) */
+--gl-view-duration / --gl-view-open-duration / --gl-view-close-duration / --gl-view-fade-duration   /* views that move: 300, 420, 360, 380ms (since 1.52.0) */
+--gl-view-easing / --gl-view-card-easing   /* their curves (since 1.52.0) */
 --gl-input-prefix-size    /* room for an input prefix, 18px */
 --gl-input-suffix-size    /* room for an input suffix, 18px */
 --gl-list-title-white-space     /* nowrap, or normal to wrap list titles */
@@ -805,7 +838,7 @@ customElements.define('my-card', MyCard);
 
 ### Example: Hybrids.js
 
-GlassKit works great with lightweight Web Component frameworks like [Hybrids](https://hybrids.js.org/):
+[Hybrids](https://hybrids.js.org/) is what we recommend for applications with GlassKit: small, drawn from state, no build step, and with hooks for View Transitions that [the motions](#-views-that-move) fit:
 
 ```js
 import { define, html } from 'hybrids';
@@ -876,10 +909,11 @@ glasskit/
 ├── theme-override.css      # Template for custom themes
 ├── build-styles-js.mjs     # Build script for glasskit-styles.js
 ├── package.json            # npm package definition
-├── index.html              # Landing page with iPhone wireframe
-├── showcase.html           # Interactive showcase of all components
+├── index.html              # Landing page
+├── showcase.html           # All components on one page
 ├── docs.html               # Full documentation
 ├── de/                     # German translations (index, docs, showcase)
+├── site/                   # Styles, scripts and photos of the website, not in the package
 ├── SKILL.md                 # AI-optimized component reference (for LLMs & copilots)
 ├── LICENSE                  # MIT License
 └── README.md               # This file
@@ -1041,6 +1075,7 @@ Toast Modifiers:
   .glass-toast--success / --error / --warning
   .glass-toast__action / __close   (offer with a button)
   --gl-toast-top                   (distance from the top)
+  .glass-toast--bottom             (at the lower edge; --gl-toast-bottom; since 1.52.0)
   --gl-toast-ground / --gl-toast-bg   (what its glass lies on, unset --gl-float-ground / its whole background; since 1.42.0)
 
 Modal:
@@ -1224,6 +1259,15 @@ Tab Bar – Layouts:
   .glass-tab-bar-dock--vertical / --start / --end   (the floating bar upright at a side)
   --gl-tab-bar-rail-width / --gl-tab-bar-badge-room / --gl-tab-bar-rail-item-height
   --gl-tab-bar-floating-inset / --gl-tab-bar-rail-radius
+
+Views (since 1.52.0):
+  .glass-view                      (the box that changes; with @view-transition { navigation: auto; } from page to page)
+  .glass-ground                    (a layer that draws the page's ground, for transition() of GlassKit Elements)
+  --gl-view-duration / -open-duration / -close-duration / -fade-duration · --gl-view-easing / -card-easing
+
+A finger rests on a row (since 1.52.0):
+  .is-pressed / .is-lifted / .is-behind   (on .glass-list__item, .glass-swipe__row; script or <glk-list menu>)
+  .glass-menu--context             (a menu that grows from a point, --gl-float-origin)
 
 Right to left:
   dir="rtl" on <html> or a container – the components mirror

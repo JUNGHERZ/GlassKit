@@ -1,0 +1,173 @@
+/* ============================================================
+   The documentation of GlassKit and GlassKit Elements
+
+   One stylesheet for all four pages, on top of site.css. The same file lies
+   in both repositories; keep the two alike. The sidebar is the wide one of
+   the example apps, the code reads in both themes, and what is shown lies on
+   a photo, so that one sees the glass.
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; }
+:root {
+  --pane: rgba(255, 255, 255, .07); --pane-code: rgba(9, 24, 33, .46);
+  --code-class: #f5cf85;
+  --gl-color-text-muted: rgba(255, 255, 255, .78);
+}
+[data-theme="light"] {
+  --pane: rgba(255, 255, 255, .62); --pane-code: rgba(255, 255, 255, .78);
+  --code-class: #7a4000;
+  --gl-color-text-muted: rgba(20, 36, 48, .82);
+}
+html { scroll-padding-top: 24px; }
+body { font-size: 16px; line-height: 1.6; }
+.docs-wrapper { display: flex; min-height: 100vh; }
+
+/* ---------- The sidebar ---------- */
+.docs-sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 30; width: 272px; height: 100dvh; padding: max(20px, env(safe-area-inset-top)) 10px 40px; border: 0; color: var(--gl-color-text);
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin;
+  background: var(--pane); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border-right: 1px solid var(--line);
+}
+.docs-sidebar > :not(.docs-sidebar__group, .find) { margin-inline: 12px; }
+.docs-sidebar__title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
+.docs-sidebar__title a { display: flex; align-items: center; gap: 10px; color: var(--gl-color-text-heading); text-decoration: none; }
+.docs-sidebar__subtitle { font-size: 13.5px; color: var(--gl-color-text); }
+.docs-sidebar__version { display: inline-block; margin-block: 8px 14px; padding: 3px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--pane-code); font-size: 13px; font-weight: 600; color: var(--accent); }
+.docs-sidebar .find { width: calc(100% - 8px); margin: 0 4px 18px; }
+.docs-sidebar .find span { display: inline; }
+[data-theme="dark"] .docs-sidebar .find { background: rgba(0, 0, 0, .28); }
+.docs-sidebar .find kbd { margin-inline-start: auto; }
+.docs-sidebar__group { margin-bottom: 18px; }
+.docs-sidebar__group-title { margin-bottom: 4px; padding-left: 12px; font-size: 13px; font-weight: 600; color: var(--gl-color-text-muted); }
+.docs-sidebar__link { display: block; padding: 7px 12px; border-radius: 12px; font-size: 14.5px; line-height: 1.35; color: var(--gl-color-text); text-decoration: none; }
+.docs-sidebar__link:hover { background: var(--gl-surface-2); }
+.docs-sidebar__link.is-active { font-weight: 620; color: var(--accent); background: var(--gl-selected-bg, var(--pane-code)); box-shadow: inset 0 0 0 1px var(--line), var(--gl-shadow-btn); }
+.docs-sidebar__link:focus-visible, .docs-sidebar__footer a:focus-visible { outline: 2px solid var(--gl-focus-ring, var(--gl-border-focus)); outline-offset: -2px; }
+.docs-sidebar__footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.docs-sidebar__footer a { display: block; padding: 5px 0; font-size: 14px; color: var(--gl-color-text); text-decoration: none; }
+.docs-sidebar__footer a:hover { color: var(--accent); }
+/* The language and the light, at the top right. */
+.docs-corner { position: fixed; top: 16px; right: 16px; z-index: 40; display: flex; align-items: center; padding: 3px; border-radius: 16px; }
+.docs-corner a { padding: 8px 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--gl-color-text); text-decoration: none; }
+.docs-corner a:hover { background: var(--gl-float-hover, var(--gl-surface-2)); }
+.docs-corner .bar__more { display: none; }
+
+/* ---------- Text ---------- */
+.docs-main { width: 100%; min-width: 0; max-width: 1080px; margin-inline: 272px auto; padding: 56px 64px 120px; }
+.docs-hero { margin-bottom: 56px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.docs-hero h1 { padding-block: 0 .1em; margin-block: 0 12px; font-size: 48px; font-weight: 720; letter-spacing: -.034em; line-height: 1.1; }
+.docs-hero p { max-width: 42em; font-size: 18.5px; line-height: 1.55; color: var(--gl-color-text-muted); }
+.docs-hero__meta, .docs-hero__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.docs-hero__badge { padding: 5px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--pane-code); font-size: 14px; font-weight: 600; color: var(--accent); }
+.docs-section { margin-bottom: 76px; scroll-margin-top: 32px; }
+.docs-section h2 { margin-bottom: 12px; font-size: 31px; font-weight: 700; letter-spacing: -.026em; line-height: 1.18; }
+.docs-section h3 { margin: 32px 0 12px; font-size: 20px; font-weight: 660; letter-spacing: -.012em; }
+.docs-section h3 code { font-size: .95em; }
+.docs-section h4 { color: var(--gl-color-text-heading) !important; }
+.docs-section p { margin-bottom: 16px; color: var(--gl-color-text-muted); }
+.docs-section > p, .docs-component > p, .docs-points { max-width: 44em; font-size: 16.5px; line-height: 1.62; }
+.docs-section > p strong, .docs-component > p strong, .docs-points strong { font-weight: 650; color: var(--gl-color-text-heading); }
+.docs-section :is(p, li, td) > a, .docs-family-link { color: var(--accent); font-weight: 560; text-underline-offset: 3px; }
+.docs-points { margin: 0 0 24px; padding-inline-start: 20px; color: var(--gl-color-text-muted); }
+.docs-points li { margin-bottom: 8px; }
+.docs-section code { padding: 2px 6px; border-radius: 7px; background: color-mix(in srgb, var(--gl-color-text) 8%, transparent); font-family: var(--mono); font-size: .9em; color: var(--gl-color-text-heading); }
+.docs-component { margin-bottom: 48px; }
+
+/* ---------- Code ---------- */
+.docs-code-wrapper { margin-bottom: 8px; }
+.docs-code { margin-bottom: 20px; padding: 18px 22px; overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--pane-code); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); font: 14px/1.7 var(--mono); color: var(--code-ink); white-space: pre; tab-size: 2; }
+.docs-code-wrapper .docs-code { margin-bottom: 0; }
+.docs-code .tag { color: var(--code-tag); }
+.docs-code .attr { color: var(--code-attr); }
+.docs-code :is(.val, u) { color: var(--code-str); text-decoration: none; }
+.docs-code .cls { color: var(--code-class); }
+.docs-code .cmt { color: var(--code-note); }
+
+/* ---------- Tables ---------- */
+.docs-table { width: 100%; margin-bottom: 20px; border-collapse: collapse; font-size: 15px; }
+.docs-table th { padding: 10px 12px; border-bottom: 1.5px solid var(--line); font-size: 14px; font-weight: 600; text-align: start; color: var(--gl-color-text-heading); }
+.docs-table td { padding: 12px; border-bottom: 1px solid var(--line); line-height: 1.5; vertical-align: top; }
+.docs-table td:last-child { color: var(--gl-color-text-muted); }
+.docs-table code { padding: 3px 7px; background: linear-gradient(color-mix(in srgb, var(--accent) 9%, transparent) 0 0), var(--pane); font-size: 13.5px; font-weight: 560; color: var(--accent); }
+/* By night in a well: on a lighter chip the names came to 3.7:1 where the wall catches the light. */
+[data-theme="dark"] .docs-table code { background: rgba(0, 0, 0, .30); }
+/* A wide table scrolls in its own box, as a code block does, instead of
+   widening the page on a phone. The box takes the table's margin. */
+.docs-table-wrap { margin-bottom: 20px; overflow-x: auto; }
+.docs-table-wrap > .docs-table { margin-bottom: 0; }
+
+/* ---------- What is shown ---------- */
+.docs-preview {
+  margin-bottom: 14px; padding: 40px 32px; overflow: hidden;
+  border-radius: 24px; border: 1px solid var(--line);
+  background: linear-gradient(rgba(10, 12, 24, .34), rgba(10, 12, 24, .34)), url(photos/hills-night.webp) center 40% / cover;
+}
+/* Bare text lies on the photo here as well: the veil leaves its colours, and
+   the tones are a step darker. */
+[data-theme="light"] .docs-preview {
+  --gl-color-success-on-surface: #17552a; --gl-color-error-on-surface: #861a20; --gl-color-warning-on-surface: #674a00; --gl-color-primary-on-surface: #7c3705; --gl-color-info-on-surface: #17466b;
+  --gl-color-error-on-glass: #861a20;
+  background: linear-gradient(rgba(255, 255, 255, .66), rgba(255, 255, 255, .66)), url(photos/hills-day.webp) center 40% / cover;
+}
+.docs-preview--row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.docs-preview--compact { padding: 24px 28px; }
+.docs-preview--constrained { max-width: 375px; }
+.docs-preview--contained { position: relative; display: flex; align-items: flex-end; height: 80px; }
+.docs-preview--contained glk-tab-bar { position: absolute; inset: auto 0 0; }
+.docs-quickref { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.docs-quickref__card { padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--pane); }
+.docs-quickref__card h4 { margin-bottom: 8px; font-size: 15px; font-weight: 660; color: var(--accent) !important; }
+.docs-quickref__card code { display: block; padding: 0; background: none; font-size: 13px; line-height: 1.8; color: var(--gl-color-text); }
+/* Parts of single examples: a mark and a page beside a rail, a link in a
+   label row, the plain close button of a sheet's head. */
+.docs-mark { display: block; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--gl-color-primary), var(--gl-color-primary-dark)); box-shadow: var(--gl-inset-strong), 0 4px 12px rgba(0, 0, 0, .15); }
+.docs-rail-page { display: flex; flex-direction: column; gap: 6px; padding: 24px; font-size: 14px; color: var(--gl-color-text-muted); }
+.docs-rail-page strong { font-size: 18px; color: var(--gl-color-text); }
+.docs-preview a[slot="label-end"] { border-radius: 6px; font-weight: 500; text-decoration: none; color: var(--gl-color-primary-on-surface, var(--gl-color-primary)); }
+.docs-preview a[slot="label-end"]:hover { text-decoration: underline; }
+.docs-preview a[slot="label-end"]:focus-visible { outline: 2px solid var(--gl-focus-ring); outline-offset: 2px; }
+#docs-sheet-plain::part(close) { border-color: transparent; background: transparent; box-shadow: none; color: var(--gl-color-text); }
+#docs-sheet-plain::part(close):focus-visible { box-shadow: var(--gl-shadow-focus); }
+.docs-sheet-close-plain { color: var(--gl-color-text); }
+.docs-sheet-close-plain:not(:focus-visible) { border-color: transparent; background: transparent; box-shadow: none; }
+
+/* The example for motion (motion.js, GlassKit Elements): an app one can move. */
+.moving { display: flex; gap: 14px; height: 470px; padding: 18px; overflow: clip; }
+.moving__side { flex: none; width: 176px; }
+.moving.is-narrow .moving__side { width: auto; }
+.moving__side::part(nav) { border-radius: 22px; }
+.moving__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.moving__main h4 { font-size: 21px; font-weight: 680; }
+.moving__main header { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.moving__main header h4 { flex: 1; min-width: 0; }
+.moving__letter { padding: 18px 20px; border-radius: 22px; }
+.moving__letter p { max-width: none; }
+.moving__aside { flex: none; width: 200px; padding: 18px; border-radius: 22px; }
+.moving__aside h4 { margin-bottom: 8px; font-size: 16px; }
+.moving__keys { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.moving__keys .switch { min-height: 40px; background: var(--pane); }
+.moving__keys .switch:hover { background: var(--gl-surface-3); }
+.moving__keys .switch[aria-pressed="true"] { background: linear-gradient(135deg, #b9540f, #983f08); }
+@media (max-width: 760px) { .moving { height: 430px; padding: 12px; } .moving__side, .moving__aside { display: none; } .moving__keys [data-only="wide"] { display: none; } }
+
+@media (max-width: 1100px) { .docs-main { padding-inline: 32px; } }
+/* No room for the sidebar: it comes in from its edge, called from the corner. */
+@media (max-width: 860px) {
+  .docs-sidebar { background: var(--gl-float-sheen), var(--gl-float-bed); -webkit-backdrop-filter: blur(var(--gl-blur)) var(--gl-float-dim); backdrop-filter: blur(var(--gl-blur)) var(--gl-float-dim); }
+  .docs-sidebar:popover-open { animation: docs-nav-in .28s cubic-bezier(.2, .9, .3, 1); }
+  .docs-sidebar::backdrop { background: rgba(10, 12, 16, .30); }
+  .docs-corner .bar__more { display: grid; }
+  .docs-main { margin-inline: 0; padding: 78px 18px 80px; }
+  .docs-hero h1 { font-size: 36px; }
+  .docs-quickref { grid-template-columns: 1fr; }
+  .docs-preview { padding: 28px 18px; }
+}
+@media (min-width: 861px) { .docs-sidebar { display: block; } }
+@keyframes docs-nav-in { from { opacity: 0; translate: -40px 0; } }
+/* On a phone code stays on one line and the last column keeps room to read;
+   the table scrolls sideways where that is wider than the page. */
+@media (max-width: 600px) {
+  .docs-table code { white-space: nowrap; }
+  .docs-table td:last-child { min-width: 12em; }
+  :not(.docs-table-wrap) > .docs-table { display: block; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .docs-sidebar:popover-open { animation: none; } }

@@ -1,7 +1,7 @@
 // ============================================================
 // GlassKit – Version Consistency Check
 //
-// The version is written out by hand in the README badges, on the three
+// The version is written out by hand in the README badges, on the six
 // HTML pages and in the stylesheet header. Every release so far has left at
 // least one of them behind — the changelog badge sat five minor versions
 // back before anyone noticed, because nothing renders wrong when it is stale.
@@ -12,21 +12,22 @@
 // Usage:  npm run check:versions
 // ============================================================
 
-import { readFileSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'fs';
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf-8'));
 const VERSION = pkg.version;
 const [MAJOR, MINOR] = VERSION.split('.');
 const CDN_PIN = `${MAJOR}.${MINOR}`;   // CDN URLs pin major.minor, not the patch
 
-const FILES = ['README.md', 'SKILL.md', 'index.html', 'docs.html', 'showcase.html', 'glasskit.css'];
+const html = folder => readdirSync(folder).filter(name => name.endsWith('.html')).map(name => `${folder}/${name}`);
+const FILES = ['README.md', 'SKILL.md', 'glasskit.css', ...html('.'), ...html('de')];
 
 // Each pattern anchors on the surrounding markup rather than on a bare number,
 // so prose like "since 1.10.0" stays untouched — those references are history
 // and must not be rewritten.
 const LABELS = [
   ['shields badge',        /badge\/(?:version|changelog)-v?(\d+\.\d+\.\d+)/g],
-  ['header version',       /class="header__version">v(\d+\.\d+\.\d+)/g],
+  ['version label',        /class="version">v(\d+\.\d+\.\d+)/g],
   ['docs sidebar',         /class="docs-sidebar__version">v(\d+\.\d+\.\d+)/g],
   ['docs hero badge',      /class="docs-hero__badge">v(\d+\.\d+\.\d+)/g],
   ['showcase heading',     /Showcase v(\d+\.\d+\.\d+)/g],

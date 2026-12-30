@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // The stored choice, or the system's: set before the page is drawn
+  {
+    let mode = 'auto';
+    try { mode = localStorage.getItem('glk-theme') || 'auto'; } catch {}
+    const { dataset } = document.documentElement;
+    dataset.theme = ['light', 'dark'].includes(mode) ? mode : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    dataset.themeMode = mode;
+  }
+</script>
 <title>GlassKit Dokumentation – Referenz für die Glassmorphism CSS-Bibliothek</title>
 <meta name="description" content="Entdecke die offizielle GlassKit Dokumentation mit Live-Previews, Installationsanleitung, Theming, Design Tokens und vollständiger Klassenreferenz.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0c1a24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 9.5 16 16 4 9.5Z' fill='%23d6f1fb'/%3E%3Cpath d='M4 9.5 16 16v13L4 22.5Z' fill='%239fd8ee'/%3E%3Cpath d='M28 9.5 16 16v13l12-6.5Z' fill='%233f96c4'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://glasskit.jungherz.com/de/docs.html">
 <link rel="alternate" hreflang="en" href="https://glasskit.jungherz.com/docs.html">
 <link rel="alternate" hreflang="de" href="https://glasskit.jungherz.com/de/docs.html">
@@ -18,11 +28,11 @@
 <meta property="og:title" content="GlassKit Dokumentation – Referenz für die Glassmorphism CSS-Bibliothek">
 <meta property="og:description" content="Offizielle GlassKit Dokumentation mit Live-Previews, Codebeispielen, Theming-Hinweisen und Klassenreferenzen.">
 <meta property="og:url" content="https://glasskit.jungherz.com/de/docs.html">
-<meta property="og:image" content="https://glasskit.jungherz.com/intro_screenshot.jpg">
+<meta property="og:image" content="https://glasskit.jungherz.com/site/social-de.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GlassKit Dokumentation – Referenz für die Glassmorphism CSS-Bibliothek">
 <meta name="twitter:description" content="Offizielle GlassKit Dokumentation mit Live-Previews, Codebeispielen, Design Tokens und Theming-Hinweisen.">
-<meta name="twitter:image" content="https://glasskit.jungherz.com/intro_screenshot.jpg">
+<meta name="twitter:image" content="https://glasskit.jungherz.com/site/social-de.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,364 +49,28 @@
 }
 </script>
 <link rel="stylesheet" href="../glasskit.css">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-    background: #0c1a24;
-    color: #e0e8ef;
-    line-height: 1.6;
-  }
-
-  [data-theme="light"] body {
-    background: #f0f4f8;
-    color: #1a2a36;
-  }
-
-  .docs-wrapper { display: flex; min-height: 100vh; }
-
-  /* Sidebar */
-  .docs-sidebar {
-    position: fixed; top: 0; left: 0;
-    width: 260px; height: 100vh;
-    padding: 24px 16px;
-    background: rgba(255,255,255,0.04);
-    border-right: 1px solid rgba(255,255,255,0.08);
-    overflow-y: auto; z-index: 100;
-    transition: background 0.3s, border 0.3s;
-  }
-
-  [data-theme="light"] .docs-sidebar {
-    background: rgba(255,255,255,0.7);
-    border-right: 1px solid rgba(0,0,0,0.08);
-  }
-
-  .docs-sidebar__title {
-    font-size: 18px; font-weight: 700;
-    letter-spacing: -0.3px;
-    color: var(--gl-color-primary);
-    margin-bottom: 2px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .docs-sidebar__subtitle {
-    font-size: 12px;
-    color: var(--gl-color-text-muted);
-    margin-bottom: 6px;
-    letter-spacing: 0.2px;
-  }
-
-  .docs-sidebar__version {
-    font-size: 11px;
-    color: var(--gl-color-text-muted);
-    margin-bottom: 24px;
-    padding: 4px 10px;
-    background: rgba(245,166,35,0.08);
-    border: 1px solid rgba(245,166,35,0.15);
-    border-radius: 9999px;
-    display: inline-block;
-  }
-
-  .docs-sidebar__group { margin-bottom: 20px; }
-
-  .docs-sidebar__group-title {
-    font-size: 10px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1.5px;
-    color: var(--gl-color-text-muted);
-    margin-bottom: 8px; padding-left: 8px;
-  }
-
-  .docs-sidebar__link {
-    display: block; padding: 6px 12px;
-    font-size: 13px; color: var(--gl-color-text-muted);
-    text-decoration: none; border-radius: 8px;
-    transition: all 0.15s ease;
-  }
-
-  .docs-sidebar__link:hover {
-    color: var(--gl-color-text);
-    background: rgba(255,255,255,0.06);
-  }
-
-  [data-theme="light"] .docs-sidebar__link:hover {
-    background: rgba(0,0,0,0.04);
-  }
-
-  /* Main */
-  .docs-main {
-    margin-left: 260px;
-    padding: 48px 48px 120px;
-    max-width: 920px; width: 100%;
-  }
-
-  /* Hero */
-  .docs-hero {
-    margin-bottom: 56px; padding-bottom: 40px;
-    border-bottom: 1px solid var(--gl-border-subtle);
-  }
-
-  .docs-hero h1 {
-    font-size: 36px; font-weight: 700;
-    color: var(--gl-color-text);
-    margin-bottom: 12px; letter-spacing: -0.5px;
-  }
-
-  .docs-hero p {
-    font-size: 16px; color: var(--gl-color-text-muted);
-    max-width: 600px; line-height: 1.7;
-  }
-
-  .docs-hero__meta { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
-
-  .docs-hero__badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 12px; border-radius: 9999px;
-    font-size: 12px; font-weight: 600;
-    background: rgba(245,166,35,0.12);
-    color: var(--gl-color-primary);
-    border: 1px solid rgba(245,166,35,0.2);
-  }
-
-  /* Sections */
-  .docs-section { margin-bottom: 64px; scroll-margin-top: 32px; }
-
-  .docs-section h2 {
-    font-size: 24px; font-weight: 700;
-    color: var(--gl-color-text);
-    margin-bottom: 8px; letter-spacing: -0.3px;
-  }
-
-  .docs-section > p {
-    font-size: 15px; color: var(--gl-color-text-muted);
-    margin-bottom: 24px; max-width: 600px;
-  }
-  .docs-points { max-width: 600px; margin: 0 0 24px; padding-inline-start: 20px; font-size: 15px; line-height: 1.6; color: var(--gl-color-text-muted); }
-  .docs-points li { margin-bottom: 8px; }
-  .docs-points strong { color: var(--gl-color-text); }
-
-  .docs-section > h3 {
-    font-size: 17px; font-weight: 600;
-    color: var(--gl-color-text);
-    margin-top: 32px; margin-bottom: 12px;
-  }
-
-  .docs-family-link {
-    color: var(--gl-color-primary);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .docs-family-link:hover { text-decoration: underline; }
-
-  /* Preview */
-  .docs-preview {
-    padding: 32px 24px; border-radius: 16px;
-    background:
-      radial-gradient(ellipse at 30% 40%, rgba(60,160,160,0.15) 0%, transparent 55%),
-      radial-gradient(ellipse at 70% 60%, rgba(200,140,60,0.08) 0%, transparent 50%),
-      linear-gradient(170deg, #1b3e50 0%, #12313f 50%, #0e2530 100%);
-    border: 1px solid rgba(255,255,255,0.08);
-    margin-bottom: 12px; overflow: hidden;
-  }
-
-  [data-theme="light"] .docs-preview {
-    background:
-      radial-gradient(ellipse at 30% 40%, rgba(100,200,220,0.10) 0%, transparent 55%),
-      radial-gradient(ellipse at 70% 60%, rgba(240,180,100,0.06) 0%, transparent 50%),
-      linear-gradient(170deg, #f5f7fa 0%, #e8ecf1 100%);
-    border: 1px solid rgba(0,0,0,0.06);
-  }
-
-  .docs-preview--row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .docs-preview--compact { padding: 20px 24px; }
-  .docs-preview--constrained { max-width: 375px; }
-
-  /* Code */
-  .docs-code-wrapper { position: relative; margin-bottom: 8px; }
-
-  .docs-code {
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 12px;
-    padding: 16px 20px;
-    overflow-x: auto;
-    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
-    font-size: 13px; line-height: 1.65;
-    color: #b8c9d8;
-    -webkit-overflow-scrolling: touch;
-    white-space: pre; tab-size: 2;
-  }
-
-  [data-theme="light"] .docs-code {
-    background: rgba(0,0,0,0.04);
-    border: 1px solid rgba(0,0,0,0.08);
-    color: #3a5060;
-  }
-
-  .docs-code .tag { color: #7ec8e3; }
-  .docs-code .attr { color: #c9a0dc; }
-  .docs-code .val { color: #a8d4a0; }
-  .docs-code .cls { color: #f5c76e; }
-  .docs-code .cmt { color: #607080; font-style: italic; }
-
-  /* Table */
-  .docs-table {
-    width: 100%; border-collapse: collapse;
-    font-size: 14px; margin-bottom: 16px;
-  }
-
-  .docs-table th {
-    text-align: left; font-weight: 600;
-    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
-    color: var(--gl-color-text-muted);
-    padding: 10px 12px;
-    border-bottom: 2px solid var(--gl-border-subtle);
-  }
-
-  .docs-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-    vertical-align: top;
-  }
-
-  [data-theme="light"] .docs-table td {
-    border-bottom: 1px solid rgba(0,0,0,0.04);
-  }
-
-  .docs-table code {
-    font-family: 'SF Mono', 'Fira Code', monospace;
-    font-size: 13px; padding: 2px 6px; border-radius: 4px;
-    background: rgba(245,166,35,0.10);
-    color: var(--gl-color-primary);
-  }
-
-  .docs-table td:last-child { color: var(--gl-color-text-muted); }
-  /* A wide table scrolls in its own box, as a code block does, instead of
-     widening the page on a phone. The box takes the table's margin. */
-  .docs-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
-  .docs-table-wrap > .docs-table { margin-bottom: 0; }
-  /* On a phone code stays on one line and the last column keeps room to
-     read; the table scrolls sideways where that is wider than the page. */
-  @media (max-width: 600px) {
-    .docs-table code { white-space: nowrap; }
-    .docs-table td:last-child { min-width: 12em; }
-  }
-
-  /* Quick Ref */
-  .docs-quickref {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 12px; margin-bottom: 16px;
-  }
-
-  .docs-quickref__card {
-    padding: 16px; border-radius: 12px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.06);
-  }
-
-  [data-theme="light"] .docs-quickref__card {
-    background: rgba(255,255,255,0.5);
-    border: 1px solid rgba(0,0,0,0.06);
-  }
-
-  .docs-quickref__card h4 {
-    font-size: 12px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1px;
-    color: var(--gl-color-primary);
-    margin-bottom: 8px;
-  }
-
-  .docs-quickref__card code {
-    display: block;
-    font-family: 'SF Mono', monospace;
-    font-size: 12px; color: var(--gl-color-text-muted);
-    line-height: 1.8;
-  }
-
-  /* Theme Button */
-  .docs-lang-switch {
-    position: fixed; top: 16px; right: 64px;
-    display: flex; align-items: center;
-    font-size: 12px; font-weight: 600;
-    color: var(--gl-color-text-muted);
-    text-decoration: none;
-    gap: 4px;
-    padding: 8px 14px;
-    height: 40px;
-    border-radius: 9999px;
-    background: var(--gl-surface-3);
-    backdrop-filter: blur(var(--gl-blur-soft));
-    -webkit-backdrop-filter: blur(var(--gl-blur-soft));
-    border: 1px solid var(--gl-border-medium);
-    z-index: 200;
-    transition: all 0.2s;
-  }
-  .docs-lang-switch:hover {
-    color: var(--gl-color-primary);
-    background: var(--gl-surface-5);
-    transform: scale(1.05);
-  }
-
-  .docs-theme-btn {
-    position: fixed; top: 16px; right: 16px;
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--gl-surface-3);
-    backdrop-filter: blur(var(--gl-blur-soft));
-    -webkit-backdrop-filter: blur(var(--gl-blur-soft));
-    border: 1px solid var(--gl-border-medium);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; z-index: 200;
-    transition: all 0.2s;
-  }
-  .docs-theme-btn:hover { background: var(--gl-surface-5); transform: scale(1.05); }
-  .docs-theme-btn svg {
-    width: 18px; height: 18px;
-    fill: none; stroke: var(--gl-color-text); stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .docs-theme-btn .icon-sun { display: none; }
-  .docs-theme-btn .icon-moon { display: block; }
-  [data-theme="light"] .docs-theme-btn .icon-sun { display: block; }
-  [data-theme="light"] .docs-theme-btn .icon-moon { display: none; }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .docs-sidebar { display: none; }
-    .docs-main { margin-left: 0; padding: 24px 16px 80px; }
-    .docs-quickref { grid-template-columns: 1fr; }
-    .docs-hero h1 { font-size: 28px; }
-  }
-  /* The plain close button of the sheet head example: its ring stays. */
-  .docs-sheet-close-plain { color: var(--gl-color-text); }
-  .docs-sheet-close-plain:not(:focus-visible) { background: transparent; border-color: transparent; box-shadow: none; }
-</style>
+<link rel="stylesheet" href="../site/site.css">
+<link rel="stylesheet" href="../site/docs.css">
+<script type="module" src="../site/site.js"></script>
+<script type="module" src="../site/docs.js"></script>
 </head>
 <body>
 
-<!-- Language Switch -->
-<a href="../docs.html" class="docs-lang-switch" title="English Version">
-  🇬🇧 EN
-</a>
-
-<!-- Theme Toggle -->
-<button class="docs-theme-btn" onclick="toggleTheme()" aria-label="Theme wechseln">
-  <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-</button>
+<div class="ground glass-ground" aria-hidden="true"></div>
+<div class="docs-corner float">
+  <a href="../docs.html" hreflang="en" lang="en" title="English version">EN</a>
+  <button type="button" class="daynight" aria-label="Tag oder Nacht"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  <button type="button" class="bar__more" popovertarget="docs-nav" aria-label="Inhalt"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15M4.5 16h15"/></svg></button>
+</div>
 
 <div class="docs-wrapper">
 
 <!-- SIDEBAR -->
-<aside class="docs-sidebar">
-  <div class="docs-sidebar__title">🧊 GlassKit</div>
+<aside class="docs-sidebar" id="docs-nav" popover aria-label="Inhalt">
+  <div class="docs-sidebar__title"><a href="./"><svg class="cube" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cube-1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f3fb"/><stop offset="1" stop-color="#7cc6e6"/></linearGradient><linearGradient id="cube-2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0ea"/><stop offset="1" stop-color="#3f96c4"/></linearGradient></defs><path d="M16 3 28 9.5 16 16 4 9.5Z" fill="#eefaff"/><path d="M4 9.5 16 16v13L4 22.5Z" fill="url(#cube-1)"/><path d="M28 9.5 16 16v13l12-6.5Z" fill="url(#cube-2)"/><path d="M7.5 13.5v5.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>GlassKit</a></div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.51.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.52.0 &ndash; Jungherz GmbH</div>
+<button type="button" class="find" aria-label="Doku durchsuchen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg><span>Suchen</span><kbd>⌘K</kbd></button>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -406,6 +80,7 @@
     <a class="docs-sidebar__link" href="#density">Dichte (Kompakt)</a>
     <a class="docs-sidebar__link" href="#surface">Oberflächen (Solid, Tint)</a>
     <a class="docs-sidebar__link" href="#background">Hintergrund</a>
+    <a class="docs-sidebar__link" href="#views">Ansichten</a>
   </div>
 
   <div class="docs-sidebar__group">
@@ -490,7 +165,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.51.0</span>
+      <span class="docs-hero__badge">v1.52.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">46 Komponenten</span>
@@ -866,6 +541,77 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
     <p>Seit 1.44.5 schneidet der Hintergrund ab, ohne zu scrollen: <code>overflow: clip</code>, wo <code>overflow-x: hidden</code> ihn zu einem Scroll-Container machte. In einem breiten, niedrigen Fenster reichte sein Lichtstreifen über seine Unterkante hinaus und gab ihm unter einer App-Hülle so hoch wie das Fenster einen eigenen Scrollweg &mdash; 19&nbsp;px bei 1440&times;560 &mdash;, <code>position: sticky</code> darin hielt sich an den Hintergrund und blieb nie stehen, und <code>scrollIntoView()</code> verschob ihn seitlich. Jetzt bleibt ein Sticky-Header darin am Fenster stehen, und was über die Ränder des Hintergrunds hinausreicht, wird abgeschnitten, an seinem Ende wie an den Seiten. Auf <code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code> behält die Klasse <code>overflow-x: hidden</code>: Dort geht der Überlauf ans Fenster, und clip würde die Seite am Scrollen hindern. Setze sie auf ein <code>&lt;div&gt;</code> um den Inhalt: Mit der Klasse auf <code>&lt;body&gt;</code> lässt Safari auf einem iPhone die Seite auch seitwärts schieben, so weit die Lichter des Hintergrunds reichen.</p>
+  </section>
+
+  <!-- VIEWS -->
+  <section class="docs-section" id="views">
+    <h2>Ansichten</h2>
+    <p>Was zwischen zwei Ansichten einer Seite geschieht (seit 1.52.0): Ein anderer Bereich steigt ein wenig auf, ein Detail kommt von der Seite, eine angetippte Zeile wächst in das hinein, was sie öffnet, eine Seitenleiste faltet sich. Die View Transitions des Browsers machen ein Bild der alten und eins der neuen Ansicht, und GlassKit bewegt die beiden. <strong>In einer Anwendung sollte sich jeder Wechsel der Ansicht bewegen:</strong> Man sieht, wohin es geht und wohin der Weg zurück führt.</p>
+    <div class="gl-row gl-row--sm" id="docs-views" style="flex-wrap:wrap;margin:18px 0 14px">
+      <button class="glass-btn glass-btn--primary glass-btn--sm glass-btn--auto" type="button" data-view="rise">Anderer Bereich</button>
+      <button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button" data-view="forward">Hinein</button>
+      <button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button" data-view="back">Und zurück</button>
+    </div>
+    <div class="docs-preview docs-preview--closed" id="docs-views-area">
+      <div class="gl-stack gl-stack--sm">
+        <div class="glass-card" style="padding:20px 22px"><strong style="display:block;font-size:18px">Posteingang</strong><span style="color:var(--gl-color-text-muted-on-glass,var(--gl-color-text-muted))">Drei neue Mails</span></div>
+        <div class="glass-card" style="padding:20px 22px"><strong style="display:block;font-size:18px">Heute</strong><span style="color:var(--gl-color-text-muted-on-glass,var(--gl-color-text-muted))">Mittagessen mit Mia um zwölf</span></div>
+      </div>
+    </div>
+
+    <h3>Von Seite zu Seite, ohne Skript</h3>
+    <p>Eine Zeile im Kopf und eine Klasse: Jeder Link einer Website gleitet, in Chrome, Edge und Safari; Firefox wechselt die Seite wie bisher. Setz <code>.glass-view</code> an das Element, das auch <code>.glass-bg</code> trägt, dann hat das Glas darin seinen Grund dabei.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="cmt">&lt;!-- Im Kopf jeder Seite --&gt;</span>
+<span class="tag">&lt;style</span><span class="tag">&gt;</span>@view-transition { navigation: auto; }<span class="tag">&lt;/style</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- Um das, was von Seite zu Seite wechselt, je Seite eins --&gt;</span>
+<span class="tag">&lt;main</span> class=<span class="val">"glass-bg glass-view"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/main</span><span class="tag">&gt;</span></div>
+    </div>
+
+    <h3>Innerhalb einer Seite</h3>
+    <p>Dieselbe Klasse, und <code>document.startViewTransition()</code> um die Änderung. Nur das Element mit der Klasse wird zum Bild: Was außerhalb liegt, steht still, nimmt Klicks an, und sein Glas sieht weiter die Seite. Mit dem Router von <a href="https://hybrids.js.org" target="_blank" rel="noopener">Hybrids</a> (<code>html.transition</code>) geht es von selbst hinein und zurück.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;nav</span> class=<span class="val">"glass-tab-bar glass-tab-bar--floating"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/nav</span><span class="tag">&gt;</span>
+<span class="tag">&lt;main</span> class=<span class="val">"glass-bg glass-view"</span> id=<span class="val">"view"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/main</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;script</span><span class="tag">&gt;</span>
+  <span class="cmt">// Die Ansicht steigt ein wenig auf, die Leiste steht still und nimmt Klicks an.</span>
+  document.startViewTransition(() =<span class="tag">&gt;</span> showNextArea());
+<span class="tag">&lt;/script</span><span class="tag">&gt;</span></div>
+    </div>
+
+    <h3>In einer Anwendung: transition()</h3>
+    <p>Zeilen, die wachsen und sich falten, Seitenleisten, mehrere Bereiche auf einmal, der Grund der Seite unter dem Glas, ein zweiter Tipp, während sich noch etwas bewegt: <a href="https://glasskit-elements.jungherz.com/de/docs.html#motion"><code>transition()</code> aus GlassKit Elements</a> kümmert sich um all das in einer Zeile, auch für reines HTML mit diesen Klassen. Es ist ein eigenes Modul, gepackt 6&nbsp;KB, und bringt kein Element mit. Für eine Anwendung empfehlen wir es, zusammen mit Hybrids.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">import</span> { transition } <span class="tag">from</span> <span class="val">'@jungherz-de/glasskit-elements/transition.js'</span>;
+
+<span class="cmt">// Die angetippte Zeile wächst in die Mail hinein und faltet sich zurück an ihren Platz.</span>
+transition(<span class="val">'open'</span>, () =<span class="tag">&gt;</span> showMail(id), { area, card: row, then: () =<span class="tag">&gt;</span> area });
+transition(<span class="val">'close'</span>, () =<span class="tag">&gt;</span> showList(), { area, card: area, then: () =<span class="tag">&gt;</span> rowOf(id) });
+
+<span class="cmt">// Die Seitenleiste faltet sich auf ihre Symbole, der Inhalt rückt nach.</span>
+transition(<span class="val">'resize'</span>, () =<span class="tag">&gt;</span> bar.classList.toggle(<span class="val">'glass-tab-bar--rail'</span>), { parts: [bar, main] });</div>
+    </div>
+    <table class="docs-table">
+          <thead><tr><th>Klasse, Attribut oder Name</th><th>Wofür</th></tr></thead>
+          <tbody>
+            <tr><td><code>.glass-view</code></td><td>Das Element, das wechselt, eins zur selben Zeit; seinen Namen hat es nur, solange sich etwas bewegt</td></tr>
+            <tr><td><code>data-glass-view</code></td><td>An <code>&lt;html&gt;</code>, solange sich etwas bewegt, von <code>transition()</code> geschrieben: <code>rise</code>, <code>forward</code>, <code>back</code>, <code>open</code>, <code>close</code>, <code>resize</code>, <code>fade</code></td></tr>
+            <tr><td><code>glass-view-card</code>, <code>glass-view-avatar</code> …</td><td>Namen der Zeile, die wächst, und dessen, was in ihr mitwandert. Für eigene Übergänge gelten sie genauso</td></tr>
+            <tr><td><code>.glass-ground</code></td><td>Kennzeichnet eine Ebene, die den Grund der Seite zeichnet, ein Foto hinter der Seite: <code>transition()</code> legt sie unter das, was sich bewegt. <code>.glass-bg</code> findet es selbst</td></tr>
+          </tbody>
+        </table>
+    <table class="docs-table">
+          <thead><tr><th>Token</th><th>Vorgabe</th><th>Für</th></tr></thead>
+          <tbody>
+            <tr><td><code>--gl-view-duration</code></td><td>300ms</td><td><code>rise</code>, <code>forward</code>, <code>back</code>, <code>resize</code></td></tr>
+            <tr><td><code>--gl-view-open-duration</code>, <code>--gl-view-close-duration</code></td><td>420ms, 360ms</td><td><code>open</code>, <code>close</code></td></tr>
+            <tr><td><code>--gl-view-fade-duration</code></td><td>380ms</td><td><code>fade</code></td></tr>
+            <tr><td><code>--gl-view-easing</code>, <code>--gl-view-card-easing</code></td><td>schneller Beginn, weiches Ende</td><td>die Kurven</td></tr>
+          </tbody>
+        </table>
+    <p>Ohne View Transitions und mit <code>prefers-reduced-motion</code> wechseln die Ansichten sofort. Nichts, was eine Seite tut, darf auf eine Bewegung warten.</p>
   </section>
 
   <!-- NAV -->
@@ -1481,7 +1227,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.52/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// jede --droplet-Zeile der Seite; attachDroplet(row) für eine</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -2126,6 +1872,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
         <tr><td><code>.glass-list__trailing</code></td><td>Trailing-Slot &mdash; Chevron, Wert, Button, Badge</td></tr>
         <tr><td><code>.glass-list__value</code></td><td>Gedämpfter Text in <code>.glass-list__trailing</code> (z.B. Dateigröße)</td></tr>
         <tr><td><code>.glass-list__item.is-flash</code></td><td>Leuchtet einmal auf, 1,2&nbsp;s in <code>--gl-flash-color</code>, für ein Element, das sich anderswo geändert hat (seit 1.32.0)</td></tr>
+        <tr><td><code>.is-pressed</code>, <code>.is-lifted</code>, <code>.is-behind</code></td><td>Ein Finger ruht auf einer Zeile mit Menü (seit 1.52.0): Die Zeile gibt nach; ist das Menü offen, liegt sie obenauf, und die anderen treten zurück. Der lange Druck und das Menü sind Skript; <code>&lt;glk-list menu="…"&gt;</code> hat beides</td></tr>
         <tr><td><code>.glass-list__item.is-selected</code></td><td>Die gew&auml;hlte Zeile einer Liste neben ihrem Detail: eine Pille in der Zeile, aus Rauchglas mit Rand im dunklen Theme (seit 1.45.0) und aus erhabenem Glas im hellen, <code>--gl-list-item-selected-bg</code> für eine eigene Fl&auml;che, der Titel halbfett, das Icon im Akzent; mit <code>aria-current="true"</code> (seit 1.34.0, <a href="#list-selected">unten</a>)</td></tr>
               <tr><td><code>.glass-list--cards</code></td><td>Jede Zeile eine eigene Glasfläche mit Abstand dazwischen, im Aufbau einer Zeile; die gewählte trägt einen Ring (seit 1.43.0, <a href="#list-cards">unten</a>)</td></tr>
         <tr><td><code>.glass-list__item--card</code></td><td>Eine Kartenzeile, deren Eltern nicht die Liste selbst ist &mdash; in einem Shadow Root (seit 1.43.0)</td></tr>
@@ -2734,6 +2481,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>__icon</code>, <code>__text</code></td><td>22-px-Symbol, Nachricht (bricht um, gibt nach)</td></tr>
         <tr><td><code>__action</code></td><td>Eine Aktion: Pille im Ton des Toasts, 44 px Trefferfl&auml;che, schrumpft nie (seit 1.19.0)</td></tr>
         <tr><td><code>__close</code></td><td>Das &times;, 28 px mit 44 px Trefferfl&auml;che (seit 1.19.0)</td></tr>
+        <tr><td><code>--bottom</code></td><td>Am unteren Rand, von dort steigt er auf (seit 1.52.0), für eine Seite, deren Werkzeuge oben liegen. <code>--gl-toast-bottom</code> ist der Abstand, ohne Angabe 24&nbsp;px, oder 8&nbsp;px über einem sicheren Bereich, der weiter hinaufreicht</td></tr>
         <tr><td><code>--gl-toast-top</code></td><td>Abstand vom oberen Rand (seit 1.19.0), Vorgabe <code>var(--gl-space-4xl)</code>, 56&nbsp;px, oder 8&nbsp;px unter einer Safe Area, die weiter herunterreicht (seit 1.51.0)</td></tr>
         <tr><td><code>--gl-toast-ground</code></td><td>Ein eigener Grund unter dem Glas des Toasts (seit 1.42.0), ungesetzt <code>--gl-float-ground</code>, der unter <a href="#tab-bar-ground">allem, was schwebt</a></td></tr>
         <tr><td><code>--gl-toast-bg</code></td><td>Der ganze Hintergrund, Glas und Grund, für einen eigenen Toast der Seite (seit 1.42.0)</td></tr>
@@ -2942,6 +2690,7 @@ toast.classList.add('is-visible');</div>
         <tr><td><code>__separator</code></td><td>Eine Haarlinie zwischen Gruppen (<code>role="separator"</code>)</td></tr>
         <tr><td><code>__group-label</code></td><td>Die kleine, gedämpfte Überschrift einer Gruppe</td></tr>
         <tr><td><code>.is-focused</code>, <code>.is-focus-visible</code></td><td>Fokuszustände für ein Skript, das den Fokus woanders hält</td></tr>
+        <tr><td><code>.glass-menu--context</code></td><td>Ein Kontextmenü (seit 1.52.0): an einem Punkt geöffnet, wächst es von dort, <code>--gl-float-origin</code>. <code>menu.showAt(event)</code> aus GlassKit Elements setzt es hin und sagt das</td></tr>
         <tr><td><code>.glass-menu--columns</code></td><td>Die Einträge in <code>--gl-menu-columns</code> (2) Spalten, das Panel bis <code>--gl-menu-max-width</code> (640&nbsp;px) breit; unter 480&nbsp;px eine Spalte (seit 1.42.0)</td></tr>
         <tr><td><code>__group</code></td><td>Eine Gruppe von Einträgen, für die Spalten: Ihre Einträge liegen darin, ihr Label quer darüber (seit 1.42.0); jedes Element mit <code>role="group"</code> im Panel tut dasselbe</td></tr>
         <tr><td><code>__icon--tile</code></td><td>Eine getönte Kachel von <code>--gl-menu-icon-tile-size</code> (26&nbsp;px) hinter dem Icon, im <code>--gl-menu-item-tone</code> des Eintrags (seit 1.42.0)</td></tr>
@@ -4908,12 +4657,6 @@ node_modules/@jungherz-de/glasskit/SKILL.md</div>
 </div>
 
 <script>
-  function toggleTheme() {
-    const html = document.documentElement;
-    const current = html.getAttribute('data-theme');
-    html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
-    html.removeAttribute('data-theme-mode');
-  }
 
   // Light, dark and auto (GlassKit 1.41.0): auto follows the system, also
   // when it changes while the page is open.
@@ -5021,6 +4764,25 @@ node_modules/@jungherz-de/glasskit/SKILL.md</div>
 <script type="module">
   import { attachDroplets } from '../glasskit-droplet.js';
   attachDroplets();
+  // Views: the preview moves as an app would.
+  {
+    const place = document.getElementById('docs-views'), area = document.getElementById('docs-views-area');
+    const VIEWS = [[['Posteingang', 'Drei neue Mails'], ['Heute', 'Mittagessen mit Mia um zwölf']], [['Jonas', 'Der Steg ist glatt, pass auf'], ['Yuki', 'Wir würden gern eine Nacht länger bleiben']], [['Einstellungen', 'Ton, Licht, Konto'], ['Speicher', '3,2 von 10 GB belegt']]];
+    let at = 0;
+    place?.addEventListener('click', ({ target }) => {
+      const kind = target.closest('[data-view]')?.dataset.view;
+      if (!kind) return;
+      const change = () => {
+        at = (at + (kind === 'back' ? VIEWS.length - 1 : 1)) % VIEWS.length;
+        area.firstElementChild.innerHTML = VIEWS[at].map(([title, text]) => `<div class="glass-card" style="padding:20px 22px"><strong style="display:block;font-size:18px">${title}</strong><span style="color:var(--gl-color-text-muted-on-glass,var(--gl-color-text-muted))">${text}</span></div>`).join('');
+      };
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+      const root = document.documentElement;
+      root.dataset.glassView = kind;
+      area.style.viewTransitionName = 'glass-view';
+      document.startViewTransition(change).finished.finally(() => { delete root.dataset.glassView; area.style.viewTransitionName = ''; });
+    });
+  }
 </script>
 
 </body>

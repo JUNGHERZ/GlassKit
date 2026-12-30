@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // The stored choice, or the system's: set before the page is drawn
+    {
+      let mode = 'auto';
+      try { mode = localStorage.getItem('glk-theme') || 'auto'; } catch {}
+      const { dataset } = document.documentElement;
+      dataset.theme = ['light', 'dark'].includes(mode) ? mode : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      dataset.themeMode = mode;
+    }
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 9.5 16 16 4 9.5Z' fill='%23d6f1fb'/%3E%3Cpath d='M4 9.5 16 16v13L4 22.5Z' fill='%239fd8ee'/%3E%3Cpath d='M28 9.5 16 16v13l12-6.5Z' fill='%233f96c4'/%3E%3C/svg%3E">
   <title>GlassKit Showcase – Live Preview of Glassmorphism UI Components</title>
   <meta name="description" content="Preview GlassKit components in action with a live showcase of glassmorphism UI patterns, themes, and mobile-first layouts.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0c1a24">
   <link rel="canonical" href="https://glasskit.jungherz.com/showcase.html">
   <link rel="alternate" hreflang="en" href="https://glasskit.jungherz.com/showcase.html">
   <link rel="alternate" hreflang="de" href="https://glasskit.jungherz.com/de/showcase.html">
@@ -18,11 +28,11 @@
   <meta property="og:title" content="GlassKit Showcase – Live Preview of Glassmorphism UI Components">
   <meta property="og:description" content="See GlassKit components in action with a live showcase of glassmorphism UI patterns, backgrounds, and themes.">
   <meta property="og:url" content="https://glasskit.jungherz.com/showcase.html">
-  <meta property="og:image" content="https://glasskit.jungherz.com/intro_screenshot.jpg">
+  <meta property="og:image" content="https://glasskit.jungherz.com/site/social-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GlassKit Showcase – Live Preview of Glassmorphism UI Components">
   <meta name="twitter:description" content="Live preview of GlassKit components, themes, and mobile-first glassmorphism layouts.">
-  <meta name="twitter:image" content="https://glasskit.jungherz.com/intro_screenshot.jpg">
+  <meta name="twitter:image" content="https://glasskit.jungherz.com/site/social-en.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,22 +50,8 @@
   <link rel="stylesheet" href="glasskit.css">
   <!-- Optional: Theme Override einbinden -->
   <!-- <link rel="stylesheet" href="theme-override.css"> -->
+  <link rel="stylesheet" href="site/showcase.css">
   <style>
-    body { margin: 0; display: flex; justify-content: center; background: #dde1e7; }
-    .preview-frame {
-      width: 375px; max-width: 100%; min-height: 100vh; overflow: hidden;
-      box-shadow: 0 0 60px rgba(0,0,0,0.15);
-    }
-    .preview-frame .glass-bg { min-height: 100vh; }
-    .screen-content { padding: 50px 20px 100px; }
-    .section-label {
-      font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 1.5px;
-      color: var(--gl-color-text-muted);
-      margin-top: 32px; margin-bottom: 12px; padding-left: 2px;
-    }
-    .section-label:first-child { margin-top: 0; }
-
     /* ============================================================
        BACKGROUND SWITCHER – Presets (overrides Custom Properties only)
        ============================================================ */
@@ -233,9 +229,16 @@
 </head>
 <body>
 
+<nav class="show-bar" aria-label="Site">
+  <a href="./"><svg class="cube" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cube-1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f3fb"/><stop offset="1" stop-color="#7cc6e6"/></linearGradient><linearGradient id="cube-2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0ea"/><stop offset="1" stop-color="#3f96c4"/></linearGradient></defs><path d="M16 3 28 9.5 16 16 4 9.5Z" fill="#eefaff"/><path d="M4 9.5 16 16v13L4 22.5Z" fill="url(#cube-1)"/><path d="M28 9.5 16 16v13l12-6.5Z" fill="url(#cube-2)"/><path d="M7.5 13.5v5.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>GlassKit</a>
+  <a href="docs.html">Docs</a>
+  <a href="de/showcase.html" hreflang="de" lang="de" title="Deutsche Fassung">DE</a>
+</nav>
 <div class="preview-frame">
   <div class="glass-bg glass-bg--has-tab-bar-floating">
     <div class="screen-content">
+      <div class="show-col">
+      <div class="show-part">
 
       <!-- NAV with Theme Toggle + Background Switcher -->
       <p class="section-label">Navigation + Theme + Background</p>
@@ -289,7 +292,7 @@
         </button>
       </nav>
 
-      <h1 class="glass-title gl-mb-xl">Component<br>Showcase v1.51.0</h1>
+      <h1 class="glass-title gl-mb-xl">Component<br>Showcase v1.52.0</h1>
 
       <!-- DENSITY -->
       <p class="section-label">Density</p>
@@ -426,6 +429,8 @@
 
       <hr class="glass-divider gl-mb-md">
 
+      </div>
+      <div class="show-part">
       <!-- INPUTS -->
       <p class="section-label">Input fields</p>
       <div class="gl-stack gl-stack--md gl-mb-md">
@@ -669,6 +674,10 @@
         </div>
       </div>
 
+      </div>
+      </div>
+      <div class="show-col">
+      <div class="show-part">
       <!-- AVATARS -->
       <p class="section-label">Avatars</p>
       <div class="gl-row gl-row--sm gl-mb-md">
@@ -874,6 +883,8 @@
         });
       </script>
 
+      </div>
+      <div class="show-part">
       <!-- STEPS -->
       <p class="section-label">Steps</p>
       <div class="gl-mb-md"><ol class="glass-steps">
@@ -1046,6 +1057,10 @@
 </div>
       </div>
 
+      </div>
+      </div>
+      <div class="show-col">
+      <div class="show-part">
       <!-- DROP ZONE – drop a file on it or choose one; below it a file of the wrong kind -->
       <p class="section-label">Drop zone</p>
       <div class="gl-stack gl-stack--sm gl-mb-md">
@@ -1231,6 +1246,8 @@
         </div>
       </div>
 
+      </div>
+      <div class="show-part">
       <!-- MENU – the overflow menu of an entry, shown open -->
       <p class="section-label">Menu</p>
       <div class="gl-mb-md" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
@@ -1481,6 +1498,8 @@
         </button>
       </div>
 
+      </div>
+      </div>
     </div>
 
     <!-- TAB BAR – FLOATING + ACCENT ACCESSORY -->
@@ -1574,6 +1593,7 @@
     const html = document.documentElement;
     html.dataset.themeMode = mode;
     html.dataset.theme = mode === 'auto' ? (systemScheme.matches ? 'light' : 'dark') : mode;
+    try { localStorage.setItem('glk-theme', mode); } catch {}
   }
   // From auto to the theme the system does not show, then the other, back to auto.
   function cycleThemeMode() {

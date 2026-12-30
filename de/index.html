@@ -1,28 +1,37 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlassKit – Glassmorphism CSS-Komponentenbibliothek für moderne Web-UIs</title>
-<meta name="description" content="GlassKit ist eine moderne Glassmorphism CSS-Komponentenbibliothek mit 46 Komponenten, Dark und Light Mode, Design Tokens und ohne JavaScript-Abhängigkeiten.">
+<script>
+  // The stored choice, or the system's: set before the page is drawn
+  {
+    let mode = 'auto';
+    try { mode = localStorage.getItem('glk-theme') || 'auto'; } catch {}
+    const { dataset } = document.documentElement;
+    dataset.theme = ['light', 'dark'].includes(mode) ? mode : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    dataset.themeMode = mode;
+  }
+</script>
+<title>GlassKit, Glas aus purem CSS</title>
+<meta name="description" content="46 Bausteine aus Glas als CSS-Klassen, Farben und Maße als Design Tokens, hell und dunkel. Eine Datei, kein Bauschritt, kein JavaScript.">
+<meta name="keywords" content="css, component library, glassmorphism, glasskit, design tokens, dark mode, light mode, backdrop-filter, no javascript">
+<meta name="author" content="Jungherz GmbH">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0c1a24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 9.5 16 16 4 9.5Z' fill='%23d6f1fb'/%3E%3Cpath d='M4 9.5 16 16v13L4 22.5Z' fill='%239fd8ee'/%3E%3Cpath d='M28 9.5 16 16v13l12-6.5Z' fill='%233f96c4'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://glasskit.jungherz.com/de/">
 <link rel="alternate" hreflang="en" href="https://glasskit.jungherz.com/">
 <link rel="alternate" hreflang="de" href="https://glasskit.jungherz.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://glasskit.jungherz.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GlassKit">
+<meta property="og:title" content="GlassKit, Glas aus purem CSS">
+<meta property="og:description" content="46 Bausteine aus Glas als CSS-Klassen, Farben und Maße als Design Tokens, hell und dunkel. Eine Datei, kein Bauschritt, kein JavaScript.">
+<meta property="og:url" content="https://glasskit.jungherz.com/de/">
+<meta property="og:image" content="https://glasskit.jungherz.com/site/social-de.jpg">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="GlassKit – Glassmorphism CSS-Komponentenbibliothek für moderne Web-UIs">
-<meta property="og:description" content="Erstelle moderne Glassmorphism-Oberflächen mit 46 CSS-Komponenten, Design Tokens, Dark und Light Mode und ohne Abhängigkeiten.">
-<meta property="og:url" content="https://glasskit.jungherz.com/de/">
-<meta property="og:image" content="https://glasskit.jungherz.com/intro_screenshot.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GlassKit – Glassmorphism CSS-Komponentenbibliothek für moderne Web-UIs">
-<meta name="twitter:description" content="Eine moderne CSS-only Glassmorphism-Komponentenbibliothek mit 46 Komponenten, Theming und ohne Abhängigkeiten.">
-<meta name="twitter:image" content="https://glasskit.jungherz.com/intro_screenshot.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,912 +40,220 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web",
   "url": "https://glasskit.jungherz.com/de/",
-  "image": "https://glasskit.jungherz.com/intro_screenshot.jpg",
-  "description": "GlassKit ist eine moderne Glassmorphism CSS-Komponentenbibliothek mit 46 Komponenten, Dark und Light Mode, Design Tokens und ohne Abhängigkeiten.",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Jungherz GmbH",
-    "url": "https://www.jungherz.com"
-  }
+  "image": "https://glasskit.jungherz.com/site/social-de.jpg",
+  "description": "46 Bausteine aus Glas als CSS-Klassen, Farben und Maße als Design Tokens, hell und dunkel. Eine Datei, kein Bauschritt, kein JavaScript.",
+  "license": "https://opensource.org/licenses/MIT",
+  "publisher": { "@type": "Organization", "name": "Jungherz GmbH", "url": "https://www.jungherz.com" }
 }
 </script>
-<style>
-  /* ============================================================
-     RESET & BASE
-     ============================================================ */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --idx-bg: #0c1a24;
-    --idx-bg-card: rgba(255,255,255,0.03);
-    --idx-bg-card-border: rgba(255,255,255,0.06);
-    --idx-text: #e0e8ef;
-    --idx-text-muted: rgba(255,255,255,0.50);
-    --idx-text-heading: #ffffff;
-    --idx-accent: #f5a623;
-    --idx-accent-glow: rgba(245,166,35,0.12);
-    --idx-accent-border: rgba(245,166,35,0.20);
-    --idx-link: #f5a623;
-    --idx-link-hover: #ffc46b;
-    --idx-code-bg: rgba(245,166,35,0.08);
-    --idx-divider: rgba(255,255,255,0.08);
-    --idx-phone-shadow: rgba(0,0,0,0.5);
-    --idx-btn-bg: linear-gradient(135deg, #f5a623 0%, #d4692a 100%);
-    --idx-btn-shadow: 0 4px 20px rgba(230,130,40,0.3);
-    --idx-btn-text: #ffffff;
-    --idx-ghost-bg: rgba(255,255,255,0.06);
-    --idx-ghost-border: rgba(255,255,255,0.12);
-    --idx-ghost-text: rgba(255,255,255,0.7);
-  }
-
-  [data-theme="light"] {
-    --idx-bg: #f0f4f8;
-    --idx-bg-card: rgba(255,255,255,0.7);
-    --idx-bg-card-border: rgba(0,0,0,0.06);
-    --idx-text: #1a2a36;
-    --idx-text-muted: rgba(26,42,54,0.50);
-    --idx-text-heading: #0f1f2a;
-    --idx-accent: #e8852d;
-    --idx-accent-glow: rgba(232,133,45,0.10);
-    --idx-accent-border: rgba(232,133,45,0.20);
-    --idx-link: #d4692a;
-    --idx-link-hover: #c05a1e;
-    --idx-code-bg: rgba(232,133,45,0.08);
-    --idx-divider: rgba(0,0,0,0.06);
-    --idx-phone-shadow: rgba(0,0,0,0.12);
-    --idx-btn-bg: linear-gradient(135deg, #e8852d 0%, #c96a1e 100%);
-    --idx-btn-shadow: 0 4px 20px rgba(200,100,30,0.2);
-    --idx-btn-text: #ffffff;
-    --idx-ghost-bg: rgba(0,0,0,0.03);
-    --idx-ghost-border: rgba(0,0,0,0.08);
-    --idx-ghost-text: rgba(26,42,54,0.6);
-  }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-    background: var(--idx-bg);
-    color: var(--idx-text);
-    min-height: 100vh;
-    transition: background 0.4s ease, color 0.3s ease;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ============================================================
-     HEADER
-     ============================================================ */
-  .header {
-    padding: 32px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .header__brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .header__logo {
-    width: 44px; height: 44px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 38px;
-    line-height: 1;
-    user-select: none;
-  }
-
-  .header__title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--idx-text-heading);
-    letter-spacing: -0.3px;
-  }
-
-  .header__version {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--idx-accent);
-    background: var(--idx-accent-glow);
-    border: 1px solid var(--idx-accent-border);
-    padding: 2px 8px;
-    border-radius: 9999px;
-    margin-left: 8px;
-  }
-
-  .header__actions {
-    display: flex; gap: 8px; align-items: center;
-  }
-
-  .lang-switch {
-    display: flex; align-items: center;
-    font-size: 13px; font-weight: 600;
-    color: var(--idx-text-muted);
-    text-decoration: none;
-    gap: 4px;
-    padding: 6px 12px;
-    border-radius: 9999px;
-    background: var(--idx-ghost-bg);
-    border: 1px solid var(--idx-ghost-border);
-    transition: all 0.2s;
-  }
-  .lang-switch:hover {
-    color: var(--idx-accent);
-    background: var(--idx-accent-glow);
-    border-color: var(--idx-accent-border);
-  }
-
-  .theme-btn {
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    background: var(--idx-ghost-bg);
-    border: 1px solid var(--idx-ghost-border);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .theme-btn:hover { background: var(--idx-accent-glow); transform: scale(1.05); }
-  .theme-btn svg {
-    width: 18px; height: 18px;
-    fill: none; stroke: var(--idx-text); stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .theme-btn .icon-sun { display: none; }
-  .theme-btn .icon-moon { display: block; }
-  [data-theme="light"] .theme-btn .icon-sun { display: block; }
-  [data-theme="light"] .theme-btn .icon-moon { display: none; }
-
-  /* ============================================================
-     HERO SECTION
-     ============================================================ */
-  .hero {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 40px 40px 80px;
-    display: flex;
-    gap: 64px;
-    align-items: flex-start;
-  }
-
-  /* ---- Info Side ---- */
-  .hero__info {
-    flex: 1;
-    min-width: 320px;
-    padding-top: 24px;
-  }
-
-  .hero__badge-row {
-    display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
-  }
-
-  .hero__badge {
-    display: inline-flex; align-items: center;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    font-size: 12px; font-weight: 600;
-    background: var(--idx-accent-glow);
-    color: var(--idx-accent);
-    border: 1px solid var(--idx-accent-border);
-  }
-
-  .hero__headline {
-    font-size: 42px;
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--idx-text-heading);
-    letter-spacing: -0.8px;
-    margin-bottom: 16px;
-  }
-
-  .hero__headline span {
-    background: linear-gradient(135deg, #f5a623, #e07a24);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero__description {
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--idx-text-muted);
-    margin-bottom: 32px;
-    max-width: 480px;
-  }
-
-  .hero__cta-row {
-    display: flex; gap: 12px; margin-bottom: 48px; flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 28px;
-    background: var(--idx-btn-bg);
-    color: var(--idx-btn-text);
-    font-size: 15px; font-weight: 600;
-    border: none; border-radius: 14px;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: var(--idx-btn-shadow);
-    transition: all 0.25s;
-  }
-  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
-  .btn-primary svg {
-    width: 18px; height: 18px;
-    fill: none; stroke: white; stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 28px;
-    background: var(--idx-ghost-bg);
-    color: var(--idx-ghost-text);
-    font-size: 15px; font-weight: 600;
-    border: 1px solid var(--idx-ghost-border);
-    border-radius: 14px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.25s;
-  }
-  .btn-ghost:hover {
-    background: var(--idx-accent-glow);
-    color: var(--idx-accent);
-    border-color: var(--idx-accent-border);
-    transform: translateY(-2px);
-  }
-  .btn-ghost svg {
-    width: 18px; height: 18px;
-    fill: none; stroke: currentColor; stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-
-  /* ---- Feature List ---- */
-  .features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 48px;
-  }
-
-  .feature-card {
-    padding: 20px;
-    border-radius: 16px;
-    background: var(--idx-bg-card);
-    border: 1px solid var(--idx-bg-card-border);
-    transition: all 0.2s;
-  }
-
-  .feature-card:hover {
-    border-color: var(--idx-accent-border);
-    background: var(--idx-accent-glow);
-  }
-
-  .feature-card__icon {
-    width: 32px; height: 32px;
-    margin-bottom: 10px;
-    display: flex; align-items: center; justify-content: center;
-  }
-
-  .feature-card__icon svg {
-    width: 24px; height: 24px;
-    fill: none; stroke: var(--idx-accent); stroke-width: 1.8;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-
-  .feature-card__title {
-    font-size: 14px; font-weight: 600;
-    color: var(--idx-text-heading);
-    margin-bottom: 4px;
-  }
-
-  .feature-card__desc {
-    font-size: 13px;
-    color: var(--idx-text-muted);
-    line-height: 1.5;
-  }
-
-  /* ---- File List ---- */
-  .file-list {
-    margin-top: 8px;
-  }
-
-  .file-list__title {
-    font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1.5px;
-    color: var(--idx-text-muted);
-    margin-bottom: 12px;
-  }
-
-  .file-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: var(--idx-bg-card);
-    border: 1px solid var(--idx-bg-card-border);
-    margin-bottom: 8px;
-    transition: all 0.15s;
-  }
-
-  .file-item:hover {
-    border-color: var(--idx-accent-border);
-  }
-
-  .file-item__icon {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .file-item__icon--css {
-    background: rgba(66, 153, 225, 0.12);
-  }
-  .file-item__icon--css svg { stroke: #4299e5; }
-
-  .file-item__icon--html {
-    background: rgba(245, 166, 35, 0.12);
-  }
-  .file-item__icon--html svg { stroke: #f5a623; }
-
-  .file-item__icon svg {
-    width: 16px; height: 16px;
-    fill: none; stroke-width: 2;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-
-  .file-item__name {
-    font-size: 14px; font-weight: 600;
-    color: var(--idx-text-heading);
-  }
-
-  .file-item__desc {
-    font-size: 12px;
-    color: var(--idx-text-muted);
-  }
-
-  .file-item__size {
-    margin-left: auto;
-    font-size: 12px; font-weight: 500;
-    color: var(--idx-text-muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  /* ============================================================
-     PHONE FRAME
-     ============================================================ */
-  .hero__phone {
-    flex-shrink: 0;
-    position: sticky;
-    top: 40px;
-  }
-
-  /* Phone Wrapper – trägt den Schatten & Rahmen */
-  .phone-wrapper {
-    position: relative;
-    flex-shrink: 0;
-    border-radius: 52px;
-    box-shadow:
-      0 0 0 8px #1c1c1e,
-      0 0 0 10px #3a3a3c,
-      0 0 0 11px #1c1c1e,
-      0 32px 80px rgba(0, 0, 0, 0.55),
-      0 16px 40px rgba(0, 0, 0, 0.35),
-      0 4px 16px rgba(0, 0, 0, 0.25);
-  }
-
-  .phone-frame {
-    width: 375px;
-    height: 812px;
-    border-radius: 52px;
-    overflow: hidden;
-    position: relative;
-    background: #111;
-    /* Overflow-Fix für abgerundete Ecken */
-    isolation: isolate;
-    -webkit-mask-image: -webkit-radial-gradient(white, black);
-    mask-image: radial-gradient(white, black);
-    transform: translateZ(0);
-  }
-
-  /* Notch */
-  .phone-frame::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 160px;
-    height: 32px;
-    background: #000;
-    border-radius: 0 0 20px 20px;
-    z-index: 10;
-  }
-
-  /* Home Indicator */
-  .phone-frame::after {
-    content: '';
-    position: absolute;
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 134px;
-    height: 5px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 9999px;
-    z-index: 10;
-  }
-
-  .phone-frame iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    border-radius: 0;
-    background: #0e2530;
-    display: block;
-  }
-
-  /* ============================================================
-     FAMILY
-     ============================================================ */
-  .family {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 40px 80px;
-  }
-
-  .family__title {
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--idx-text-heading);
-    letter-spacing: -0.4px;
-    margin-bottom: 6px;
-  }
-
-  .family__subtitle {
-    font-size: 15px;
-    color: var(--idx-text-muted);
-    margin-bottom: 24px;
-  }
-
-  .family__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .family-card {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    border-radius: 16px;
-    background: var(--idx-bg-card);
-    border: 1px solid var(--idx-bg-card-border);
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-
-  a.family-card:hover {
-    border-color: var(--idx-accent-border);
-    background: var(--idx-accent-glow);
-    transform: translateY(-2px);
-  }
-
-  .family-card--current {
-    border-color: var(--idx-accent-border);
-    background: var(--idx-accent-glow);
-  }
-
-  .family-card__layer {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--idx-text-muted);
-    margin-bottom: 12px;
-  }
-
-  .family-card--current .family-card__layer {
-    color: var(--idx-accent);
-  }
-
-  .family-card__name {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--idx-text-heading);
-    margin-bottom: 6px;
-  }
-
-  .family-card__desc {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--idx-text-muted);
-  }
-
-  .family-card__link {
-    margin-top: auto;
-    padding-top: 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--idx-link);
-  }
-
-  a.family-card:hover .family-card__link {
-    color: var(--idx-link-hover);
-  }
-
-  /* ============================================================
-     FOOTER
-     ============================================================ */
-  .footer {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 32px 40px;
-    border-top: 1px solid var(--idx-divider);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer__text {
-    font-size: 13px;
-    color: var(--idx-text-muted);
-  }
-
-  .footer__text a {
-    color: var(--idx-link);
-    text-decoration: none;
-  }
-  .footer__text a:hover { color: var(--idx-link-hover); }
-
-  .footer__links {
-    display: flex; gap: 20px;
-  }
-
-  .footer__links a {
-    font-size: 13px; font-weight: 500;
-    color: var(--idx-text-muted);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-  .footer__links a:hover { color: var(--idx-accent); }
-
-  /* ============================================================
-     RESPONSIVE
-     ============================================================ */
-  @media (max-width: 960px) {
-    .hero {
-      flex-direction: column-reverse;
-      align-items: center;
-      padding: 24px 20px 60px;
-      gap: 40px;
-    }
-
-    .hero__info {
-      min-width: unset;
-      text-align: center;
-      padding-top: 0;
-    }
-
-    .hero__headline { font-size: 32px; }
-
-    .hero__description {
-      max-width: 100%;
-    }
-
-    .hero__badge-row,
-    .hero__cta-row {
-      justify-content: center;
-    }
-
-    .features {
-      grid-template-columns: 1fr;
-      max-width: 400px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero__phone {
-      position: static;
-    }
-
-    .phone-frame {
-      width: 320px;
-      height: 693px;
-      border-radius: 44px;
-      box-shadow:
-        0 0 0 8px #1c1c1e,
-        0 0 0 10px #3a3a3c,
-        0 0 0 11px #1c1c1e,
-        0 24px 60px rgba(0, 0, 0, 0.50),
-        0 12px 32px rgba(0, 0, 0, 0.30);
-    }
-
-    .phone-frame iframe { border-radius: 40px; }
-    .phone-frame::before { width: 140px; height: 28px; }
-
-    .header { padding: 20px; }
-    .family { padding: 0 20px 60px; }
-    .family__grid { grid-template-columns: 1fr; }
-    .footer {
-      flex-direction: column;
-      gap: 12px; text-align: center;
-      padding: 24px 20px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .phone-frame {
-      width: 280px;
-      height: 607px;
-      border-radius: 40px;
-      box-shadow:
-        0 0 0 8px #1c1c1e,
-        0 0 0 10px #3a3a3c,
-        0 0 0 11px #1c1c1e,
-        0 20px 50px rgba(0, 0, 0, 0.45),
-        0 10px 28px rgba(0, 0, 0, 0.28);
-    }
-    .phone-frame iframe { border-radius: 36px; }
-    .phone-frame::before { width: 120px; height: 24px; border-radius: 0 0 16px 16px; }
-    .hero__headline { font-size: 26px; }
-  }
-</style>
+<link rel="stylesheet" href="../glasskit.min.css">
+<link rel="stylesheet" href="../site/site.css">
+<link rel="stylesheet" href="../site/landing.css">
+<script type="module" src="../site/site.js"></script>
+<script type="module" src="../site/landing.js"></script>
 </head>
 <body>
+<a class="skip" href="#content">Zum Inhalt</a>
+<div class="ground glass-ground" aria-hidden="true"></div>
+<nav class="bar float shine" aria-label="Seite">
+  <a class="bar__home" href="./"><svg class="cube" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cube-1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f3fb"/><stop offset="1" stop-color="#7cc6e6"/></linearGradient><linearGradient id="cube-2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0ea"/><stop offset="1" stop-color="#3f96c4"/></linearGradient></defs><path d="M16 3 28 9.5 16 16 4 9.5Z" fill="#eefaff"/><path d="M4 9.5 16 16v13L4 22.5Z" fill="url(#cube-1)"/><path d="M28 9.5 16 16v13l12-6.5Z" fill="url(#cube-2)"/><path d="M7.5 13.5v5.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>GlassKit</a><span class="version">v1.52.0</span>
+  <button type="button" class="find" aria-label="Doku durchsuchen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg><span>Suchen</span><kbd>⌘K</kbd></button>
+  <a href="showcase.html">Bausteine</a>
+  <a href="docs.html">Doku</a>
+  <a href="https://github.com/JUNGHERZ/GlassKit" target="_blank" rel="noopener">GitHub</a>
+  <a href="../" class="bar__stays" hreflang="en" lang="en" title="English version">EN</a>
+  <button type="button" class="daynight" aria-label="Tag oder Nacht"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  <button type="button" class="bar__more" popovertarget="site-menu" aria-label="Menü"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h15M4.5 16h15"/></svg></button>
+</nav>
+<div class="glass-menu bar__menu" id="site-menu" popover>
+  <a class="glass-menu__item" href="showcase.html">Bausteine</a>
+  <a class="glass-menu__item" href="docs.html">Doku</a>
+  <a class="glass-menu__item" href="https://github.com/JUNGHERZ/GlassKit" target="_blank" rel="noopener">GitHub</a>
+</div>
 
-<!-- ============================================================
-     HEADER
-     ============================================================ -->
-<header class="header">
-  <div class="header__brand">
-    <div class="header__logo">🧊</div>
-    <span class="header__title">GlassKit</span>
-    <span class="header__version">v1.51.0</span>
-  </div>
-
-  <div class="header__actions">
-    <a href="../" class="lang-switch" title="English Version">
-      🇬🇧 EN
-    </a>
-    <a href="https://github.com/JUNGHERZ/GlassKit" target="_blank" rel="noopener" class="theme-btn" aria-label="GitHub Repository" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" width="18" height="18"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-    </a>
-    <button class="theme-btn" onclick="toggleTheme()" aria-label="Theme wechseln">
-      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
-  </div>
+<header class="hero wrap" id="content">
+  <h1>Glas aus purem CSS</h1>
+  <p class="lead">46 Bausteine als Klassen, Farben und Maße als Tokens. Eine Datei, kein Bauschritt, kein JavaScript.</p>
+  <div class="line"><button type="button" class="install" data-copy="npm i @jungherz-de/glasskit" aria-label="Befehl kopieren: npm i @jungherz-de/glasskit"><i>$</i><span>npm i @jungherz-de/glasskit</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg></button><a class="glass-btn glass-btn--primary glass-btn--auto" href="docs.html">Doku lesen</a></div>
 </header>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
-<section class="hero">
-
-  <!-- Info Side -->
-  <div class="hero__info">
-
-    <div class="hero__badge-row">
-      <span class="hero__badge">CSS only</span>
-      <span class="hero__badge">46 Komponenten</span>
-      <span class="hero__badge">Dark + Light</span>
-    </div>
-
-    <h1 class="hero__headline">
-      Moderne UI mit<br>
-      <span>Glassmorphism</span>
-    </h1>
-
-    <p class="hero__description">
-      Eine vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. 
-      Keine Abhängigkeiten, volle Kontrolle über Design Tokens, Dark & Light Mode out of the box.
-    </p>
-
-    <div class="hero__cta-row">
-      <a href="docs.html" class="btn-primary">
-        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Dokumentation
-      </a>
-      <a href="showcase.html" class="btn-ghost">
-        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        Live Showcase
-      </a>
-      <a href="https://github.com/JUNGHERZ/GlassKit" target="_blank" rel="noopener" class="btn-ghost">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-        GitHub
-      </a>
-    </div>
-
-    <!-- Features -->
-    <div class="features">
-      <div class="feature-card">
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
-        <div class="feature-card__title">Reines CSS</div>
-        <div class="feature-card__desc">Keine Build-Tools, kein JavaScript-Framework nötig. Eine Datei einbinden – fertig.</div>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
-        </div>
-        <div class="feature-card__title">Dark & Light</div>
-        <div class="feature-card__desc">Beide Themes komplett über Design Tokens gesteuert. Ein Attribut wechseln genügt.</div>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <div class="feature-card__title">46 Komponenten</div>
-        <div class="feature-card__desc">Von Buttons über Modals bis Tab-Bar – alles, was eine mobile App braucht.</div>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-card__icon">
-          <svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></svg>
-        </div>
-        <div class="feature-card__title">Themeable</div>
-        <div class="feature-card__desc">Eigene Markenfarben via theme-override.css – keine Kern-Library Änderung nötig.</div>
+<!-- The show. No script plays it: site/landing.css works everything out from one number, --p -->
+<section id="show" aria-label="Wie das Glas gemacht ist">
+  <i class="mark" id="layer-0" style="top:calc((100% - 100vh) * 0.0385)"></i><i class="mark" id="layer-1" style="top:calc((100% - 100vh) * 0.2308)"></i><i class="mark" id="layer-2" style="top:calc((100% - 100vh) * 0.3317)"></i><i class="mark" id="layer-3" style="top:calc((100% - 100vh) * 0.4279)"></i><i class="mark" id="layer-4" style="top:calc((100% - 100vh) * 0.5240)"></i><i class="mark" id="layer-5" style="top:calc((100% - 100vh) * 0.6202)"></i><i class="mark" id="layer-6" style="top:calc((100% - 100vh) * 0.7163)"></i><i class="mark" id="layer-7" style="top:calc((100% - 100vh) * 0.8125)"></i><i class="mark" id="layer-8" style="top:calc((100% - 100vh) * 0.9808)"></i>
+  <div class="show__stage">
+    <div class="tell">
+      <ol class="beats">
+      <li style="--from:-9;--to:1.0"><h2>Eine Klasse</h2><p>Eine Karte über einem Sonnenuntergang, ganz und aus einem Stück. Scroll weiter, dann geht sie auseinander.</p></li>
+      <li style="--from:1.0;--to:3.0"><h2>Sechs Schichten, kein Bild</h2><p>Was wie Glas aussieht, ist eine Handvoll CSS. <span class="only-timeline">Diese Vorführung auch: Kein Skript spielt sie ab.</span><span class="only-script">Diese Vorführung auch. Nur die Kurbel drehen in deinem Browser drei Zeilen Skript.</span></p></li>
+      <li style="--from:3;--to:4"><h2>Deine Seite</h2><p>Sie liegt ganz unten, mit all ihren Farben. Weiße Schrift direkt darauf geht im Himmel unter.</p><small data-step="page" hidden>Weiße Schrift, Kontrast <output></output></small></li>
+      <li style="--from:4;--to:5"><h2>Unschärfe</h2><p>Sie nimmt die Kanten weg, nichts läuft mehr durch die Buchstaben. Zu hell ist es immer noch.</p><small data-step="blur" hidden>Weiße Schrift, Kontrast <output></output></small></li>
+      <li style="--from:5;--to:6"><h2>Die Kurve</h2><p>Kontrast, Helligkeit, Sättigung: Das Glas nimmt Licht weg und gibt die Farbe zurück, über einem Foto mehr als über einer ruhigen Seite. Jetzt trägt es weiße Schrift.</p><small data-step="dim" hidden>Weiße Schrift, Kontrast <output></output></small></li>
+      <li style="--from:6;--to:7"><h2>Ein Hauch Weiß</h2><p>Zehn Prozent, damit sich die Scheibe von der Seite abhebt. Das kostet etwas Kontrast, und die Kurve hat dafür Platz gelassen.</p><small data-step="white" hidden>Weiße Schrift, Kontrast <output></output></small></li>
+      <li style="--from:7;--to:8"><h2>Licht an der Kante</h2><p>Eine Haarlinie, ein Schimmer innen, ein Schatten außen. Daran erkennt das Auge Glas.</p><small data-step="white" hidden>Weiße Schrift, Kontrast <output></output></small></li>
+      <li style="--from:8;--to:9.1"><h2>Die Schrift</h2><p>Sie liegt obenauf, und nichts darunter deckt deine Seite zu. Das ist hier die Regel, und sie wird vor jedem Release gemessen.</p><small data-step="white" hidden>Weiße Schrift, Kontrast <output></output></small></li>
+      <li style="--from:9.1;--to:99"><h2>Und wieder ganz</h2><p>Eine Klasse. Die anderen 45 Bausteine sind genauso gebaut.</p></li>
+      </ol>
+      <div class="recipes" aria-hidden="true">
+        <pre class="code glass-split__pane recipe--css"><code><b>.glass-card</b> {
+<span style="--i:1">  <em>backdrop-filter</em>: blur(<u>24px</u>)</span><span style="--i:2">    contrast(<u>.32</u>) brightness(<u>.55</u>) saturate(<u>4.4</u>);</span><span style="--i:3">  <em>background</em>: rgb(<u>255 255 255 / .1</u>);</span><span style="--i:4">  <em>border</em>: <u>1.5px</u> solid rgb(<u>255 255 255 / .3</u>);
+  <em>box-shadow</em>: inset <u>0 0 22px #ffffff1a</u>, …;</span><span style="--i:5">  <em>color</em>: rgb(<u>255 255 255 / .92</u>);</span>}</code></pre>
+        <pre class="code glass-split__pane recipe--html"><code><b>&lt;div</b> <em>class</em>=<u>&quot;glass-card&quot;</u><b>&gt;</b>
+  …
+<b>&lt;/div</b><b>&gt;</b></code></pre>
       </div>
     </div>
-
-    <!-- File List -->
-    <div class="file-list">
-      <div class="file-list__title">Projektdateien</div>
-
-      <div class="file-item">
-        <div class="file-item__icon file-item__icon--css">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <div>
-          <div class="file-item__name">glasskit.css</div>
-          <div class="file-item__desc">Kern-Library mit allen Komponenten & Tokens</div>
-        </div>
-        <span class="file-item__size">486 KB &middot; 106 KB gzip</span>
+    <div class="stack" data-theme="dark" aria-hidden="true" inert><div class="tilt">
+      <i class="sheet slab plate" style="--n:5"></i><i class="sheet slab plate" style="--n:4"></i><i class="sheet slab plate" style="--n:3"></i><i class="sheet slab plate" style="--n:2"></i><i class="sheet slab plate" style="--n:1"></i>
+      <div class="layer sheet slab" style="--i:0"></div>
+      <div class="layer sheet cut" style="--i:1"><i></i></div>
+      <div class="layer sheet cut cut--dim" style="--i:2"><i></i></div>
+      <div class="layer sheet white" style="--i:3"></div>
+      <div class="layer sheet edge" style="--i:4"></div>
+      <div class="layer sheet face" style="--i:5">
+        <div><b>Seehütte Abendrot</b><p>Ein Zimmer, ein Steg, kein Netz</p></div>
+        <div><span>84 €</span><button class="glass-btn glass-btn--primary glass-btn--auto" type="button" tabindex="-1">Ansehen</button></div>
       </div>
-
-      <div class="file-item">
-        <div class="file-item__icon file-item__icon--css">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <div>
-          <div class="file-item__name">glasskit.min.css</div>
-          <div class="file-item__desc">Produktions-Build (minimiert)</div>
-        </div>
-        <span class="file-item__size">281 KB &middot; 39 KB gzip</span>
+      <i class="thread" style="--across:-1;--along:-1"></i><i class="thread" style="--across:1;--along:1"></i><i class="thread" style="--across:-1;--along:1"></i>
+      <span class="layer tag tag--slab" style="--i:0">deine Seite</span><span class="layer tag" style="--i:1">blur()</span><span class="layer tag" style="--i:2">contrast() …</span><span class="layer tag" style="--i:3">background</span><span class="layer tag" style="--i:4">border</span><span class="layer tag" style="--i:5">color</span>
+      <div class="sheet face whole glass-card">
+        <div><b>Seehütte Abendrot</b><p>Ein Zimmer, ein Steg, kein Netz</p></div>
+        <div><span>84 €</span><button class="glass-btn glass-btn--primary glass-btn--auto" type="button" tabindex="-1">Ansehen</button></div>
       </div>
-
-      <a href="docs.html" style="text-decoration:none; color:inherit;">
-        <div class="file-item">
-          <div class="file-item__icon file-item__icon--html">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <div>
-            <div class="file-item__name">docs.html</div>
-            <div class="file-item__desc">Vollständige Dokumentation & Cheat-Sheet</div>
-          </div>
-          <span class="file-item__size">640 KB</span>
-        </div>
-      </a>
-
-      <a href="showcase.html" style="text-decoration:none; color:inherit;">
-        <div class="file-item">
-          <div class="file-item__icon file-item__icon--html">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <div>
-            <div class="file-item__name">showcase.html</div>
-            <div class="file-item__desc">Interaktiver Showcase aller Komponenten</div>
-          </div>
-          <span class="file-item__size">121 KB</span>
-        </div>
-      </a>
-
-      <div class="file-item">
-        <div class="file-item__icon file-item__icon--css">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <div>
-          <div class="file-item__name">theme-override.css</div>
-          <div class="file-item__desc">Template für eigene Themes & Markenfarben</div>
-        </div>
-        <span class="file-item__size">14 KB</span>
-      </div>
-
-      <div class="file-item">
-        <div class="file-item__icon file-item__icon--html">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <div>
-          <div class="file-item__name">SKILL.md</div>
-          <div class="file-item__desc">KI-optimierte Komponenten-Referenz für LLMs & Copilots</div>
-        </div>
-        <span class="file-item__size">299 KB</span>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Phone Frame -->
-  <div class="hero__phone">
-    <div class="phone-wrapper">
-      <div class="phone-frame">
-        <iframe src="showcase.html" title="GlassKit Showcase"></iframe>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<!-- ============================================================
-     FAMILY
-     ============================================================ -->
-<section class="family">
-  <h2 class="family__title">Die GlassKit-Familie</h2>
-  <p class="family__subtitle">Drei Schichten, eine Designsprache.</p>
-  <div class="family__grid">
-    <div class="family-card family-card--current">
-      <div class="family-card__layer">CSS-Fundament &middot; Du bist hier</div>
-      <div class="family-card__name">🧊 GlassKit</div>
-      <div class="family-card__desc">Die Designsprache: 46 Pure-CSS-Glassmorphism-Komponenten, Design Tokens, Dark & Light – ohne Abhängigkeiten.</div>
-    </div>
-    <a href="https://glasskit-elements.jungherz.com" target="_blank" rel="noopener" class="family-card">
-      <div class="family-card__layer">App-Schicht</div>
-      <div class="family-card__name">GlassKit Elements</div>
-      <div class="family-card__desc">Vanilla Web Components mit Shadow DOM und nativer Formular-Integration – GlassKit für App-UIs.</div>
-      <div class="family-card__link">glasskit-elements.jungherz.com &rarr;</div>
-    </a>
-    <a href="https://glasskit-web.jungherz.com" target="_blank" rel="noopener" class="family-card">
-      <div class="family-card__layer">Website-Schicht</div>
-      <div class="family-card__name">GlassKit Web</div>
-      <div class="family-card__desc">Das Astro-Template für komplette Websites – Sections, i18n, SEO und Tests auf dem GlassKit-Fundament.</div>
-      <div class="family-card__link">glasskit-web.jungherz.com &rarr;</div>
-    </a>
+    </div></div>
+    <nav class="stops" aria-label="Schichten"><div class="float"><a href="#layer-0" style="--from:-9;--to:1" aria-label="Die Karte"></a><a href="#layer-1" style="--from:1;--to:3" aria-label="Zerlegt"></a><a href="#layer-2" style="--from:3;--to:4" aria-label="Deine Seite"></a><a href="#layer-3" style="--from:4;--to:5" aria-label="Unschärfe"></a><a href="#layer-4" style="--from:5;--to:6" aria-label="Die Kurve"></a><a href="#layer-5" style="--from:6;--to:7" aria-label="Ein Hauch Weiß"></a><a href="#layer-6" style="--from:7;--to:8" aria-label="Licht an der Kante"></a><a href="#layer-7" style="--from:8;--to:9" aria-label="Die Schrift"></a><a href="#layer-8" style="--from:9;--to:99" aria-label="Wieder ganz"></a></div></nav>
   </div>
 </section>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
-<footer class="footer">
-  <div class="footer__text">
-    Gebaut von <a href="https://www.jungherz.com" target="_blank" rel="noopener">Jungherz</a> mit 🧊 und viel ❤️ zum Detail.
+<section class="big" id="lab-section">
+  <header><h2>Mach das Glas kaputt</h2><p class="lead">Drei Regeln gelten hier: Die Schrift ist lesbar, die Seite scheint durch, die Scheibe hebt sich ab. Dreh an den vier Reglern und schieb die Scheibe herum. Eine der drei gibt schneller nach, als du denkst.</p></header>
+  <div class="lab glass-split__pane shine">
+    <div class="lab__view" id="lab-view">
+      <canvas id="lab-page" aria-hidden="true"></canvas>
+      <div class="lab__pane" id="lab-pane" tabindex="0" role="group" aria-label="Scheibe, mit den Pfeiltasten zu verschieben"><b>Kannst du das lesen?</b><span>Fass mich an und schieb mich über die Seite.</span></div>
+      <div class="lab__grounds" role="group" aria-label="Was darunter liegt">
+        <button type="button" data-ground="hills-day" aria-pressed="true" aria-label="Abendhimmel" title="Abendhimmel"></button>
+        <button type="button" data-ground="hills-night" aria-pressed="false" aria-label="Mondlicht" title="Mondlicht"></button>
+        <button type="button" data-ground="forest-day" aria-pressed="false" aria-label="Wald" title="Wald"></button>
+        <button type="button" data-ground="room-day" aria-pressed="false" aria-label="Zimmer" title="Zimmer"></button>
+        <button type="button" data-ground="paper" aria-pressed="false" aria-label="Weißes Papier" title="Weißes Papier"></button>
+        <button type="button" data-ground="code" aria-pressed="false" aria-label="Quelltext" title="Quelltext"></button>
+      </div>
+    </div>
+    <div class="lab__desk">
+      <p class="verdict" aria-live="polite"><b id="verdict"></b><span id="verdict-text"></span></p>
+      <div class="rules">
+        <div class="rule" id="rule-reads"><span>Die Schrift ist lesbar</span><b></b><i></i></div>
+        <div class="rule" id="rule-shows"><span>Die Seite scheint durch</span><b></b><i></i></div>
+        <div class="rule" id="rule-stands"><span>Die Scheibe hebt sich ab</span><b></b><i></i></div>
+      </div>
+      <div class="dials">
+        <label><span>Unschärfe<output id="dial-blur"></output></span><input class="glass-range" type="range" data-dial="blur" min="0" max="48" value="0"></label>
+        <label><span>Kurve<output id="dial-curve"></output></span><input class="glass-range" type="range" data-dial="curve" min="0" max="140" value="0"></label>
+        <label><span>Weiß<output id="dial-white"></output></span><input class="glass-range" type="range" data-dial="white" min="0" max="100" value="0"></label>
+        <label><span>Kante<output id="dial-edge"></output></span><input class="glass-range" type="range" data-dial="edge" min="0" max="100" value="0"></label>
+      </div>
+      <div class="lab__foot"><code id="lab-css"></code><button class="glass-btn glass-btn--secondary glass-btn--sm glass-btn--auto" type="button" id="lab-reset">Reparieren</button></div>
+    </div>
   </div>
-  <div class="footer__links">
-    <a href="docs.html">Dokumentation</a>
-    <a href="showcase.html">Showcase</a>
-    <a href="https://github.com/JUNGHERZ/GlassKit" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://glasskit-elements.jungherz.com" target="_blank" rel="noopener">GlassKit Elements</a>
-    <a href="https://glasskit-web.jungherz.com" target="_blank" rel="noopener">GlassKit Web</a>
+</section>
+
+<section class="big" id="components">
+  <header><h2>46 Bausteine, 0 Zeilen JavaScript</h2><p class="lead">Schalte, zieh, hake ab, klapp auf. Für nichts davon läuft hier ein Skript. Du zweifelst? Schalt JavaScript ab und lad neu.</p>
+    <div class="dyes"><fieldset aria-label="Akzentfarbe"><input type="radio" name="dye" id="dye-0" style="--dye:#f5a623" aria-label="Orange" checked><input type="radio" name="dye" id="dye-1" style="--dye:#2f7de1" aria-label="Blau"><input type="radio" name="dye" id="dye-2" style="--dye:#8a49ff" aria-label="Violett"><input type="radio" name="dye" id="dye-3" style="--dye:#12976a" aria-label="Grün"><input type="radio" name="dye" id="dye-4" style="--dye:#e0457b" aria-label="Pink"></fieldset><code>--gl-color-primary</code><a href="showcase.html">Alle 46 im Showcase</a></div>
+  </header>
+  <div class="wall">
+  <figure class="glass-card tile" style="--wide:5">
+    <div class="stacked"><div class="glass-list"><button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__leading"><span class="glass-avatar glass-avatar--sm">MI</span></span><span class="glass-list__content"><span class="glass-list__title">Mia</span><span class="glass-list__subtitle">Wo finden wir den Schlüssel?</span></span><span class="glass-list__trailing"><span class="glass-badge glass-badge--primary">neu</span></span></button><button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__leading"><span class="glass-avatar glass-avatar--sm">JO</span></span><span class="glass-list__content"><span class="glass-list__title">Jonas</span><span class="glass-list__subtitle">Der Steg ist glatt, pass auf</span></span><span class="glass-list__trailing">9:12</span></button><button class="glass-list__item glass-list__item--interactive" type="button"><span class="glass-list__leading"><span class="glass-avatar glass-avatar--sm">YU</span></span><span class="glass-list__content"><span class="glass-list__title">Yuki</span><span class="glass-list__subtitle">Wir würden gern eine Nacht länger bleiben</span></span><span class="glass-list__trailing">Mo</span></button></div></div>
+    <figcaption>.glass-list .glass-avatar</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:3">
+    <div class="stacked"><label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Licht am Steg</span></label><label class="glass-toggle"><input class="glass-toggle__input" type="checkbox"><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Sauna vorheizen</span></label><label class="glass-toggle"><input class="glass-toggle__input" type="checkbox" checked><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Läden auf</span></label><label class="glass-toggle"><input class="glass-toggle__input" type="checkbox"><span class="glass-toggle__track"><span class="glass-toggle__thumb"></span></span><span class="glass-toggle__label">Ruhezeit</span></label></div>
+    <figcaption>.glass-toggle</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:4">
+    <div class="stacked"><div class="glass-range-group"><div class="glass-range-header"><label class="glass-label" for="stove">Ofen</label></div><input class="glass-range" id="stove" type="range" min="0" max="100" value="62"></div><div class="stacked" role="radiogroup" aria-label="Ankunft"><label class="glass-radio"><input class="glass-radio__input" type="radio" name="arrival" checked><span class="glass-radio__circle"><span class="glass-radio__dot"></span></span><span class="glass-radio__label">Mit dem Boot</span></label><label class="glass-radio"><input class="glass-radio__input" type="radio" name="arrival"><span class="glass-radio__circle"><span class="glass-radio__dot"></span></span><span class="glass-radio__label">Zu Fuß, zwei Stunden</span></label><label class="glass-radio"><input class="glass-radio__input" type="radio" name="arrival"><span class="glass-radio__circle"><span class="glass-radio__dot"></span></span><span class="glass-radio__label">Gar nicht, zu viel Arbeit</span></label></div></div>
+    <figcaption>.glass-range .glass-radio</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:7">
+    <div class="stacked"><ol class="glass-steps"><li class="glass-steps__item glass-steps__item--done"><span class="glass-steps__num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="glass-steps__label">Tage</span></li><li class="glass-steps__line" aria-hidden="true"></li><li class="glass-steps__item glass-steps__item--done"><span class="glass-steps__num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="glass-steps__label">Gäste</span></li><li class="glass-steps__line" aria-hidden="true"></li><li class="glass-steps__item glass-steps__item--current" aria-current="step"><span class="glass-steps__num">3</span><span class="glass-steps__label">Extras</span></li><li class="glass-steps__line" aria-hidden="true"></li><li class="glass-steps__item"><span class="glass-steps__num">4</span><span class="glass-steps__label">Fertig</span></li></ol><div class="glass-progress"><div class="glass-progress__header"><span class="glass-progress__label">Akku der Hütte</span><span class="glass-progress__value">72 %</span></div><div class="glass-progress__track"><div class="glass-progress__fill" style="width:72%"></div></div></div><div class="glass-progress glass-progress--success"><div class="glass-progress__header"><span class="glass-progress__label">Wassertank</span><span class="glass-progress__value">91 %</span></div><div class="glass-progress__track"><div class="glass-progress__fill" style="width:91%"></div></div></div></div>
+    <figcaption>.glass-steps .glass-progress</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:5">
+    <div class="stacked"><div class="row"><button class="glass-btn glass-btn--primary glass-btn--auto" type="button">Buchen</button><button class="glass-btn glass-btn--secondary glass-btn--auto" type="button">Erst fragen</button><button class="glass-btn glass-btn--tertiary glass-btn--auto hut-button" type="button" popovertarget="hut-menu" aria-haspopup="true">Mehr …</button></div><div class="row"><span class="glass-badge glass-badge--success">Frei</span><span class="glass-badge glass-badge--warning">Angefragt</span><span class="glass-badge glass-badge--error">Belegt</span><span class="glass-badge">Kein Netz</span></div>
+      <div class="glass-menu hut-menu" id="hut-menu" popover><button class="glass-menu__item" type="button" popovertarget="hut-menu" popovertargetaction="hide"><span class="glass-menu__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span class="glass-menu__label">Auf der Karte zeigen</span></button><button class="glass-menu__item" type="button" popovertarget="hut-menu" popovertargetaction="hide"><span class="glass-menu__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 4l4 3.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span><span class="glass-menu__label">An Freunde schicken</span></button><div class="glass-menu__separator" role="separator"></div><button class="glass-menu__item glass-menu__item--destructive" type="button" popovertarget="hut-menu" popovertargetaction="hide"><span class="glass-menu__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></span><span class="glass-menu__label">Lieber nicht</span></button></div></div>
+    <figcaption>.glass-btn .glass-badge .glass-menu</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:4">
+    <div class="stacked"><div class="glass-figure-line"><span class="glass-figure-line__value">212</span><span class="glass-figure-line__label">Nächte in diesem Jahr</span></div><div class="glass-columns hut-columns" role="img" aria-label="Nächte je Monat, die meisten im September"><span class="glass-columns__col" style="height:38%"></span><span class="glass-columns__col" style="height:44%"></span><span class="glass-columns__col" style="height:41%"></span><span class="glass-columns__col" style="height:57%"></span><span class="glass-columns__col" style="height:63%"></span><span class="glass-columns__col" style="height:72%"></span><span class="glass-columns__col" style="height:88%"></span><span class="glass-columns__col" style="height:96%"></span><span class="glass-columns__col glass-columns__col--current" style="height:100%"></span><span class="glass-columns__col" style="height:84%"></span><span class="glass-columns__col" style="height:61%"></span><span class="glass-columns__col" style="height:47%"></span></div></div>
+    <figcaption>.glass-columns</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:5">
+    <div class="stacked"><div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>Wann</th><th>Wer</th><th class="glass-table__num">Preis</th></tr></thead><tbody><tr><td>Fr 16. Okt</td><td>Mia</td><td class="glass-table__num">168 €</td></tr><tr><td>Mo 19. Okt</td><td>Jonas</td><td class="glass-table__num">84 €</td></tr><tr><td>Sa 24. Okt</td><td>Yuki</td><td class="glass-table__num">252 €</td></tr></tbody></table></div></div>
+    <figcaption>.glass-table</figcaption>
+  </figure>
+  <figure class="glass-card tile" style="--wide:3">
+    <div class="stacked"><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Brennholz</span></label><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox" checked><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Kaffee, reichlich</span></label><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Taschenlampe</span></label><label class="glass-checkbox"><input class="glass-checkbox__input" type="checkbox"><span class="glass-checkbox__box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span class="glass-checkbox__label">Laptop</span></label></div>
+    <figcaption>.glass-checkbox</figcaption>
+  </figure>
   </div>
-</footer>
+</section>
 
-<script>
-  function toggleTheme() {
-    const html = document.documentElement;
-    const current = html.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
+<main class="wrap">
+  <section class="part">
+    <div class="facts">
+      <div><b>46</b>Bausteine, vom Knopf bis zum Monatskalender</div>
+      <div><b>41 KB</b>gepackt, eine Datei für alles</div>
+      <div><b>0</b>JavaScript, Abhängigkeiten, Bauschritte</div>
+      <div><b>4,5 : 1</b>Kontrast oder mehr, gemessen vor jedem Release</div>
+    </div>
+  </section>
 
-    // Sync iframe theme
-    const iframe = document.querySelector('.phone-frame iframe');
-    if (iframe && iframe.contentDocument) {
-      iframe.contentDocument.documentElement.setAttribute('data-theme', next);
-    }
-  }
+  <section class="part two">
+    <header><h2>Eine Zeile, dann läuft es</h2><p class="lead">Vom CDN oder aus npm. Die Klassen kommen an normales HTML, in jeder Seite und neben jedem Framework.</p><div><button type="button" class="install" data-copy="npm i @jungherz-de/glasskit" aria-label="Befehl kopieren: npm i @jungherz-de/glasskit"><i>$</i><span>npm i @jungherz-de/glasskit</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></svg></button></div></header>
+    <pre class="code glass-split__pane"><code><b>&lt;link</b> <em>rel</em>=<u>&quot;stylesheet&quot;</u> <em>href</em>=<u>&quot;https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.52/glasskit.min.css&quot;</u><b>&gt;</b>
 
-  // Sync theme on iframe load
-  document.querySelector('.phone-frame iframe').addEventListener('load', function() {
-    const theme = document.documentElement.getAttribute('data-theme');
-    if (this.contentDocument) {
-      this.contentDocument.documentElement.setAttribute('data-theme', theme);
-    }
-  });
-</script>
+<b>&lt;body</b> <em>class</em>=<u>&quot;glass-bg&quot;</u> <em>data-theme</em>=<u>&quot;dark&quot;</u><b>&gt;</b>
+  <b>&lt;div</b> <em>class</em>=<u>&quot;glass-card&quot;</u><b>&gt;</b>
+    <b>&lt;h1</b> <em>class</em>=<u>&quot;glass-title&quot;</u><b>&gt;</b>Hallo Glas<b>&lt;/h1</b><b>&gt;</b>
+    <b>&lt;button</b> <em>class</em>=<u>&quot;glass-btn glass-btn--primary&quot;</u><b>&gt;</b>Los<b>&lt;/button</b><b>&gt;</b>
+  <b>&lt;/div</b><b>&gt;</b>
+<b>&lt;/body</b><b>&gt;</b></code></pre>
+  </section>
 
+  <section class="part two">
+    <header><h2>Seiten, die ineinanderfließen</h2><p class="lead">Zwei Zeilen, und jeder Link deiner Website gleitet, von Seite zu Seite und ohne Skript. Eine App bekommt mehr: Zeilen, die in das hineinwachsen, was sie öffnen, Seitenleisten, die sich falten, je eine Zeile Code mit <code>transition()</code> aus GlassKit Elements.</p><p><a href="docs.html#views">Ansichten in der Doku</a></p></header>
+    <pre class="code glass-split__pane"><code><i>&lt;!-- Im Kopf jeder Seite --&gt;</i>
+<b>&lt;style</b><b>&gt;</b>@view-transition { navigation: auto; }<b>&lt;/style</b><b>&gt;</b>
+
+<i>&lt;!-- Um das, was wechselt --&gt;</i>
+<b>&lt;main</b> <em>class</em>=<u>&quot;glass-bg glass-view&quot;</u><b>&gt;</b>…<b>&lt;/main</b><b>&gt;</b></code></pre>
+  </section>
+
+  <section class="part two">
+    <header><h2>Deine Farben, deine Ecken</h2><p class="lead">Alles hängt an Tokens: Überschreib einen, und alle Bausteine ziehen mit. Hell und dunkel, eng und luftig sind je ein Attribut.</p><p><a href="docs.html#tokens">Alle Tokens in der Doku</a></p></header>
+    <pre class="code glass-split__pane"><code>:root {
+  <i>/* der ganze Baukasten zieht mit */</i>
+  <em>--gl-color-primary</em>: #8a49ff;
+  <em>--gl-radius-card</em>: 14px;
+  <em>--gl-blur</em>: 32px;
+}
+
+<b>&lt;html</b> <em>data-theme</em>=<u>&quot;light&quot;</u> <em>data-density</em>=<u>&quot;compact&quot;</u><b>&gt;</b></code></pre>
+  </section>
+
+  <section class="part">
+    <header><h2>Drei Schichten, eine Gestaltung</h2></header>
+    <div class="family">
+      <div class="glass-split__pane"><small>Du bist hier</small><h3>GlassKit</h3><p>46 Bausteine als Klassen, Farben und Maße als Tokens.</p></div>
+      <a class="glass-split__pane" href="https://glasskit-elements.jungherz.com/de/"><small>Für Anwendungen</small><h3>GlassKit Elements</h3><p>58 Web Components mit Tastatur, Vorlesen und Formularen.</p></a>
+      <a class="glass-split__pane" href="https://glasskit-web.jungherz.com"><small>Für Websites</small><h3>GlassKit Web</h3><p>Die Astro-Vorlage für ganze Seiten.</p></a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Gebaut von der <a href="https://www.jungherz.com" target="_blank" rel="noopener">Jungherz GmbH</a>, MIT-Lizenz. Die Fotos sind mit KI erzeugt.</span>
+    <nav aria-label="Mehr"><a href="docs.html">Doku</a><a href="showcase.html">Showcase</a><a href="https://github.com/JUNGHERZ/GlassKit/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md für KI-Assistenten</a><a href="https://github.com/JUNGHERZ/GlassKit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Änderungen</a><a href="https://github.com/JUNGHERZ/GlassKit" target="_blank" rel="noopener">GitHub</a><a href="https://glasskit-elements.jungherz.com">GlassKit Elements</a></nav>
+  </footer>
+</main>
 </body>
 </html>

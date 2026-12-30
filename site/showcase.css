@@ -1,0 +1,51 @@
+/* The showcase of GlassKit and GlassKit Elements: every component once, in
+   the colours the kit comes with, which is why site.css is not in here. One
+   column on a phone, on a desk as many as fit. The same file lies in both
+   repositories; keep the two alike. */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #ece8e1; }
+html[data-theme="dark"] { background: #2a2521; }
+body { margin: 0; min-height: 100vh; font-family: var(--gl-font-family); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url(photos/wall-day.webp) center / cover no-repeat; }
+[data-theme="dark"] body::before { background-image: url(photos/wall-night.webp); }
+
+.show-bar { display: flex; align-items: center; gap: 2px; width: min(1320px, 100% - 48px); margin: 18px auto 0; font-size: 15px; font-weight: 560; }
+.show-bar a { padding: 9px 12px; border-radius: 12px; color: #1d2630; text-decoration: none; }
+[data-theme="dark"] .show-bar a { color: #fff; }
+.show-bar a:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.show-bar a:focus-visible { outline: 2px solid var(--gl-focus-ring, currentColor); outline-offset: -2px; }
+.show-bar a:first-child { display: flex; align-items: center; gap: 10px; margin-inline: 0 auto; padding-inline-start: 4px; font-size: 16.5px; font-weight: 700; }
+.show-bar svg { width: 28px; height: 28px; }
+
+.preview-frame { width: min(1320px, 100% - 48px); margin: 18px auto 48px; border-radius: 36px; overflow: clip; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 50px 110px -50px rgba(30, 20, 10, .55); }
+.preview-frame .glass-bg { min-height: 100vh; }
+.screen-content { padding: 44px 44px 130px; }
+.demo-nav-area { padding: 44px 44px 0; }
+.demo-section { padding: 16px 44px 130px; }
+/* Three columns on a desk, the six parts in pairs on a tablet. They stand in
+   the page as they are: in the columns of CSS Safari paints no glass. */
+.screen-content, .demo-section { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 32px 40px; }
+.show-part + .show-part { margin-top: 32px; }
+.section-label, .demo-section h2, .demo-nav-area h2 {
+  margin: 32px 0 12px; padding-left: 2px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gl-color-text-muted);
+}
+:is(.section-label, .demo-section h2, .demo-nav-area h2):first-child { margin-top: 0; }
+
+@media (max-width: 1080px) {
+  .screen-content, .demo-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .show-col { display: contents; }
+  .show-part + .show-part { margin-top: 0; }
+}
+
+@media (max-width: 760px) {
+  .show-bar { width: calc(100% - 24px); margin-block: 8px; }
+  /* No clipping here: it makes one layer of the long column, and parts of it stay unpainted. */
+  .preview-frame { width: 100%; margin: 0; border-radius: 0; overflow: visible; box-shadow: none; }
+  .screen-content, .demo-section { display: block; }
+  .show-col { display: block; }
+  .show-part ~ .show-part, .show-col + .show-col { margin-top: 32px; }
+  .screen-content { padding: 32px 20px 110px; }
+  .demo-nav-area { padding: 32px 20px 0; }
+  .demo-section { padding: 16px 20px 110px; }
+}

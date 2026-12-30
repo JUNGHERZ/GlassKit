@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.51.0
+   Jungherz GmbH – v1.52.0
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -557,6 +557,13 @@
   --gl-transition:           all 0.25s ease;
   --gl-transition-fast:      all 0.15s ease;
   --gl-transition-modal:     all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Between two views of a page (since 1.52.0, section 35i). */
+  --gl-view-duration:        300ms;
+  --gl-view-easing:          cubic-bezier(0.22, 0.8, 0.24, 1);
+  --gl-view-open-duration:   420ms;
+  --gl-view-close-duration:  360ms;
+  --gl-view-fade-duration:   380ms;
+  --gl-view-card-easing:     cubic-bezier(0.32, 0.72, 0, 1);
 
   /* ---- Tab-Bar ---- */
   --gl-tab-bar-height:       82px;
@@ -3032,8 +3039,8 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
    env(safe-area-inset-top) added when the page uses viewport-fit=cover.
    Unset, it keeps 8px below a safe area that reaches further down (since
    1.51.0), the 62px beside an iPhone's island.
-   The toast stays at the top also with an action: one place for every
-   toast, so a confirmation that briefly replaces a standing offer does not
+   The toast stays at the top also with an action, unless a page moves all of
+   them to the bottom (--bottom, below): one place for every toast, so a confirmation that briefly replaces a standing offer does not
    jump, and it covers neither the tab bar nor a form's last button. */
 .glass-toast {
   position: fixed; top: var(--gl-toast-top, max(var(--gl-space-4xl), env(safe-area-inset-top, 0px) + var(--gl-space-xs))); left: 50%;
@@ -3063,6 +3070,12 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
    sheet opened since, which a z-index cannot reach. These rules undo the
    popover's own box; place and look stay the toast's. */
 .glass-toast[popover] { right: auto; bottom: auto; margin: 0; overflow: visible; color: inherit; }
+/* At the bottom (since 1.52.0), where a page has its tools at the top: a toast
+   with an action lay on them. It comes up from there. --gl-toast-bottom is the
+   distance, above a tab bar of the page for instance; unset, 24px, or 8px
+   above a safe area that reaches further up. */
+.glass-toast.glass-toast--bottom { top: auto; bottom: var(--gl-toast-bottom, max(var(--gl-space-xl), env(safe-area-inset-bottom, 0px) + var(--gl-space-xs))); }
+.glass-toast--bottom:not(.is-visible) { transform: translateX(-50%) translateY(20px); }
 
 .glass-toast__icon {
   width: 22px; height: 22px; flex-shrink: 0;
@@ -4545,12 +4558,21 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-menu[popover] {
   inset: auto; margin: 0;
   opacity: 0; transform: scale(0.97);
+  transform-origin: var(--gl-float-origin, 50% 50%);
   transition-property: opacity, transform, overlay, display;
   transition-duration: .14s;
   transition-behavior: allow-discrete;
 }
 .glass-menu[popover]:popover-open { opacity: 1; transform: none; animation: glass-menu-in .14s ease; }
 @keyframes glass-menu-in { from { opacity: 0; transform: scale(0.97); } }
+/* A context menu (since 1.52.0): --context opens at a point, under the
+   pointer or beside the row a finger rests on, and grows from there. The
+   script that places it says from where, --gl-float-origin, as
+   transform-origin takes it; a menu at its button grows from the button. */
+.glass-menu--context[popover] { transform: scale(0.86); transition-duration: .16s; }
+.glass-menu--context[popover]:popover-open { transform: none; animation: glass-menu-grow .32s cubic-bezier(0.2, 1.22, 0.36, 1); }
+.glass-menu--context[popover]:not(:popover-open) { pointer-events: none; }
+@keyframes glass-menu-grow { from { opacity: 0; transform: scale(0.55); } 45% { opacity: 1; } }
 /* Columns (since 1.42.0): --columns lays the items out in
    --gl-menu-columns (2) columns, the items of each group in their own and
    the group's label above them all, and the panel grows to
@@ -4819,7 +4841,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 
 .glass-list__item--interactive {
   cursor: pointer;
-  transition: background .15s ease;
+  transition: background .15s ease, scale .3s cubic-bezier(0.3, 1.5, 0.5, 1), opacity .24s ease;
 }
 /* The colour alone: a tile and a card on other glass keep their shade. */
 .glass-list__item--interactive:hover,
@@ -4947,6 +4969,10 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   border-radius: var(--gl-radius-xs);
   overflow: hidden;
 }
+/* An avatar is round and has a shadow, which the box cut off square (since
+   1.52.0). Slotted, no rule sees it from here: <glk-list-item> says so with
+   --avatar. */
+.glass-list__leading--lg:is(.glass-list__leading--avatar, :has(> .glass-avatar)) { overflow: visible; }
 .glass-list__leading--lg svg,
 .glass-list__leading--lg ::slotted(svg) {
   width: 32px;
@@ -5561,6 +5587,23 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
   .glass-swipe > .glass-list__item--card.glass-list__item--interactive:hover:not(:active, :focus-visible) { background-color: color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent); }
   .glass-swipe > .glass-list__item--interactive:hover:not(:active, :focus-visible, .is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before { background: none; }
 }
+/* A row with a menu under it (since 1.52.0, GlassKit Elements #135). Under a
+   finger that rests on it the row gives way, .is-pressed, and whoever lets go
+   early or scrolls sees it spring back. Held long enough it comes up again and
+   lies on top as long as its menu is open, .is-lifted, on the ground of a
+   chosen row, and the other rows of the list step back, .is-behind. The long
+   press and the menu are the page's; GlassKit Elements brings both. */
+.glass-swipe__row:not(.glass-list__item) { transition: scale .3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+:is(.glass-list__item, .glass-swipe__row).is-pressed { scale: 0.962; transition: scale .36s cubic-bezier(0.25, 0.6, 0.35, 1); }
+:is(.glass-list__item, .glass-swipe__row).is-lifted { position: relative; z-index: 2; animation: glass-row-lift .36s cubic-bezier(0.25, 0.8, 0.35, 1); }
+.glass-list__item.is-lifted:not(.glass-list__item--card, .glass-list__item--tile, .is-selected) {
+  color: var(--gl-list-item-selected-color, var(--gl-color-text-heading));
+  background: var(--gl-list-item-selected-bg, var(--gl-selected-bg, var(--gl-surface-4)));
+  border-radius: var(--gl-list-item-selected-radius, var(--gl-radius-sm));
+  box-shadow: var(--gl-list-item-selected-shadow, var(--gl-selected-shadow, var(--gl-inset-strong), var(--gl-shadow-btn)));
+}
+.glass-list__item.is-behind { opacity: 0.36; transition: opacity .24s ease; }
+@keyframes glass-row-lift { from { scale: 0.962; } 52% { scale: 1.02; } }
 .glass-swipe__action {
   /* What the field takes while its own tokens are unset, in a list the place
      of the pill, below. Here and not on the place: a custom property on each
@@ -5661,6 +5704,7 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-swipe__action, .glass-swipe__action::before, .glass-swipe__icon, .glass-swipe__label { transition: none; }
+  :is(.glass-list__item, .glass-swipe__row):is(.is-pressed, .is-lifted, .is-behind) { scale: none; animation: none; transition: none; }
 }
 
 
@@ -8567,6 +8611,196 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-chip-field, .glass-chip--link, .glass-chip__remove, .glass-chip-field__more { transition: none; }
+}
+
+
+/* ============================================================
+   35i. VIEWS
+   ============================================================ */
+/* What happens between two views of a page (since 1.52.0, GlassKit Elements
+   #135): another area of an app rises a little, a detail comes from the side
+   and leaves to the side, a tapped row grows into what it opens and folds
+   back into its place, a sidebar folds to its icons and the content moves up
+   beside it. The browser's View Transitions take a picture of the old view
+   and one of the new, and these rules move the two. The pictures hang on the
+   document, where no shadow root reaches them: so the look lies here, and
+   GlassKit Elements' transition() says when. It writes what happens on
+   <html>, data-glass-view="rise", "forward", "back", "open", "close",
+   "resize" or "fade", and names what takes part: glass-view, the area that
+   changes; glass-view-card, the row that grows or folds; glass-view-<name>, what
+   travels along in it, an avatar or a title; glass-view-part-1 and so on, the
+   parts of a layout.
+
+   An app whose framework starts its transitions itself needs no script for
+   it: .glass-view on the box that changes, one of them at a time. It rises;
+   with the router of Hybrids, which writes router-transition on <html>, it
+   comes forward and goes back.
+
+   Only what moves becomes a picture. By default the browser takes one of the
+   whole page as well, and as long as something moves no click arrives
+   anywhere. That one is left out: what lies outside the area stands still,
+   takes clicks, and its glass sees the page. For the same reason the area
+   has its name only while something moves: an element that keeps one cuts the
+   glass inside it off from the page.
+
+   Glass sees only what is in the picture with it. Without the page under it
+   a pane was clear for that third of a second: lighter with the first frame,
+   and back with a jump after the last. So the area wears the page's ground
+   for its picture, and the glass is glass from the first moment to the last.
+   transition() reads it off .glass-bg around the area, and off whatever
+   carries the class glass-ground: a photo in a layer of its own behind the
+   page.
+
+   One change is the page's as a whole, another theme ("fade"): there its own
+   picture takes part, and nothing else.
+
+   Without View Transitions the views change at once, and so they do under
+   prefers-reduced-motion. */
+:root:is([data-glass-view]:not([data-glass-view="fade"]), :active-view-transition:not([data-glass-view]):has(.glass-view)) { view-transition-name: none; }
+:root:is([data-glass-view], :active-view-transition:has(.glass-view))::view-transition { pointer-events: none; }
+:root:active-view-transition:not([data-glass-view]) .glass-view { view-transition-name: glass-view; }
+:root[data-glass-view] [data-glass-view-ground="on"] { background: var(--gl-view-ground-paint) !important; }
+/* The page's ground is larger than what wears it, and lies where it lies on
+   the page. Under an element that is glass itself it lies as it shows through
+   that glass, with the element's own white and light over it once more. */
+:root[data-glass-view] :is([data-glass-view-ground="under"], [data-glass-view-ground="glass"])::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: var(--gl-view-ground-place); margin: 0;
+  width: var(--gl-view-ground-width); height: var(--gl-view-ground-height); max-width: none; max-height: none;
+  clip-path: var(--gl-view-ground-clip);
+  background: var(--gl-view-ground-paint); filter: var(--gl-view-ground-glass);
+}
+:root[data-glass-view] [data-glass-view-ground="glass"]::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0; margin: 0; width: auto; height: auto;
+  border-radius: inherit; overflow: clip;
+  background: inherit; box-shadow: inherit;
+}
+:root:is([data-glass-view], :active-view-transition:has(.glass-view))::view-transition-group(*) { animation-duration: var(--gl-view-duration); animation-timing-function: var(--gl-view-easing); }
+
+/* Another area of the app: what was there goes, what comes rises a little. */
+::view-transition-old(glass-view) { animation: glass-view-out 180ms ease-out both; mix-blend-mode: normal; }
+::view-transition-new(glass-view) { animation: glass-view-rise var(--gl-view-duration) var(--gl-view-easing) both; mix-blend-mode: normal; }
+@keyframes glass-view-out { to { opacity: 0; } }
+@keyframes glass-view-in { from { opacity: 0; } }
+@keyframes glass-view-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Into something and out again, sideways. */
+:root:is([data-glass-view="forward"], [data-glass-view="back"], [router-transition~="forward"], [router-transition~="backward"])::view-transition-group(glass-view) { overflow: clip; }
+:root:is([data-glass-view="forward"], [router-transition~="forward"]:not([data-glass-view]))::view-transition-old(glass-view) { animation: glass-view-give-way var(--gl-view-duration) var(--gl-view-easing) both; }
+:root:is([data-glass-view="forward"], [router-transition~="forward"]:not([data-glass-view]))::view-transition-new(glass-view) { animation: glass-view-come var(--gl-view-duration) var(--gl-view-easing) both; }
+:root:is([data-glass-view="back"], [router-transition~="backward"]:not([data-glass-view]))::view-transition-old(glass-view) { animation: glass-view-leave 180ms ease-in both; z-index: 1; }
+:root:is([data-glass-view="back"], [router-transition~="backward"]:not([data-glass-view]))::view-transition-new(glass-view) { animation: glass-view-return var(--gl-view-duration) var(--gl-view-easing) both; }
+@keyframes glass-view-come { from { opacity: 0; transform: translateX(min(18%, 90px)); } }
+@keyframes glass-view-give-way { to { opacity: 0; transform: translateX(-28px); } }
+@keyframes glass-view-leave { to { opacity: 0; transform: translateX(min(14%, 70px)); } }
+@keyframes glass-view-return { from { opacity: 0; transform: translateX(-28px); } }
+
+/* Several areas at once, a list and what is read beside it. A name is for one
+   alone, so the first is glass-view and the others are found by the class
+   they share. A browser that does not know it, Safari before 18.2, blends
+   them. */
+::view-transition-old(.glass-view) { animation: glass-view-out 180ms ease-out both; mix-blend-mode: normal; }
+::view-transition-new(.glass-view) { animation: glass-view-rise var(--gl-view-duration) var(--gl-view-easing) both; mix-blend-mode: normal; }
+:root:is([data-glass-view="forward"], [data-glass-view="back"])::view-transition-group(.glass-view) { overflow: clip; }
+:root[data-glass-view="forward"]::view-transition-old(.glass-view) { animation: glass-view-give-way var(--gl-view-duration) var(--gl-view-easing) both; }
+:root[data-glass-view="forward"]::view-transition-new(.glass-view) { animation: glass-view-come var(--gl-view-duration) var(--gl-view-easing) both; }
+:root[data-glass-view="back"]::view-transition-old(.glass-view) { animation: glass-view-leave 180ms ease-in both; z-index: 1; }
+:root[data-glass-view="back"]::view-transition-new(.glass-view) { animation: glass-view-return var(--gl-view-duration) var(--gl-view-easing) both; }
+
+/* The tapped row grows into what it opens, and that folds back into the same
+   row; the rest of the list steps back and comes to the front again. The
+   card has a ground of its own as long as the list shows behind it. */
+:root[data-glass-view="open"] { --gl-view-card-time: var(--gl-view-open-duration); }
+:root[data-glass-view="close"] { --gl-view-card-time: var(--gl-view-close-duration); }
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-group(*) { animation-duration: var(--gl-view-card-time); animation-timing-function: var(--gl-view-card-easing); z-index: 2; }
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-group(glass-view) { z-index: 0; }
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-group(glass-view-card) { z-index: 1; }
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-old(*),
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-new(*) { animation-duration: 200ms; animation-timing-function: ease; }
+:root[data-glass-view="open"]::view-transition-image-pair(glass-view-card) { overflow: clip; animation: glass-view-open var(--gl-view-card-time) var(--gl-view-card-easing) both; }
+:root[data-glass-view="close"]::view-transition-image-pair(glass-view-card) { overflow: clip; animation: glass-view-close var(--gl-view-card-time) var(--gl-view-card-easing) both; }
+:root[data-glass-view="open"]::view-transition-old(glass-view-card) { animation: glass-view-out 90ms ease-out both; }
+:root[data-glass-view="open"]::view-transition-new(glass-view-card) { animation: glass-view-in 260ms ease-out 70ms both; }
+:root[data-glass-view="close"]::view-transition-old(glass-view-card) { animation: glass-view-out 170ms ease-out both; }
+:root[data-glass-view="close"]::view-transition-new(glass-view-card) { animation: glass-view-in 170ms ease-out 130ms both; }
+:root[data-glass-view="open"]::view-transition-old(glass-view) { animation: glass-view-step-back 260ms ease-out both; }
+:root[data-glass-view="close"]::view-transition-new(glass-view) { animation: glass-view-step-up var(--gl-view-card-time) var(--gl-view-card-easing) both; }
+/* A view with its ground in the picture covers the list by itself, at once
+   and without a sheet of plain colour in between. */
+:root[data-glass-view-grounded]::view-transition-image-pair(glass-view-card) { --gl-view-card-bg: transparent; }
+:root[data-glass-view="open"][data-glass-view-grounded]::view-transition-new(glass-view-card) { animation: glass-view-in 130ms ease-out both; }
+:root[data-glass-view="close"][data-glass-view-grounded]::view-transition-old(glass-view-card) { animation: glass-view-out 190ms ease-in 110ms both; }
+:root[data-glass-view="close"][data-glass-view-grounded]::view-transition-new(glass-view-card) { animation: glass-view-in 150ms ease-out 190ms both; }
+@keyframes glass-view-open {
+  0% { background-color: var(--gl-view-card-bg, var(--gl-color-bg-light)); border-radius: var(--gl-radius-btn); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16); }
+  45% { background-color: var(--gl-view-card-bg, var(--gl-color-bg-light)); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24); }
+  100% { background-color: transparent; border-radius: 0; box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+}
+@keyframes glass-view-close {
+  0% { background-color: transparent; border-radius: 0; box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+  12% { background-color: var(--gl-view-card-bg, var(--gl-color-bg-light)); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24); }
+  70% { background-color: var(--gl-view-card-bg, var(--gl-color-bg-light)); border-radius: var(--gl-radius-btn); }
+  100% { background-color: transparent; border-radius: var(--gl-radius-btn); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+}
+:root[data-glass-view="open"]::view-transition-group(.glass-view), :root[data-glass-view="close"]::view-transition-group(.glass-view) { z-index: 0; }
+:root[data-glass-view="open"]::view-transition-old(.glass-view) { animation: glass-view-step-back 260ms ease-out both; }
+:root[data-glass-view="close"]::view-transition-new(.glass-view) { animation: glass-view-step-up var(--gl-view-card-time) var(--gl-view-card-easing) both; }
+@keyframes glass-view-step-back { to { opacity: 0; transform: scale(0.955); } }
+@keyframes glass-view-step-up { from { opacity: 0; transform: scale(0.955); } }
+/* The title is the same words in two sizes, in boxes as wide as the row and
+   as the page. Stretched to the box, as the browser does it, the old words
+   stood large beside the new ones; so both pictures grow by the letters,
+   --gl-view-title-scale, from the corner where they begin. */
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-old(glass-view-title) { inline-size: auto; transform-origin: 0 0; animation: glass-view-out 200ms ease both, glass-view-title-goes var(--gl-view-card-time) var(--gl-view-card-easing) both; }
+:root:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-new(glass-view-title) { inline-size: auto; transform-origin: 0 0; animation: glass-view-in 200ms ease both, glass-view-title-comes var(--gl-view-card-time) var(--gl-view-card-easing) both; }
+:root[dir="rtl"]:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-old(glass-view-title),
+:root[dir="rtl"]:is([data-glass-view="open"], [data-glass-view="close"])::view-transition-new(glass-view-title) { transform-origin: 100% 0; }
+@keyframes glass-view-title-goes { to { scale: var(--gl-view-title-scale, 1); } }
+@keyframes glass-view-title-comes { from { scale: calc(1 / var(--gl-view-title-scale, 1)); } }
+/* The title of a <glk-list-item> lies in its shadow root, where a name does
+   not take part. Given from here it does, and the title travels to what
+   carries data-glk-part="title" in the detail. */
+:root[data-glass-view] [data-glass-view-card]::part(title) { view-transition-name: glass-view-title; }
+/* The row is gone, its mail was archived just now, or it is out of sight:
+   the view comes and goes sideways instead. */
+:root[data-glass-view="open"]::view-transition-new(glass-view-card):only-child { animation: glass-view-come var(--gl-view-duration) var(--gl-view-easing) both; }
+:root[data-glass-view="close"]::view-transition-old(glass-view-card):only-child { animation: glass-view-leave 180ms ease-in both; }
+
+/* The parts of a layout go to their new places: a sidebar that folds, the
+   content that takes the room, a pane that comes in from its side or leaves
+   to it. The pictures keep their size and their corner at the start, nothing
+   is squeezed on the way; what is wider than its part is cut, but not its
+   shadow. With their ground under them the new one covers the old one. */
+:root[data-glass-view="resize"]::view-transition-group(*) { clip-path: inset(-48px); }
+:root[data-glass-view="resize"]::view-transition-old(*),
+:root[data-glass-view="resize"]::view-transition-new(*) { inline-size: auto; block-size: auto; animation-duration: 200ms; animation-timing-function: ease-out; mix-blend-mode: normal; }
+:root[data-glass-view="resize"][data-glass-view-grounded]::view-transition-old(*):not(:only-child) { animation: none; }
+:root[data-glass-view="resize"]::view-transition-old(*):only-child { animation: glass-view-part-goes 200ms ease-in both; }
+:root[data-glass-view="resize"]::view-transition-new(*):only-child { animation: glass-view-part-comes var(--gl-view-duration) var(--gl-view-easing) both; }
+@keyframes glass-view-part-comes { from { opacity: 0; transform: translate(calc(var(--gl-view-from-x, 0) * 48px), calc(var(--gl-view-from-y, 0) * 48px)); } }
+@keyframes glass-view-part-goes { to { opacity: 0; transform: translate(calc(var(--gl-view-from-x, 0) * 48px), calc(var(--gl-view-from-y, 0) * 48px)); } }
+
+/* Other colours: the new page comes up over the old one, so that nothing
+   shines through on the way. */
+:root[data-glass-view="fade"]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+:root[data-glass-view="fade"]::view-transition-new(root) { animation: glass-view-in var(--gl-view-fade-duration) ease both; mix-blend-mode: normal; }
+
+/* The browser paints both views first, 50 to 150ms on a phone, and a motion
+   that runs meanwhile has lost its beginning: it is held for as long. */
+:root[data-glass-view-held]::view-transition-group(*),
+:root[data-glass-view-held]::view-transition-image-pair(*),
+:root[data-glass-view-held]::view-transition-old(*),
+:root[data-glass-view-held]::view-transition-new(*) { animation-play-state: paused !important; }
+/* Safari on an iPhone now and then leaves an area empty that has moved with
+   glass in it. For two frames after the motion it lies on a layer of its
+   own, and is painted anew. */
+[data-glass-view-fresh] { transform: translateZ(0); }
+@media (prefers-reduced-motion: reduce) {
+  :root:is([data-glass-view], :active-view-transition:has(.glass-view))::view-transition-group(*),
+  :root:is([data-glass-view], :active-view-transition:has(.glass-view))::view-transition-image-pair(*),
+  :root:is([data-glass-view], :active-view-transition:has(.glass-view))::view-transition-old(*),
+  :root:is([data-glass-view], :active-view-transition:has(.glass-view))::view-transition-new(*) { animation: none !important; }
 }
 
 
