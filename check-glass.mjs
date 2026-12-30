@@ -21,6 +21,8 @@
 //     glass it lies on,
 //   · when an empty field on glass looks filled in, its placeholder too close
 //     to a value, or a chosen row is as bright as the rows beside it,
+//   · when the action of a swiped row looks the same before and after the
+//     point from which on letting go does it,
 //   · when a part that floats no longer takes the shared glass, a pane at
 //     rest not the one that dims, or a row of a menu is lit in a lighter
 //     surface than the glass can carry,
@@ -73,6 +75,10 @@ const STRIP = 6;
 // stands out from the ones beside it, on average, its rim not counted.
 const EMPTY = 1.5;
 const CHOSEN = { dark: 4, light: 0.9 };
+// The action beside a swiped row (since 1.51.0): how much of the page's colour
+// its tinted glass has to let through, and how far the full colour lies from
+// that. Colour means there that letting go counts.
+const SWIPE = { left: { dark: 0.55, light: 0.35 }, step: 15 };
 
 // What floats over the content: every rule of these that filters has to do
 // it with the shared glass, and to lay nothing under it but the shared bed.
@@ -611,6 +617,53 @@ for (const [theme, tokens] of Object.entries(THEMES)) {
       if (all < least.mean || worst < least.worst) problems.push(`${theme}, ${name}: stands out from ${on ? 'the glass it lies on' : 'the page'} by ${at(all)}, and by ${at(worst)} at the worst spot of .glass-bg, less than ${least.mean} and ${least.worst} – an outline is all that is left of the pane`);
     }
     console.log(`   ${theme}, ${name}: ${Math.round(share * 100)} % of the colour${stands} · ${lowest.join(', ')}`);
+  }
+}
+
+// ---- The action of a swiped row ---------------------------------------------
+
+// Two looks of one field (since 1.51.0): tinted glass while the row only
+// moves, the tone's full colour once letting go does it. Its word reads in
+// both, in every tone, on the page and in the panes a row lies in.
+{
+  const field = declared(['.glass-swipe__action'], 'background') ?? '';
+  const scrim = /var\(--gl-ctx-state-scrim,\s*(var\(--gl-float-well,\s*var\(--gl-state-scrim\)\))/.exec(field)?.[1];
+  if (!scrim) problems.push('.glass-swipe__action: its ground is not --gl-ctx-state-scrim, --gl-float-well or --gl-state-scrim under the tint – a ground of its own covers the page up');
+  for (const [theme, tokens] of Object.entries(THEMES)) {
+    const get = (value) => { const found = resolve(value.startsWith('--') ? tokens[value] : value, tokens); return found && colour(found); };
+    const lay = (layers, under) => layers.reduce((ground, layer) => over(layer, ground), under);
+    const filters = filtersOf(resolve(tokens['--gl-pane-dim'], tokens) ?? '');
+    const spots = [[1440, 900], [390, 844]].flatMap((size) => backdrop(tokens, size));
+    const pane = (white) => (c) => lay([get(`--gl-surface-${white}`)], filtered(c, filters).c);
+    const places = {
+      'the page': (tint) => (c) => lay([get(scrim ?? '--gl-state-scrim'), tint], filtered(c, filters).c),
+      'a list': (tint) => (c) => lay([get('--gl-dialog-scrim'), tint], pane(1)(c)),
+      'a card': (tint) => (c) => lay([get('--gl-dialog-scrim'), tint], pane(2)(c)),
+      'a card on a card': (tint) => (c) => lay([get('--gl-nested-scrim'), tint], pane(2)(c)),
+    };
+    const rows = [];
+    for (const tone of ['primary', 'success', 'warning', 'error', 'info']) {
+      // What the rule of the tone takes; the primary's stand on the field itself.
+      const of = (name) => last(rules.filter((rule) => rule.names.includes(tone === 'primary' ? '.glass-swipe__action' : `.glass-swipe__action--${tone}`)).map((rule) => rule.body).join(';'), name)?.replace(/^[^:]+:\s*/, '');
+      const [tint, ink, full] = ['--gl-swipe-tint', '--gl-swipe-ink', '--gl-swipe-full'].map((name) => get(of(name)));
+      const fullInk = get(of('--gl-swipe-full-ink') ?? '#ffffff');
+      let soft = Infinity;
+      for (const [where, on] of Object.entries(places)) {
+        const grounds = spots.map((spot) => on(tint)(spot)).map((c) => [luminance(c), c]).sort((a, b) => a[0] - b[0]);
+        const value = Math.min(contrast(ink, grounds[0][1]), contrast(ink, grounds.at(-1)[1]));
+        if (value < TEXT) problems.push(`${theme}, action of a swiped row on ${where}: ${tone} reads ${at(value, 2)}:1 on its tint, less than ${TEXT}:1`);
+        soft = Math.min(soft, value);
+      }
+      const loud = contrast(fullInk, full);
+      if (loud < TEXT) problems.push(`${theme}, action of a swiped row: ${tone} reads ${at(loud, 2)}:1 on its full colour, less than ${TEXT}:1`);
+      const step = Math.min(...spots.filter((_, i) => i % 7 === 0).map((spot) => apart(full, places['a list'](tint)(spot))));
+      if (step < SWIPE.step) problems.push(`${theme}, action of a swiped row: the full colour of ${tone} is ${at(step)} from its tint, less than ${SWIPE.step} – nobody sees from where on it counts`);
+      rows.push(`${tone} ${at(soft)} and ${at(loud)}:1`);
+    }
+    const hues = Object.values(HUES).map((hue) => over([...hue.map((v) => v / 255), 0.6], get('--gl-color-bg-mid')));
+    const share = mean(hues.map((hue) => chroma(places['the page'](get('--gl-color-success-surface'))(hue)) / chroma(hue)));
+    if (share < SWIPE.left[theme]) problems.push(`${theme}, action of a swiped row: only ${Math.round(share * 100)} % of the page's colour come through its tint, less than ${Math.round(SWIPE.left[theme] * 100)} % – the glass no longer shows`);
+    console.log(`   ${theme}, action of a swiped row: ${Math.round(share * 100)} % of the colour · its word on the tint and on the full colour: ${rows.join(', ')}`);
   }
 }
 

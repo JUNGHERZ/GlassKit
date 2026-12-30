@@ -7,6 +7,35 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.51.0] – 2026-12-30
+
+### Added
+
+- **`.glass-swipe`, a row that uncovers an action when it is swiped,** as in mail and task lists. The row, `__row`, moves by `--gl-swipe-x`, and beside it `__action` comes to light at the start or the end of its place, with an icon and a word. On the way the field is smoked glass with a tint of its tone, `--primary`, `--success`, `--warning`, `--error` or `--info`, and the page shines through; from the point on where letting go does it, `.is-ready`, it takes the full colour with the light of glass along its edge. It lies beside the row and never under it, so no ground has to cover it up. In a list it has the place and the corners of the chosen row's pill, beside a card the height and the corners of the card. The gesture itself is GlassKit Elements', `<glk-swipe>` and `<glk-list-item>`. ([GlassKit Elements #134](https://github.com/JUNGHERZ/GlassKit-Elements/issues/134))
+
+  | The word of the action, lowest contrast over `.glass-bg` | on its tint, dark | light | on the full colour, dark | light |
+  |---|---|---|---|---|
+  | primary | 5.2 | 4.7 | 5.3 | 5.5 |
+  | success | 5.3 | 4.7 | 4.8 | 4.9 |
+  | warning, a dark ink on yellow | 6.0 | 4.8 | 10.4 | 7.9 |
+  | error | 5.4 | 4.6 | 4.8 | 4.9 |
+  | info | 5.5 | 5.1 | 4.8 | 4.8 |
+
+  64 % of the page's colour come through the tint in the dark theme, 42 % in the light one.
+- **The full colours are tokens,** `--gl-swipe-primary` and its like, mixed from the tones, so that a brand carries over; `--gl-gloss-swipe` is the light on them.
+- **`npm run check:glass` covers the swiped row:** the word on the tint and on the full colour, in every tone, on the page, in a list, on a card and on a card in a card; how much of the page comes through the tint; and that the two looks are far enough apart to tell when it counts.
+
+### Fixed
+
+- **A sheet at a side begins below the status bar in a web app on the home screen.** With `viewport-fit=cover` the window begins behind the status bar, and `.glass-sheet-overlay--start` and `--end` kept 16px from its edges and nothing more: the title lay under the clock, the close button could hardly be hit, and on a phone held sideways the panel lay beside the island. At each edge the larger of the two counts now, the inset or the safe area, also for the width and for the way in. Measured on an iPhone 17 with iOS 26.3: 62px from the top and 34px from the bottom, both 16 before. A sheet in a surface, `--contained`, keeps the plain inset, and without a safe area nothing changes. ([#69](https://github.com/JUNGHERZ/GlassKit/issues/69))
+- **So does a dialog taller than the window, and a toast.** The dialog began 20px from the top, since 1.50.0 its title could be reached and lay under the status bar; it begins below it, and one that fits stays in the middle of the window. A toast without a `--gl-toast-top` stood at 56px, 6px into an iPhone's status bar; it keeps 8px below a safe area that reaches further down.
+
+### Compatibility
+
+- **A workaround can go:** `--gl-sheet-side-inset-block-start: max(16px, env(safe-area-inset-top, 0px))` and its counterpart for the bottom. A top or a bottom of your own counts as it is, nothing is added to it.
+- **`.glass-bg` belongs on a `<div>` around the content, as the docs show it.** On `<body>` Safari on an iPhone lets a finger push the page sideways, as far as the lights of the background reach (171px on an iPhone 17); that is not new, and the docs say so now.
+- **No box moves without a safe area.**
+
 ## [1.50.0] – 2026-12-27
 
 ### Added
@@ -2295,6 +2324,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.51.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.51.0
 [1.50.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.50.0
 [1.49.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.49.0
 [1.48.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.48.1

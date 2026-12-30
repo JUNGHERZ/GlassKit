@@ -177,6 +177,9 @@
     font-size: 15px; color: var(--gl-color-text-muted);
     margin-bottom: 24px; max-width: 600px;
   }
+  .docs-points { max-width: 600px; margin: 0 0 24px; padding-inline-start: 20px; font-size: 15px; line-height: 1.6; color: var(--gl-color-text-muted); }
+  .docs-points li { margin-bottom: 8px; }
+  .docs-points strong { color: var(--gl-color-text); }
 
   .docs-section > h3 {
     font-size: 17px; font-weight: 600;
@@ -393,7 +396,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Glassmorphismus pur.</div>
-  <div class="docs-sidebar__version">v1.50.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.51.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Grundlagen</div>
@@ -426,6 +429,7 @@
     <a class="docs-sidebar__link" href="#list">Liste</a>
     <a class="docs-sidebar__link" href="#tree">Baum</a>
     <a class="docs-sidebar__link" href="#sorting">Sortieren</a>
+    <a class="docs-sidebar__link" href="#swipe">Wischen</a>
     <a class="docs-sidebar__link" href="#skeleton">Skeleton</a>
     <a class="docs-sidebar__link" href="#table">Tabelle</a>
     <a class="docs-sidebar__link" href="#prose">Flie&szlig;text</a>
@@ -486,10 +490,10 @@
     <h1>Glassmorphism UI Library</h1>
     <p>Vollständige CSS-Komponentenbibliothek im Glasmorphism-Stil – entwickelt von der Jungherz GmbH. Reines CSS, keine Abhängigkeiten, Dark & Light Mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.50.0</span>
+      <span class="docs-hero__badge">v1.51.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
-      <span class="docs-hero__badge">45 Komponenten</span>
+      <span class="docs-hero__badge">46 Komponenten</span>
     </div>
   </header>
 
@@ -579,6 +583,7 @@
         <tr><td><code>--gl-range-thumb-border</code></td><td>2px solid rgba(255,255,255,0.5)</td><td>Rand des Range-Knopfs</td></tr>
         <tr><td><code>--gl-gloss-droplet</code></td><td>radial-gradient(&hellip;), radial-gradient(&hellip;)</td><td>Glanzlicht und Leuchten im Tropfen der <a href="#droplet"><code>--droplet</code></a>-Zeilen (seit 1.27.0); im dunklen Modus seit 1.45.0 schwächer</td></tr>
         <tr><td><code>--gl-gloss-segmented</code></td><td>radial-gradient(&hellip;), radial-gradient(&hellip;)</td><td>Dasselbe im Tropfen einer <a href="#segmented">Segmentwahl</a> im dunklen Modus, entlang der oberen Kante, damit die Beschriftung zu lesen ist (seit 1.50.0). Im hellen Modus nicht gesetzt: <code>--gl-gloss-droplet</code></td></tr>
+        <tr><td><code>--gl-gloss-swipe</code></td><td>radial-gradient(&hellip;)</td><td>Dasselbe auf der vollen Farbe der Aktion einer <a href="#swipe">gewischten Zeile</a> (seit 1.51.0)</td></tr>
       </tbody>
     </table></div>
     <p>Seit 1.24.0, bis auf den des Tropfens in beiden Themes gleich. <a href="#surface"><code>data-surface="solid"</code></a> schaltet sie ab, zusammen mit dem Blur und dem Glanz von <code>--gl-inset-*</code>.</p>
@@ -860,7 +865,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <span class="cmt">&lt;!-- Inhalte --&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
-    <p>Seit 1.44.5 schneidet der Hintergrund ab, ohne zu scrollen: <code>overflow: clip</code>, wo <code>overflow-x: hidden</code> ihn zu einem Scroll-Container machte. In einem breiten, niedrigen Fenster reichte sein Lichtstreifen über seine Unterkante hinaus und gab ihm unter einer App-Hülle so hoch wie das Fenster einen eigenen Scrollweg &mdash; 19&nbsp;px bei 1440&times;560 &mdash;, <code>position: sticky</code> darin hielt sich an den Hintergrund und blieb nie stehen, und <code>scrollIntoView()</code> verschob ihn seitlich. Jetzt bleibt ein Sticky-Header darin am Fenster stehen, und was über die Ränder des Hintergrunds hinausreicht, wird abgeschnitten, an seinem Ende wie an den Seiten. Auf <code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code> behält die Klasse <code>overflow-x: hidden</code>: Dort geht der Überlauf ans Fenster, und clip würde die Seite am Scrollen hindern. Setze sie auf ein <code>&lt;div&gt;</code> um den Inhalt.</p>
+    <p>Seit 1.44.5 schneidet der Hintergrund ab, ohne zu scrollen: <code>overflow: clip</code>, wo <code>overflow-x: hidden</code> ihn zu einem Scroll-Container machte. In einem breiten, niedrigen Fenster reichte sein Lichtstreifen über seine Unterkante hinaus und gab ihm unter einer App-Hülle so hoch wie das Fenster einen eigenen Scrollweg &mdash; 19&nbsp;px bei 1440&times;560 &mdash;, <code>position: sticky</code> darin hielt sich an den Hintergrund und blieb nie stehen, und <code>scrollIntoView()</code> verschob ihn seitlich. Jetzt bleibt ein Sticky-Header darin am Fenster stehen, und was über die Ränder des Hintergrunds hinausreicht, wird abgeschnitten, an seinem Ende wie an den Seiten. Auf <code>&lt;html&gt;</code> oder <code>&lt;body&gt;</code> behält die Klasse <code>overflow-x: hidden</code>: Dort geht der Überlauf ans Fenster, und clip würde die Seite am Scrollen hindern. Setze sie auf ein <code>&lt;div&gt;</code> um den Inhalt: Mit der Klasse auf <code>&lt;body&gt;</code> lässt Safari auf einem iPhone die Seite auch seitwärts schieben, so weit die Lichter des Hintergrunds reichen.</p>
   </section>
 
   <!-- NAV -->
@@ -1476,7 +1481,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// jede --droplet-Zeile der Seite; attachDroplet(row) für eine</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -2476,6 +2481,101 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
     </div>
 </section>
 
+  <!-- SWIPE -->
+  <section class="docs-section" id="swipe">
+    <h2>Wischen</h2>
+    <p>Eine Zeile, die eine Aktion freilegt, wenn man sie wischt, wie in Mail- und Aufgabenlisten (seit 1.51.0). <code>.glass-swipe</code> ist der Platz der Zeile, <code>__row</code> das, was der Finger bewegt, und <code>__action</code> das Feld, das daneben zum Vorschein kommt, <code>--start</code> am Anfang des Platzes und <code>--end</code> an seinem Ende, mit einem Icon (<code>__icon</code>) und einem Wort (<code>__label</code>). Ein Wert bewegt beide: <code>--gl-swipe-x</code> am Platz, wie weit die Zeile fort ist, unter 0 nach links.</p>
+    <p>Das Feld ist Glas, geräuchert, mit einem Hauch seines Tons: <code>--primary</code>, <code>--success</code>, <code>--warning</code>, <code>--error</code> oder <code>--info</code>. Es liegt neben der Zeile und nie darunter, also muss nichts es verdecken, und die Seite scheint durch. Das Wort zeigt sich, sobald es passt (<code>.is-wide</code>). Ab dem Punkt, an dem Loslassen es tut (<code>.is-ready</code>), nimmt das Feld die volle Farbe an, und das Icon wächst ein wenig. Farbe heißt: Es zählt. Hier steht jede Zeile in einem anderen Augenblick still:</p>
+    <div class="docs-preview docs-preview--constrained">
+      <ul class="glass-list" aria-label="Posteingang">
+          <li class="glass-swipe">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Anna Berg</div><div class="glass-list__subtitle">Mittagessen am Freitag?</div></div></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 44px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Rechnung 2024-12</div><div class="glass-list__subtitle">Fällig nächste Woche</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="glass-swipe__label">Archivieren</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 104px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Baubericht</div><div class="glass-list__subtitle">Alle Prüfungen sind grün</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="glass-swipe__label">Archivieren</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 124px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Reiseplan</div><div class="glass-list__subtitle">Tickets im Anhang</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide is-ready" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="glass-swipe__label">Archivieren</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: -124px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Newsletter</div><div class="glass-list__subtitle">Neues im Dezember</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span><span class="glass-swipe__label">Löschen</span></div>
+          </li>
+      </ul>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;ul</span> <span class="attr">class=</span><span class="val">"glass-list"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-swipe"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- in Ruhe --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__item glass-swipe__row"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-swipe is-active"</span> <span class="attr">style=</span><span class="val">"--gl-swipe-x: 96px"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- unterwegs: 96px nach rechts --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__item glass-swipe__row"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-swipe__icon"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- SVG --&gt;</span><span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-swipe__label"</span><span class="tag">&gt;</span>Archivieren<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-swipe is-active"</span> <span class="attr">style=</span><span class="val">"--gl-swipe-x: -124px"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- Loslassen würde es tun --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__item glass-swipe__row"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></div>
+    </div>
+    <p>In einer Liste hat das Feld den Platz und die Ecken der <a href="#list-selected">Pille der gewählten Zeile</a>; <code>.glass-swipe--inset</code> am Platz sagt es dort, wo die Liste nicht zu sehen ist, in einem Shadow Root. Neben einer Karte, <code>.glass-list__item--card</code> an der Zeile, ist es so hoch wie die Karte und hat ihre Ecken.</p>
+    <div class="docs-preview docs-preview--constrained" style="overflow-x:clip;">
+      <ul class="glass-list glass-list--cards" aria-label="Posteingang, als Karten">
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 112px">
+            <div class="glass-list__item glass-swipe__row glass-list__item--card"><div class="glass-list__content"><div class="glass-list__title">Rechnung 2024-12</div><div class="glass-list__subtitle">Fällig nächste Woche</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--info is-wide" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="glass-swipe__label">Als gelesen markieren</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: -124px">
+            <div class="glass-list__item glass-swipe__row glass-list__item--card"><div class="glass-list__content"><div class="glass-list__title">Newsletter</div><div class="glass-list__subtitle">Neues im Dezember</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span><span class="glass-swipe__label">Löschen</span></div>
+          </li>
+      </ul>
+    </div>
+
+    <h3 id="swipe-gesture">Die Geste</h3>
+    <p>Die Geste ist Sache der Seite. <code>&lt;glk-swipe&gt;</code> aus GlassKit Elements bringt sie für jede Zeile mit, und ein <code>&lt;glk-list-item&gt;</code> nimmt dieselben Aktionen. Ein eigenes Skript setzt <code>--gl-swipe-x</code> und die Klassen; diese Einzelheiten haben sich bewährt:</p>
+    <ul class="docs-points">
+      <li><strong>Wischen oder Scrollen entscheidet sich auf den ersten 10&nbsp;px,</strong> und die Zeile beginnt dort, damit sie nicht springt. <code>touch-action: pan-y pinch-zoom</code> steht schon am Platz, und das muss es: Es muss gelten, bevor der Finger landet, sonst nimmt der Browser die Geste auf halbem Weg weg. Ist die Seite vergrößert, schiebt ein Finger sie auch seitwärts; dann so lange <code>--gl-swipe-touch-action: auto</code> an <code>&lt;html&gt;</code> setzen und nichts wischen.</li>
+      <li><strong>Eine Berührung, die auf den ersten 24&nbsp;px am Bildschirmrand beginnt,</strong> gehört dem Browser: Dort beginnt sein Weg zurück.</li>
+      <li><strong><code>.is-ready</code> ab 30&nbsp;% der Zeilenbreite,</strong> mindestens 84&nbsp;px und höchstens 132&nbsp;px. Nach der Strecke, nicht nach dem Tempo: Ein schneller Schnipser überspringt den Moment, in dem man sieht, was geschehen wird. Der Weg zurück nimmt die Farbe wieder weg.</li>
+      <li><strong><code>.is-active</code> am Platz, solange die Zeile fort ist:</strong> Was hinausgleitet, ist zu sehen, soweit die Seite es lässt, bis zum Rand des Bildschirms oder der Fläche darum, und gibt nichts einen Rollbereich. Das Loslassen ist kein Klick auf die Zeile.</li>
+      <li><strong>Eine Geste darf nicht der einzige Weg sein</strong> (WCAG 2.5.1 und 2.5.7): Dieselbe Aktion gehört in den geöffneten Eintrag oder in ein Menü. Das Feld selbst ist vor Hilfsmitteln verborgen.</li>
+    </ul>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Klasse</th><th>Beschreibung</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-swipe</code></td><td>Der Platz der Zeile: das <code>&lt;li&gt;</code> einer Liste oder eine Box um eine eigene Zeile. Überlässt den Finger auf und ab der Seite und nimmt ihn seitwärts</td></tr>
+        <tr><td><code>.glass-swipe--inset</code></td><td>Das Feld wie in einer Liste, 3&nbsp;px und <code>--gl-space-xs</code> innerhalb des Platzes, für eine Liste, die von hier nicht zu sehen ist</td></tr>
+        <tr><td><code>.is-active</code></td><td>Am Platz, solange die Zeile fort ist</td></tr>
+        <tr><td><code>.glass-swipe__row</code></td><td>Was der Finger bewegt, um <code>--gl-swipe-x</code></td></tr>
+        <tr><td><code>.glass-swipe__action</code></td><td>Das Feld: <code>--start</code> oder <code>--end</code> und ein Ton, <code>--primary</code> (Vorgabe), <code>--success</code>, <code>--warning</code>, <code>--error</code>, <code>--info</code>. Erst zeichnen, wenn es zum Vorschein kommt; in Ruhe hat es keine Breite</td></tr>
+        <tr><td><code>.glass-swipe__icon</code>, <code>.glass-swipe__label</code></td><td>Was die Aktion tut. Das Wort nimmt höchstens zwei Zeilen, in einer niedrigen Zeile eine, und ein langes Wort bricht nicht</td></tr>
+        <tr><td><code>.is-wide</code></td><td>Am Feld, sobald das Wort passt</td></tr>
+        <tr><td><code>.is-ready</code></td><td>Am Feld, ab dem Punkt, an dem Loslassen es tut: die volle Farbe</td></tr>
+      </tbody>
+    </table></div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Token</th><th>Vorgabe</th><th>Beschreibung</th></tr></thead>
+      <tbody>
+        <tr><td><code>--gl-swipe-gap</code></td><td>var(--gl-space-xs)</td><td>Zwischen Zeile und Feld</td></tr>
+        <tr><td><code>--gl-swipe-radius</code></td><td>var(--gl-radius-btn); in einer Liste var(--gl-radius-sm)</td><td>Die Ecken des Felds: die deiner Zeile, wo sie eine eigene Form hat</td></tr>
+        <tr><td><code>--gl-swipe-inset-block</code>, <code>--gl-swipe-inset-inline</code></td><td>0px; in einer Liste 3px und var(--gl-space-xs)</td><td>Wie weit das Feld innerhalb des Platzes liegt</td></tr>
+        <tr><td><code>--gl-swipe-icon-size</code>, <code>--gl-swipe-label-width</code></td><td>22px, 80px</td><td>Das Icon, und wie breit das Wort sein darf, bevor es eine zweite Zeile nimmt</td></tr>
+        <tr><td><code>--gl-swipe-primary</code>, <code>-success</code>, <code>-warning</code>, <code>-error</code>, <code>-info</code></td><td>der Ton, abgedunkelt</td><td>Die volle Farbe eines Tons: Weiß ist auf jeder mit 4,5:1 oder mehr zu lesen. Gelb bleibt gelb, unter <code>--gl-swipe-on-warning</code>, einer dunklen Tinte. Der Hauch davor ist <code>--gl-color-*-surface</code></td></tr>
+        <tr><td><code>--gl-gloss-swipe</code></td><td>radial-gradient(&hellip;)</td><td>Das Licht entlang der oberen Kante der vollen Farbe; aus mit <code>data-surface="solid"</code> und <code>"tint"</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <!-- MODAL -->
   <section class="docs-section" id="modal">
     <h2>Modal</h2>
@@ -2523,7 +2623,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Klasse</th><th>Beschreibung</th></tr></thead>
       <tbody>
-        <tr><td><code>.glass-modal-overlay</code></td><td>Fullscreen Blur-Overlay; ein Dialog, der höher ist als das Fenster, beginnt an seinem oberen Rand und scrollt darin (seit 1.50.0)</td></tr>
+        <tr><td><code>.glass-modal-overlay</code></td><td>Fullscreen Blur-Overlay; ein Dialog, der höher ist als das Fenster, beginnt an seinem oberen Rand und scrollt darin (seit 1.50.0), außerhalb der Safe Areas (seit 1.51.0)</td></tr>
         <tr><td><code>.glass-modal-overlay.is-active</code></td><td>Sichtbar + animiert</td></tr>
         <tr><td><code>dialog.glass-modal-overlay</code></td><td>Das Overlay als natives Dialog-Element, geöffnet mit <code>showModal()</code> (seit 1.20.0)</td></tr>
         <tr><td><code>.glass-modal</code></td><td>Dialog-Container, höchstens <code>--gl-modal-max-width</code> breit (340px, wenn nicht gesetzt)</td></tr>
@@ -2634,7 +2734,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>__icon</code>, <code>__text</code></td><td>22-px-Symbol, Nachricht (bricht um, gibt nach)</td></tr>
         <tr><td><code>__action</code></td><td>Eine Aktion: Pille im Ton des Toasts, 44 px Trefferfl&auml;che, schrumpft nie (seit 1.19.0)</td></tr>
         <tr><td><code>__close</code></td><td>Das &times;, 28 px mit 44 px Trefferfl&auml;che (seit 1.19.0)</td></tr>
-        <tr><td><code>--gl-toast-top</code></td><td>Abstand vom oberen Rand, Vorgabe <code>var(--gl-space-4xl)</code> (seit 1.19.0)</td></tr>
+        <tr><td><code>--gl-toast-top</code></td><td>Abstand vom oberen Rand (seit 1.19.0), Vorgabe <code>var(--gl-space-4xl)</code>, 56&nbsp;px, oder 8&nbsp;px unter einer Safe Area, die weiter herunterreicht (seit 1.51.0)</td></tr>
         <tr><td><code>--gl-toast-ground</code></td><td>Ein eigener Grund unter dem Glas des Toasts (seit 1.42.0), ungesetzt <code>--gl-float-ground</code>, der unter <a href="#tab-bar-ground">allem, was schwebt</a></td></tr>
         <tr><td><code>--gl-toast-bg</code></td><td>Der ganze Hintergrund, Glas und Grund, für einen eigenen Toast der Seite (seit 1.42.0)</td></tr>
       </tbody>
@@ -3965,6 +4065,7 @@ toast.classList.add('is-visible');</div>
 
     <h3 id="sheet-side">An einer Seite, nicht-modal</h3>
     <p><code>.glass-sheet-overlay--end</code> oder <code>--start</code> (seit 1.35.0) setzt das Panel an diese Seite des Fensters: so hoch wie das Fenster weniger <code>--gl-sheet-side-inset</code> (16&nbsp;px) an beiden Enden und so weit vom Rand entfernt, <code>--gl-sheet-side-width</code> (440&nbsp;px) breit, mit den Ecken einer Karte. Es gleitet von dieser Seite herein, von rechts nach links gespiegelt, hat keinen Griff, und seine Aktionen stehen nebeneinander an seinem Fuß &mdash; ein Seitenpanel auf dem Desktop. <code>--modeless</code> lässt die Seite bedienbar: kein Scrim und kein Blur, nur das Panel nimmt den Zeiger; da nichts die Seite abdunkelt, tut es das <a href="#tab-bar-ground">Glas</a> des Panels selbst (seit 1.46.0). Öffne diesen Dialog mit <code>show()</code> statt <code>showModal()</code>: Die Seite ist nicht inert, ihre gewählte Zeile bleibt sichtbar, und ein später geöffnetes Modal liegt über dem Sheet. <code>--gl-sheet-z-index</code> (1000) stapelt es. Seit 1.36.0 setzen <code>--gl-sheet-side-inset-block-start</code> und <code>--gl-sheet-side-inset-block-end</code> oben und unten für sich &mdash; etwa unter einer festen Kopfleiste &mdash; und fallen auf <code>--gl-sheet-side-inset</code> zurück, das für die Seite und den Weg herein bleibt.</p>
+    <p id="sheet-safe-area">Seit 1.51.0 hält sich das Sheet aus den Safe Areas heraus: An jedem Rand zählt das Größere von beiden, der Abstand oder die Safe Area dort. In einer Web-App auf dem Home-Bildschirm, mit <code>viewport-fit=cover</code>, beginnt das Fenster hinter der Statusleiste, und der Kopf eines Sheets an der Seite lag darunter: auf einem iPhone mit Dynamic Island 16&nbsp;px von oben, wo die Safe Area bei 62 endet. Quer gehalten geschah dasselbe neben der Insel. Ein eigener Wert für oben oder unten bleibt, wie er ist, und ein Sheet in einer Fläche, <code>--contained</code>, behält den schlichten Abstand. Ein eigenes <code>--gl-sheet-side-inset-block-start: max(16px, env(safe-area-inset-top))</code> kann weg.</p>
     <p>Seit 1.42.0 bleiben Kopf und Aktionen eines seitlichen Sheets an seinen beiden Enden, und der Inhalt scrollt dazwischen, seit 1.43.0 auch die eines Sheets von unten, auch in einem Bereich; der Griff bleibt oben. Vorher scrollte das ganze Panel: Bei langem Inhalt waren die Aktionen bis zu seinem Ende nicht zu sehen, und dort war der Kopf verschwunden. 4&nbsp;px Raum innerhalb des Inhalts, die sein Außenabstand wieder ausgleicht, erhalten die Fokusringe seiner Felder. Inhalt außerhalb eines <code>__body</code> scrollt weiter mit dem Panel.</p>
     <p>Seit 1.44.4 hält der Inhalt eines Sheets und eines Modals, was in ihm absolut positioniert ist. Ein unsichtbarer Text &mdash; der Name eines Feldes mit <code>label-hidden</code>, die Live-Region eines Bedienelements &mdash; stand vorher am Panel, an seiner Stelle im Inhalt: Weit unten in einem langen Formular gab er dem Panel einen eigenen Scrollweg, und hinter dem Ende des Inhalts scrollte der Titel aus dem Bild. Seit 1.45.0 hält es der Wrap einer <a href="#table">Tabelle</a> genauso, und Toggle, Checkbox und Radio halten ihr unsichtbares Eingabefeld selbst: In einem Bereich, der ohne eigene Position scrollte, blieb es stehen, während das Bedienelement wegscrollte, und nahm Klicks auf das an, was an seine Stelle gerückt war. Ein eigener scrollender Bereich um ein Formular braucht für die unsichtbaren Texte weiter <code>position: relative</code>.</p>
     <p>Ein Sheet, das zu einem Bereich eines Layouts gehört, nimmt <code>.glass-sheet-overlay--contained</code> (seit 1.42.0): Das Overlay wird am nächsten positionierten Vorfahren ausgerichtet statt am Fenster, gib dem Bereich also <code>position: relative</code>. Der seitliche Abstand misst von dieser Box aus, und ein Sheet von unten steigt nicht höher als 88&nbsp;% davon. Das gilt für <code>show()</code>: Ein mit <code>showModal()</code> geöffneter Dialog liegt im Top Layer, wo ihn kein Vorfahr hält, und behält seinen Platz im Fenster.</p>
@@ -4723,6 +4824,7 @@ toast.classList.add('is-visible');</div>
         <tr><td>Status</td><td><code>.glass-status</code></td><td>–</td></tr>
         <tr><td>Liste</td><td><code>.glass-list</code></td><td><code>--flush</code>, <code>--bare</code>, <code>__item--interactive</code>, <code>__item--center</code>, <code>__item--danger</code>, <code>__item--accent</code>, <code>__leading--lg</code>, <code>__subtitle--wrap</code>, <code>__value</code>, <code>__section-header</code>, <code>__fold</code> und <code>__count</code> (seit 1.42.0), <code>__drop</code>, <code>__drop-label</code> und <code>__item--pill</code> (seit 1.47.0), <code>.is-flash</code></td></tr>
         <tr><td>Baum</td><td><code>.glass-tree</code></td><td><code>__row</code>, <code>__twisty</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__group</code>, <code>.is-expanded</code>, <code>.is-leaf</code>, <code>.is-selected</code>, <code>.is-loading</code>, <code>.is-error</code>, <code>.is-flash</code>, <code>.is-disabled</code>, <code>.is-focus-visible</code>, <code>--gl-tree-level</code></td></tr>
+        <tr><td>Wischen</td><td><code>.glass-swipe</code></td><td><code>__row</code>, <code>__action</code>, <code>__action--start</code>, <code>__action--end</code>, <code>__action--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>/<code>--info</code>, <code>__icon</code>, <code>__label</code>, <code>--inset</code>, <code>.is-active</code>, <code>.is-wide</code>, <code>.is-ready</code>, <code>--gl-swipe-x</code> (seit 1.51.0)</td></tr>
         <tr><td>Sortieren</td><td><code>.glass-sort__<wbr>ghost</code>, <code>.glass-sort__<wbr>handle</code></td><td><code>.is-sort-source</code>, <code>.is-sort-before</code>, <code>.is-sort-after</code>, <code>.is-sort-inside</code>, <code>.is-sort-refused</code>, <code>.glass-list.is-sort-empty</code> (seit 1.42.0)</td></tr>
         <tr><td>Skeleton</td><td><code>.glass-skeleton</code></td><td><code>__line</code>, <code>__line--title</code></td></tr>
         <tr><td>Tabelle</td><td><code>.glass-table</code></td><td><code>-wrap</code>, <code>-wrap--sticky</code>, <code>-frame</code>, <code>__num</code>, <code>__muted</code>, <code>__sort</code>, <code>__sort-icon</code>, <code>[aria-sort]</code>, <code>__actions</code>, <code>__empty</code>, <code>--sticky</code>, <code>--scrolls</code>, <code>--list</code>; <code>--sticky-first</code>, <code>-frame--sticky-first</code>, <code>__select</code>, <code>tr.is-selected</code> (seit 1.42.0)</td></tr>
@@ -4770,7 +4872,7 @@ toast.classList.add('is-visible');</div>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Feature</th><th>Beschreibung</th></tr></thead>
       <tbody>
-        <tr><td>Copy-Paste HTML</td><td>Alle 45 Komponenten mit exakter Verschachtelung und BEM-Hierarchie</td></tr>
+        <tr><td>Copy-Paste HTML</td><td>Alle 46 Komponenten mit exakter Verschachtelung und BEM-Hierarchie</td></tr>
         <tr><td>Design-Token-Tabellen</td><td>Farben, Surfaces, Blur, Radii, Spacing, Shadows, Typography</td></tr>
         <tr><td>State-Klassen-Mapping</td><td><code>is-active</code>, <code>is-open</code>, <code>is-visible</code>, <code>:checked</code> – wo was hingehört</td></tr>
         <tr><td>Composition Patterns</td><td>6 fertige Seiten-Layouts: Login, Dashboard, Formular, Modal, Einstellungen, Fortschritt</td></tr>

@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.50.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.51.0-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
-  <img src="https://img.shields.io/badge/components-45-green?style=flat-square" alt="Components">
+  <img src="https://img.shields.io/badge/components-46-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.50.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.51.0-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -16,7 +16,7 @@
 
 <p align="center">
   <strong>A modern glassmorphism CSS component library.</strong><br>
-  45 Components · Dark & Light Mode · No Dependencies · Design Tokens
+  46 Components · Dark & Light Mode · No Dependencies · Design Tokens
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 🧩 **Shadow DOM ready** – Constructable Stylesheet for Web Components included
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 473 KB raw / 273 KB minified / 38 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 486 KB raw / 281 KB minified / 39 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -74,22 +74,22 @@ No download, no build tool – just include and go:
 
 ```html
 <!-- jsDelivr – Minified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit.min.css">
 
 <!-- jsDelivr – Unminified (for reading/debugging) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit.css">
 
 <!-- unpkg – Alternative -->
-<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.50/glasskit.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@jungherz-de/glasskit@1.51/glasskit.min.css">
 ```
 
-> **Tip:** Replace `@1.50` with `@latest` for the newest version – or pin to a specific version for maximum stability.
+> **Tip:** Replace `@1.51` with `@latest` for the newest version – or pin to a specific version for maximum stability.
 
 The [droplet](#-droplet-a-fluid-selection) takes one optional module next to the stylesheet:
 
 ```html
 <script type="module">
-  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit-droplet.js';
+  import { attachDroplets } from 'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit-droplet.js';
   attachDroplets();
 </script>
 ```
@@ -203,6 +203,7 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 | **List** | `.glass-list` | iOS-style grouped settings list with auto dividers; a section header that folds its list and counts its rows; rows as separate cards, rows that stack their trailing content |
 | **Tree** | `.glass-tree` | Levels that open and close: twisty, icon, label and a trailing slot per row; children loading or failed to load; a flash for a changed item |
 | **Sorting** | `.is-sort-*` + `.glass-sort__ghost` | The states of a drag that reorders a list, a tree or tiles: source, drop line (upright between tiles), inside, refused, a grip |
+| **Swipe** | `.glass-swipe` | A row that uncovers an action when it is swiped: a field beside it, tinted glass on the way and the tone's full colour once letting go does it; the gesture is GlassKit Elements' |
 | **Skeleton** | `.glass-skeleton` | Shimmer lines while content loads, in a share of the text colour; a block for a picture |
 | **Table** | `.glass-table` | Plain `<table>` on glass — hairline rows, tabular numbers; sort buttons with ranks for several keys, an action beside a header, a sticky header and foot, a fixed first column, a row action column, rows to choose, an empty row, cards for narrow places |
 | **Figures** | `.glass-distribution`, `.glass-meter`, `.glass-columns` | Small marks for what a column of records adds up to: a bar split into parts, one share, a column per period; a detail list and a scale; a categorical palette, 3:1 in a well of their own on any glass; the figure beside them in `.glass-figure-line` |
@@ -645,7 +646,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-btn-padding-x         /* room beside the label; unset: 24px */
 --gl-btn-padding-x-sm      /* --sm; unset: --gl-btn-padding-x */
 --gl-select-chevron       /* url(…) per theme */
---gl-toast-top            /* distance of the toast from the top */
+--gl-toast-top            /* distance of the toast from the top; unset 56px, or 8px below a safe area that reaches further down (since 1.51.0) */
 --gl-input-prefix-size    /* room for an input prefix, 18px */
 --gl-input-suffix-size    /* room for an input suffix, 18px */
 --gl-list-title-white-space     /* nowrap, or normal to wrap list titles */
@@ -656,6 +657,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-toggle-thumb-ring          /* the ring in the thumb of a busy toggle; unset: a dark blue, for the thumb is light in both themes (since 1.49.0) */
 --gl-busy-delay                 /* how long the ring of a busy button waits, with the room for it; unset: 150ms (since 1.50.0) */
 --gl-btn-danger-tint, --gl-btn-danger-tint-hover, --gl-btn-danger-border, --gl-btn-danger-color   /* .glass-btn--danger: its tint, the one under the pointer, its edge, its label; the first three are unset in the light theme: --gl-color-error-surface and -border (since 1.50.0) */
+--gl-swipe-primary, -success, -warning, -error, -info   /* the full colour of a swiped row's action, white on it 4.5:1 or more; --gl-swipe-on-warning, the dark ink on yellow (since 1.51.0) */
 --gl-radio-bg, --gl-radio-bg-checked, --gl-radio-border, --gl-radio-border-checked
 --gl-radio-dot-size             /* 10px */
 --gl-radio-dot-color            /* unset: --gl-color-on-primary (white), so it follows a dark ink */
@@ -704,8 +706,8 @@ All visual values are controlled via CSS Custom Properties:
 --gl-label-hidden               /* 1: labels stay the fields' names, out of sight; set it from a container query (needs style queries) */
 --gl-list-title-size / --gl-list-title-weight / --gl-list-subtitle-size   /* a row's type */
 --gl-sheet-bg / --gl-modal-bg   /* replace the surface of sheet and modal */
---gl-sheet-side-width / --gl-sheet-side-inset / --gl-sheet-z-index   /* 440px, 16px, 1000: a sheet at a side */
---gl-sheet-side-inset-block-start / -block-end   /* its top and bottom on their own; unset the side inset */
+--gl-sheet-side-width / --gl-sheet-side-inset / --gl-sheet-z-index   /* 440px, 16px, 1000: a sheet at a side; at each edge the safe area counts where it is larger (since 1.51.0) */
+--gl-sheet-side-inset-block-start / -block-end   /* its top and bottom on their own; unset the side inset or the safe area, the larger of the two */
 --gl-sheet-close-size / --gl-sheet-close-icon-size / --gl-sheet-close-icon-stroke   /* 32px, 16px, 2: the sheet's close button */
 --gl-segmented-bg               /* the segmented track; unset --gl-surface-1 */
 --gl-status-color               /* the status message; unset muted text */
@@ -727,6 +729,7 @@ All visual values are controlled via CSS Custom Properties:
 --gl-list-flush-inset           /* how far a --flush list reaches out; set by the card and the modal body, else 20px */
 --gl-gloss-droplet              /* highlight in the drop of --droplet rows; off with data-surface */
 --gl-gloss-segmented            /* dark: the same in the drop of a segmented control, along its upper edge; unset: --gl-gloss-droplet (since 1.50.0) */
+--gl-gloss-swipe                /* the light on the full colour of a swiped row's action (since 1.51.0) */
 --gl-font-family-mono     /* the fixed-width font: the code block, prose code; ui-monospace, 'SF Mono', Menlo, monospace (since 1.44.0) */
 --gl-code-bg / --gl-code-color / --gl-code-font-size   /* the code block's well, text colour and size; unset: the well of the glass around it, the text colour, 13px (since 1.44.0) */
 --gl-code-max-height      /* the code block's height above which it scrolls; unset: none (since 1.44.0) */
@@ -888,7 +891,7 @@ glasskit/
 
 The full documentation with **live previews**, **copy-paste code blocks**, and **class reference tables** is available in `docs.html`:
 
-- Sidebar navigation to all 45 components
+- Sidebar navigation to all 46 components
 - Live previews on a real glassmorphism background
 - Design token reference
 - Theming guide
@@ -930,7 +933,7 @@ GlassKit ships with an **AI-optimized component reference** in [`SKILL.md`](SKIL
 
 ### What it provides
 
-- **Copy-paste-ready HTML** for all 45 components with exact nesting rules
+- **Copy-paste-ready HTML** for all 46 components with exact nesting rules
 - **Complete design token tables** (colors, surfaces, blur, radii, spacing, shadows, typography)
 - **State class reference** – which class goes where (`is-active`, `is-open`, `is-visible`, `:checked`)
 - **8 composition patterns** – full page layouts (Login, Dashboard, Form, Modal, Settings, iOS Settings, Progress, Back office)
@@ -1098,6 +1101,11 @@ Sorting:
   .glass-list.is-sort-empty        (an empty list takes an item; --gl-sort-empty-min-height; since 1.42.0)
   .glass-list > .glass-list__drop > __drop-label   (what a drop onto a whole list does, at the top of what is in sight of it; since 1.47.0; --gl-list-drop-label-top)
   .glass-list.is-sort-inside[data-drop-label]   (the short way, for a list no higher than the screen; since 1.43.0)
+
+Swipe (since 1.51.0):
+  .glass-swipe.is-active > .glass-swipe__row + .glass-swipe__action--start / --end --primary / --success / --warning / --error / --info > __icon / __label
+  .glass-swipe__action.is-wide / .is-ready   (the word fits / letting go does it) · .glass-swipe--inset
+  --gl-swipe-x (on the place) · --gl-swipe-gap / --gl-swipe-radius / --gl-swipe-inset-block / -inset-inline / --gl-swipe-icon-size / --gl-swipe-label-width
 
 Skeleton:
   .glass-skeleton__line / __line--title · __block   (--gl-skeleton-tone, --gl-skeleton-block-ratio; since 1.43.0)

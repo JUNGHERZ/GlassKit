@@ -177,6 +177,9 @@
     font-size: 15px; color: var(--gl-color-text-muted);
     margin-bottom: 24px; max-width: 600px;
   }
+  .docs-points { max-width: 600px; margin: 0 0 24px; padding-inline-start: 20px; font-size: 15px; line-height: 1.6; color: var(--gl-color-text-muted); }
+  .docs-points li { margin-bottom: 8px; }
+  .docs-points strong { color: var(--gl-color-text); }
 
   .docs-section > h3 {
     font-size: 17px; font-weight: 600;
@@ -393,7 +396,7 @@
 <aside class="docs-sidebar">
   <div class="docs-sidebar__title">🧊 GlassKit</div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.50.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.51.0 &ndash; Jungherz GmbH</div>
 
   <div class="docs-sidebar__group">
     <div class="docs-sidebar__group-title">Basics</div>
@@ -426,6 +429,7 @@
     <a class="docs-sidebar__link" href="#list">List</a>
     <a class="docs-sidebar__link" href="#tree">Tree</a>
     <a class="docs-sidebar__link" href="#sorting">Sorting</a>
+    <a class="docs-sidebar__link" href="#swipe">Swipe</a>
     <a class="docs-sidebar__link" href="#skeleton">Skeleton</a>
     <a class="docs-sidebar__link" href="#table">Table</a>
     <a class="docs-sidebar__link" href="#prose">Prose</a>
@@ -486,10 +490,10 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.50.0</span>
+      <span class="docs-hero__badge">v1.51.0</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
-      <span class="docs-hero__badge">45 Components</span>
+      <span class="docs-hero__badge">46 Components</span>
     </div>
   </header>
 
@@ -579,6 +583,7 @@
         <tr><td><code>--gl-range-thumb-border</code></td><td>2px solid rgba(255,255,255,0.5)</td><td>Rim of the range thumb</td></tr>
         <tr><td><code>--gl-gloss-droplet</code></td><td>radial-gradient(&hellip;), radial-gradient(&hellip;)</td><td>Highlight and glow in the drop of <a href="#droplet"><code>--droplet</code></a> rows (since 1.27.0); fainter in dark mode since 1.45.0</td></tr>
         <tr><td><code>--gl-gloss-segmented</code></td><td>radial-gradient(&hellip;), radial-gradient(&hellip;)</td><td>The same in the drop of a <a href="#segmented">segmented control</a> in dark mode, along its upper edge, so that the label reads (since 1.50.0). Unset in light mode: <code>--gl-gloss-droplet</code></td></tr>
+        <tr><td><code>--gl-gloss-swipe</code></td><td>radial-gradient(&hellip;)</td><td>The same on the full colour of a <a href="#swipe">swiped row&rsquo;s</a> action (since 1.51.0)</td></tr>
       </tbody>
     </table></div>
     <p>Since 1.24.0, the same in both themes but for the drop&rsquo;s. <a href="#surface"><code>data-surface="solid"</code></a> turns them off, together with the blur and the <code>--gl-inset-*</code> shine.</p>
@@ -860,7 +865,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
   <span class="cmt">&lt;!-- Inhalte --&gt;</span>
 <span class="tag">&lt;/div&gt;</span></div>
     </div>
-    <p>Since 1.44.5 the background clips without scrolling: <code>overflow: clip</code>, where <code>overflow-x: hidden</code> made it a scroll container. On a wide, short window its light streak reached past its lower edge and gave it a scroll range of its own under an app shell as high as the window &mdash; 19&nbsp;px at 1440&times;560 &mdash; <code>position: sticky</code> inside held to the background and never stuck, and <code>scrollIntoView()</code> moved it sideways. Now a sticky header inside sticks to the window, and what reaches past the background&rsquo;s edges is cut, at its end as at its sides. On <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code> the class keeps <code>overflow-x: hidden</code>: the overflow goes to the window there, and clip would stop the page from scrolling. Put it on a <code>&lt;div&gt;</code> around the content.</p>
+    <p>Since 1.44.5 the background clips without scrolling: <code>overflow: clip</code>, where <code>overflow-x: hidden</code> made it a scroll container. On a wide, short window its light streak reached past its lower edge and gave it a scroll range of its own under an app shell as high as the window &mdash; 19&nbsp;px at 1440&times;560 &mdash; <code>position: sticky</code> inside held to the background and never stuck, and <code>scrollIntoView()</code> moved it sideways. Now a sticky header inside sticks to the window, and what reaches past the background&rsquo;s edges is cut, at its end as at its sides. On <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code> the class keeps <code>overflow-x: hidden</code>: the overflow goes to the window there, and clip would stop the page from scrolling. Put it on a <code>&lt;div&gt;</code> around the content: with the class on <code>&lt;body&gt;</code>, Safari on an iPhone also lets a finger push the page sideways, as far as the lights of the background reach.</p>
   </section>
 
   <!-- NAV -->
@@ -1476,7 +1481,7 @@ addEventListener(<span class="val">'afterprint'</span>, () =&gt; {
 <span class="tag">&lt;/nav&gt;</span>
 
 <span class="tag">&lt;script</span> <span class="attr">type=</span><span class="val">"module"</span><span class="tag">&gt;</span>
-  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.50/glasskit-droplet.js'</span>;
+  import { attachDroplets } from <span class="val">'https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit@1.51/glasskit-droplet.js'</span>;
   attachDroplets();   <span class="cmt">// every --droplet row in the page; attachDroplet(row) for one</span>
 <span class="tag">&lt;/script&gt;</span></div>
     </div>
@@ -2476,6 +2481,101 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
     </div>
 </section>
 
+  <!-- SWIPE -->
+  <section class="docs-section" id="swipe">
+    <h2>Swipe</h2>
+    <p>A row that uncovers an action when it is swiped, as in mail and task lists (since 1.51.0). <code>.glass-swipe</code> is the row&rsquo;s place, <code>__row</code> what the finger moves, and <code>__action</code> the field that comes to light beside it, <code>--start</code> at the place&rsquo;s start and <code>--end</code> at its end, with an icon (<code>__icon</code>) and a word (<code>__label</code>). One value drives both: <code>--gl-swipe-x</code> on the place, how far the row has gone, less than 0 to the left.</p>
+    <p>The field is glass, smoked, with a tint of its tone: <code>--primary</code>, <code>--success</code>, <code>--warning</code>, <code>--error</code> or <code>--info</code>. It lies beside the row and never under it, so nothing has to cover it up, and the page shines through. The word shows once it fits (<code>.is-wide</code>). From the point on where letting go does it (<code>.is-ready</code>) the field takes its full colour, and the icon grows a little. Colour means: it counts. Here each row stands still at another moment:</p>
+    <div class="docs-preview docs-preview--constrained">
+      <ul class="glass-list" aria-label="Inbox">
+          <li class="glass-swipe">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Anna Berg</div><div class="glass-list__subtitle">Lunch on Friday?</div></div></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 44px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Invoice 2024-12</div><div class="glass-list__subtitle">Due next week</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="glass-swipe__label">Archive</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 96px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Build report</div><div class="glass-list__subtitle">All checks are green</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="glass-swipe__label">Archive</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 124px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Travel plans</div><div class="glass-list__subtitle">Tickets attached</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide is-ready" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="glass-swipe__label">Archive</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: -124px">
+            <div class="glass-list__item glass-swipe__row"><div class="glass-list__content"><div class="glass-list__title">Newsletter</div><div class="glass-list__subtitle">What is new in December</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span><span class="glass-swipe__label">Delete</span></div>
+          </li>
+      </ul>
+    </div>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;ul</span> <span class="attr">class=</span><span class="val">"glass-list"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-swipe"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- at rest --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__item glass-swipe__row"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-swipe is-active"</span> <span class="attr">style=</span><span class="val">"--gl-swipe-x: 96px"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- on its way: 96px to the right --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__item glass-swipe__row"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-swipe__icon"</span><span class="tag">&gt;</span><span class="cmt">&lt;!-- SVG --&gt;</span><span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class=</span><span class="val">"glass-swipe__label"</span><span class="tag">&gt;</span>Archive<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class=</span><span class="val">"glass-swipe is-active"</span> <span class="attr">style=</span><span class="val">"--gl-swipe-x: -124px"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- letting go would do it --&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-list__item glass-swipe__row"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="val">"glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready"</span> <span class="attr">aria-hidden=</span><span class="val">"true"</span><span class="tag">&gt;</span>…<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></div>
+    </div>
+    <p>In a list the field has the place and the corners of the <a href="#list-selected">chosen row&rsquo;s pill</a>; <code>.glass-swipe--inset</code> on the place says so where the list cannot be seen, in a shadow root. Beside a card, <code>.glass-list__item--card</code> on the row, it is as high as the card and has its corners.</p>
+    <div class="docs-preview docs-preview--constrained" style="overflow-x:clip;">
+      <ul class="glass-list glass-list--cards" aria-label="Inbox, as cards">
+          <li class="glass-swipe is-active" style="--gl-swipe-x: 112px">
+            <div class="glass-list__item glass-swipe__row glass-list__item--card"><div class="glass-list__content"><div class="glass-list__title">Invoice 2024-12</div><div class="glass-list__subtitle">Due next week</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--info is-wide" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="glass-swipe__label">Mark as read</span></div>
+          </li>
+          <li class="glass-swipe is-active" style="--gl-swipe-x: -124px">
+            <div class="glass-list__item glass-swipe__row glass-list__item--card"><div class="glass-list__content"><div class="glass-list__title">Newsletter</div><div class="glass-list__subtitle">What is new in December</div></div></div>
+            <div class="glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready" aria-hidden="true"><span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span><span class="glass-swipe__label">Delete</span></div>
+          </li>
+      </ul>
+    </div>
+
+    <h3 id="swipe-gesture">The gesture</h3>
+    <p>The gesture is the page&rsquo;s part. GlassKit Elements&rsquo; <code>&lt;glk-swipe&gt;</code> brings it around any row, and a <code>&lt;glk-list-item&gt;</code> takes the same actions. A script of your own sets <code>--gl-swipe-x</code> and the classes; these details have proved themselves:</p>
+    <ul class="docs-points">
+      <li><strong>Swipe or scroll is settled in the first 10&nbsp;px,</strong> and the row starts from there, so that it does not jump. <code>touch-action: pan-y pinch-zoom</code> stands on the place already, and has to: it must hold before the finger lands, or the browser takes the gesture away halfway. While the page is zoomed in a finger pans it sideways too; set <code>--gl-swipe-touch-action: auto</code> on <code>&lt;html&gt;</code> meanwhile, and swipe nothing.</li>
+      <li><strong>A touch that begins within 24&nbsp;px of the screen&rsquo;s edge</strong> is the browser&rsquo;s: there its way back begins.</li>
+      <li><strong><code>.is-ready</code> from 30&nbsp;% of the row&rsquo;s width on,</strong> 84&nbsp;px at least and 132&nbsp;px at most. By distance, not by speed: a quick flick skips the moment in which one sees what is going to happen. Going back takes the colour away again.</li>
+      <li><strong><code>.is-active</code> on the place while the row is away from it:</strong> what slides out is seen as far as the page lets it, to the edge of the screen or of the pane around, and gives nothing a scroll range. Letting go is no click on the row.</li>
+      <li><strong>A gesture must not be the only way</strong> (WCAG 2.5.1 and 2.5.7): the same action belongs in the opened entry or in a menu. The field itself is hidden from assistive technology.</li>
+    </ul>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>.glass-swipe</code></td><td>The row&rsquo;s place: a list&rsquo;s <code>&lt;li&gt;</code>, or a box around a row of your own. Leaves the finger to the page up and down, and takes it sideways</td></tr>
+        <tr><td><code>.glass-swipe--inset</code></td><td>The field as in a list, 3&nbsp;px and <code>--gl-space-xs</code> inside the place, for a list that cannot be seen from here</td></tr>
+        <tr><td><code>.is-active</code></td><td>On the place, while the row is away from it</td></tr>
+        <tr><td><code>.glass-swipe__row</code></td><td>What the finger moves, by <code>--gl-swipe-x</code></td></tr>
+        <tr><td><code>.glass-swipe__action</code></td><td>The field: <code>--start</code> or <code>--end</code>, and a tone, <code>--primary</code> (default), <code>--success</code>, <code>--warning</code>, <code>--error</code>, <code>--info</code>. Draw it when it comes to light; at rest it has no width</td></tr>
+        <tr><td><code>.glass-swipe__icon</code>, <code>.glass-swipe__label</code></td><td>What the action does. The word takes two lines at most, one in a low row, and a long word is not broken</td></tr>
+        <tr><td><code>.is-wide</code></td><td>On the field, once the word fits</td></tr>
+        <tr><td><code>.is-ready</code></td><td>On the field, from the point on where letting go does it: the full colour</td></tr>
+      </tbody>
+    </table></div>
+    <div class="docs-table-wrap"><table class="docs-table">
+      <thead><tr><th>Token</th><th>Default</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>--gl-swipe-gap</code></td><td>var(--gl-space-xs)</td><td>Between the row and the field</td></tr>
+        <tr><td><code>--gl-swipe-radius</code></td><td>var(--gl-radius-btn); in a list var(--gl-radius-sm)</td><td>The field&rsquo;s corners: those of your row, where it has a shape of its own</td></tr>
+        <tr><td><code>--gl-swipe-inset-block</code>, <code>--gl-swipe-inset-inline</code></td><td>0px; in a list 3px and var(--gl-space-xs)</td><td>How far inside the place the field lies</td></tr>
+        <tr><td><code>--gl-swipe-icon-size</code>, <code>--gl-swipe-label-width</code></td><td>22px, 80px</td><td>The icon, and how wide the word may be before it takes a second line</td></tr>
+        <tr><td><code>--gl-swipe-primary</code>, <code>-success</code>, <code>-warning</code>, <code>-error</code>, <code>-info</code></td><td>the tone, darkened</td><td>The full colour of a tone: white reads 4.5:1 or more on each. Yellow stays yellow, under <code>--gl-swipe-on-warning</code>, a dark ink. The tint before it is <code>--gl-color-*-surface</code></td></tr>
+        <tr><td><code>--gl-gloss-swipe</code></td><td>radial-gradient(&hellip;)</td><td>The light along the upper edge of the full colour; off with <code>data-surface="solid"</code> and <code>"tint"</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <!-- MODAL -->
   <section class="docs-section" id="modal">
     <h2>Modal</h2>
@@ -2523,7 +2623,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Class</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td><code>.glass-modal-overlay</code></td><td>Fullscreen blur overlay; a dialog taller than the window begins at its top and scrolls in it (since 1.50.0)</td></tr>
+        <tr><td><code>.glass-modal-overlay</code></td><td>Fullscreen blur overlay; a dialog taller than the window begins at its top and scrolls in it (since 1.50.0), clear of the safe areas (since 1.51.0)</td></tr>
         <tr><td><code>.glass-modal-overlay.is-active</code></td><td>Visible + animated</td></tr>
         <tr><td><code>dialog.glass-modal-overlay</code></td><td>The overlay as a native dialog, opened with <code>showModal()</code> (since 1.20.0)</td></tr>
         <tr><td><code>.glass-modal</code></td><td>Dialog container, at most <code>--gl-modal-max-width</code> wide (340px unless set)</td></tr>
@@ -2634,7 +2734,7 @@ row.addEventListener(<span class="val">'animationend'</span>, () =&gt; row.class
         <tr><td><code>__icon</code>, <code>__text</code></td><td>22&nbsp;px stroked icon, message (wraps and yields)</td></tr>
         <tr><td><code>__action</code></td><td>One action: pill in the toast&rsquo;s tone, 44&nbsp;px hit area, never shrinks (since 1.19.0)</td></tr>
         <tr><td><code>__close</code></td><td>The &times;, 28&nbsp;px with a 44&nbsp;px hit area (since 1.19.0)</td></tr>
-        <tr><td><code>--gl-toast-top</code></td><td>Distance from the top, default <code>var(--gl-space-4xl)</code> (since 1.19.0)</td></tr>
+        <tr><td><code>--gl-toast-top</code></td><td>Distance from the top (since 1.19.0), default <code>var(--gl-space-4xl)</code>, 56&nbsp;px, or 8&nbsp;px below a safe area that reaches further down (since 1.51.0)</td></tr>
         <tr><td><code>--gl-toast-ground</code></td><td>A ground of your own under the toast&rsquo;s glass (since 1.42.0), unset <code>--gl-float-ground</code>, the one of <a href="#tab-bar-ground">everything that floats</a></td></tr>
         <tr><td><code>--gl-toast-bg</code></td><td>The whole background, glass and ground, for a toast of the page&rsquo;s own (since 1.42.0)</td></tr>
       </tbody>
@@ -3965,6 +4065,7 @@ toast.classList.add('is-visible');</div>
 
     <h3 id="sheet-side">At a side, modeless</h3>
     <p><code>.glass-sheet-overlay--end</code> or <code>--start</code> (since 1.35.0) puts the panel at that side of the window: as high as the window less <code>--gl-sheet-side-inset</code> (16&nbsp;px) at both ends and that far from its edge, <code>--gl-sheet-side-width</code> (440&nbsp;px) wide, with a card&rsquo;s corners. It slides in from that side, mirrored right to left, has no grip, and its actions stand side by side at its foot &mdash; a side panel on a desktop. <code>--modeless</code> leaves the page usable: no scrim and no blur, only the panel takes the pointer; since nothing dims the page, the panel&rsquo;s own <a href="#tab-bar-ground">glass</a> does (since 1.46.0). Open that dialog with <code>show()</code> instead of <code>showModal()</code>: the page is not inert, its chosen row stays in view, and a modal opened later lies above the sheet. <code>--gl-sheet-z-index</code> (1000) stacks it. Since 1.36.0 <code>--gl-sheet-side-inset-block-start</code> and <code>--gl-sheet-side-inset-block-end</code> set the top and the bottom on their own &mdash; below a fixed top bar, say &mdash; and fall back to <code>--gl-sheet-side-inset</code>, which stays the side&rsquo;s and the way in.</p>
+    <p id="sheet-safe-area">Since 1.51.0 the sheet keeps clear of the safe areas: at each edge the larger of the two counts, the inset or the safe area there. In a web app on the home screen, with <code>viewport-fit=cover</code>, the window begins behind the status bar, and the head of a side sheet lay under it: on an iPhone with a Dynamic Island 16&nbsp;px from the top, where the safe area ends at 62. Held sideways, the same happened beside the island. A top or a bottom of your own stands as it is, and a sheet in a surface, <code>--contained</code>, keeps the plain inset. A <code>--gl-sheet-side-inset-block-start: max(16px, env(safe-area-inset-top))</code> of your own can go.</p>
     <p>Since 1.42.0 the head and the actions of a side sheet stay at its two ends, and the body scrolls between them, and since 1.43.0 those of a sheet from below, inside a pane as well; the grip stays at the top. Before, the whole panel scrolled: with long content the actions were out of sight until its end, and there the head was gone. 4&nbsp;px of room inside the body, which its margin takes back, keep the focus rings of its fields. Content outside a <code>__body</code> still scrolls with the panel.</p>
     <p>Since 1.44.4 the body of a sheet and of a modal holds what is absolutely positioned in it. A visually hidden text &mdash; a field&rsquo;s name with <code>label-hidden</code>, a control&rsquo;s live region &mdash; stood against the panel before, at its place in the body&rsquo;s content: far down a long form it gave the panel a scroll range of its own, and past the body&rsquo;s end the title scrolled out of view. Since 1.45.0 the wrap of a <a href="#table">table</a> does the same, and toggle, checkbox and radio hold their invisible input themselves: in a box that scrolled without a position of its own it stayed behind while the control scrolled away, and took clicks meant for what had moved there. A scrolling pane of your own around a form still wants <code>position: relative</code> for the hidden texts.</p>
     <p>A sheet that belongs to one pane of a layout takes <code>.glass-sheet-overlay--contained</code> (since 1.42.0): the overlay is placed against the nearest positioned ancestor instead of the window, so give the pane <code>position: relative</code>. The side inset measures from that box, and a sheet from below rises no higher than 88&nbsp;% of it. This is for <code>show()</code>: a dialog opened with <code>showModal()</code> lies in the top layer, where no ancestor holds it, and keeps its place in the window.</p>
@@ -4723,6 +4824,7 @@ toast.classList.add('is-visible');</div>
         <tr><td>Status</td><td><code>.glass-status</code></td><td>–</td></tr>
         <tr><td>List</td><td><code>.glass-list</code></td><td><code>--flush</code>, <code>--bare</code>, <code>__item--interactive</code>, <code>__item--center</code>, <code>__item--danger</code>, <code>__item--accent</code>, <code>__leading--lg</code>, <code>__subtitle--wrap</code>, <code>__value</code>, <code>__section-header</code>, <code>__fold</code> and <code>__count</code> (since 1.42.0), <code>__drop</code>, <code>__drop-label</code> and <code>__item--pill</code> (since 1.47.0), <code>.is-flash</code></td></tr>
         <tr><td>Tree</td><td><code>.glass-tree</code></td><td><code>__row</code>, <code>__twisty</code>, <code>__icon</code>, <code>__label</code>, <code>__trailing</code>, <code>__group</code>, <code>.is-expanded</code>, <code>.is-leaf</code>, <code>.is-selected</code>, <code>.is-loading</code>, <code>.is-error</code>, <code>.is-flash</code>, <code>.is-disabled</code>, <code>.is-focus-visible</code>, <code>--gl-tree-level</code></td></tr>
+        <tr><td>Swipe</td><td><code>.glass-swipe</code></td><td><code>__row</code>, <code>__action</code>, <code>__action--start</code>, <code>__action--end</code>, <code>__action--primary</code>/<code>--success</code>/<code>--warning</code>/<code>--error</code>/<code>--info</code>, <code>__icon</code>, <code>__label</code>, <code>--inset</code>, <code>.is-active</code>, <code>.is-wide</code>, <code>.is-ready</code>, <code>--gl-swipe-x</code> (since 1.51.0)</td></tr>
         <tr><td>Sorting</td><td><code>.glass-sort__<wbr>ghost</code>, <code>.glass-sort__<wbr>handle</code></td><td><code>.is-sort-source</code>, <code>.is-sort-before</code>, <code>.is-sort-after</code>, <code>.is-sort-inside</code>, <code>.is-sort-refused</code>, <code>.glass-list.is-sort-empty</code> (since 1.42.0)</td></tr>
         <tr><td>Skeleton</td><td><code>.glass-skeleton</code></td><td><code>__line</code>, <code>__line--title</code></td></tr>
         <tr><td>Table</td><td><code>.glass-table</code></td><td><code>-wrap</code>, <code>-wrap--sticky</code>, <code>-frame</code>, <code>__num</code>, <code>__muted</code>, <code>__sort</code>, <code>__sort-icon</code>, <code>[aria-sort]</code>, <code>__actions</code>, <code>__empty</code>, <code>--sticky</code>, <code>--scrolls</code>, <code>--list</code>; <code>--sticky-first</code>, <code>-frame--sticky-first</code>, <code>__select</code>, <code>tr.is-selected</code> (since 1.42.0)</td></tr>
@@ -4770,7 +4872,7 @@ toast.classList.add('is-visible');</div>
     <div class="docs-table-wrap"><table class="docs-table">
       <thead><tr><th>Feature</th><th>Description</th></tr></thead>
       <tbody>
-        <tr><td>Copy-paste HTML</td><td>All 45 components with exact nesting and BEM hierarchy</td></tr>
+        <tr><td>Copy-paste HTML</td><td>All 46 components with exact nesting and BEM hierarchy</td></tr>
         <tr><td>Design token tables</td><td>Colors, surfaces, blur, radii, spacing, shadows, typography</td></tr>
         <tr><td>State class mapping</td><td><code>is-active</code>, <code>is-open</code>, <code>is-visible</code>, <code>:checked</code> – where each belongs</td></tr>
         <tr><td>Composition patterns</td><td>6 full page layouts: Login, Dashboard, Form, Modal, Settings, Progress</td></tr>

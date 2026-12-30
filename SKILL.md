@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.50.0) with 45 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
+description: GlassKit is a pure CSS glassmorphism component library (v1.51.0) with 46 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever generating HTML that uses GlassKit classes to ensure correct structure, nesting, modifiers, and token usage.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -13,6 +13,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.50.0) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.51.0 — a row that uncovers an action when it is swiped, and what opens at the window's edge keeps clear of the safe areas.** `.glass-swipe` with `__row` and `__action`: the field beside the row is tinted glass on the way and takes the tone's full colour from the point on where letting go does it (3.49). The gesture is GlassKit Elements' (`<glk-swipe>`, or the actions right in a `<glk-list-item>`). A sheet at a side, a dialog taller than the window and a toast begin below the status bar of a web app on the home screen. **A `--gl-sheet-side-inset-block-start: max(16px, env(safe-area-inset-top))` of your own can go; put `.glass-bg` on a `<div>`, not on `<body>`:** there Safari on an iPhone lets the page be pushed sideways.
 
 > **New in 1.50.0 — a button that deletes, what is chosen in a table is glass, controls that read on every card.** `.glass-btn--danger` is glass tinted in the error colour (3.7); a tertiary button with tokens of your own for it can go. The chosen row of a table is a shape of smoked or raised glass, as in a list and a tree, no longer a tint of the accent from edge to edge (3.27). On glass in the dark theme an avatar, a day of the date strip and what stands in a sidebar lie in a well, and an empty field there is paler than a filled one (3.6). `.glass-list--pill` gives the lists of a grouped navigation one shape (3.24). The ring of a busy button waits 150ms. **A pane that scrolls in the flow of a page takes no `overscroll-behavior: contain`**, for since Chrome 144 such a box keeps the wheel although it has nothing to scroll (3.46).
 
@@ -242,6 +244,7 @@ All are derived from the state color via `color-mix()`, so overriding
 | `--gl-placeholder` | Placeholders (since 1.48.0 `var(--gl-color-text-muted)` in both themes; white at 35 % and ink at 30 % before, 1.6 to 1.9:1) |
 | `--gl-placeholder-on-glass`, `--gl-nested-placeholder` | Placeholders of the fields on glass in the dark theme (since 1.50.0): the text at 70 %, and at 60 % on glass on glass and on a glowing card, where the well is deeper. In the light theme it is `--gl-placeholder`. Glass sets `--gl-placeholder` to it for what lies in it, so a field of your own that reads the token follows, and a value you set inside the glass still decides. A page with a placeholder colour of its own on `<html>` sets `--gl-placeholder-on-glass` as well |
 | `--gl-btn-danger-tint`, `--gl-btn-danger-tint-hover`, `--gl-btn-danger-border`, `--gl-btn-danger-color` | `.glass-btn--danger` (since 1.50.0): its tint, the one under the pointer, its edge and its label. The error colour at 30, 40 and 55 % in the dark theme, where the label is unset and takes `--gl-color-error-on-glass`; in the light theme the first three are unset and it takes `--gl-color-error-surface` and `-border` |
+| `--gl-swipe-primary`, `-success`, `-warning`, `-error`, `-info`, `--gl-swipe-on-warning` | The full colour of a swiped row's action, per tone (since 1.51.0, 3.49): the tone darkened until white reads 4.5:1 or more on it, in both themes. Yellow stays yellow and takes a dark ink, `--gl-swipe-on-warning`. The primary's follows `--gl-color-primary-fill` where a project sets it |
 | `--gl-selected-light` | The light along the upper edge of a chosen table row in the dark theme (since 1.50.0), a layer of its ground; unset in the light theme |
 | `--gl-in-glass-well`, `--gl-in-glass-raised`, `--gl-in-glass-scrim`, `--gl-in-glass-control-text`, since 1.48.0 `--gl-in-glass-white`, `--gl-in-glass-shade`, `--gl-in-glass-dim`, `--gl-in-glass-primary-text` | Set by GlassKit on what lies in a glass surface (since 1.42.1), so that a glass surface within takes the deeper values: a list or an accordion in a card, a card in an accordion's item. Inherited through slots and shadow roots. Not for pages to set: a pane of a page's own glass marks a card in it with `.glass-card--nested`, or sets the `--gl-ctx-*` hooks | `var(--gl-nested-well)` and the other `--gl-nested-*` of the same name |
 | `--gl-color-control-text` | The label of a segmented option that is not chosen, of a tertiary button and of a list header that folds (since 1.42.0): dark the text at 85 % — the muted text, then 65 %, read 3.6 to 4.0:1 on the brightest part of the background; light the muted text |
@@ -365,6 +368,7 @@ All four are `0px` under `data-surface="solid"` and `"tint"`, and under `prefers
 | `--gl-range-thumb-border` | `2px solid rgba(255,255,255,0.5)` | Rim of the range thumb |
 | `--gl-gloss-droplet` | `radial-gradient(…), radial-gradient(…)` | Highlight and caustic glow in the drop of `--droplet` rows (since 1.27.0); fainter in the dark theme since 1.45.0, where the glow lies under a tab's label |
 | `--gl-gloss-segmented` | dark theme: `radial-gradient(62% 30% at 32% 0%, …), radial-gradient(…)`; unset in the light theme | The light in the drop of a segmented control (since 1.50.0): along its upper edge, faded where the label begins. Unset: `--gl-gloss-droplet` |
+| `--gl-gloss-swipe` | `radial-gradient(76% 42% at 34% 0%, …)` | The light along the upper edge of the full colour of a swiped row's action (since 1.51.0); `none` with `data-surface="solid"` and `"tint"` |
 
 The same in both themes but for the drop's; `data-surface="solid"` sets them to `none` (the thumb's rim to `2px solid transparent`). They were literals before 1.24.0.
 
@@ -1250,7 +1254,7 @@ Temporary notification. Visible via `is-visible`. Three variants.
 | `.glass-toast__text` | Message text |
 | `.glass-toast__action` | One action button: pill in the toast's tone — primary, or the state colour on a variant (since 1.19.0) |
 | `.glass-toast__close` | The ×, needs an `aria-label` (since 1.19.0) |
-| `--gl-toast-top` | Distance from the top; default `var(--gl-space-4xl)` (since 1.19.0) |
+| `--gl-toast-top` | Distance from the top (since 1.19.0); default `var(--gl-space-4xl)`, or 8px below a safe area that reaches further down (since 1.51.0) |
 
 **With an action (since 1.19.0).** An offer — "A new version · Reload" — takes one `__action` and a `__close`. Both keep a 44 px hit area; the toast may grow to 480 px, the text wraps, the buttons never shrink. Keep such a toast up until one of the two is used, and mark the toast `role="status"` so the message is announced. The action is a pill in the toast's own tone, from the same `-surface`, `-border` and `-on-surface` tokens as the badges, on a doubled scrim: 4.9:1 or better in every tone and theme.
 
@@ -1263,7 +1267,7 @@ Temporary notification. Visible via `is-visible`. Three variants.
 </div>
 ```
 
-The toast stays at the top also with an action — one place for every toast. Set `--gl-toast-top` to put it below your own header; with `viewport-fit=cover` include `env(safe-area-inset-top)`.
+The toast stays at the top also with an action — one place for every toast. Set `--gl-toast-top` to put it below your own header; with `viewport-fit=cover` include `env(safe-area-inset-top)`. Unset, it keeps clear of the status bar by itself (since 1.51.0).
 
 **In the top layer (since 1.39.0).** A modal or a sheet lies in the top layer, where no `z-index` reaches: a toast in the page stood under its blurred overlay, unreadable. Give the toast `popover="manual"`, keep it open while it is in the document — hidden it stays invisible and lets the pointer through, and as a live region it keeps being read — and before every show call `hidePopover()` and `showPopover()`, so it lies above a dialog opened since. `.glass-toast[popover]` undoes the popover's own box. Beside a modal it can be seen but not used or announced. `<glk-toast>` does all of it.
 
@@ -2224,7 +2228,7 @@ Show: remove `hidden`, force a reflow (`void overlay.offsetHeight`), add `.is-ac
 | `.glass-sheet--inline` | In the flow, no overlay, all corners rounded; in the glass of a card (since 1.48.0) |
 | `.glass-sheet__grip`, `__title`, `__body`, `__actions` | Grip bar, heading, body, action column. A word wider than the panel, a file's name or an address, breaks in the title, the eyebrow, the subtitle and the body (since 1.47.0); `hyphens: auto` on the panel, with a `lang`, breaks it at its syllables |
 | `.glass-sheet__head` > `__leading`, `__heading` (`__eyebrow` + `__title` + `__subtitle`), `__trailing`, `__close` | The head (since 1.35.0): a chip or mark before the title, a short line above it, a badge after it, a round 32px glass close button (44px target) at its end; a title alone in `__head` stands as before. Since 1.36.0 `__subtitle` holds a badge or a line below the title, `--gl-sheet-close-size`, `--gl-sheet-close-icon-size` and `--gl-sheet-close-icon-stroke` (32px, 16px, 2) resize the × and its glyph, and `__head[hidden]` takes no room (it kept 8px) |
-| `.glass-sheet-overlay--start` / `--end` | The panel at that side (since 1.35.0): full height less `--gl-sheet-side-inset` (16px), `--gl-sheet-side-width` (440px), card corners, slides in from the side (mirrored in RTL), no grip, actions side by side. `--gl-sheet-side-inset-block-start` and `-block-end` (since 1.36.0) set top and bottom on their own, below a fixed bar. Since 1.42.0 the head and the actions stay at the panel's ends and the body scrolls between them |
+| `.glass-sheet-overlay--start` / `--end` | The panel at that side (since 1.35.0): full height less `--gl-sheet-side-inset` (16px), `--gl-sheet-side-width` (440px), card corners, slides in from the side (mirrored in RTL), no grip, actions side by side. `--gl-sheet-side-inset-block-start` and `-block-end` (since 1.36.0) set top and bottom on their own, below a fixed bar. At each edge the safe area counts where it is larger than the inset (since 1.51.0): in a web app on the home screen the head lay under the status bar. Since 1.42.0 the head and the actions stay at the panel's ends and the body scrolls between them |
 | `--gl-sheet-bottom-inset`, `--gl-sheet-bottom-width` | A sheet from below may float (since 1.44.0): that far from the overlay's sides and foot, its lower corners rounded as its upper ones, at most `--gl-sheet-bottom-width` (560px) wide. Unset, the sheet stays as it was. `.glass-split` sets both for its detail column |
 | `.glass-sheet-overlay--modeless` | No scrim, no blur, only the panel takes the pointer — open the dialog with `show()`; the page stays usable and later modals lie above it. Nothing dims the page, so the panel's glass does (since 1.46.0, 3.4 Over any content). `--gl-sheet-z-index` (1000) |
 | `.glass-sheet-overlay--contained` | With `show()`: placed against the nearest positioned ancestor — a pane with `position: relative` — instead of the window; the side inset measures from that box, and from below the panel rises no higher than 88 % of it (since 1.42.0). A `showModal()` dialog lies in the top layer and keeps the window |
@@ -2875,6 +2879,54 @@ A control that saves by itself, a switch in the settings, rests until the answer
 
 ---
 
+### 3.49 Swipe
+
+A row that uncovers an action when it is swiped, as in mail and task lists (since 1.51.0). `.glass-swipe` is the row's place, `__row` what the finger moves, `__action` the field that comes to light beside it, with an icon and a word. One value drives both: `--gl-swipe-x` on the place, how far the row has gone, less than 0 to the left. **The gesture is not GlassKit's:** use `<glk-swipe>` of GlassKit Elements around any row, or give a `<glk-list-item>` its actions. Write it yourself only without the Elements.
+
+```html
+<ul class="glass-list">
+  <li class="glass-swipe">                                            <!-- at rest: the field is not drawn yet -->
+    <div class="glass-list__item glass-swipe__row">…</div>
+  </li>
+  <li class="glass-swipe is-active" style="--gl-swipe-x: 96px">        <!-- on its way: the word fits, nothing counts yet -->
+    <div class="glass-list__item glass-swipe__row">…</div>
+    <div class="glass-swipe__action glass-swipe__action--start glass-swipe__action--success is-wide" aria-hidden="true">
+      <span class="glass-swipe__icon"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span>
+      <span class="glass-swipe__label">Archive</span>
+    </div>
+  </li>
+  <li class="glass-swipe is-active" style="--gl-swipe-x: -124px">      <!-- letting go would do it -->
+    <div class="glass-list__item glass-swipe__row">…</div>
+    <div class="glass-swipe__action glass-swipe__action--end glass-swipe__action--error is-wide is-ready" aria-hidden="true">…</div>
+  </li>
+</ul>
+```
+
+| Class | Description |
+|---|---|
+| `.glass-swipe` | The row's place: a list's `<li>`, or a box around a row of your own. `touch-action: pan-y pinch-zoom` leaves the finger to the page up and down and takes it sideways |
+| `.glass-swipe--inset` | The field as in a list, 3px and `--gl-space-xs` inside the place, for a list that cannot be seen from here, in a shadow root |
+| `.is-active` (place) | While the row is away from it: what slides out is seen as far as the page lets it, and gives nothing around it a scroll range |
+| `.glass-swipe__row` | What the finger moves |
+| `.glass-swipe__action` | The field: `--start` or `--end`, and a tone, `--primary` (default), `--success`, `--warning`, `--error`, `--info`. Tinted glass beside the row, never under it. As wide as the way the row has gone, less the gap; at rest it has no width |
+| `.glass-swipe__icon`, `.glass-swipe__label` | What the action does: an icon and one or two words. Two lines at most, one in a row lower than about 70px |
+| `.is-wide` (field) | Once the word fits: until then the icon stands alone in the middle |
+| `.is-ready` (field) | From the point on where letting go does it: the full colour, white on it, the icon a little larger. Colour means: it counts |
+
+| Token | Default | Description |
+|---|---|---|
+| `--gl-swipe-gap` | `var(--gl-space-xs)` | Between the row and the field |
+| `--gl-swipe-radius` | `var(--gl-radius-btn)`, in a list `var(--gl-radius-sm)` | The field's corners: those of your row, where it has a shape of its own |
+| `--gl-swipe-inset-block`, `--gl-swipe-inset-inline` | `0px`, in a list `3px` and `var(--gl-space-xs)` | How far inside the place the field lies |
+| `--gl-swipe-icon-size`, `--gl-swipe-label-width` | `22px`, `80px` | The icon, and how wide the word may be before it takes a second line |
+| `--gl-swipe-touch-action` | unset | `auto` on `<html>` while the page is zoomed in, so that a finger can pan it sideways; swipe nothing meanwhile |
+
+In a list the field has the place and the corners of the chosen row's pill (3.24). Beside a card, `.glass-list__item--card` on the row, it is as high as the card.
+
+**What a gesture of your own has to do:** settle in the first 10px whether the finger swipes or scrolls, and count from there, so that the row does not jump · leave a touch that begins within 24px of the screen's edge to the browser, its way back begins there · `.is-ready` from 30 % of the row's width on, 84px at least and 132px at most, by distance and not by speed · swallow the click that follows letting go · spring back on `pointercancel` · end every motion by a timer as well, for it stands still in a tab nobody sees. **Never make the gesture the only way** (WCAG 2.5.1, 2.5.7): the same action belongs in the opened entry or in a menu.
+
+---
+
 ## 4. Utility Classes
 
 ### Stack (Vertical)
@@ -2972,6 +3024,7 @@ Flexbox row with gap.
 | `.is-sort-source`, `-before`, `-after`, `-inside`, `-refused` | `.glass-list__item`, `.glass-tree__row` | The states of a drag that reorders (since 1.32.0, 3.40) |
 | `[aria-sort]` | `th` of `.glass-table` | The sorted column and its direction: the arrow of `__sort-icon` (since 1.32.0) |
 | `.is-selected` | `tr` of `.glass-table` | A chosen row, glass as in a list (since 1.42.0; a tint until 1.49) |
+| `.is-active`, `.is-wide`, `.is-ready` | `.glass-swipe`; `.glass-swipe__action` | The row is on its way; the word fits; letting go does it (since 1.51.0, 3.49) |
 | `.is-sort-empty` | `.glass-list` | An empty list of a sort while a drag is on, high enough to take an item (since 1.42.0) |
 | `[aria-expanded]` | `.glass-list__fold` | The list open or folded; turns the chevron (since 1.42.0) |
 
@@ -3441,6 +3494,9 @@ Key points:
 | A menu or a popover is see-through without being dimmed, white text on a white page | An ancestor cuts its glass off: an opacity below 1, a filter, a mask, a `backdrop-filter`. Fade the panel itself, open it in the top layer, or set `--gl-float-ground: var(--gl-float-scrim)` on that ancestor (3.4) |
 | A light capsule behind the active tab, its accent label hard to read | `--gl-tab-bar-active-bg: var(--gl-tab-bar-selected-bg)` (since 1.46.0) |
 | `position: sticky` inside `.glass-bg` never sticks, the background scrolls a little on a wide, short window | Since 1.44.5 `.glass-bg` clips without scrolling; an `overflow: clip` of your own on it can go. On `<body>` the class keeps `overflow-x: hidden` — put it on a `<div>` around the content |
+| On an iPhone the page can be pushed sideways | `.glass-bg` stands on `<body>`: Safari lets a finger move the page as far as the lights of the background reach. Put it on a `<div>` around the content, where it cuts them off |
+| In a web app on the home screen the head of a side sheet, the title of a tall dialog or a toast lies under the status bar | Fixed in 1.51.0; a `--gl-sheet-side-inset-block-start: max(…, env(safe-area-inset-top))` of your own can go |
+| A swipe of your own on a row that the browser takes away halfway, `pointercancel` | `touch-action: pan-y pinch-zoom` on the row before the finger lands: `.glass-swipe` has it (since 1.51.0, 3.49) |
 | The shadow under a `--scroll` segmented row's chosen option ends at the row's edge | Set `data-fits` on the row while every option fits (GlassKit Elements does, since 1.44.5) |
 | Putting `.is-open` on the trigger button instead of `.glass-popover` | The state class belongs on the popover element |
 | Animating the selection of a tab bar or segmented row with your own script | `--droplet` plus `glasskit-droplet.js` (since 1.27.0) |
@@ -3511,6 +3567,7 @@ Key points:
 | Breadcrumbs | `.glass-breadcrumbs` | `__list`, `__item`, `__item--overflow`, `__crumb`, `__current`, `__overflow`, `.is-drop-target`, `.is-drop-refused` |
 | Pager | `.glass-pager` | `__range`, `__shown`, `__jump`, `__field`, `__sizes`, `__size`, `__nav`, `__page`, `__page--prev`, `__page--next`, `__page--current`, `__gap`, `--narrow`, `--lg` (since 1.44.0) |
 | Sorting | `.is-sort-source` | `.is-sort-before`, `-after`, `-inside`, `-refused`; `.glass-sort__ghost`, `.glass-sort__handle` |
+| Swipe | `.glass-swipe` | `__row`, `__action`, `__action--start`/`--end`, `__action--primary`/`--success`/`--warning`/`--error`/`--info`, `__icon`, `__label`, `--inset`, `.is-active`, `.is-wide`, `.is-ready`, `--gl-swipe-x` (since 1.51.0) |
 | Skeleton | `.glass-skeleton` | `__line`, `__line--title` |
 | Table | `.glass-table` | `-wrap`, `-wrap--sticky`, `-frame`, `__num`, `__muted`, `__sort`, `__sort-icon`, `__actions`, `__empty`, `--sticky`, `--scrolls`, `--list`, `[aria-sort]`; `--sticky-first`, `-frame--sticky-first`, `__select`, `.is-selected` (since 1.42.0) |
 | Prose | `.glass-prose` | – |

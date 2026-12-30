@@ -1,13 +1,13 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.50.0
+   Jungherz GmbH – v1.51.0
 
    Features:
    - Scoped Reset (box-sizing fix)
    - Dark Mode (default)
    - Light Mode via [data-theme="light"]
    - Compact density via [data-density="compact"]
-   - 45 components (incl. floating Tab-Bar variant + Accessory)
+   - 46 components (incl. floating Tab-Bar variant + Accessory)
    ============================================================ */
 
 
@@ -147,6 +147,16 @@
   --gl-btn-danger-tint:        color-mix(in srgb, var(--gl-color-error)   30%, transparent);
   --gl-btn-danger-tint-hover:  color-mix(in srgb, var(--gl-color-error)   40%, transparent);
   --gl-btn-danger-border:      color-mix(in srgb, var(--gl-color-error)   55%, transparent);
+  /* The full colour of a swiped row's action, from the point on where letting
+     go does it (since 1.51.0): each tone darkened until white reads 4.5:1 or
+     more on it. Yellow would be brown by then; it stays yellow, under a dark
+     ink. */
+  --gl-swipe-primary:          var(--gl-color-primary-fill, color-mix(in srgb, var(--gl-color-primary-dark) 80%, #000000));
+  --gl-swipe-success:          color-mix(in srgb, var(--gl-color-success) 66%, #000000);
+  --gl-swipe-warning:          var(--gl-color-warning);
+  --gl-swipe-error:            color-mix(in srgb, var(--gl-color-error)   84%, #000000);
+  --gl-swipe-info:             color-mix(in srgb, var(--gl-color-info)    85%, #000000);
+  --gl-swipe-on-warning:       color-mix(in srgb, var(--gl-color-warning) 17%, #000000);
   --gl-color-warning-surface:  color-mix(in srgb, var(--gl-color-warning) 15%, transparent);
   --gl-color-warning-border:   color-mix(in srgb, var(--gl-color-warning) 30%, transparent);
   --gl-color-info-surface:     color-mix(in srgb, var(--gl-color-info)    15%, transparent);
@@ -474,6 +484,9 @@
      label is dark: there the light of the other drop. */
   --gl-gloss-segmented:      radial-gradient(62% 30% at 32% 0%, rgba(255,255,255,0.42) 0%, transparent 100%),
                              radial-gradient(75% 60% at 50% 112%, rgba(255,255,255,0.05) 0%, transparent 70%);
+  /* On the full colour of a swiped row's action (since 1.51.0) the same
+     light along the upper edge, gone where its word begins. */
+  --gl-gloss-swipe:          radial-gradient(76% 42% at 34% 0%, rgba(255,255,255,0.34) 0%, transparent 100%);
 
   /* ---- Background Effects ----
      Deliberately *not* derived from --gl-color-primary: the aurora is the scene
@@ -641,6 +654,9 @@
   --gl-btn-danger-border:      initial;
   /* With 15 % of the text colour, as the message of an error status. */
   --gl-btn-danger-color:       color-mix(in srgb, var(--gl-color-error-on-surface) 85%, var(--gl-color-text));
+  --gl-swipe-success:          color-mix(in srgb, var(--gl-color-success) 78%, #000000);
+  --gl-swipe-error:            color-mix(in srgb, var(--gl-color-error)   96%, #000000);
+  --gl-swipe-info:             color-mix(in srgb, var(--gl-color-info)    90%, #000000);
   --gl-color-warning-surface:  color-mix(in srgb, var(--gl-color-warning) 15%, transparent);
   --gl-color-warning-border:   color-mix(in srgb, var(--gl-color-warning) 30%, transparent);
   --gl-color-info-surface:     color-mix(in srgb, var(--gl-color-info)    15%, transparent);
@@ -894,6 +910,7 @@
   --gl-gloss-progress:       none;
   --gl-gloss-droplet:        none;
   --gl-gloss-segmented:      initial;
+  --gl-gloss-swipe:          none;
   --gl-range-thumb-border:   2px solid transparent;
   /* The tooltip, 80 % opaque, and the sticky head and foot of a table, 94 %,
      let nothing shine through either (since 1.45.0). */
@@ -1073,6 +1090,7 @@
     --gl-gloss-progress:       none !important;
     --gl-gloss-droplet:        none !important;
     --gl-gloss-segmented:      initial !important;
+    --gl-gloss-swipe:          none !important;
     --gl-range-thumb-border:   2px solid transparent !important;
     --gl-ground-opacity:       100% !important;
     --gl-droplet-saturate:     1 !important;
@@ -2700,7 +2718,11 @@ a.glass-btn { display: inline-flex; text-decoration: none; }
   backdrop-filter: blur(var(--gl-blur-overlay, var(--gl-blur-soft)));
   -webkit-backdrop-filter: blur(var(--gl-blur-overlay, var(--gl-blur-soft)));
   display: flex; align-items: center; justify-content: center;
-  padding: var(--gl-space-lg); z-index: 1000;
+  /* Clear of the safe areas (since 1.51.0): a tall dialog began under the
+     status bar of a web app on the home screen. The larger of the two ends
+     counts for both, so that a short one stays in the middle of the window. */
+  padding: max(var(--gl-space-lg), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) max(var(--gl-space-lg), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  z-index: 1000;
   /* A dialog taller than the window scrolls in the overlay, a plain one too
      (since 1.50.0). */
   overflow: auto;
@@ -3008,11 +3030,13 @@ dialog.glass-modal-overlay::backdrop { background: transparent; }
 /* Where the toast sits: --gl-toast-top, 56px from the top unless a page
    sets it — for instance just below its own header, and with
    env(safe-area-inset-top) added when the page uses viewport-fit=cover.
+   Unset, it keeps 8px below a safe area that reaches further down (since
+   1.51.0), the 62px beside an iPhone's island.
    The toast stays at the top also with an action: one place for every
    toast, so a confirmation that briefly replaces a standing offer does not
    jump, and it covers neither the tab bar nor a form's last button. */
 .glass-toast {
-  position: fixed; top: var(--gl-toast-top, var(--gl-space-4xl)); left: 50%;
+  position: fixed; top: var(--gl-toast-top, max(var(--gl-space-4xl), env(safe-area-inset-top, 0px) + var(--gl-space-xs))); left: 50%;
   transform: translateX(-50%) translateY(-20px);
   min-width: 280px; max-width: 340px;
   padding: var(--gl-space-md) var(--gl-space-lg);
@@ -4748,8 +4772,10 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 /* The divider starts under the text: after the leading icon, or at the
    row's padding without one. --gl-list-item-divider-inset (since 1.34.0)
    sets the start for rows laid out otherwise — a drag handle before the
-   icon, a wider leading element. */
-.glass-list__item:not(:last-child)::after {
+   icon, a wider leading element. A row that can be swiped (25e) is the last
+   in a place of its own, and not in the list. */
+.glass-list__item:not(:last-child)::after,
+:where(.glass-list > .glass-swipe:not(:last-child)) > .glass-list__item::after {
   content: '';
   position: absolute;
   inset-inline-start: var(--gl-list-item-divider-inset, calc(var(--gl-space-lg) + var(--gl-list-leading-width, 28px) + var(--gl-space-sm)));
@@ -4761,16 +4787,19 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 }
 /* Items without a leading icon — no slot, or a hidden one: divider follows
    the standard horizontal padding instead of the icon slot. */
-.glass-list__item:not(:has(.glass-list__leading:not([hidden]))):not(:last-child)::after {
+.glass-list__item:not(:has(.glass-list__leading:not([hidden]))):not(:last-child)::after,
+:where(.glass-list > .glass-swipe:not(:last-child)) > .glass-list__item:not(:has(.glass-list__leading:not([hidden])))::after {
   inset-inline-start: var(--gl-list-item-divider-inset, var(--gl-space-lg));
 }
-.glass-list__item:has(.glass-list__leading--lg:not([hidden])):not(:last-child)::after {
+.glass-list__item:has(.glass-list__leading--lg:not([hidden])):not(:last-child)::after,
+:where(.glass-list > .glass-swipe:not(:last-child)) > .glass-list__item:has(.glass-list__leading--lg:not([hidden]))::after {
   inset-inline-start: var(--gl-list-item-divider-inset, calc(var(--gl-space-lg) + var(--gl-list-leading-width, 40px) + var(--gl-space-sm)));
 }
 /* A drag handle at the start of the row (since 1.34.0): its width is the
    page's, so the line runs from the row's padding, as in a row without an
    icon, until --gl-list-item-divider-inset says where the text begins. */
-.glass-list__item:has(> .glass-sort__handle:first-child:not([hidden])):not(:last-child)::after {
+.glass-list__item:has(> .glass-sort__handle:first-child:not([hidden])):not(:last-child)::after,
+:where(.glass-list > .glass-swipe:not(:last-child)) > .glass-list__item:has(> .glass-sort__handle:first-child:not([hidden]))::after {
   inset-inline-start: var(--gl-list-item-divider-inset, var(--gl-space-lg));
 }
 
@@ -5477,6 +5506,161 @@ a.glass-tab-bar__item { text-decoration: none; color: inherit; }
 .glass-sort__handle ::slotted(svg) {
   width: 18px; height: 18px; fill: none;
   stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+}
+
+
+/* ============================================================
+   25e. SWIPE
+   ============================================================ */
+/* A row that uncovers an action when it is swiped, as in mail and task lists
+   (since 1.51.0). .glass-swipe is the row's place, __row what the finger
+   moves, __action the field that comes to light beside it: --start at the
+   place's start, --end at its end, with an icon (__icon) and a word
+   (__label). One value drives both: --gl-swipe-x on the place, how far the
+   row has gone, less than 0 to the left. The field is as wide as that, less
+   --gl-swipe-gap (8px) towards the row, and never lies under it, so that
+   nothing has to cover it up.
+
+   The field is glass: smoked, as what is chosen is, with a tint of its tone
+   — --primary, --success, --warning, --error, --info — and the word shows
+   once it fits (.is-wide). From the point on where letting go does it
+   (.is-ready) it takes the full colour, --gl-swipe-primary and its like,
+   and the icon grows a little. Colour means: it counts.
+
+   In a list the field has the place and the corners of the chosen row's
+   pill, --gl-list-item-selected-inset and -radius; .glass-swipe--inset says
+   so where the list cannot be seen, in a shadow root. Beside a card it is as
+   high as the card. --gl-swipe-inset-block, --gl-swipe-inset-inline and
+   --gl-swipe-radius (--gl-radius-btn) shape it otherwise.
+
+   .is-active while the finger moves the row: what slides out of the place is
+   seen as far as the page lets it, to the edge of the screen, and gives
+   nothing around it a scroll range. The gesture is the page's; GlassKit
+   Elements' <glk-swipe> and <glk-list-item> bring it. A gesture is never the
+   only way: the same action belongs in the opened entry or in a menu. */
+.glass-swipe {
+  position: relative;
+  /* Sideways the finger belongs to the row, up and down to the page. It has
+     to hold before the finger lands, or the browser takes the gesture away
+     halfway. Zoomed in, a finger pans the page sideways too: a script that
+     swipes sets --gl-swipe-touch-action to auto on <html> meanwhile, as
+     GlassKit Elements does, and swipes nothing. */
+  touch-action: var(--gl-swipe-touch-action, pan-y pinch-zoom);
+}
+.glass-swipe.is-active { contain: layout; -webkit-user-select: none; user-select: none; }
+.glass-swipe__row { translate: var(--gl-swipe-x, none); }
+.glass-swipe.is-active > .glass-swipe__row { will-change: translate; }
+/* The light of hover and press is a bar across the row, and with its square
+   corners it looked cut out beside the field: a row on its way has none. */
+.glass-swipe.is-active > .glass-list__item--interactive:not(.glass-list__item--card) { background: transparent; }
+.glass-swipe.is-active > .glass-list__item--interactive:not(.is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before { background: none; }
+/* On a phone the light of a hover stays where the finger was last, and a row
+   that sprang back looked chosen. */
+@media (hover: none) {
+  .glass-swipe > .glass-list__item--interactive:hover:not(:active, :focus-visible, .glass-list__item--card) { background: transparent; }
+  .glass-swipe > .glass-list__item--card.glass-list__item--interactive:hover:not(:active, :focus-visible) { background-color: color-mix(in srgb, var(--gl-surface-1) var(--gl-in-glass-white, 100%), transparent); }
+  .glass-swipe > .glass-list__item--interactive:hover:not(:active, :focus-visible, .is-selected, .is-sort-before, .is-sort-after, .is-sort-inside, .is-sort-refused)::before { background: none; }
+}
+.glass-swipe__action {
+  /* What the field takes while its own tokens are unset, in a list the place
+     of the pill, below. Here and not on the place: a custom property on each
+     of a thousand rows took Safari 50ms, and the field is drawn for one. */
+  --gl-swipe-auto-block: 0px; --gl-swipe-auto-inline: 0px; --gl-swipe-auto-radius: var(--gl-radius-btn);
+  --gl-swipe-tint: var(--gl-color-primary-surface);
+  --gl-swipe-rim: var(--gl-color-primary-border);
+  --gl-swipe-ink: var(--gl-color-primary-on-surface);
+  --gl-swipe-full: var(--gl-swipe-primary);
+  --gl-swipe-full-ink: #ffffff;
+  position: absolute; inset: var(--gl-swipe-inset-block, var(--gl-swipe-auto-block)) var(--gl-swipe-inset-inline, var(--gl-swipe-auto-inline));
+  container-type: size;
+  width: max(0px, max(var(--gl-swipe-x, 0px), -1 * var(--gl-swipe-x, 0px)) - var(--gl-swipe-gap, var(--gl-space-xs)) - var(--gl-swipe-inset-inline, var(--gl-swipe-auto-inline)));
+  overflow: clip; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: var(--gl-swipe-radius, var(--gl-swipe-auto-radius));
+  background: linear-gradient(var(--gl-swipe-tint) 0 0), var(--gl-ctx-state-scrim, var(--gl-float-well, var(--gl-state-scrim)));
+  backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1))));
+  -webkit-backdrop-filter: var(--gl-ctx-control-backdrop, blur(var(--gl-blur-light)) var(--gl-in-glass-dim, var(--gl-pane-dim, brightness(1))));
+  /* The edge is a shadow: a border keeps 2px while the field is closed. */
+  box-shadow: inset 0 0 0 1px var(--gl-swipe-rim), var(--gl-inset-subtle);
+  color: var(--gl-swipe-ink);
+  font-family: var(--gl-font-family); font-size: var(--gl-font-size-xs);
+  font-weight: var(--gl-font-weight-semibold); line-height: 1.2;
+  text-align: center;
+  transition: color .16s ease;
+  pointer-events: none;
+}
+:is(.glass-list:not(.glass-list--cards, .glass-list--grid) > .glass-swipe, .glass-swipe--inset) > .glass-swipe__action {
+  --gl-swipe-auto-block: 3px; --gl-swipe-auto-inline: var(--gl-space-xs);
+  --gl-swipe-auto-radius: var(--gl-list-item-selected-radius, var(--gl-radius-sm));
+}
+.glass-swipe__action--start { inset-inline-end: auto; }
+.glass-swipe__action--end { inset-inline-start: auto; }
+.glass-swipe__action--success {
+  --gl-swipe-tint: var(--gl-color-success-surface);
+  --gl-swipe-rim: var(--gl-color-success-border);
+  --gl-swipe-ink: var(--gl-color-success-on-surface);
+  --gl-swipe-full: var(--gl-swipe-success);
+}
+.glass-swipe__action--warning {
+  --gl-swipe-tint: var(--gl-color-warning-surface);
+  --gl-swipe-rim: var(--gl-color-warning-border);
+  --gl-swipe-ink: var(--gl-color-warning-on-surface);
+  --gl-swipe-full: var(--gl-swipe-warning);
+  --gl-swipe-full-ink: var(--gl-swipe-on-warning);
+}
+.glass-swipe__action--error {
+  --gl-swipe-tint: var(--gl-color-error-surface);
+  --gl-swipe-rim: var(--gl-color-error-border);
+  --gl-swipe-ink: var(--gl-color-error-on-surface);
+  --gl-swipe-full: var(--gl-swipe-error);
+}
+.glass-swipe__action--info {
+  --gl-swipe-tint: var(--gl-color-info-surface);
+  --gl-swipe-rim: var(--gl-color-info-border);
+  --gl-swipe-ink: var(--gl-color-info-on-surface);
+  --gl-swipe-full: var(--gl-swipe-info);
+}
+/* The full colour comes up from under the icon and the word, with the light
+   that glass has along its edge. */
+.glass-swipe__action::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--gl-gloss-swipe, none), var(--gl-swipe-full);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), var(--gl-inset-strong);
+  opacity: 0; transition: opacity .16s ease;
+}
+.glass-swipe__action.is-ready { color: var(--gl-swipe-full-ink); }
+.glass-swipe__action.is-ready::before { opacity: 1; }
+.glass-swipe__icon {
+  flex: none; display: block;
+  scale: .86; transition: scale .24s cubic-bezier(.3, 1.7, .5, 1);
+}
+.is-ready > .glass-swipe__icon { scale: 1.08; }
+.glass-swipe__icon svg,
+.glass-swipe__icon ::slotted(svg) {
+  display: block; width: var(--gl-swipe-icon-size, 22px); height: var(--gl-swipe-icon-size, 22px);
+  fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+/* Half a word says nothing: it is not there until the field is wide enough,
+   and the icon stands in the middle until then. Two lines at most, and a
+   long word is not broken. */
+.glass-swipe__label {
+  flex: none; box-sizing: border-box;
+  width: max-content; min-width: min-content; max-width: var(--gl-swipe-label-width, 80px);
+  max-height: 0; opacity: 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  text-wrap: balance;
+  transition: max-height .16s ease, margin .16s ease, opacity .16s ease;
+}
+.is-wide > .glass-swipe__label { max-height: 2.4em; margin-top: 3px; opacity: 1; }
+/* In a low row there is no room for a second line: the word takes one, and
+   shows once the field is as wide as that. */
+@container (max-height: 63px) {
+  .glass-swipe__label { max-width: none; -webkit-line-clamp: 1; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-swipe__action, .glass-swipe__action::before, .glass-swipe__icon, .glass-swipe__label { transition: none; }
 }
 
 
@@ -6485,22 +6669,37 @@ dialog.glass-sheet-overlay::backdrop { background: transparent; }
 /* The inset is the panel's margin: the dialog's own padding is undone.
    --gl-sheet-side-inset-block-start and -block-end (since 1.36.0) set the
    top and the bottom on their own — below a fixed top bar, say — and fall
-   back to --gl-sheet-side-inset, which stays the side's and the way in. */
+   back to --gl-sheet-side-inset, which stays the side's and the way in.
+   Clear of the safe areas (since 1.51.0, #69): in a web app on the home
+   screen the window begins behind the status bar, and the head of the sheet
+   lay under it. At each edge the larger of the two counts, the inset or the
+   safe area there, --gl-sheet-edge-*, which these rules work out for
+   themselves. A top or a bottom of the page's own stands as it is, and a
+   sheet in a surface, --contained, is not at the window's edge: it keeps the
+   plain inset. */
 .glass-sheet-overlay--start,
 .glass-sheet-overlay--end { align-items: stretch; }
 .glass-sheet-overlay--start { justify-content: flex-start; }
 .glass-sheet-overlay--end { justify-content: flex-end; }
 :is(.glass-sheet-overlay--start, .glass-sheet-overlay--end) .glass-sheet {
-  width: min(var(--gl-sheet-side-width, 440px), 100% - 2 * var(--gl-sheet-side-inset, 16px)); max-height: none;
-  margin: var(--gl-sheet-side-inset, 16px);
-  margin-block: var(--gl-sheet-side-inset-block-start, var(--gl-sheet-side-inset, 16px)) var(--gl-sheet-side-inset-block-end, var(--gl-sheet-side-inset, 16px));
+  --gl-sheet-edge-top: max(var(--gl-sheet-side-inset, 16px), env(safe-area-inset-top, 0px));
+  --gl-sheet-edge-right: max(var(--gl-sheet-side-inset, 16px), env(safe-area-inset-right, 0px));
+  --gl-sheet-edge-bottom: max(var(--gl-sheet-side-inset, 16px), env(safe-area-inset-bottom, 0px));
+  --gl-sheet-edge-left: max(var(--gl-sheet-side-inset, 16px), env(safe-area-inset-left, 0px));
+  width: min(var(--gl-sheet-side-width, 440px), 100% - var(--gl-sheet-edge-left) - var(--gl-sheet-edge-right)); max-height: none;
+  margin-left: var(--gl-sheet-edge-left); margin-right: var(--gl-sheet-edge-right);
+  margin-block: var(--gl-sheet-side-inset-block-start, var(--gl-sheet-edge-top)) var(--gl-sheet-side-inset-block-end, var(--gl-sheet-edge-bottom));
   padding-top: var(--gl-space-lg);
   border-radius: var(--gl-radius-card);
 }
+:is(.glass-sheet-overlay--start, .glass-sheet-overlay--end):where(.glass-sheet-overlay--contained:not(:modal)) .glass-sheet {
+  --gl-sheet-edge-top: var(--gl-sheet-side-inset, 16px); --gl-sheet-edge-right: var(--gl-sheet-side-inset, 16px);
+  --gl-sheet-edge-bottom: var(--gl-sheet-side-inset, 16px); --gl-sheet-edge-left: var(--gl-sheet-side-inset, 16px);
+}
 .glass-sheet-overlay--end .glass-sheet,
-.glass-sheet-overlay--start:dir(rtl) .glass-sheet { transform: translateX(calc(100% + var(--gl-sheet-side-inset, 16px))); }
+.glass-sheet-overlay--start:dir(rtl) .glass-sheet { transform: translateX(calc(100% + var(--gl-sheet-edge-right))); }
 .glass-sheet-overlay--start .glass-sheet,
-.glass-sheet-overlay--end:dir(rtl) .glass-sheet { transform: translateX(calc(-100% - var(--gl-sheet-side-inset, 16px))); }
+.glass-sheet-overlay--end:dir(rtl) .glass-sheet { transform: translateX(calc(-100% - var(--gl-sheet-edge-left))); }
 :is(.glass-sheet-overlay--start, .glass-sheet-overlay--end).is-active .glass-sheet { transform: none; }
 :is(.glass-sheet-overlay--start, .glass-sheet-overlay--end) .glass-sheet__grip { display: none; }
 /* The head and the actions stay at the panel's two ends, and the body
@@ -8482,7 +8681,7 @@ svg.glass-icon--fill,
      and the shade of glass on glass is a gradient, which nothing forces. */
   :is(.glass-card, .glass-status, .glass-input, .glass-textarea, .glass-select, .glass-chip-field, .glass-accordion__item,
       .glass-list, .glass-list__item, .glass-table--list, .glass-table--list tr, .glass-split__pane, .glass-tab-bar--vertical,
-      .glass-sheet--inline, .glass-btn--tertiary, .glass-btn--danger, .glass-badge, .glass-avatar) { --gl-pane-dim: initial; --gl-pane-dim-deep: initial; --gl-in-glass-shade: initial; }
+      .glass-sheet--inline, .glass-btn--tertiary, .glass-btn--danger, .glass-badge, .glass-avatar, .glass-swipe__action) { --gl-pane-dim: initial; --gl-pane-dim-deep: initial; --gl-in-glass-shade: initial; }
   .glass-input:focus,
   .glass-textarea:focus,
   .glass-select:focus,
@@ -8610,4 +8809,10 @@ svg.glass-icon--fill,
   .glass-chip-field__menu .glass-menu__item.is-focused { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .glass-chip-field__menu .glass-menu__item.is-focused :is(.glass-chip-field__detail, .glass-menu__check) { color: HighlightText; }
   .glass-chip-field__loading .glass-skeleton__line { forced-color-adjust: none; background: GrayText; }
+  /* The action of a swiped row (since 1.51.0): its tint and its full colour
+     go, and with them the word of when it counts. An edge stays, and
+     Highlight from that point on. */
+  .glass-swipe__action { outline: 1px solid; outline-offset: -1px; }
+  .glass-swipe__action::before { content: none; }
+  .glass-swipe__action.is-ready { forced-color-adjust: none; background: Highlight; color: HighlightText; outline-color: Highlight; }
 }
