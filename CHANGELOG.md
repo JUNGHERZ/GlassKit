@@ -7,6 +7,31 @@ GlassKit uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [1.52.1] – 2026-12-30
+
+### Fixed
+
+- **The parts of a layout no longer light up on their way.** While a sidebar folds or a pane comes and goes (`data-glass-view="resize"`), each part shone about twice as bright in Safari, in Firefox and in some versions of Chrome: 205 of 255 where 94 is right, on an iPhone with iOS 27. The browser adds the old picture and the new one up while one fades into the other, and a rule of ours kept the old one as it was until the end. Chromium 153 reads the selector of that rule, `::view-transition-old(*):not(:only-child)`, differently from Chromium 149 and was right by luck. The rule is gone, and one picture fades into the other in every browser.
+- **An app on the home screen of an iPhone or iPad is as high as the screen.** With `viewport-fit=cover` and a translucent status bar iOS leaves the status bar out of the window until the page itself is as high as the screen: `100dvh`, `100%` and `innerHeight` are 62px short on an iPhone 17, 47px on an iPhone 16e and 32px on an iPad mini. An app shell of `height: 100dvh`, as the docs show it, whose content a script draws, ended above an empty strip for good, and what is fixed to the lower edge stood that much too high. An installed app has a least height of its own now, on `:root` and on `.glass-bg`, and a shell fills the screen whether it says `100dvh` or `100%`. A floating tab bar is in its place at once; on `.glass-bg` it stood too high at first and jumped down.
+- **Under any other status bar a page with little on it no longer scrolls there.** The window begins below the status bar then, and `100vh`, the least height of `.glass-bg`, is the value that is wrong: it reached beyond the window by the height of the status bar, and the page could be pushed up by that much, for nothing.
+
+  | On the home screen, with `viewport-fit=cover` | iPhone 17, iOS 27.0 | iPhone 16e, iOS 26.3 | iPad mini, iOS 27.0 |
+  |---|---|---|---|
+  | An app shell under a translucent status bar, 1.52.0 | 812 of 874px | 797 of 844px | 1101 of 1133px |
+  | now | 874px | 844px | 1133px |
+  | `.glass-bg` under another status bar scrolls by, 1.52.0 | 62px | 47px | – |
+  | now | 0 | 0 | – |
+
+  Measured in the simulator, with content that a script draws shortly after the start. GlassKit knows an installed app by `display-mode`, so it needs a manifest with `"display": "standalone"` or `"fullscreen"`. In a browser's tab and without `viewport-fit=cover` nothing changes.
+
+### Documentation
+
+- **On the home screen:** what an application needs in its head, what GlassKit does by itself, and the room a header needs. iOS 27 blurs the page down to about 30px below a translucent status bar; a title right under it is soft, with `padding-top: calc(env(safe-area-inset-top) + 12px)` on the header it is sharp.
+
+### Compatibility
+
+- **A height of your own for installed apps can go,** such as `height: 100vh` under `@media (display-mode: standalone)`. It is right under a translucent status bar alone; under any other the app reaches below the edge of the screen.
+
 ## [1.52.0] – 2026-12-30
 
 ### Added
@@ -2347,6 +2372,7 @@ during development. Version 1.3 is the first public open-source release.
 
 ---
 
+[1.52.1]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.52.1
 [1.52.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.52.0
 [1.51.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.51.0
 [1.50.0]: https://github.com/JUNGHERZ/GlassKit/releases/tag/v1.50.0

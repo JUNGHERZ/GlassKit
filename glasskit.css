@@ -1,6 +1,6 @@
 /* ============================================================
    GLASSKIT COMPONENT LIBRARY
-   Jungherz GmbH – v1.52.0
+   Jungherz GmbH – v1.52.1
 
    Features:
    - Scoped Reset (box-sizing fix)
@@ -1224,6 +1224,19 @@
   -webkit-font-smoothing: antialiased;
   transition: background 0.4s ease, color 0.3s ease;
   isolation: isolate;
+}
+
+/* An app on the home screen is as high as the screen (since 1.52.1). With
+   viewport-fit=cover and a translucent status bar, iOS leaves the status bar
+   out of the window until the page itself is that high: 100dvh, 100% and
+   innerHeight are 62px short on an iPhone 17, a strip stays empty below, and
+   what is fixed to the lower edge stands that much too high. Under any other
+   status bar 100vh is the one that is wrong: it reaches those 62px beyond the
+   window, and a page with little on it scrolls. The small viewport and the
+   safe area above it are the window in both. In a tab nothing changes. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root,
+  .glass-bg { min-height: min(100vh, 100svh + env(safe-area-inset-top)); }
 }
 
 .glass-bg::before {
@@ -8771,11 +8784,12 @@ button.glass-distribution__row:focus-visible { box-shadow: inset 0 0 0 2px var(-
    content that takes the room, a pane that comes in from its side or leaves
    to it. The pictures keep their size and their corner at the start, nothing
    is squeezed on the way; what is wider than its part is cut, but not its
-   shadow. With their ground under them the new one covers the old one. */
+   shadow. The old one blends into the new one the browser's own way, which
+   adds the two up: neither may stay as it is meanwhile. In 1.52.0 the old one
+   did, and every part lit up on its way in Safari, Firefox and Chromium 149. */
 :root[data-glass-view="resize"]::view-transition-group(*) { clip-path: inset(-48px); }
 :root[data-glass-view="resize"]::view-transition-old(*),
-:root[data-glass-view="resize"]::view-transition-new(*) { inline-size: auto; block-size: auto; animation-duration: 200ms; animation-timing-function: ease-out; mix-blend-mode: normal; }
-:root[data-glass-view="resize"][data-glass-view-grounded]::view-transition-old(*):not(:only-child) { animation: none; }
+:root[data-glass-view="resize"]::view-transition-new(*) { inline-size: auto; block-size: auto; animation-duration: 200ms; animation-timing-function: ease-out; }
 :root[data-glass-view="resize"]::view-transition-old(*):only-child { animation: glass-view-part-goes 200ms ease-in both; }
 :root[data-glass-view="resize"]::view-transition-new(*):only-child { animation: glass-view-part-comes var(--gl-view-duration) var(--gl-view-easing) both; }
 @keyframes glass-view-part-comes { from { opacity: 0; transform: translate(calc(var(--gl-view-from-x, 0) * 48px), calc(var(--gl-view-from-y, 0) * 48px)); } }

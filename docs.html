@@ -69,7 +69,7 @@
 <aside class="docs-sidebar" id="docs-nav" popover aria-label="Contents">
   <div class="docs-sidebar__title"><a href="./"><svg class="cube" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cube-1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f3fb"/><stop offset="1" stop-color="#7cc6e6"/></linearGradient><linearGradient id="cube-2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fd0ea"/><stop offset="1" stop-color="#3f96c4"/></linearGradient></defs><path d="M16 3 28 9.5 16 16 4 9.5Z" fill="#eefaff"/><path d="M4 9.5 16 16v13L4 22.5Z" fill="url(#cube-1)"/><path d="M28 9.5 16 16v13l12-6.5Z" fill="url(#cube-2)"/><path d="M7.5 13.5v5.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/></svg>GlassKit</a></div>
   <div class="docs-sidebar__subtitle">Pure glassmorphism.</div>
-  <div class="docs-sidebar__version">v1.52.0 &ndash; Jungherz GmbH</div>
+  <div class="docs-sidebar__version">v1.52.1 &ndash; Jungherz GmbH</div>
 <button type="button" class="find" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg><span>Search</span><kbd>⌘K</kbd></button>
 
   <div class="docs-sidebar__group">
@@ -165,7 +165,7 @@
     <h1>Glassmorphism UI Library</h1>
     <p>A complete CSS component library with glassmorphism aesthetics – built by Jungherz GmbH. Pure CSS, no dependencies, Dark & Light mode.</p>
     <div class="docs-hero__meta">
-      <span class="docs-hero__badge">v1.52.0</span>
+      <span class="docs-hero__badge">v1.52.1</span>
       <span class="docs-hero__badge">CSS only</span>
       <span class="docs-hero__badge">Dark + Light</span>
       <span class="docs-hero__badge">46 Components</span>
@@ -190,6 +190,16 @@
 <span class="tag">&lt;html</span> <span class="attr">data-theme=</span><span class="val">"light"</span><span class="tag">&gt;</span></div>
     </div>
     <p><strong><code>hidden</code> hides every part (since 1.44.1).</strong> A class of the kit that sets a <code>display</code> used to outweigh the browser&rsquo;s own rule for the attribute: a badge, a close button or a tab with <code>hidden</code> was still drawn. Now <code>hidden</code> takes out every element with a <code>glass-</code> class, and <code>.gl-stack</code> and <code>.gl-row</code>, whatever its modifiers and its place say. <code>hidden="until-found"</code> stays the browser&rsquo;s: the box stays, and find-in-page can reveal the content.</p>
+    <h3 id="home-screen">On the home screen</h3>
+    <p>An application that people put on the home screen of a phone or a tablet takes these lines in its head. The page then reaches from edge to edge, behind the status bar and the home indicator.</p>
+    <div class="docs-code-wrapper">
+      <div class="docs-code"><span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"viewport"</span> <span class="attr">content=</span><span class="val">"width=device-width, initial-scale=1, viewport-fit=cover"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"apple-mobile-web-app-capable"</span> <span class="attr">content=</span><span class="val">"yes"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"apple-mobile-web-app-status-bar-style"</span> <span class="attr">content=</span><span class="val">"black-translucent"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="val">"manifest"</span> <span class="attr">href=</span><span class="val">"app.webmanifest"</span><span class="tag">&gt;</span>   <span class="cmt">&lt;!-- with "display": "standalone" --&gt;</span></div>
+    </div>
+    <p><strong>The height is GlassKit&rsquo;s (since 1.52.1).</strong> An app shell of <code>height: 100dvh</code> or <code>100%</code>, or <code>.glass-bg</code> alone, fills the screen. Before, iOS left the status bar out of the window until the page itself was as high as the screen: a shell whose content a script draws ended 62&nbsp;px above the edge on an iPhone 17. No <code>100vh</code> for an installed app and no measuring by script: under a status bar that is not translucent <code>100vh</code> reaches below the edge of the screen. GlassKit knows an installed app by its manifest, by <code>"display": "standalone"</code> or <code>"fullscreen"</code>.</p>
+    <p><strong>What is fixed or opens at an edge keeps clear by itself:</strong> the tab bar and its dock, a sheet, a dialog, a toast. The header is yours: <code>padding-top: calc(env(safe-area-inset-top) + 12px)</code>. The 12&nbsp;px are for iOS 27, which blurs the page down to about 30&nbsp;px below a translucent status bar; a title right under it is soft, with them it is sharp.</p>
   </section>
 
   <!-- TOKENS -->

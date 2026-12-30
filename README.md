@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.52.0-orange?style=flat-square" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.52.1-orange?style=flat-square" alt="Version">
   <img src="https://img.shields.io/badge/CSS-only-blue?style=flat-square" alt="CSS only">
   <img src="https://img.shields.io/badge/components-46-green?style=flat-square" alt="Components">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="License">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.52.0-f5a623?style=flat-square" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-v1.52.1-f5a623?style=flat-square" alt="Changelog"></a>
   <a href="https://www.npmjs.com/package/@jungherz-de/glasskit"><img src="https://img.shields.io/npm/v/@jungherz-de/glasskit?style=flat-square&color=cb3837&label=npm" alt="npm"></a>
   <a href="https://cdn.jsdelivr.net/npm/@jungherz-de/glasskit/"><img src="https://img.shields.io/badge/CDN-jsDelivr-blue?style=flat-square" alt="jsDelivr"></a>
 </p>
@@ -64,7 +64,7 @@ GlassKit is the **CSS foundation** of a three-layer family: [GlassKit Elements](
 - 💧 **Fluid selection** – an optional drop of glass that glides between the items of a tab bar or a segmented control (since 1.27.0)
 - 🎬 **Views that move** – a website glides from page to page with two lines and no script; in an application a row grows into what it opens, a sidebar folds, a theme blends (since 1.52.0)
 - 🧭 **Navigation at every edge** – one tab bar as bottom bar, top bar, sidebar or icon rail, or docked at a side where the thumb rests on a phone held open (since 1.32.0)
-- 🪶 **Lightweight** – 505 KB raw / 293 KB minified / 41 KB gzipped, no external dependencies
+- 🪶 **Lightweight** – 507 KB raw / 294 KB minified / 41 KB gzipped, no external dependencies
 - 🎯 **BEM-like naming convention** – `glass-*` prefix, no conflicts with existing CSS
 - 🤖 **AI-ready** – ships with [`SKILL.md`](SKILL.md), a structured reference for LLMs & AI copilots
 
@@ -176,6 +176,19 @@ Download the files directly from the [GitHub Release](https://github.com/JUNGHER
 
 </div>
 ```
+
+### 3. Put it on the home screen
+
+An application that people put on the home screen of a phone or a tablet takes these lines in its head:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest">   <!-- with "display": "standalone" -->
+```
+
+The page then reaches from edge to edge. An app shell of `height: 100dvh` or `100%`, or `.glass-bg` alone, fills the screen (since 1.52.1), and what is fixed or opens at an edge keeps clear of the status bar and the home indicator by itself. The header is yours: `padding-top: calc(env(safe-area-inset-top) + 12px)` keeps it below the status bar and out of the blur that iOS 27 lays under it.
 
 ---
 

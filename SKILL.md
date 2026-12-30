@@ -1,6 +1,6 @@
 ---
 name: glasskit-css
-description: GlassKit is a pure CSS glassmorphism component library (v1.52.0) with 46 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever building or changing an interface with GlassKit, and whenever generating HTML that uses GlassKit classes, to ensure correct structure, nesting, modifiers, and token usage. For applications it recommends GlassKit Elements with Hybrids, and that every change of view moves.
+description: GlassKit is a pure CSS glassmorphism component library (v1.52.1) with 46 components, Dark & Light mode, design tokens, and BEM-like naming. Use this reference whenever building or changing an interface with GlassKit, and whenever generating HTML that uses GlassKit classes, to ensure correct structure, nesting, modifiers, and token usage. For applications it recommends GlassKit Elements with Hybrids, and that every change of view moves.
 ---
 
 # GlassKit CSS – AI Component Reference
@@ -15,6 +15,8 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.52.0) wi
 > **New in 1.28.0 — icons of any kind, and tokens instead of overrides.** Tab bar, accessory and segmented control colour their icon box, not the SVG: put a font icon (Material Icons), an `<img>` mask or a custom element straight into `.glass-tab-bar__icon` or `.glass-segmented__icon`, and it follows every state, the lens of the drop and the drag. `--icons` makes an icon-only segmented row (light / dark / auto). The inactive tab colour, the hover colour, the label size and the z-index of the tab bar are tokens, and so are the surface, shadow and text colour of the chosen segmented option. **Where a project restyles tab icons per state, or overrides the tab bar's literals, replace that with the tokens** (3.4, 3.29).
 
 > **New in 1.32.0 — one navigation for every edge, four components, and AA on the accent fills.** The tab bar leaves the bottom edge: `--vertical` makes it a sidebar, `--start` or `--end` fixes it to that side of the viewport — where the thumb rests on a phone held open, or a foldable that moved its system controls to a side — `--rail` shrinks it to icons, `--top` lays it out for the top of a page, and the floating bar stands upright in `.glass-tab-bar-dock--vertical`. In a column the drop runs along y, and its timing is tokens (`--gl-droplet-*`). New: the tooltip, the menu, the tree and the breadcrumbs (3.36–3.39), the states of a drag that reorders a list or a tree (3.40), and for the table a sort button, a sticky header, a row action column, an empty row and a card layout (3.27). Popover, tooltip and menu open in the top layer with the `popover` attribute. `--gl-btn-primary-bg` and `--gl-color-primary-fill` darken the accent fills for white text without touching the brand colour, and the radio's dot follows `--gl-color-on-primary`. **Where a project builds its own sidebar, tooltip, menu, tree or breadcrumbs, overrides the drop's transitions, or darkens `--gl-color-primary` for white button text, replace that** (3.4, 3.7, 3.25, section 2).
+
+> **New in 1.52.1 — an app on the home screen fills it, and a layout that moves keeps its colours.** A shell of `height: 100dvh` or `100%`, and `.glass-bg`, are as high as the screen in an installed app, under every kind of status bar. **Where a project sets `100vh` for `@media (display-mode: standalone)`, or measures the window by script for it, take that out.** What such an app needs in its head is in section 1, "On the home screen". While a sidebar folds or a pane comes and goes (3.50, `resize`), its parts no longer shine twice as bright, as they did in Safari, Firefox and some versions of Chrome: **update an application that uses `transition('resize')`.**
 
 > **New in 1.52.0 — views that move, a row that gives way, a menu at a point.** What happens between two views of a page has a look now: an area rises, a detail comes from the side, a tapped row grows into what it opens, a sidebar folds, a theme blends (3.50). `.glass-view` on the box that changes and `@view-transition { navigation: auto; }` move a website from page to page without a script; in an application `transition()` of GlassKit Elements does it all in one line. **Where a project swaps views hard, or has view transitions of its own, use these.** `.is-pressed`, `.is-lifted` and `.is-behind` on a list row show a finger that rests on it (3.24), `.glass-menu--context` is a menu that grows from a point (3.37), `.glass-toast--bottom` a toast at the lower edge (3.13).
 
@@ -100,6 +102,21 @@ description: GlassKit is a pure CSS glassmorphism component library (v1.52.0) wi
 </body>
 </html>
 ```
+
+### On the home screen (since 1.52.1)
+
+An application that people put on the home screen of a phone or a tablet takes these lines in its head. The page then reaches from edge to edge, behind the status bar and the home indicator:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="app.webmanifest">   <!-- with "display": "standalone": GlassKit knows an installed app by it -->
+```
+
+- **The height is GlassKit's.** An app shell of `height: 100dvh` or `100%`, or `.glass-bg` alone, fills the screen. No `100vh` for an installed app and no measuring by script: `100vh` reaches below the screen's edge under a status bar that is not translucent.
+- **What is fixed or opens at an edge keeps clear by itself:** the tab bar and its dock, a sheet, a dialog, a toast.
+- **The head of the page is yours:** `padding-top: calc(env(safe-area-inset-top) + 12px)` on the header. The 12px are for iOS 27, which blurs the page down to about 30px below a translucent status bar: a title right under it is soft, with them it is sharp. For a phone held sideways `padding-left: max(16px, env(safe-area-inset-left))`, and the same at the right.
 
 ### Naming Convention
 
@@ -3558,6 +3575,7 @@ Key points:
 | A light capsule behind the active tab, its accent label hard to read | `--gl-tab-bar-active-bg: var(--gl-tab-bar-selected-bg)` (since 1.46.0) |
 | `position: sticky` inside `.glass-bg` never sticks, the background scrolls a little on a wide, short window | Since 1.44.5 `.glass-bg` clips without scrolling; an `overflow: clip` of your own on it can go. On `<body>` the class keeps `overflow-x: hidden` — put it on a `<div>` around the content |
 | On an iPhone the page can be pushed sideways | `.glass-bg` stands on `<body>`: Safari lets a finger move the page as far as the lights of the background reach. Put it on a `<div>` around the content, where it cuts them off |
+| An app on the home screen ends above an empty strip, or its page scrolls by the height of the status bar | Fixed in 1.52.1; a `height: 100vh` of your own under `@media (display-mode: standalone)` can go. The app needs a manifest with `"display": "standalone"` |
 | In a web app on the home screen the head of a side sheet, the title of a tall dialog or a toast lies under the status bar | Fixed in 1.51.0; a `--gl-sheet-side-inset-block-start: max(…, env(safe-area-inset-top))` of your own can go |
 | A swipe of your own on a row that the browser takes away halfway, `pointercancel` | `touch-action: pan-y pinch-zoom` on the row before the finger lands: `.glass-swipe` has it (since 1.51.0, 3.49) |
 | The shadow under a `--scroll` segmented row's chosen option ends at the row's edge | Set `data-fits` on the row while every option fits (GlassKit Elements does, since 1.44.5) |
